@@ -1,0 +1,28 @@
+id: venmo-phish
+info:
+  name: Venmo phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - venmo
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Pay Friends | Payments App | Venmo
+    - Pay. Get paid. Shop. Share.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"venmo.com")'
+    condition: and

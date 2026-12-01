@@ -1,0 +1,25 @@
+id: ivanti-xtraction-detect
+info:
+  name: Ivanti Xtraction - Detect
+  severity: info
+  tags:
+  - tech
+  - ivanti
+  - xtraction
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/xtraction'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Xtraction</title>
+    - application-name" content="Xtraction
+    - dev-extreme-ivanti.css
+  - type: status
+    status:
+    - 200

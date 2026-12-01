@@ -1,0 +1,22 @@
+id: jolokia-acceslogvalve-rce
+info:
+  name: Jolokia write to RCE valve
+  severity: critical
+  tags:
+  - jolokia
+  - rce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jolokia/list'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"host=localhost,name=AccessLogValve,type=Valve"'

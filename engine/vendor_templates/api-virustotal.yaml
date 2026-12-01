@@ -1,0 +1,30 @@
+id: api-virustotal
+info:
+  name: VirusTotal API Test
+  severity: info
+  tags:
+  - token-spray
+  - virustotal
+requests:
+- raw:
+  - 'POST https://www.virustotal.com/vtapi/v2/url/scan HTTP/1.1
+
+    Host: www.virustotal.com
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Content-Length: 86
+
+
+    apikey={{token}}&url=google.com
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"verbose_msg":'
+    - '"scan_date":'
+    - '"permalink":'

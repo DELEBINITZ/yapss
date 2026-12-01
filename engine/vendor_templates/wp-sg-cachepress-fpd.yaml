@@ -1,0 +1,26 @@
+id: wp-sg-cachepress-fpd
+info:
+  name: WordPress Plugin SG Optimizer - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - fpd
+  - vuln
+  - sg-cachepress
+  - wp-plugin
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/sg-cachepress/core/File_Cacher/File_Cacher.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "plugins/sg-cachepress")
+    - contains_all(body, "Fatal error", "Uncaught Error:")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

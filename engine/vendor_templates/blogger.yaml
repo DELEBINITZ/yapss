@@ -1,0 +1,23 @@
+id: blogger
+info:
+  name: Blogger User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-blog
+  - blogger
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.blogger.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '>On Blogger since'

@@ -1,0 +1,24 @@
+id: quickcms-installer
+info:
+  name: QuickCMS Installation Wizard
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - quickcms
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - QuickCMS Installation
+  - type: status
+    status:
+    - 200

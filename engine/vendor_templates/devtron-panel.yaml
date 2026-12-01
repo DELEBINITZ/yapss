@@ -1,0 +1,22 @@
+id: devtron-panel
+info:
+  name: Devtron Panel Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - devtron
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Devtron</title>
+  - type: status
+    status:
+    - 200

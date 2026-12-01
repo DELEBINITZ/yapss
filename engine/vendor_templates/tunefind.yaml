@@ -1,0 +1,23 @@
+id: tunefind
+info:
+  name: Tunefind User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-music
+  - tunefind
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.tunefind.com/user/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Achievements

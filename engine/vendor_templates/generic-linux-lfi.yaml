@@ -1,0 +1,20 @@
+id: generic-linux-lfi
+info:
+  name: Generic Linux - Local File Inclusion
+  severity: high
+  tags:
+  - linux
+  - lfi
+  - generic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'

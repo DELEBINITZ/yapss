@@ -1,0 +1,28 @@
+id: wp-email-subscribers-listing
+info:
+  name: WordPress Plugin Email Subscribers Listing
+  severity: low
+  tags:
+  - wordpress
+  - listing
+  - plugin
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/email-subscribers'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - wp-content/plugins/email-subscribers
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

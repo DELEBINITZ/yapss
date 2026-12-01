@@ -1,0 +1,23 @@
+id: tlr-2005ksh-login
+info:
+  name: Telesquare TLR-2005KSH Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - router
+  - telesquare
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login to TLR-2005KSH</title>
+  - type: status
+    status:
+    - 200

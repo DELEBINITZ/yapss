@@ -1,0 +1,27 @@
+id: pbootcms-database-file-download
+info:
+  name: PbootCMS 2.0.7 - SQL Injection
+  severity: critical
+  tags:
+  - pbootcms
+  - db
+  - exposure
+  - database
+  - sqlite
+  - sqli
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/data/pbootcms.db'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PbootCMS
+    - SQLite format 3
+  - type: status
+    status:
+    - 200

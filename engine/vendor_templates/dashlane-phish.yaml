@@ -1,0 +1,29 @@
+id: dashlane-phish
+info:
+  name: dashlane phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - dashlane
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Dashlane Password Manager
+    - Dashlane Password Manager safeguards businesses &amp; people with easy-to-use, powerful features. Protect &amp; manage
+      passwords and passkeys in one secure solution.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"dashlane.com")'
+    condition: and

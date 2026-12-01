@@ -1,0 +1,31 @@
+id: pixelfed-detect
+info:
+  name: Pixelfed - Detect
+  severity: info
+  tags:
+  - pixelfed
+  - fediverse
+  - social
+  - photos
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - window.pfl = {
+    - /css/landing.css?id=
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?mi)^set-cookie:\s*pxfs=
+  - type: status
+    status:
+    - 200

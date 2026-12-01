@@ -1,0 +1,18 @@
+id: api-googlemapsembed
+info:
+  name: Google Maps Embed API Test
+  severity: info
+  tags:
+  - token-spray
+  - google
+  - maps
+  - embed
+requests:
+- method: GET
+  path:
+  - https://www.google.com/maps/embed/v1/place?q=Seattle&key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: status
+    status:
+    - 200

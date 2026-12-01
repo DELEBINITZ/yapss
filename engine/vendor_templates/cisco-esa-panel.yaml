@@ -1,0 +1,31 @@
+id: cisco-esa-panel
+info:
+  name: Cisco Email Security Appliance - Panel
+  severity: info
+  tags:
+  - login
+  - cisco
+  - panel
+  - email
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Email Security Appliance
+    - Email Security Virtual Appliance
+    - IronPort C
+  - type: word
+    part: body
+    condition: or
+    words:
+    - action:Login
+fingerprint:
+  technologies:
+  - cisco

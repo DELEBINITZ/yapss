@@ -1,0 +1,26 @@
+id: api-craftmypdf
+info:
+  name: CraftMyPDF API Test
+  severity: info
+  tags:
+  - token-spray
+  - craftmypdf
+requests:
+- raw:
+  - 'GET https://api.craftmypdf.com/v1/list-templates?limit=300&offset=0 HTTP/1.1
+
+    Host: api.craftmypdf.com
+
+    Content-Type: application/json
+
+    X-API-KEY: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"template_id":'
+    - '"name":'

@@ -1,0 +1,44 @@
+id: filegator-default-login
+info:
+  name: Filegator - Default-Login
+  severity: high
+  tags:
+  - filegator
+  - default-login
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'GET /#/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /?r=/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+    X-Csrf-Token: {{csrf_token}}
+
+
+    {"username":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - role":"admin
+    - permissions":[
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

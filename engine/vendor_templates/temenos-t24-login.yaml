@@ -1,0 +1,24 @@
+id: temenos-t24-login
+info:
+  name: Temenos Transact Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - exposure
+  - temenos
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/servlet/BrowserServlet'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>T24 Sign in</title>
+    - value="CREATE.SESSION"
+  - type: status
+    status:
+    - 200

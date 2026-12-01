@@ -1,0 +1,21 @@
+id: mixpost-auth-panel
+info:
+  name: Mixpost Auth Login - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - mixpost
+  - auth
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mixpost/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "Mixpost Auth - Mixpost","/vendor/mixpost-auth/assets/")
+    condition: and

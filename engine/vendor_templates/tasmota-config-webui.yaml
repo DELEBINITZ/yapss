@@ -1,0 +1,28 @@
+id: tasmota-config-webui
+info:
+  name: Tasmota Configuration Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - tasmota
+  - exposure
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Firmware
+    - Tasmota
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Theo Arends
+    - <h2>Tasmota</h2>

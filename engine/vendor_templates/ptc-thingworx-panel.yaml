@@ -1,0 +1,27 @@
+id: ptc-thingworx-panel
+info:
+  name: PTC ThingWorx - Panel
+  severity: info
+  tags:
+  - panel
+  - ics
+  - iot
+  - ptc
+  - thingworx
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Thingworx</title>
+    - /Thingworx/Home
+    - thingworx.com
+  - type: status
+    status:
+    - 200

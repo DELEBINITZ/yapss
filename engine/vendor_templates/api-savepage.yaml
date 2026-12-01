@@ -1,0 +1,18 @@
+id: api-savepage
+info:
+  name: SavePage API Test
+  severity: info
+  tags:
+  - token-spray
+  - savepage
+requests:
+- method: GET
+  path:
+  - https://api.savepage.io/v1?key={{token}}&q=https://selfcontained.test
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - getaddrinfo ENOTFOUND selfcontained.test

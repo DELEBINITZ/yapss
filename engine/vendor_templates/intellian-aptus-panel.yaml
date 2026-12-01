@@ -1,0 +1,24 @@
+id: intellian-aptus-panel
+info:
+  name: Intellian Aptus Web Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - intellian
+  - aptus
+  - intelliantech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/getagent.cgi?type=s&xxxx'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>Intellian Aptus Web (.*)</title>
+  - type: status
+    status:
+    - 200

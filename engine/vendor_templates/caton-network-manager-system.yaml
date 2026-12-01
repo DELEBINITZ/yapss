@@ -1,0 +1,24 @@
+id: caton-network-manager-system
+info:
+  name: Caton Network Manager System Login Panel - Detect
+  severity: info
+  tags:
+  - caton
+  - manager
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Caton Network Manager System
+  - type: status
+    status:
+    - 200

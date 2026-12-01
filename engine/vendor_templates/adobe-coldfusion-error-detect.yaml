@@ -1,0 +1,26 @@
+id: adobe-coldfusion-error-detect
+info:
+  name: Adobe ColdFusion Detector
+  severity: info
+  tags:
+  - adobe
+  - coldfusion
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_something_.cfm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ColdFusion documentation
+  - type: status
+    status:
+    - 404
+fingerprint:
+  technologies:
+  - coldfusion

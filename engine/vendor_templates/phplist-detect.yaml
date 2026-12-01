@@ -1,0 +1,22 @@
+id: phplist-detect
+info:
+  name: phpList - Detect
+  severity: info
+  tags:
+  - tech
+  - phplist
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="phpList
+    - phpList Ltd
+    - phpList</a>

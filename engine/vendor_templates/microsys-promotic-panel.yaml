@@ -1,0 +1,31 @@
+id: microsys-promotic-panel
+info:
+  name: Microsys Promotic SCADA - Login Panel
+  severity: info
+  tags:
+  - panel
+  - microsys
+  - promotic
+  - scada
+  - ics
+  - ot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>PROMOTIC Redirection</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: Promotic'
+  - type: status
+    status:
+    - 200

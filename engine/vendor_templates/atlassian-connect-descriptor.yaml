@@ -1,0 +1,35 @@
+id: atlassian-connect-descriptor
+info:
+  name: Atlassian Connect Descriptor - Detect
+  severity: info
+  tags:
+  - atlassian
+  - tech
+  - jira
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/atlassian-connect.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"name":'
+    - '"vendor":'
+    - '"key":'
+    - '"baseUrl":'
+    - '"authentication":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jira

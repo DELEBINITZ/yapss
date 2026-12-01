@@ -1,0 +1,19 @@
+id: flowweb-detect
+info:
+  name: FlowWeb Web Server - Detection
+  severity: info
+  tags:
+  - tech
+  - flowweb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)FlowWeb/[0-9.]+

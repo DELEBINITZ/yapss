@@ -1,0 +1,22 @@
+id: chevereto-detect
+info:
+  name: Chevereto detect
+  severity: info
+  tags:
+  - tech
+  - chevereto
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - content="Chevereto(.*)">
+  - type: status
+    status:
+    - 200

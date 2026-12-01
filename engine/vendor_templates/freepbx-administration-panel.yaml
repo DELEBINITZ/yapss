@@ -1,0 +1,29 @@
+id: freepbx-administration-panel
+info:
+  name: FreePBX Admin Panel - Detect
+  severity: info
+  tags:
+  - freepbx
+  - panel
+  - sangoma
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/config.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FreePBX
+    - FreePBX</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

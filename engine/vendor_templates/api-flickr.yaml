@@ -1,0 +1,20 @@
+id: api-flickr
+info:
+  name: Flickr API Test
+  severity: info
+  tags:
+  - token-spray
+  - flickr
+requests:
+- method: GET
+  path:
+  - https://www.flickr.com/services/rest/?method=flickr.tags.getHotList&api_key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - secret
+    - owner
+    - username

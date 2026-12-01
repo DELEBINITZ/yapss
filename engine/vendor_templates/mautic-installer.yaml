@@ -1,0 +1,29 @@
+id: mautic-installer
+info:
+  name: Mautic Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - mautic
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/installer'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Mautic Installation - Environment Check
+    - Ready to Install!
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

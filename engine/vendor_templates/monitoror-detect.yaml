@@ -1,0 +1,25 @@
+id: monitoror-detect
+info:
+  name: Monitoror - Detect
+  severity: info
+  tags:
+  - tech
+  - monitoror
+  - monitoring
+  - observability
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - "content=\"Monitoror \u2014 Unified monitoring wallboard\""
+    - Monitoror doesn't work properly without JavaScript enabled
+  - type: status
+    status:
+    - 200

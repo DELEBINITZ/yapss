@@ -1,0 +1,29 @@
+id: gamestop-phish
+info:
+  name: GameStop phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - gamestop
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - GameStop
+    - Consoles, Collectibles, Video Games, and More &ndash; Buy, Sell or Trade | GameStop
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"gamestop.com")'
+    condition: and

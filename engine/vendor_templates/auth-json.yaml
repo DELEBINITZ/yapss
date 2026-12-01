@@ -1,0 +1,37 @@
+id: auth-json
+info:
+  name: Auth.json File - Disclosure
+  severity: high
+  tags:
+  - devops
+  - exposure
+  - files
+  - auth
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth.json'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"http-basic": {'
+    - '"username":'
+    - '"password":'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"github-oauth": {'
+    - '"github.com":'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"bitbucket-oauth":'
+    - '"consumer-key":'
+    - '"consumer-secret":'

@@ -1,0 +1,18 @@
+id: api-googlemapsembedadvanced
+info:
+  name: Google Maps Embed (Advanced) API Test
+  severity: info
+  tags:
+  - token-spray
+  - google
+  - maps
+  - embed
+requests:
+- method: GET
+  path:
+  - https://www.google.com/maps/embed/v1/search?q=record+stores+in+Seattle&key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: resumes-actorsaccess
+info:
+  name: Resumes actorsaccess User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - resumes-actorsaccess
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://resumes.actorsaccess.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '- Resume | Actors Access</title>'

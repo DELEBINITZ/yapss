@@ -1,0 +1,19 @@
+id: aem-cms
+info:
+  name: AEM Finder
+  severity: info
+  tags:
+  - aem
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to Adobe Experience Manager

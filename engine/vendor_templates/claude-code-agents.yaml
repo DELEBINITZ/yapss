@@ -1,0 +1,32 @@
+id: claude-code-agents
+info:
+  name: Claude Code Subagent Configuration - Exposure
+  severity: low
+  tags:
+  - config
+  - exposure
+  - claude
+  - claude-code
+  - anthropic
+  - ai
+  - subagent
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.claude/agents/'
+  - '{{BaseURL}}/.claude/agents/index.md'
+  - '{{BaseURL}}/.claude/agents/README.md'
+  - '{{BaseURL}}/.claude/agents/code-reviewer.md'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?s)^---\s*\n.*?\bname:\s*[A-Za-z0-9_-]+.*?\bdescription:\s*.*?\n---
+    - (?i)Index of /\.claude/agents
+    - (?i)Directory listing for /\.claude/agents
+    - '>[a-zA-Z0-9_.-]+\.md<'
+  - type: status
+    status:
+    - 200

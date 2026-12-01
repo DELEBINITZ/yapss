@@ -1,0 +1,23 @@
+id: pronounspage
+info:
+  name: Pronouns.Page User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - pronounspage
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://pronouns.page/api/profile/get/{{user}}?version=2
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - username

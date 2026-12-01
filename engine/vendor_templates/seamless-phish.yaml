@@ -1,0 +1,28 @@
+id: seamless-phish
+info:
+  name: Seamless phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - seamless
+  - food-delivery
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Prepare your taste buds...
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"seamless.com")'
+    condition: and

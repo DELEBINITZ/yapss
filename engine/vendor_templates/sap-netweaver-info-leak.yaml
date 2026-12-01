@@ -1,0 +1,19 @@
+id: sap-netweaver-info-leak
+info:
+  name: SAP NetWeaver ICM Info page leak
+  severity: medium
+  tags:
+  - sap
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sap/public/info'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - RFC_SYSTEM_INFO.Response

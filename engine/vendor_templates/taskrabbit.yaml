@@ -1,0 +1,23 @@
+id: taskrabbit
+info:
+  name: Taskrabbit User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - taskrabbit
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.taskrabbit.com/profile/{{user}}/about
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u2019s Profile"

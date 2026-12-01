@@ -1,0 +1,19 @@
+id: api-iterable
+info:
+  name: Iterable API Test
+  severity: info
+  tags:
+  - token-spray
+  - iterable
+requests:
+- method: GET
+  path:
+  - https://api.iterable.com/api/catalogs
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"name":'
+    - '"catalogNames":'

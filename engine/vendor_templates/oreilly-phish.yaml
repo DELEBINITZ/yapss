@@ -1,0 +1,29 @@
+id: oreilly-phish
+info:
+  name: O'Reilly Auto Parts phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - oreilly
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Find auto parts, tools, and more at O&#39;Reilly Auto Parts. Shop online for FREE Next Day shipping or pick up your
+      order at one of more than 6,000 stores.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"oreillyauto.com")'
+    condition: and

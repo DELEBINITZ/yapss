@@ -1,0 +1,25 @@
+id: selfcheck-panel
+info:
+  name: SelfCheck System Manager - Panel
+  severity: info
+  tags:
+  - panel
+  - login
+  - selfcheck
+  - systemmanager
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/SystemManager/Account/SignIn'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>SelfCheck System Manager</title>
+    - Sign In
+  - type: status
+    status:
+    - 200

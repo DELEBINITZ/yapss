@@ -1,0 +1,19 @@
+id: api-dropbox
+info:
+  name: Dropbox API Test
+  severity: info
+  tags:
+  - token-spray
+  - dropbox
+requests:
+- method: POST
+  path:
+  - https://api.dropboxapi.com/2/users/get_current_account
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"account_id":'
+    - '"email":'

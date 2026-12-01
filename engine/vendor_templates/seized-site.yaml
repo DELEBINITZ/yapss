@@ -1,0 +1,24 @@
+id: seized-site
+info:
+  name: Seized Site
+  severity: info
+  tags:
+  - seized
+  - miscellaneous
+  - misc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - THIS WEBSITE HAS BEEN SEIZED
+    - This domain has been seized by the Federal Bureau of Investigation
+  - type: status
+    status:
+    - 200

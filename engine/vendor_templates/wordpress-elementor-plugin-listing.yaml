@@ -1,0 +1,28 @@
+id: wordpress-elementor-plugin-listing
+info:
+  name: WordPress Elementor Plugin Directory Listing
+  severity: info
+  tags:
+  - listing
+  - plugin
+  - edb
+  - wordpress
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/elementor/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - /wp-content/plugins/elementor/
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

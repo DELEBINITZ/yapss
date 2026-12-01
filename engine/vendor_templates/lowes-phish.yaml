@@ -1,0 +1,29 @@
+id: lowes-phish
+info:
+  name: Lowe's phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - lowes
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Lowe's
+    - "Lowe\u2019s Home Improvement"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"lowes.com")'
+    condition: and

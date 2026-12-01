@@ -1,0 +1,26 @@
+id: vmware-vcloud-director
+info:
+  name: VMware vCloud Director Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - vmware
+  - vcloud
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cloud/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>VMware vCloud Director</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - vmware

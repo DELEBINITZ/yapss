@@ -1,0 +1,28 @@
+id: kafka-manager-unauth
+info:
+  name: Kafka Manager Panel - Unauthorized Access
+  severity: low
+  tags:
+  - misconfig
+  - apache
+  - kafka
+  - unauth
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Kafka Manager</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

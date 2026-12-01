@@ -1,0 +1,20 @@
+id: api-slack
+info:
+  name: Slack API Test
+  severity: info
+  tags:
+  - token-spray
+  - slack
+requests:
+- method: POST
+  path:
+  - https://slack.com/api/auth.test
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"url":'
+    - '"team_id":'
+    - '"user_id":'

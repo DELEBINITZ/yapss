@@ -1,0 +1,24 @@
+id: genius-users
+info:
+  name: Genius Users User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - genius
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://genius.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '| Genius'
+    - genius.com/

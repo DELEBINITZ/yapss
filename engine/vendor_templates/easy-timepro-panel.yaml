@@ -1,0 +1,19 @@
+id: easy-timepro-panel
+info:
+  name: easy TimePro Login - Panel
+  severity: info
+  tags:
+  - easy-timepro
+  - login
+  - panel
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login/?next=/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "<title>easy TimePro</title>", "password_reset_mail_easytimepro/", "easy-time-pro-logo")
+    condition: and

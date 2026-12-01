@@ -1,0 +1,29 @@
+id: global-traffic-statistics
+info:
+  name: Global Traffic Statistics Exposure
+  severity: low
+  tags:
+  - misconfig
+  - global
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Global Traffic Statistics
+    - Listening on
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

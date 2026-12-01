@@ -1,0 +1,23 @@
+id: kerion-control-panel
+info:
+  name: Kerio Controle Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kerio
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - Kerio Control Embedded Web Server
+  - type: status
+    status:
+    - 302

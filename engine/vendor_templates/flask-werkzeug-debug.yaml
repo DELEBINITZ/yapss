@@ -1,0 +1,24 @@
+id: flask-werkzeug-debug
+info:
+  name: Flask Werkzeug Debugger Exposure
+  severity: low
+  tags:
+  - werkzeug
+  - exposure
+  - debug
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Werkzeug powered traceback interpreter
+  - type: status
+    status:
+    - 500

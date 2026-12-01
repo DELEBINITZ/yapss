@@ -1,0 +1,23 @@
+id: blogipl
+info:
+  name: Blogi.pl User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-blog
+  - blogipl
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.blogi.pl/osoba,{{user}}.html
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Informacje og\xF3lne"

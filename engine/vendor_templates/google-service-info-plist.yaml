@@ -1,0 +1,21 @@
+id: google-service-info-plist
+info:
+  name: GoogleService-Info.plist - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - firebase
+  - ios
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/GoogleService-Info.plist'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(content_type, "application/octet-stream")
+    - contains_all(body, "<key>GOOGLE_APP_ID</key>", "<key>PROJECT_ID</key>", "<key>API_KEY</key>")
+    - status_code == 200
+    condition: and

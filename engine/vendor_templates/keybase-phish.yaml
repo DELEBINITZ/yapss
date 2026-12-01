@@ -1,0 +1,28 @@
+id: keybase-phish
+info:
+  name: keybase phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - keybase
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Keybase is for keeping everyone's chats and files safe, from families to communities to companies. MacOS, Windows, Linux,
+      iPhone, and Android.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"keybase.io")'
+    condition: and

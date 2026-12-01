@@ -1,0 +1,29 @@
+id: wordpress-header-footer-elementor
+info:
+  name: Ultimate Addons for Elementor (Formerly Elementor Header & Footer Builder) Detection
+  severity: info
+  tags:
+  - tech
+  - wordpress
+  - wp-plugin
+  - top-100
+  - top-200
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/header-footer-elementor/readme.txt'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)Stable.tag:\s?([\w.]+)
+fingerprint:
+  technologies:
+  - wordpress

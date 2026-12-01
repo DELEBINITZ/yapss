@@ -1,0 +1,29 @@
+id: sparklighter-detect
+info:
+  name: Spark Lighter Detection
+  severity: info
+  tags:
+  - tech
+  - lighter
+  - spark
+  - detect
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/lighter/api'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Lighter</title>
+    - /lighter/favicon.svg
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

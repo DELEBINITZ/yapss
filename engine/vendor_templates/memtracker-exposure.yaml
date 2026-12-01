@@ -1,0 +1,20 @@
+id: memtracker-exposure
+info:
+  name: MemTracker - Exposure
+  severity: high
+  tags:
+  - memtracker
+  - misconfig
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mem_tracker'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "MemTracker","Configs")
+    - status_code == 200
+    condition: and

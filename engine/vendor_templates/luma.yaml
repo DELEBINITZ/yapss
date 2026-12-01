@@ -1,0 +1,24 @@
+id: luma
+info:
+  name: Luma User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - luma
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://lu.ma/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ' Luma</title>'
+    - username
+  - type: status
+    status:
+    - 200

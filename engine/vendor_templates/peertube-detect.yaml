@@ -1,0 +1,26 @@
+id: peertube-detect
+info:
+  name: PeerTube - Detect
+  severity: info
+  tags:
+  - peertube
+  - fediverse
+  - video
+  - streaming
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - property="og:platform" content="PeerTube"
+    - 'window.PeerTubeServerConfig = '
+  - type: status
+    status:
+    - 200

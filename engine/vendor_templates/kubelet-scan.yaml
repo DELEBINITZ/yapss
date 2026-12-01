@@ -1,0 +1,29 @@
+id: kubelet-scan
+info:
+  name: Kubelet Running Pods
+  severity: info
+  tags:
+  - tech
+  - k8s
+  - kubernetes
+  - devops
+  - kubelet
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/runningpods/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"PodList":'
+    - '"items":'
+fingerprint:
+  technologies:
+  - kubernetes

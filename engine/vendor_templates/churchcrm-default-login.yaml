@@ -1,0 +1,27 @@
+id: churchcrm-default-login
+info:
+  name: ChurchCRM - Default Login
+  severity: high
+  tags:
+  - default-login
+  - churchcrm
+  - vuln
+requests:
+- raw:
+  - 'POST /session/begin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    User={{username}}&Password={{password}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "ChurchCRM", "Dashboard", "Change Password")
+    - status_code == 200
+    condition: and

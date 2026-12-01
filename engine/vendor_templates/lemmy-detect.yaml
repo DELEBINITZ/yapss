@@ -1,0 +1,27 @@
+id: lemmy-detect
+info:
+  name: Lemmy - Detect
+  severity: info
+  tags:
+  - lemmy
+  - fediverse
+  - forum
+  - social
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - window.isoData = {
+    - '"site_res":'
+    - '"local_site":'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: oracle-application-server-panel
+info:
+  name: Oracle Application Server Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - oracle
+  - containers
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/em/console/ias/oc4j/home'
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "login to oracle application server control", "oracle enterprise manager")
+    condition: and
+fingerprint:
+  technologies:
+  - oracle

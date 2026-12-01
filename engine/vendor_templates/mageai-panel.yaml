@@ -1,0 +1,21 @@
+id: mageai-panel
+info:
+  name: Mage AI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mageai
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/api/status'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 && contains(to_lower(body), "<title>mage</title>")
+    - status_code == 200 && contains_all(body, "status\":\"OK", "\"is_instance_healthy\":true")
+    - status_code == 200 && contains_all(body, "statuses\":", "is_instance_manager\":", "scheduler_status\":")
+    condition: or

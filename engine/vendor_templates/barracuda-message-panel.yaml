@@ -1,0 +1,24 @@
+id: barracuda-message-panel
+info:
+  name: Barracuda Message Archiver - Panel Detect
+  severity: info
+  tags:
+  - barracuda
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-mod/index.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <link href="/css/archiver.css
+    - <div id="barracuda_info" style="float:right">
+  - type: status
+    status:
+    - 200

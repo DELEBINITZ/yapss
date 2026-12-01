@@ -1,0 +1,28 @@
+id: monitorix-exposure
+info:
+  name: Monitorix Panel - Detect
+  severity: info
+  tags:
+  - monitorix
+  - exposure
+  - logs
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/monitorix-cgi/monitorix.cgi?mode=localhost&graph=all&when=1day'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <!-- graph table begins -->
+    - Global kernel usage</b>
+    - Kernel usage per processor</b>
+    - <!-- graph table ends -->
+    - 1day.png'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: alik
+info:
+  name: Alik User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - alik
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.alik.cz/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Vizitka \u2013 Al\xEDk.cz</title>"

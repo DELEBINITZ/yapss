@@ -1,0 +1,24 @@
+id: igromania
+info:
+  name: Igromania User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - igromania
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://forum.igromania.ru/member.php?username={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u0424\u043E\u0440\u0443\u043C \u0418\u0433\u0440\u043E\u043C\u0430\u043D\u0438\u0438 - \u041F\u0440\u043E\u0441\u043C\
+      \u043E\u0442\u0440 \u043F\u0440\u043E\u0444\u0438\u043B\u044F:"

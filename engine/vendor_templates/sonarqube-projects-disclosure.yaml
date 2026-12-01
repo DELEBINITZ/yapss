@@ -1,0 +1,32 @@
+id: sonarqube-projects-disclosure
+info:
+  name: SonarQube - Information Disclosure
+  severity: medium
+  tags:
+  - sonarqube
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/components/search_projects'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"visibility":"public"'
+    - '{"organization'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - sonarqube

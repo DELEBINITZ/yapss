@@ -1,0 +1,33 @@
+id: google-adk-api-exposed
+info:
+  name: Google ADK API Exposure
+  severity: unknown
+  tags:
+  - adk
+  - exposure
+  - google
+  - ai
+  - agent
+  - api
+  - devops
+  - discovery
+requests:
+- raw:
+  - 'POST /apps/my_sample_agent/users/{{randstr}}/sessions/s_123 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"state": {"key1": "value1", "key2": 42}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '","userId":"{{randstr}}"'
+    - '{"id":"'

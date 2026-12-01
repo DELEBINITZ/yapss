@@ -1,0 +1,24 @@
+id: tactical-rmm-panel
+info:
+  name: Tactical RMM Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - tacticalrmm
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Tactical RMM - Login
+  - type: status
+    status:
+    - 200

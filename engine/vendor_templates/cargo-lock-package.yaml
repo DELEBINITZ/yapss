@@ -1,0 +1,24 @@
+id: cargo-lock-package
+info:
+  name: Cargo Lock Packages Disclosure
+  severity: info
+  tags:
+  - exposure
+  - files
+  - cargo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Cargo.lock'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[[package]]'
+    - dependencies = [
+  - type: status
+    status:
+    - 200

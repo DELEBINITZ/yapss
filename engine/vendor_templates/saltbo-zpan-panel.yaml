@@ -1,0 +1,24 @@
+id: saltbo-zpan-panel
+info:
+  name: Saltbo/zpan Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zpan
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ZPan
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: cytoid
+info:
+  name: Cytoid User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - cytoid
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://cytoid.io/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Joined

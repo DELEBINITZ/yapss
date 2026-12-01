@@ -1,0 +1,26 @@
+id: hexstrike-ai-config
+info:
+  name: HexStrike AI MCP Agents - Config
+  severity: info
+  tags:
+  - config
+  - exposure
+  - hexstrike-ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/health'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - HexStrike
+    - telemetry
+    - tools_status
+    - uptime
+    - version
+  - type: status
+    status:
+    - 200

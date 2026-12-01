@@ -1,0 +1,22 @@
+id: kettle-default-login
+info:
+  name: Kettle - Default Login
+  severity: medium
+  tags:
+  - default-login
+  - kettle
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Kettle slave server
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: formalms-install
+info:
+  name: Formalms Exposed Installation
+  severity: high
+  tags:
+  - misconfig
+  - formalms
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>forma.lms installer</title>
+    - <h1>forma.lms - Installation</h1>
+  - type: status
+    status:
+    - 200

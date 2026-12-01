@@ -1,0 +1,23 @@
+id: yapi-detect
+info:
+  name: YApi Detect
+  severity: info
+  tags:
+  - tech
+  - yapi
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "<title>YApi-\u9AD8\u6548\u3001\u6613\u7528\u3001\u529F\u80FD\u5F3A\u5927\u7684\u53EF\u89C6\u5316\u63A5\u53E3\u7BA1\u7406\
+      \u5E73\u53F0</title>"
+  - type: status
+    status:
+    - 200

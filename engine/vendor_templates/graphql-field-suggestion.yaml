@@ -1,0 +1,42 @@
+id: graphql-field-suggestion
+info:
+  name: GraphQL Field Suggestion Information Disclosure
+  severity: info
+  tags:
+  - graphql
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'POST /graphql HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"query":"query {\n  __schema {\n directive\n }\n}","variables":null}
+
+    '
+  - 'POST /api/graphql HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"query":"query {\n  __schema {\n directive\n }\n}","variables":null}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Did you mean
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

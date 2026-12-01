@@ -1,0 +1,23 @@
+id: synology-dsm-system-info
+info:
+  name: Synology DSM System Info - Detect
+  severity: info
+  tags:
+  - synology
+  - dsm
+  - misconfig
+  - diskstation-manager
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webapi/entry.cgi?api=SYNO.API.Info&version=1&method=query&query=all'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "SYNO.Core.", "SYNO.FileStation.", "SYNO.DSM.")
+    - contains(header, "application/json")
+    - contains(body, "success\":true")
+    - status_code == 200
+    condition: and

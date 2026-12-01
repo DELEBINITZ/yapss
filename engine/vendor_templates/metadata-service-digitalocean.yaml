@@ -1,0 +1,27 @@
+id: metadata-service-digitalocean
+info:
+  name: DigitalOcean Metadata Service Check
+  severity: critical
+  tags:
+  - exposure
+  - config
+  - digitalocean
+  - proxy
+  - misconfig
+  - metadata
+  - vuln
+requests:
+- raw:
+  - 'GET http://{{hostval}}/metadata/v1.json HTTP/1.1
+
+    Host: {{hostval}}
+
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - droplet_id

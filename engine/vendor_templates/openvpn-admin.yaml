@@ -1,0 +1,27 @@
+id: openvpn-admin
+info:
+  name: OpenVPN Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openvpn
+  - admin
+  - config
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login'
+  - '{{BaseURL}}/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OpenVPN-Admin
+    - <title>OpenVPN Admin
+  - type: status
+    status:
+    - 200

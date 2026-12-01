@@ -1,0 +1,23 @@
+id: tenor
+info:
+  name: Tenor User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - tenor
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://tenor.com/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <div class="tagline">

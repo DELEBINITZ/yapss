@@ -1,0 +1,20 @@
+id: workerman-websocket-detect
+info:
+  name: Workerman Websocket Detection
+  severity: info
+  tags:
+  - tech
+  - workerman
+  - websocket
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - workerman/

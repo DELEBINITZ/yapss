@@ -1,0 +1,30 @@
+id: dashdot-info-exposure
+info:
+  name: Dashdot - Server Information Exposure
+  severity: medium
+  tags:
+  - dashdot
+  - exposure
+  - misconfig
+  - discovery
+  - unauth
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/info'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"dash_version"'
+    - '"dash_buildhash"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

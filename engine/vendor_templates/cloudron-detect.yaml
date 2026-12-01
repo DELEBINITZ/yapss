@@ -1,0 +1,24 @@
+id: cloudron-detect
+info:
+  name: Cloudron - Detect
+  severity: info
+  tags:
+  - tech
+  - cloudron
+  - detect
+  - platform
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Cloudron - Not Found</title>
+  - type: status
+    status:
+    - 200
+    - 404

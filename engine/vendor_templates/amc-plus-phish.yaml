@@ -1,0 +1,30 @@
+id: amc-plus-phish
+info:
+  name: AMC+ phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - amc-plus
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - AMC+ features world-class originals, award-winning series, and exclusive movies. Includes Shudder &amp; Sundance Now.
+      AMC+ is entertainment uncompromised. Start your free trial!
+    - <title>AMC+ | Premium Streaming Bundle | Watch TV Shows &amp; Movies
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"amcplus.com")'
+    condition: and

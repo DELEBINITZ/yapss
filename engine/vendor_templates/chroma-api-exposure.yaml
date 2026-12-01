@@ -1,0 +1,35 @@
+id: chroma-api-exposure
+info:
+  name: ChromaDB - Unauthenticated API Exposure
+  severity: medium
+  tags:
+  - chromadb
+  - exposure
+  - misconfig
+  - unauth
+  - ai
+  - ml
+  - vectordb
+requests:
+- raw:
+  - 'GET /api/v2/tenants/default_tenant/databases/default_database/collections HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json
+
+    '
+  - 'GET /api/v1/collections HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "configuration_json","hnsw_configuration","log_position")
+    condition: and

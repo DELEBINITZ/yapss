@@ -1,0 +1,32 @@
+id: chainlit-panel
+info:
+  name: Chainlit Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - chainlit
+  - llm
+  - ai
+  - chatbot
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - chainlit
+    - Assistant
+  - type: word
+    part: body
+    condition: or
+    words:
+    - og:url" content="https://github.com/Chainlit/chainlit
+  - type: status
+    status:
+    - 200

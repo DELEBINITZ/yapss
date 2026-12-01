@@ -1,0 +1,23 @@
+id: aboutme
+info:
+  name: About.me User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - aboutme
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://about.me/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' | about.me'

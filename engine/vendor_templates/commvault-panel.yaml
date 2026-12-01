@@ -1,0 +1,30 @@
+id: commvault-panel
+info:
+  name: Commvault Web Console Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - commvault
+  - backup
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/commandcenter/login/preSso.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - commandcenter/wcSSO.do
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Path=/commandcenter
+  - type: status
+    status:
+    - 200

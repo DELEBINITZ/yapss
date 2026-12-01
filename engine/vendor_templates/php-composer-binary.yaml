@@ -1,0 +1,28 @@
+id: php-composer-binary
+info:
+  name: PHP Composer Binary - Exposure
+  severity: info
+  tags:
+  - php
+  - composer
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/composer'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /usr/bin/env php
+    - <?php
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - php

@@ -1,0 +1,29 @@
+id: netmaker-detect
+info:
+  name: Netmaker - Detect
+  severity: info
+  tags:
+  - tech
+  - netmaker
+  - detect
+  - wireguard
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Netmaker</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - id="nmui-loading"
+    - The management UI for Netmaker. Netmaker makes networks.
+  - type: status
+    status:
+    - 200

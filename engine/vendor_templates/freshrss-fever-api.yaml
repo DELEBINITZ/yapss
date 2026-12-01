@@ -1,0 +1,25 @@
+id: freshrss-fever-api
+info:
+  name: FreshRSS Fever API - Exposure
+  severity: low
+  tags:
+  - exposure
+  - freshrss
+  - fever
+  - api
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - FreshRSS API endpoints
+    - Fever compatible API
+  - type: status
+    status:
+    - 200

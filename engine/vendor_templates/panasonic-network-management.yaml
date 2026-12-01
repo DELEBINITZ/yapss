@@ -1,0 +1,24 @@
+id: panasonic-network-management
+info:
+  name: Panasonic Network Camera Management System - Detect
+  severity: medium
+  tags:
+  - iot
+  - camera
+  - panasonic
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config/cam_portal.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>Panasonic Network Camera Management System</TITLE>
+  - type: status
+    status:
+    - 200

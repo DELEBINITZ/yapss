@@ -1,0 +1,27 @@
+id: salesforce-aura
+info:
+  name: Salesforce Lightning - API Detection
+  severity: info
+  tags:
+  - aura
+  - unauth
+  - salesforce
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/aura'
+  - '{{BaseURL}}/s/sfsites/aura'
+  - '{{BaseURL}}/sfsites/aura'
+  - '{{BaseURL}}/s/aura'
+  - '{{BaseURL}}/s/fact'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - aura:invalidSession
+  body: '{}'

@@ -1,0 +1,40 @@
+id: camunda-default-login
+info:
+  name: Camunda - Default Login
+  severity: high
+  tags:
+  - default-login
+  - camunda
+  - vuln
+requests:
+- raw:
+  - 'GET /camunda/app/welcome/default/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /camunda/api/admin/auth/user/default/login/welcome HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+
+    Accept: application/json, text/plain, */*
+
+    X-Xsrf-Token: {{xsrf_token}}
+
+
+    username={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"userId"'
+    - '"authorizedApps"'
+  - type: status
+    status:
+    - 200

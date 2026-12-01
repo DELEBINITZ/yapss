@@ -1,0 +1,28 @@
+id: vistaprint-phish
+info:
+  name: Vistaprint phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - vistaprint
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Vistaprint
+    - '<title>VistaPrint Official Website: Online Printing Services'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"vistaprint.com")'
+    condition: and

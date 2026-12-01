@@ -1,0 +1,23 @@
+id: wordpress-support
+info:
+  name: WordPress Support User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-blog
+  - wordpress-support
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://wordpress.org/support/users/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s Profile &#124; WordPress.org

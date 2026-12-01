@@ -1,0 +1,21 @@
+id: google-floc-disabled
+info:
+  name: Google FLoC Disabled
+  severity: info
+  tags:
+  - miscellaneous
+  - google
+  - floc
+  - misc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - interest-cohort=()

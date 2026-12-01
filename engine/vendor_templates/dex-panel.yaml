@@ -1,0 +1,24 @@
+id: dex-panel
+info:
+  name: Dex Authentication - Panel
+  severity: info
+  tags:
+  - dex
+  - sso
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dex/auth'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Log in to dex
+  - type: status
+    status:
+    - 200

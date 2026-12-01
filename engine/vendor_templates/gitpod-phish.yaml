@@ -1,0 +1,28 @@
+id: gitpod-phish
+info:
+  name: Gitpod phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - gitpod
+  - developer
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Gitpod - Always Ready to Code
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"gitpod.io")'
+    condition: and

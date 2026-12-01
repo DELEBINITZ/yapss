@@ -1,0 +1,27 @@
+id: 3cx-installer
+info:
+  name: 3CX Phone System - Installer Page Exposure
+  severity: high
+  tags:
+  - 3cx
+  - voip
+  - exposure
+  - misconfig
+  - installer
+  - panel
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 3CX Configuration Tool
+    - 3CX Initial Setup
+    - Welcome to the 3CX Management Console
+  - type: status
+    status:
+    - 200

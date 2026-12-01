@@ -1,0 +1,23 @@
+id: xenforo-detect
+info:
+  name: XenForo Forum Detection
+  severity: info
+  tags:
+  - tech
+  - xenforo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <html id="XenForo"
+    - <html id="XF"
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: pornhub-porn-stars
+info:
+  name: Pornhub Porn Stars User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - pornhub-porn-stars
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.pornhub.com/pornstar/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Pornstar Rank

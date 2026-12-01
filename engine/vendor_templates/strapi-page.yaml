@@ -1,0 +1,20 @@
+id: strapi-page
+info:
+  name: Strapi API - Detect
+  severity: info
+  tags:
+  - api
+  - strapi
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Welcome to your Strapi app</title>

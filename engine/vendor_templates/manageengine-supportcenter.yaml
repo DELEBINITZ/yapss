@@ -1,0 +1,27 @@
+id: manageengine-supportcenter
+info:
+  name: ZOHO ManageEngine SupportCenter Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zoho
+  - manageengine
+  - zohocorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ManageEngine SupportCenter Plus</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - manageengine

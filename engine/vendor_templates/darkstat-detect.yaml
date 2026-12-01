@@ -1,0 +1,29 @@
+id: darkstat-detect
+info:
+  name: Detect Darkstat Reports
+  severity: high
+  tags:
+  - darkstat
+  - logs
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/darkstat/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - '[Ss]erver: darkstat.*'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - darkstat
+    - <title>Graphs
+    - Measuring for
+    - hosts</a>

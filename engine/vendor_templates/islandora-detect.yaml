@@ -1,0 +1,29 @@
+id: islandora-detect
+info:
+  name: Islandora - Detect
+  severity: info
+  tags:
+  - tech
+  - islandora
+  - repository
+  - library
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - '(contains(body, "islandora: http://islandora.ca/") && contains(body, "fedora: http://fedora.info/definitions/v4/repository#"))
+      || (contains(body, "/islandora-") && contains(body, "islandora_solr"))'
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'content="Drupal '
+  - type: status
+    status:
+    - 200

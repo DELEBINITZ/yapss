@@ -1,0 +1,27 @@
+id: sharepoint-toolshell-backdoor
+info:
+  name: SharePoint Webshell - ToolShell
+  severity: critical
+  tags:
+  - sharepoint
+  - webshell
+  - implant
+  - aspx
+  - backdoor
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_layouts/15/spinstall0.aspx'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - len(body) <= 160
+    - status_code == 200
+    - contains(to_lower(header), "microsoftsharepointteamservices")
+    - contains_all(to_lower(body), "hmacsha256", "framework20sp1", "auto")
+    condition: and
+fingerprint:
+  technologies:
+  - sharepoint

@@ -1,0 +1,25 @@
+id: emerson-intellislot-webcard
+info:
+  name: Emerson Network Power IntelliSlot Web Card - Exposure
+  severity: medium
+  tags:
+  - emerson
+  - intellislot
+  - iot
+  - misconfig
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Emerson Network Power IntelliSlot Web Card</title>
+  - type: status
+    status:
+    - 200

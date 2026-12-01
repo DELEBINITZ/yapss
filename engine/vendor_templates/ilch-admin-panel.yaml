@@ -1,0 +1,23 @@
+id: ilch-admin-panel
+info:
+  name: Ilch CMS Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ilch
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php/admin/admin/login/index/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ilch_token
+  - type: status
+    status:
+    - 200

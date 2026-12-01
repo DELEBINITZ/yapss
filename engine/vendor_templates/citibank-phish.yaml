@@ -1,0 +1,33 @@
+id: citibank-phish
+info:
+  name: Citibank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - citibank
+  - citi
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Citi
+    - Citibank is the consumer division of financial services multinational Citigroup. Citibank was founded in 1812 as the
+      City Bank of New York, and later became First National City Bank of New York. Citibank provides credit cards, mortgages,
+      personal loans, commercial loans, and lines of credit.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"citi.com")'
+    - '!contains(host,"citibank.com")'
+    condition: and

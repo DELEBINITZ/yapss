@@ -1,0 +1,23 @@
+id: kipin
+info:
+  name: Kipin User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - kipin
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://kipin.app/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - kipin.app/data/photos/resized2/

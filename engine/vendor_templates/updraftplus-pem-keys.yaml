@@ -1,0 +1,28 @@
+id: updraftplus-pem-keys
+info:
+  name: UpdraftPlus Plugin Pem Key
+  severity: info
+  tags:
+  - wp-plugin
+  - edb
+  - wordpress
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/updraftplus/includes/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of /
+    - .pem
+    - updraftplus
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

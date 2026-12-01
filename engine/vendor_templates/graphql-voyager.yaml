@@ -1,0 +1,30 @@
+id: graphql-voyager
+info:
+  name: GraphQL Voyager - Exposed
+  severity: low
+  tags:
+  - misconfig
+  - graphql
+  - voyager
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/voyager'
+  - '{{BaseURL}}/voyager/'
+  - '{{BaseURL}}/ui/voyager'
+  - '{{BaseURL}}/graphql/voyager'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - GraphQL Voyager
+    - Voyager helps represent any GraphQL API
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)voyager\.min\.js
+    - (?i)/voyager[-_/]static/

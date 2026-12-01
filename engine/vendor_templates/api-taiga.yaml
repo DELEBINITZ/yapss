@@ -1,0 +1,19 @@
+id: api-taiga
+info:
+  name: Taiga API Test
+  severity: info
+  tags:
+  - token-spray
+  - taiga
+requests:
+- method: GET
+  path:
+  - https://api.taiga.io/api/v1/application-tokens
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"auth_code":'
+    - '"state":'

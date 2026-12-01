@@ -1,0 +1,24 @@
+id: server-backup-manager-se
+info:
+  name: Server Backup Manager SE Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - server
+  - backup
+  - manager
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.zul'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>.*(Server Backup Manager SE).*</title>
+  - type: status
+    status:
+    - 200

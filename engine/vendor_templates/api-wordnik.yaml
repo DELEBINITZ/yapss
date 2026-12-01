@@ -1,0 +1,20 @@
+id: api-wordnik
+info:
+  name: Wordnik API Test
+  severity: info
+  tags:
+  - token-spray
+  - wordnik
+requests:
+- method: GET
+  path:
+  - https://api.wordnik.com/v4/word.json/hedgehog/topExample?useCanonical=false&api_key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"provider"'
+    - '"year"'
+    - '"rating"'

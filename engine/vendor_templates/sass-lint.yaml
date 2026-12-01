@@ -1,0 +1,27 @@
+id: sass-lint
+info:
+  name: Sass Lint File Exposure
+  severity: info
+  tags:
+  - exposure
+  - sass
+  - devops
+  - cicd
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.sass-lint.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'options:'
+    - 'formatter:'
+    - 'files:'
+  - type: status
+    status:
+    - 200

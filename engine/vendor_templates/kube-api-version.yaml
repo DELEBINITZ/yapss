@@ -1,0 +1,30 @@
+id: kube-api-version
+info:
+  name: Kube API Version
+  severity: info
+  tags:
+  - tech
+  - k8s
+  - kubernetes
+  - devops
+  - kube
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/version'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"major":'
+    - '"minor":'
+    - '"goVersion":'
+fingerprint:
+  technologies:
+  - kubernetes

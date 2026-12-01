@@ -1,0 +1,23 @@
+id: martech
+info:
+  name: Martech User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - martech
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://martech.org/author/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - twitter:site

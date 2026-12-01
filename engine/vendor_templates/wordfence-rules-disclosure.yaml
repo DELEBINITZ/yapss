@@ -1,0 +1,30 @@
+id: wordfence-rules-disclosure
+info:
+  name: WordPress Wordfence - Rules File Disclosure
+  severity: medium
+  tags:
+  - wordpress
+  - wp-plugin
+  - wordfence
+  - rules
+  - disclosure
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/wflogs/rules.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - wfWAFrule
+    - $this
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

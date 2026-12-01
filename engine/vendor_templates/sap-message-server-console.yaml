@@ -1,0 +1,28 @@
+id: sap-message-server-console
+info:
+  name: SAP Message Server Console - Exposure
+  severity: info
+  tags:
+  - sap
+  - console
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{RootURL}}/msgserver'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <TITLE>List of commands</TITLE>
+    - /msgserver/commands
+  - type: word
+    part: header
+    condition: or
+    words:
+    - SAP Message Server
+  - type: status
+    status:
+    - 200

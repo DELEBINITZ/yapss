@@ -1,0 +1,32 @@
+id: jira-unauthenticated-screens
+info:
+  name: Jira Unauthenticated Access to screens
+  severity: info
+  tags:
+  - atlassian
+  - jira
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/rest/api/2/screens'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"name":'
+    - '"description":'
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - atlassian.xsrf.token
+fingerprint:
+  technologies:
+  - jira

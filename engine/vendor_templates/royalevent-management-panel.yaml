@@ -1,0 +1,23 @@
+id: royalevent-management-panel
+info:
+  name: Royal Event Management System Admin Panel - Detect
+  severity: info
+  tags:
+  - royalevent
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/royal_event/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Royal Event Management Software
+    - Welcome Administrator
+  - type: status
+    status:
+    - 200

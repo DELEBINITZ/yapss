@@ -1,0 +1,21 @@
+id: churchcrm-panel
+info:
+  name: ChurchCRM Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - churchcrm
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/session/begin'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "<title>ChurchCRM", "Login")
+    - status_code == 200
+    condition: and

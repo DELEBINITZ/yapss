@@ -1,0 +1,29 @@
+id: jolokia-logback-jndi-rce
+info:
+  name: Jolokia Logback JNDI - Remote Code Execution
+  severity: high
+  tags:
+  - jolokia
+  - springboot
+  - tomcat
+  - rce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jolokia/list'
+  - '{{BaseURL}}/actuator/jolokia/list'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ch.qos.logback.classic.jmx.JMXConfigurator
+    - reloadByURL
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - tomcat

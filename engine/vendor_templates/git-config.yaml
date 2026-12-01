@@ -1,0 +1,29 @@
+id: git-config
+info:
+  name: Git Configuration - Detect
+  severity: medium
+  tags:
+  - config
+  - git
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.git/config'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '[credentials]'
+    - '[core]'
+  - type: dsl
+    dsl:
+    - '!contains(tolower(body), ''<html'')'
+    - '!contains(tolower(body), ''<body'')'
+    condition: and
+  - type: status
+    status:
+    - 200

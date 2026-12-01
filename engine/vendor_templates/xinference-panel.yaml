@@ -1,0 +1,26 @@
+id: xinference-panel
+info:
+  name: Xinference Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - xinference
+  - llm
+  - ai
+  - inference
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Xinference
+  - type: status
+    status:
+    - 200

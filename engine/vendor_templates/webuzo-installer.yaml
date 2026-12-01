@@ -1,0 +1,30 @@
+id: webuzo-installer
+info:
+  name: Webuzo Installer
+  severity: high
+  tags:
+  - misconfig
+  - webuzo
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Webuzo Installer
+    - Webuzo Initial Setup
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

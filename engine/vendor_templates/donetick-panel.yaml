@@ -1,0 +1,22 @@
+id: donetick-panel
+info:
+  name: Donetick Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - donetick
+  - tasks
+  - selfhosted
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>donetick</title>")
+    condition: and

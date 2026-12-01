@@ -1,0 +1,21 @@
+id: dell-idrac8-detect
+info:
+  name: Detect Dell iDRAC8
+  severity: info
+  tags:
+  - tech
+  - dell
+  - idrac
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/data?get=prodServerGen'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "text/xml")
+    - contains_all(body, "<prodServerGen>", "<Manufacturer>Dell", "<isDellBranded>1</isDellBranded>", "13G")
+    condition: and

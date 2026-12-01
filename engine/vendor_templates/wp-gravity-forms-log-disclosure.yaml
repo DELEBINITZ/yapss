@@ -1,0 +1,30 @@
+id: wp-gravity-forms-log-disclosure
+info:
+  name: WordPress Gravity Forms - Log File Disclosure
+  severity: low
+  tags:
+  - wordpress
+  - wp
+  - wp-plugin
+  - gravityforms
+  - log
+  - disclosure
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/gravityforms/debug.log'
+  - '{{BaseURL}}/wp-content/plugins/gravityforms/tmp/debug.log'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - regex("[[0-9]{2}-[a-zA-Z]{3}-[0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} [A-Z]{3}] PHP", body)
+    - contains_any(body, "PHP Warning:", "PHP Notice:", "Undefined array", "Undefined variable")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

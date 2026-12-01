@@ -1,0 +1,26 @@
+id: ffserver-status
+info:
+  name: FFserver Status Detect
+  severity: low
+  tags:
+  - exposure
+  - exposures
+  - logs
+  - ffserver
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ffserver Status
+    - Available Streams
+    - Connection Status
+  - type: status
+    status:
+    - 200

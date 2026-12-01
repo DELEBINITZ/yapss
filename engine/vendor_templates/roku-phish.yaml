@@ -1,0 +1,28 @@
+id: roku-phish
+info:
+  name: Roku phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - roku
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Roku: Streaming TV Players, Streaming Media Players &amp; Smart TVs'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"roku.com")'
+    condition: and

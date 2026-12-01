@@ -1,0 +1,24 @@
+id: discuz-panel
+info:
+  name: Discuz Panel - Detection
+  severity: info
+  tags:
+  - panel
+  - discuz
+  - detect
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - discuz_uid =
+    - discuz</a>
+    - Powered by Discuz!
+    - content="Discuz

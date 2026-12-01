@@ -1,0 +1,19 @@
+id: sap-message-server-detect
+info:
+  name: SAP Message Server HTTP - Detect
+  severity: info
+  tags:
+  - sap
+  - discovery
+  - recon
+requests:
+- method: GET
+  path:
+  - '{{RootURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - SAP Message Server

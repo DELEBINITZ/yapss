@@ -1,0 +1,19 @@
+id: odoo-login-redirect
+info:
+  name: Reflected Odoo - Open Redirect
+  severity: low
+  tags:
+  - redirect
+  - odoo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web/login?db=asdf&redirect=http://interact.sh'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?m)^(?:Location\s*?:\s*?)(?:https?://|//)?(?:[a-zA-Z0-9\-_\.@]*)interact\.sh.*$

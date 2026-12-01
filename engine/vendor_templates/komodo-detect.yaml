@@ -1,0 +1,24 @@
+id: komodo-detect
+info:
+  name: Komodo - Detect
+  severity: info
+  tags:
+  - tech
+  - komodo
+  - devops
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Komodo</title>
+    - name="apple-mobile-web-app-title" content="Komodo"
+  - type: status
+    status:
+    - 200

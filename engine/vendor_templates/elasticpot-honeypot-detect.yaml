@@ -1,0 +1,25 @@
+id: elasticpot-honeypot-detect
+info:
+  name: ElasticPot Honeypot - Detect
+  severity: info
+  tags:
+  - elasticpot
+  - elasticsearch
+  - honeypot
+  - ir
+  - cti
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_cluster/settings'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - index_not_found_exception
+fingerprint:
+  technologies:
+  - elasticsearch

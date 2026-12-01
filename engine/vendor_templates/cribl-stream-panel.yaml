@@ -1,0 +1,32 @@
+id: cribl-stream-panel
+info:
+  name: Cribl Stream - Login Panel
+  severity: info
+  tags:
+  - panel
+  - cribl
+  - stream
+  - logstream
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Cribl LogStream</title>
+    - <title>Cribl Stream</title>
+    - <title>Cribl</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - stream.ico
+    - window.CRIBL
+    - static/css/main-light.css
+  - type: status
+    status:
+    - 200

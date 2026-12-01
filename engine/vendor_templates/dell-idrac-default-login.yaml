@@ -1,0 +1,29 @@
+id: dell-idrac-default-login
+info:
+  name: Dell iDRAC6/7/8 Default Login
+  severity: high
+  tags:
+  - dell
+  - idrac
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /data/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    user={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <authResult>0</authResult>

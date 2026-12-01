@@ -1,0 +1,23 @@
+id: instructables
+info:
+  name: Instructables User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - instructables
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.instructables.com/member/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '>Joined'

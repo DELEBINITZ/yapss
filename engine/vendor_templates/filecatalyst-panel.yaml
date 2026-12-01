@@ -1,0 +1,24 @@
+id: filecatalyst-panel
+info:
+  name: FileCatalyst File Transfer Solution - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - filecatalyst
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/workflow/jsp/logon.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - FileCatalyst file transfer solution
+  - type: status
+    status:
+    - 200

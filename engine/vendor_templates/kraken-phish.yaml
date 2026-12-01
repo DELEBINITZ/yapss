@@ -1,0 +1,29 @@
+id: kraken-phish
+info:
+  name: Kraken phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - kraken
+  - crypto
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Kraken
+    - 'Kraken: Buy and sell crypto securely'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"kraken.com")'
+    condition: and

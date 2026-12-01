@@ -1,0 +1,23 @@
+id: ms-adcs-detect
+info:
+  name: Microsoft Active Directory Certificate Services Panel - Detect
+  severity: info
+  tags:
+  - microsoft
+  - ad
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 302
+    - 301
+  - type: dsl
+    dsl:
+    - contains(tolower(header), '/certsrv')
+    condition: and

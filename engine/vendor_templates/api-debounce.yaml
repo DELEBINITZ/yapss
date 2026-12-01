@@ -1,0 +1,20 @@
+id: api-debounce
+info:
+  name: DeBounce API Test
+  severity: info
+  tags:
+  - debounce
+  - token-spray
+requests:
+- method: GET
+  path:
+  - https://api.debounce.io/v1/?api={{token}}&email=test@interact.sh
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"balance":'
+    - '"success":'
+    - '"debounce":'

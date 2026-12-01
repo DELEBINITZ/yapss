@@ -1,0 +1,28 @@
+id: dubbo-admin-default-login
+info:
+  name: Apache Dubbo - Default Admin Discovery
+  severity: high
+  tags:
+  - dubbo
+  - apache
+  - default-login
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Dubbo Admin</title>
+    - /sysinfo/versions
+    - '{{username}}'', ''/logout'')'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

@@ -1,0 +1,31 @@
+id: fuxa-scada-panel
+info:
+  name: FUXA - SCADA/HMI Panel
+  severity: info
+  tags:
+  - panel
+  - scada
+  - hmi
+  - ics
+  - fuxa
+  - open-source
+  - nodejs
+  - modbus
+  - opc-ua
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FUXA</title>
+    - assets/lib/svgeditor
+    - FUXA
+  - type: status
+    status:
+    - 200

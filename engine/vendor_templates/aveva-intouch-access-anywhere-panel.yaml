@@ -1,0 +1,24 @@
+id: aveva-intouch-access-anywhere-panel
+info:
+  name: AVEVA InTouch Access Anywhere - Panel
+  severity: info
+  tags:
+  - panel
+  - ics
+  - scada
+  - aveva
+  - intouch
+  - hmi
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/AccessAnywhere/start.html'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "AppName", "OnClickConnect", "ericom", "InTouch")
+    - contains_any(body, "Access Anywhere", "AccessAnywhere")
+    condition: and

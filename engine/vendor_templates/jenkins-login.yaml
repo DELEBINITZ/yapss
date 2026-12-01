@@ -1,0 +1,31 @@
+id: jenkins-login
+info:
+  name: Jenkins Login Detected
+  severity: info
+  tags:
+  - panel
+  - jenkins
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - j_spring_security_check
+    - j_acegi_security_check
+  - type: dsl
+    dsl:
+    - contains(tolower(all_headers), 'x-jenkins')
+    - contains_any(body, 'resURL=', 'data-rooturl')
+    condition: or
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jenkins

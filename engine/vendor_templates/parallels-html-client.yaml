@@ -1,0 +1,18 @@
+id: parallels-html-client
+info:
+  name: Parallels HTML5 Client Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/RASHTML5Gateway/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Parallels HTML5 Client</title>

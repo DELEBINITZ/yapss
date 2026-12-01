@@ -1,0 +1,38 @@
+id: kylin-default-login
+info:
+  name: Apache Kylin Console - Default Login
+  severity: high
+  tags:
+  - kylin
+  - default-login
+  - apache
+  - vuln
+requests:
+- raw:
+  - 'GET /kylin/api/user/authentication  HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"userDetails":'
+    - '"username":'
+    - '"password":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

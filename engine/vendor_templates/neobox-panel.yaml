@@ -1,0 +1,23 @@
+id: neobox-panel
+info:
+  name: Neobox Web Server Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - neobox
+  - webserver
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ng-app="NeoboxUI" ng-controller="GlobalCtrl">
+  - type: status
+    status:
+    - 200

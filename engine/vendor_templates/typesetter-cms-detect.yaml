@@ -1,0 +1,29 @@
+id: typesetter-cms-detect
+info:
+  name: Typesetter CMS - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - typesetter
+  - cms
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="generator" content="Typesetter CMS"
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /data/_cache/
+    - /include/thirdparty/
+  - type: status
+    status:
+    - 200

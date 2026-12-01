@@ -1,0 +1,24 @@
+id: geoserver-login-panel
+info:
+  name: GeoServer Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - geoserver
+  - osgeo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web'
+  - '{{BaseURL}}/geoserver/web/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>GeoServer: Welcome</title>'
+  - type: status
+    status:
+    - 200

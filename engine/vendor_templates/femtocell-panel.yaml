@@ -1,0 +1,24 @@
+id: femtocell-panel
+info:
+  name: Femtocell Access Point Panel - Detect
+  severity: info
+  tags:
+  - femtocell
+  - network
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Femtocell Access Point
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: usa-life
+info:
+  name: USA Life User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - usa-life
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://usa.life/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Please log in to like, share and comment

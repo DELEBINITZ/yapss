@@ -1,0 +1,25 @@
+id: moinmoin-detect
+info:
+  name: MoinMoin wiki detect
+  severity: info
+  tags:
+  - tech
+  - moin
+  - moinmoin
+  - wiki
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <a href="http://moinmo.in/" title="This site uses the MoinMoin Wiki software.">MoinMoin Powered</a>
+    - <a href="http://moinmo.in/Python" title="MoinMoin is written in Python.">Python Powered</a>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,33 @@
+id: wowza-streaming-engine-detect
+info:
+  name: Wowza Streaming Engine - Detect
+  severity: info
+  tags:
+  - wowza
+  - streaming
+  - tech
+  - detect
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'GET /enginemanager/ftu/welcome.htm HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'GET /connectioncounts HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(header, "WowzaStreamingEngine") || contains(header, "Restlet-Framework") || contains(body, "Wowza Streaming
+      Engine") || contains(body, "WowzaMediaServer")
+    condition: and

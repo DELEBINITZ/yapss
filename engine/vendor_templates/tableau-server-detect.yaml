@@ -1,0 +1,28 @@
+id: tableau-server-detect
+info:
+  name: Salesforce Tableau Server - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - tableau
+  - salesforce
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'X-Tableau: Tableau Server'
+    - 'Server: Tableau'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - VizPortalRun
+    - vizportal

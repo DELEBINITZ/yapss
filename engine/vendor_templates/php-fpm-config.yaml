@@ -1,0 +1,27 @@
+id: php-fpm-config
+info:
+  name: PHP-FPM Configuration Page - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - php
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/php-fpm.conf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - FPM Configuration
+    - Pool Definitions
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - php

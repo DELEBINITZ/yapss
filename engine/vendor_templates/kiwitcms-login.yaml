@@ -1,0 +1,19 @@
+id: kiwitcms-login
+info:
+  name: Kiwi TCMS Login Panel - Detect
+  severity: info
+  tags:
+  - kiwitcms
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/accounts/login/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Kiwi TCMS

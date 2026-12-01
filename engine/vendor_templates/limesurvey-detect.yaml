@@ -1,0 +1,25 @@
+id: limesurvey-detect
+info:
+  name: LimeSurvey Survey Software - Detect
+  severity: info
+  tags:
+  - tech
+  - limesurvey
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="LimeSurvey
+    - alt="LimeSurvey Survey Software
+    - data-limesurvey-lang=
+    - alt="Powered by LimeSurvey
+  - type: status
+    status:
+    - 200

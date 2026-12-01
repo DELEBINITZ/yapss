@@ -1,0 +1,25 @@
+id: arcserve-panel
+info:
+  name: ArcServe Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - arcserve
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Arcserve UDP
+    - /arcserve.js
+  - type: status
+    status:
+    - 200

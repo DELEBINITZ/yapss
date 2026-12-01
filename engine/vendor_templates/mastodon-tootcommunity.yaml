@@ -1,0 +1,23 @@
+id: mastodon-tootcommunity
+info:
+  name: Mastodon-Toot.Community User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mastodon-tootcommunity
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://toot.community/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '@toot.community) - toot.community</title>'

@@ -1,0 +1,28 @@
+id: origin-phish
+info:
+  name: Origin phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - origin
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Explore PC video games available for download right now. Electronic Arts is a leading publisher of games for the PC,
+      consoles, and mobile.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"origin.com")'
+    condition: and

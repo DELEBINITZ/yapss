@@ -1,0 +1,23 @@
+id: patriots-win
+info:
+  name: Patriots Win User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-political
+  - patriots-win
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://patriots.win/u/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - nav-user active register

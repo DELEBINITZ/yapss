@@ -1,0 +1,28 @@
+id: bitwarden-vault-panel
+info:
+  name: Bitwarden Web Vault Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bitwarden
+  - vault
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Bitwarden Web Vault</title>
+    - alt="Bitwarden
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - vault

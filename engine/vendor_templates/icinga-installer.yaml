@@ -1,0 +1,25 @@
+id: icinga-installer
+info:
+  name: Icinga Web 2 Installer Exposure
+  severity: high
+  tags:
+  - icinga
+  - exposure
+  - misconfig
+  - installer
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/icingaweb2/setup'
+  - '{{BaseURL}}/setup'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Welcome to the configuration of Icinga Web 2
+    - Setup Token
+  - type: status
+    status:
+    - 200

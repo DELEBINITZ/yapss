@@ -1,0 +1,27 @@
+id: Wikipedia-phish
+info:
+  name: Wikipedia phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - wikipedia
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Log in - Wikipedia
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"wikipedia.org")'
+    condition: and

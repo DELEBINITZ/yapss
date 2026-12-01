@@ -1,0 +1,30 @@
+id: dataverse-detect
+info:
+  name: Dataverse - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - dataverse
+  - research
+  - data
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*Dataverse[^<]*</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /jakarta.faces.resource/
+    - /javax.faces.resource/
+  - type: status
+    status:
+    - 200

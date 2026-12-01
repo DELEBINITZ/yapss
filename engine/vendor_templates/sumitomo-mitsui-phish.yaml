@@ -1,0 +1,29 @@
+id: sumitomo-mitsui-phish
+info:
+  name: Sumitomo Mitsui Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - sumitomo-mitsui
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Sumitomo Mitsui
+    - Sign On
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"smbc.co.jp")'
+    condition: and

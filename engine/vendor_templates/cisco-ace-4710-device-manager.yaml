@@ -1,0 +1,25 @@
+id: cisco-ace-4710-device-manager
+info:
+  name: Cisco ACE 4710 Device Manager Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cisco
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.vm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ACE 4710 DM - Login</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - cisco

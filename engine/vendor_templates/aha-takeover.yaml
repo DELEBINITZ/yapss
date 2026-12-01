@@ -1,0 +1,22 @@
+id: aha-takeover
+info:
+  name: Aha - Subdomain Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - There is no portal here ... sending you back to Aha!

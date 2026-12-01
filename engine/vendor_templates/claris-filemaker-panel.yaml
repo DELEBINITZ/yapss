@@ -1,0 +1,23 @@
+id: claris-filemaker-panel
+info:
+  name: Claris FileMaker Server Admin Console - Detect
+  severity: info
+  tags:
+  - panel
+  - filemaker
+  - claris
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin-console/signin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Claris FileMaker Server Admin Console</title>
+  - type: status
+    status:
+    - 200

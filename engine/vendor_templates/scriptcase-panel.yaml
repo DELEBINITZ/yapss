@@ -1,0 +1,25 @@
+id: scriptcase-panel
+info:
+  name: ScriptCase Panel Detect
+  severity: info
+  tags:
+  - panel
+  - scriptcase
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/devel/iface/'
+  - '{{BaseURL}}/scriptcase/devel/iface/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - (?i)(ScriptCase)
+    - (?i)(NetMake)
+    - (?i)(Login)
+  - type: status
+    status:
+    - 200

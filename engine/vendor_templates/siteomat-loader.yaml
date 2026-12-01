@@ -1,0 +1,25 @@
+id: siteomat-loader
+info:
+  name: Orpak SiteOmat Login Panel - Detect
+  severity: info
+  tags:
+  - siteomat
+  - login
+  - edb
+  - panel
+  - orpak
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SiteOmat Login</title>
+  - type: status
+    status:
+    - 200

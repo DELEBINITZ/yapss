@@ -1,0 +1,24 @@
+id: tpot-honeypot-detect
+info:
+  name: T-Pot Honeypot - Detect
+  severity: info
+  tags:
+  - tpot
+  - honeypot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>T-Pot</title>
+    - T-Pot @ Github
+    - T-Pot ReadMe
+  - type: status
+    status:
+    - 200

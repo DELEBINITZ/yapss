@@ -1,0 +1,27 @@
+id: eventum-panel
+info:
+  name: Eventum Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - eventum
+  - mysql
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login - Eventum</title>
+    - title="Eventum Issues search"
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Database Error:'
+    - There seems to be a problem connecting to the database server specified in your configuration file

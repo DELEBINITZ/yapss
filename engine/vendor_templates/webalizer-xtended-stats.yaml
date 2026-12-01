@@ -1,0 +1,24 @@
+id: webalizer-xtended-stats
+info:
+  name: Webalizer Xtended Statistics Exposed
+  severity: low
+  tags:
+  - exposure
+  - stats
+  - webalizer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/usage/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <TITLE>Webalizer</TITLE>
+    - SRC=menu.html
+  - type: status
+    status:
+    - 200

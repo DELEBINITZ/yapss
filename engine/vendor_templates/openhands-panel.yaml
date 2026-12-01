@@ -1,0 +1,26 @@
+id: openhands-panel
+info:
+  name: OpenHands Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openhands
+  - opendevin
+  - agent
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OpenHands</title>
+  - type: status
+    status:
+    - 200

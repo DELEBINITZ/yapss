@@ -1,0 +1,19 @@
+id: tibco-businessworks-detect
+info:
+  name: TIBCO BusinessWorks - Detect
+  severity: info
+  tags:
+  - tech
+  - tibco
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>tibco businessworks")
+    condition: and

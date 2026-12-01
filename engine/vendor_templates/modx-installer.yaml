@@ -1,0 +1,24 @@
+id: modx-installer
+info:
+  name: ModX CMS - Unfinished Installation
+  severity: high
+  tags:
+  - modx
+  - install
+  - exposure
+  - misconfig
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ModX Revolution
+    - installer-steps
+  - type: status
+    status:
+    - 200

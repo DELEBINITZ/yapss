@@ -1,0 +1,34 @@
+id: apache-pinot-config
+info:
+  name: Apache Pinot - Exposure
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - pinot
+  - apache
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/appconfigs'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"systemConfig"'
+    - '"pinotConfig"'
+    - '"jvmConfig"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

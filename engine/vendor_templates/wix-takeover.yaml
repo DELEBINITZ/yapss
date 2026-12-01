@@ -1,0 +1,31 @@
+id: wix-takeover
+info:
+  name: Wix Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - wix
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ConnectYourDomain Error | Wix.com
+  - type: status
+    status:
+    - 404
+  - type: dsl
+    dsl:
+    - '!contains(host,".wix.com")'
+    - '!contains(host,".wixdns.net")'
+    condition: or

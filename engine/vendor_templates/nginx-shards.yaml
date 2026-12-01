@@ -1,0 +1,29 @@
+id: nginx-shards
+info:
+  name: NGINX Shards Disclosure
+  severity: medium
+  tags:
+  - exposure
+  - shards
+  - nginx
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/static/shards.html'
+  - '{{BaseURL}}/static/shards/html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Logs
+    - Database
+    - online shards only
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - nginx

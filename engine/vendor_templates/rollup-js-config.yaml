@@ -1,0 +1,25 @@
+id: rollup-js-config
+info:
+  name: Rollup.js Configuration - Detect
+  severity: info
+  tags:
+  - exposure
+  - devops
+  - cicd
+  - rollupjs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/rollup.config.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - export default [
+    - 'input:'
+  - type: status
+    status:
+    - 200

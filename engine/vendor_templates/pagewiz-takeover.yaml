@@ -1,0 +1,24 @@
+id: pagewiz-takeover
+info:
+  name: Pagewiz subdomain takeover
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 404 - Page Not Found
+    - Start Your New Landing Page Now!
+    - pagewiz

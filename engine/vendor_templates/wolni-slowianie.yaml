@@ -1,0 +1,23 @@
+id: wolni-slowianie
+info:
+  name: "Wolni S\u0142owianie User Name Information - Detect"
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - wolni-slowianie
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://wolnislowianie.pl/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "O\u015B czasu"

@@ -1,0 +1,24 @@
+id: aperio-eslidemanager-panel
+info:
+  name: Aperio eSlideManager - Panel
+  severity: info
+  tags:
+  - aperio
+  - eslidemanager
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>eSlideManager - Login</TITLE>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: newmeet
+info:
+  name: Newmeet User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-dating
+  - newmeet
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.newmeet.com/en/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - The profile of

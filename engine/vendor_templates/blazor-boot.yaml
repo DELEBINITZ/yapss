@@ -1,0 +1,23 @@
+id: blazor-boot
+info:
+  name: Blazor Boot File Disclosure
+  severity: info
+  tags:
+  - blazor
+  - boot
+  - exposure
+  - config
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_framework/blazor.boot.json'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Blazor
+    - '"config":'

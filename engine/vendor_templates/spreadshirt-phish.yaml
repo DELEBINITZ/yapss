@@ -1,0 +1,27 @@
+id: spreadshirt-phish
+info:
+  name: Spreadshirt phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - spreadshirt
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Spreadshirt Print on Demand Platform | Spreadshirt
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"spreadshirt.com")'
+    condition: and

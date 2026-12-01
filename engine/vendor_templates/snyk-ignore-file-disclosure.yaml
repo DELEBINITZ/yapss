@@ -1,0 +1,22 @@
+id: snyk-ignore-file-disclosure
+info:
+  name: Snyk Ignore File Disclosure
+  severity: info
+  tags:
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.snyk'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '# Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.'
+  - type: status
+    status:
+    - 200

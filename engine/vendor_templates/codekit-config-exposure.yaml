@@ -1,0 +1,22 @@
+id: codekit-config-exposure
+info:
+  name: CodeKit Configuration Exposure
+  severity: low
+  tags:
+  - codekit
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config.codekit3'
+  - '{{BaseURL}}/config.codekit'
+  - '{{BaseURL}}/assets/js/config.codekit3'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "This is a CodeKit 3 project config file","creatorBuild","uuidString")
+    condition: and

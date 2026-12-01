@@ -1,0 +1,28 @@
+id: landrayoa-panel
+info:
+  name: Landray Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - landrayoa
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - lui_login_input_username
+    - lui_login_input_password
+  - type: word
+    part: header
+    condition: or
+    words:
+    - isopen=

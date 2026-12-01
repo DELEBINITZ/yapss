@@ -1,0 +1,40 @@
+id: kasm-login-panel
+info:
+  name: Kasm Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kasm
+  - login
+  - detect
+  - discovery
+requests:
+- raw:
+  - 'GET /#/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /api/login_settings HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"token":null,"username":null}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Kasm</title>
+    - content="Kasm Server
+    - content="Kasm Technologies
+    - '"html_title": "Kasm'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: esafenet-cdg-default-login
+info:
+  name: Esafenet CDG - Default Login
+  severity: high
+  tags:
+  - esafenet
+  - cdg
+  - default-login
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/CDGServer3/SystemConfig'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - est.connection.url
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (127\.0\.0\.1)|(localhost)(192\.168|10\.|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}
+  - type: status
+    status:
+    - 200
+  body: command=Login&help=null&verifyCodeDigit=dfd&name={{username}}&pass={{password}}

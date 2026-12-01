@@ -1,0 +1,22 @@
+id: jamf-login
+info:
+  name: Jamf Pro Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - jamf
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>Jamf Pro Login(.*)</title>
+  - type: status
+    status:
+    - 401

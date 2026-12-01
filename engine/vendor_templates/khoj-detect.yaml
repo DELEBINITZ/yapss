@@ -1,0 +1,24 @@
+id: khoj-detect
+info:
+  name: Khoj - Detect
+  severity: info
+  tags:
+  - tech
+  - khoj
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Khoj AI
+    - content="Khoj AI
+    - khoj.dev
+  - type: status
+    status:
+    - 200

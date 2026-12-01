@@ -1,0 +1,23 @@
+id: booth
+info:
+  name: Booth User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-shopping
+  - booth
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.booth.pm/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '- BOOTH</title>'

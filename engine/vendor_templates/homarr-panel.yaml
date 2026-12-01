@@ -1,0 +1,27 @@
+id: homarr-panel
+info:
+  name: Homarr Dashboard - Detect
+  severity: info
+  tags:
+  - panel
+  - homarr
+  - dashboard
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - <title>Homarr</title>
+    - content="Homarr
+    - homarr.locale
+    - alt="Homarr
+  - type: status
+    status:
+    - 200

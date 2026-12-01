@@ -1,0 +1,29 @@
+id: virto-commerce-detect
+info:
+  name: Virto Commerce - Detect
+  severity: info
+  tags:
+  - tech
+  - virto-commerce
+  - commerce
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Virto Commerce '
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /modules/$(VirtoCommerce.
+    - VirtoCommerce Manager
+  - type: status
+    status:
+    - 200

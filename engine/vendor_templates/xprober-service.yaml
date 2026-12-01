@@ -1,0 +1,20 @@
+id: xprober-service
+info:
+  name: X Prober Server - Information Disclosure
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/xprober.php'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"appName":"X Prober"'
+    - <title>X Prober

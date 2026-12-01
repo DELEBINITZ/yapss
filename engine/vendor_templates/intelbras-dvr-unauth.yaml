@@ -1,0 +1,25 @@
+id: intelbras-dvr-unauth
+info:
+  name: Intelbras DVR - Unrestricted Access
+  severity: low
+  tags:
+  - unauth
+  - intelbras
+  - dvr
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cap.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - var talkTypes=
+    - var userInfo=
+  - type: status
+    status:
+    - 200

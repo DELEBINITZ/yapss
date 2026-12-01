@@ -1,0 +1,44 @@
+id: opencart-error-log
+info:
+  name: OpenCart Error Log Disclosure
+  severity: medium
+  tags:
+  - opencart
+  - exposure
+  - logs
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/system/storage/logs/error.log'
+  - '{{BaseURL}}/opencart/system/storage/logs/error.log'
+  - '{{BaseURL}}/storage/logs/error.log'
+  - '{{BaseURL}}/error.log'
+  - '{{BaseURL}}/system/logs/error.log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - PHP Notice
+    - PHP Warning
+    - PHP Error
+    - PHP Fatal error
+    - opencart
+    - catalog/controller
+    - catalog/model
+    - system/library
+    - Undefined index
+    - MySQL
+    - mysqli
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - \d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}
+    - \[error\]|\[warning\]|\[notice\]
+  - type: status
+    status:
+    - 200

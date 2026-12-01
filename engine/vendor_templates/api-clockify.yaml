@@ -1,0 +1,27 @@
+id: api-clockify
+info:
+  name: Clockify API Test
+  severity: info
+  tags:
+  - token-spray
+  - clockify
+requests:
+- raw:
+  - 'GET https://api.clockify.me/api/v1/user HTTP/1.1
+
+    Host: api.clockify.me
+
+    X-Api-Key: {{token}}
+
+    Content-Type: application/json
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"email":'
+    - '"name":'

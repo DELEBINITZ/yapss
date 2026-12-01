@@ -1,0 +1,30 @@
+id: uptrace-detect
+info:
+  name: Uptrace - Detect
+  severity: info
+  tags:
+  - tech
+  - uptrace
+  - apm
+  - monitoring
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '(?i)<title>Uptrace(?:|: Open Source APM)</title>'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /assets/vuetify-
+    - /js/chunk-vendors.
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: espocrm-detect
+info:
+  name: EspoCRM - Detect
+  severity: info
+  tags:
+  - panel
+  - espocrm
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - title="Powered by EspoCRM"
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,19 @@
+id: api-circleci
+info:
+  name: CircleCI API Test
+  severity: info
+  tags:
+  - token-spray
+  - circleci
+requests:
+- method: GET
+  path:
+  - https://circleci.com/api/v1.1/me?circle-token={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"admin"'
+    - '"login"'

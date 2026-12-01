@@ -1,0 +1,26 @@
+id: jenkins-stack-trace
+info:
+  name: Detect Jenkins in Debug Mode with Stack Traces Enabled
+  severity: low
+  tags:
+  - jenkins
+  - hackerone
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/adjuncts/3a890183/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - java.lang.StringIndexOutOfBoundsException
+    - String index out of range
+  - type: status
+    status:
+    - 500
+fingerprint:
+  technologies:
+  - jenkins

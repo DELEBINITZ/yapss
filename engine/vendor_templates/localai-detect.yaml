@@ -1,0 +1,20 @@
+id: localai-detect
+info:
+  name: LocalAI - Detect
+  severity: info
+  tags:
+  - localai
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "alt=\"LocalAI Logo\"", "<title>LocalAI")
+    - status_code == 200
+    condition: and

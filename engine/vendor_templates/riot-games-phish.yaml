@@ -1,0 +1,28 @@
+id: riot-games-phish
+info:
+  name: Riot Games phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - riot-games
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Riot Games. Developer of League of Legends, VALORANT, Teamfight Tactics, Legends of Runeterra, and Wild Rift. Creators
+      of Arcane. Home of LOL and VALORANT Esports.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"riotgames.com")'
+    condition: and

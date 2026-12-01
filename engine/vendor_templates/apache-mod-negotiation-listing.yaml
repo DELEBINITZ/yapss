@@ -1,0 +1,38 @@
+id: apache-mod-negotiation-listing
+info:
+  name: Apache mod_negotiation - Pseudo Directory Listing
+  severity: low
+  tags:
+  - apache
+  - misconfig
+  - exposure
+  - mod-negotiation
+  - vuln
+requests:
+- raw:
+  - 'GET {{path}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: fake/fake
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Available variants
+    - href=
+  - type: status
+    status:
+    - 406
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+fingerprint:
+  technologies:
+  - apache

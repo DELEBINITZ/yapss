@@ -1,0 +1,30 @@
+id: confluence-oauth-admin
+info:
+  name: Confluence OAuth Administration Endpoint
+  severity: info
+  tags:
+  - misconfig
+  - jira
+  - confluence
+  - atlassian
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/plugins/servlet/oauth/view-consumer-info'
+  - '{{BaseURL}}/confluence/plugins/servlet/oauth/view-consumer-info'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OAuth Consumer Information
+    - OAuth Administration
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jira
+  - confluence

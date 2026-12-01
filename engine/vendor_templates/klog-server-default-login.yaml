@@ -1,0 +1,32 @@
+id: klog-server-default-login
+info:
+  name: KLog Server - Default Login
+  severity: high
+  tags:
+  - default-login
+  - klog-server
+  - vuln
+requests:
+- raw:
+  - 'POST /actions/entree.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    user={{username}}&pswd={{password}}&action=login
+
+    '
+  - 'GET /index.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "<title>KLog Server", "ADMIN", "Dashboard")
+    - status_code == 200
+    condition: and

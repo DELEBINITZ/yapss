@@ -1,0 +1,20 @@
+id: api-calendarific
+info:
+  name: Calendarific API Test
+  severity: info
+  tags:
+  - token-spray
+  - calendarific
+requests:
+- method: GET
+  path:
+  - https://calendarific.com/api/v2/holidays?api_key={{token}}&country=US&year=2021
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"holidays"'
+    - '"name"'
+    - '"description"'

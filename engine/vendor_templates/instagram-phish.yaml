@@ -1,0 +1,27 @@
+id: instagram-phish
+info:
+  name: instagram phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - instagram
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Login \u2022 Instagram"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"instagram.com")'
+    condition: and

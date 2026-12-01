@@ -1,0 +1,22 @@
+id: interactsh-server
+info:
+  name: Interactsh Server
+  severity: info
+  tags:
+  - tech
+  - interactsh
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Interactsh Server
+  - type: status
+    status:
+    - 200

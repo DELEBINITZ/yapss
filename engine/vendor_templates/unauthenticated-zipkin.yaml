@@ -1,0 +1,28 @@
+id: unauthenticated-zipkin
+info:
+  name: Zipkin Discovery
+  severity: high
+  tags:
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config.json'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: word
+    part: body
+    condition: and
+    words:
+    - environment
+    - defaultLookback

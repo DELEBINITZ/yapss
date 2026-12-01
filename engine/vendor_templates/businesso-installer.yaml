@@ -1,0 +1,24 @@
+id: businesso-installer
+info:
+  name: Businesso Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - businesso
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Businesso Installer</title>
+  - type: status
+    status:
+    - 200

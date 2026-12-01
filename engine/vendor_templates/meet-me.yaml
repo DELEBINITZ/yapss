@@ -1,0 +1,23 @@
+id: meet-me
+info:
+  name: Meet me User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-dating
+  - meet-me
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.meetme.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Meet people like '

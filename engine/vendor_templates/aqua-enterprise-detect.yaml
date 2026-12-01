@@ -1,0 +1,24 @@
+id: aqua-enterprise-detect
+info:
+  name: Aqua Enterprise Detect
+  severity: info
+  tags:
+  - tech
+  - aqua
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - '"version"'
+    - '"enable_sso"'
+    - '"num_protected_kube_nodes"'
+  - type: status
+    status:
+    - 200

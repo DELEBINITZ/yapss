@@ -1,0 +1,25 @@
+id: laravel-debug-error
+info:
+  name: Larvel Debug Method Enabled
+  severity: medium
+  tags:
+  - debug
+  - laravel
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}///////this-should-not-exist,.<>!@#$%^&*()_+'
+  - '{{BaseURL}}/%00'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Whoops! There was an error
+fingerprint:
+  technologies:
+  - laravel

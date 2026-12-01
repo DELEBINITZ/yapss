@@ -1,0 +1,26 @@
+id: gitbook-detect
+info:
+  name: GitBook Detect
+  severity: info
+  tags:
+  - tech
+  - gitbook
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - gitbook.page.hasChanged
+    - <meta name="generator" content="GitBook
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>.*[Gg]it[bB]ook</title>
+    - "<title>.*\xB7 [Gg]it[bB]ook.*</title>"

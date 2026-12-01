@@ -1,0 +1,23 @@
+id: epmp-login
+info:
+  name: ePMP 2000 Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - edb
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ePMP</title>
+  - type: status
+    status:
+    - 200

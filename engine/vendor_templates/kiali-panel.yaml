@@ -1,0 +1,22 @@
+id: kiali-panel
+info:
+  name: Kiali - Detect
+  severity: info
+  tags:
+  - panel
+  - kiali
+  - detect
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/kiali/api/status'
+  - '{{BaseURL}}/kiali/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "kiali-ui", "<title>kiali</title>", "<title>kiali console</title>", "kiali version")
+    condition: and

@@ -1,0 +1,23 @@
+id: nitecrew-mastodon-instance
+info:
+  name: Nitecrew (Mastodon Instance) User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - nitecrew-mastodon-instance
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://nitecrew.rip/api/v1/accounts/lookup?acct={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - display_name

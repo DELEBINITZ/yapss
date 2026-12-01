@@ -1,0 +1,23 @@
+id: digital-watchdog-panel
+info:
+  name: Digital Watchdog - Detect
+  severity: info
+  tags:
+  - digital-watchdog
+  - panel
+  - detect
+  - login
+  - dw
+  - spectrum
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/static/images/favicon.ico'
+  - '{{BaseURL}}/static/customization/favicon.ico'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==200 && ('868509217' == mmh3(base64_py(body)))
+    condition: and

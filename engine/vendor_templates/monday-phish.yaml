@@ -1,0 +1,29 @@
+id: monday-phish
+info:
+  name: Monday.com phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - monday
+  - productivity
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>monday.com
+    - Monday.com
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"monday.com")'
+    condition: and

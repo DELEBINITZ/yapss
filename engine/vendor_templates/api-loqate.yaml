@@ -1,0 +1,20 @@
+id: api-loqate
+info:
+  name: Loqate API Test
+  severity: info
+  tags:
+  - token-spray
+  - loqate
+requests:
+- method: GET
+  path:
+  - https://api.addressy.com/Capture/Interactive/Find/v1.00/json3.ws?Key={{token}}&Countries=US,CA&Language=en&Limit=5&Text=BHAR
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"Id":'
+    - '"Type":'
+    - '"Text":'

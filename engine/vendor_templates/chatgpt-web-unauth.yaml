@@ -1,0 +1,39 @@
+id: chatgpt-web-unauth
+info:
+  name: ChatGPT Web - Unauthorized Access
+  severity: high
+  tags:
+  - chatgpt
+  - unauth
+  - misconfig
+  - vuln
+  - ai
+requests:
+- raw:
+  - 'POST /api/session HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"status":"Success"'
+    - '"auth":false'
+    - ChatGPTAPI
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

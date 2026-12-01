@@ -1,0 +1,28 @@
+id: wp-ajax-load-more-anything-fpd
+info:
+  name: WordPress Load More Anything - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - ajax-load-more-anything
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/ajax-load-more-anything/admin/Menu.php'
+  - '{{BaseURL}}/wp-content/plugins/ajax-load-more-anything/inc/ald-functions.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "ajax-load-more-anything")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

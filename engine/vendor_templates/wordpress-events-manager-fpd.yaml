@@ -1,0 +1,32 @@
+id: wordpress-events-manager-fpd
+info:
+  name: WordPress Events Manager - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - fpd
+  - vuln
+  - events-manager
+  - wp-plugin
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/events-manager/classes/em-event.php'
+  - '{{BaseURL}}/wp-content/plugins/events-manager/classes/em-booking.php'
+  - '{{BaseURL}}/wp-content/plugins/events-manager/classes/em-location.php'
+  - '{{BaseURL}}/wp-content/plugins/events-manager/classes/em-person.php'
+  - '{{BaseURL}}/wp-content/plugins/events-manager/em-functions.php'
+  - '{{BaseURL}}/wp-content/plugins/events-manager/widgets/em-events.php'
+  - '{{BaseURL}}/wp-content/plugins/events-manager/admin/em-admin.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 || status_code == 500
+    - contains(body, "events-manager")
+    - contains_all(body, "Fatal error", "Uncaught Error:") || contains_all(body, "Warning:","failed to open stream")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

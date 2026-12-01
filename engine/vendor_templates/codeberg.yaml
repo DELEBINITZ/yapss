@@ -1,0 +1,23 @@
+id: codeberg
+info:
+  name: Codeberg User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - codeberg
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://codeberg.org/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ui avatar vm

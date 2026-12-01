@@ -1,0 +1,20 @@
+id: api-tink
+info:
+  name: Tink API Test
+  severity: info
+  tags:
+  - token-spray
+  - tink
+requests:
+- method: GET
+  path:
+  - https://api.tink.com/api/v1/user
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - appId
+    - externalUserId
+    - username

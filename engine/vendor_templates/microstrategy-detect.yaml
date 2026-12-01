@@ -1,0 +1,21 @@
+id: microstrategy-detect
+info:
+  name: MicroStrategy Instances Detection Template
+  severity: info
+  tags:
+  - microstrategy
+  - panel
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/{{path}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "MicroStrategy, Incorporated.")
+    - contains(body, "microstrategy.servletName")
+    - contains(body, "mstrHiddenInput")
+    condition: or

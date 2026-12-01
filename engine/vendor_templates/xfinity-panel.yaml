@@ -1,0 +1,23 @@
+id: xfinity-panel
+info:
+  name: Xfinity Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - xfinity
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - alt='XFINITY'
+    - title='XFINITY'
+  - type: status
+    status:
+    - 200

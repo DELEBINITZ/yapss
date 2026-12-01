@@ -1,0 +1,25 @@
+id: fusionauth-admin-setup
+info:
+  name: FusionAuth Exposed Admin Setup
+  severity: high
+  tags:
+  - misconfig
+  - fusionauth
+  - admin
+  - setup
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/setup-wizard'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FusionAuth Setup Wizard
+    - FusionAuth is now installed and running
+  - type: status
+    status:
+    - 200

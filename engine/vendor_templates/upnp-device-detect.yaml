@@ -1,0 +1,24 @@
+id: upnp-device-detect
+info:
+  name: Detect Basic uPNP Device
+  severity: info
+  tags:
+  - upnp
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - urn:schemas-upnp-org:device-1-0
+    - <deviceType>
+    - <modelName>

@@ -1,0 +1,23 @@
+id: ibm-webmethods-panel
+info:
+  name: IBM webMethods Integration Login Panel - Detect
+  severity: info
+  tags:
+  - tech
+  - panel
+  - ibm
+  - webmethods
+  - recon
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/wmroot/'
+  - '{{BaseURL}}/integration/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, '<title>IBM webMethods Integration')
+    condition: and

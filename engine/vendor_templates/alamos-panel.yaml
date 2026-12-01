@@ -1,0 +1,21 @@
+id: alamos-panel
+info:
+  name: Alamos GmbH Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - alamos
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Alamos GmbH | FE2")
+    - status_code == 200
+    condition: and

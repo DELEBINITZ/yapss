@@ -1,0 +1,25 @@
+id: nipap-detect
+info:
+  name: NIPAP - Detect
+  severity: info
+  tags:
+  - tech
+  - nipap
+  - ipam
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>NIPAP</title>
+    - nipap.css
+  - type: status
+    status:
+    - 200

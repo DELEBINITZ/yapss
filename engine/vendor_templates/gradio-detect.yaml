@@ -1,0 +1,20 @@
+id: gradio-detect
+info:
+  name: Gradio - Detect
+  severity: info
+  tags:
+  - gradio
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "gradio-app", "gradio-app/gradio", "__gradio_mode__")
+    - status_code == 200
+    condition: and

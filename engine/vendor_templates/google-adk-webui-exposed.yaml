@@ -1,0 +1,23 @@
+id: google-adk-webui-exposed
+info:
+  name: Google ADK Development UI Exposure
+  severity: unknown
+  tags:
+  - adk
+  - exposure
+  - google
+  - ai
+  - agent
+  - devops
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dev-ui/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Agent Development Kit Dev UI</title>

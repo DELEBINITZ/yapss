@@ -1,0 +1,19 @@
+id: kafka-cruise-control
+info:
+  name: Kafka Cruise Control UI
+  severity: medium
+  tags:
+  - kafka
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Kafka Cruise Control UI</title>

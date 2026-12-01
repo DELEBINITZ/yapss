@@ -1,0 +1,26 @@
+id: ragflow-panel
+info:
+  name: RAGFlow Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ragflow
+  - llm
+  - ai
+  - rag
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - RAGFlow
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: koboldai-panel
+info:
+  name: KoboldAI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - koboldai
+  - llm
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>KoboldAI Lite</title>
+  - type: status
+    status:
+    - 200

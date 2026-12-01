@@ -1,0 +1,23 @@
+id: okidoki
+info:
+  name: Okidoki User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - okidoki
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://m.okidoki.ee/ru/users/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C"

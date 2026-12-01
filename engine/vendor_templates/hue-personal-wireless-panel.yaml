@@ -1,0 +1,24 @@
+id: hue-personal-wireless-panel
+info:
+  name: HUE Personal Wireless Lighting Panel
+  severity: info
+  tags:
+  - hue
+  - iot
+  - wireless
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - hue personal wireless lighting
+    - Open Source
+  - type: status
+    status:
+    - 200

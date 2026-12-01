@@ -1,0 +1,25 @@
+id: s3-username-disclosure
+info:
+  name: x-amz-meta-s3cmd-attrs Header Username Disclosure
+  severity: low
+  tags:
+  - s3
+  - aws
+  - exposure
+  - misconfig
+  - header
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?mi)^x-amz-meta-s3cmd-attrs:\s*\S.+$
+  - type: status
+    status:
+    - 200

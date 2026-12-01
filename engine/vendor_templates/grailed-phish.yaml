@@ -1,0 +1,29 @@
+id: grailed-phish
+info:
+  name: Grailed phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - grailed
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Grailed
+    - '<title>Grailed: Online Marketplace to Buy Fashion'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"grailed.com")'
+    condition: and

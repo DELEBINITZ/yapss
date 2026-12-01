@@ -1,0 +1,26 @@
+id: wp-popup-maker-fpd
+info:
+  name: Popup Maker - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - wp
+  - wp-plugin
+  - popup-maker
+  - fpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/popup-maker/classes/Activator.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Fatal error", "undefined function", "popup-maker")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

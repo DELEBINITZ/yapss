@@ -1,0 +1,23 @@
+id: ship-manager-dnv
+info:
+  name: Ship Manager DNV - Panel
+  severity: info
+  tags:
+  - panel
+  - ship-manager
+  - dnv
+  - maritime
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/signin'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Maritime&nbsp;Ship&nbsp;Services")
+    - status_code == 200
+    condition: and

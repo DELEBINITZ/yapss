@@ -1,0 +1,26 @@
+id: pinata-api-key
+info:
+  name: Pinata API Key - Expose
+  severity: info
+  tags:
+  - pinata
+  - exposure
+  - api-keys
+  - tokens
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - pinata_api_key
+    - pinata_api_secret
+    - pinataKey
+    - pinataSecret
+    - pinata-key
+    - pinata_secret

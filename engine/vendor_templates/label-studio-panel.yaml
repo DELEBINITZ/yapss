@@ -1,0 +1,27 @@
+id: label-studio-panel
+info:
+  name: Label Studio - Login Panel
+  severity: info
+  tags:
+  - label-studio
+  - login
+  - panel
+  - discovery
+requests:
+- raw:
+  - 'GET /user/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Label Studio
+    - Log in
+  - type: status
+    status:
+    - 200

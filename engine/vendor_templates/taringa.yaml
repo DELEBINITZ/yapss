@@ -1,0 +1,23 @@
+id: taringa
+info:
+  name: Taringa User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - taringa
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.taringa.net/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' en Taringa!</title>'

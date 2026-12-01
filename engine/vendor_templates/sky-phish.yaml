@@ -1,0 +1,27 @@
+id: sky-phish
+info:
+  name: sky phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - sky
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Discover TV, Broadband & Mobile Phone Packages with Sky
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"sky.com")'
+    condition: and

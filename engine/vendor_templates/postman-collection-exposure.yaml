@@ -1,0 +1,37 @@
+id: postman-collection-exposure
+info:
+  name: Postman Collection Exposure
+  severity: low
+  tags:
+  - api
+  - postman
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/postman.json'
+  - '{{BaseURL}}/docs/postman.json'
+  - '{{BaseURL}}/api/postman.json'
+  - '{{BaseURL}}/postman_collection.json'
+  - '{{BaseURL}}/collections/postman.json'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)content-type:\s*application/(json|vnd\.postman\.[^;\s]+)
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)"info"\s*:\s*\{\s*"name"\s*:\s*".+?"
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)"item"\s*:\s*\[
+  - type: status
+    status:
+    - 200

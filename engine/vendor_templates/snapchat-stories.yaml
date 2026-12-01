@@ -1,0 +1,23 @@
+id: snapchat-stories
+info:
+  name: Snapchat Stories User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - snapchat-stories
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://story.snapchat.com/s/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - is on Snapchat!

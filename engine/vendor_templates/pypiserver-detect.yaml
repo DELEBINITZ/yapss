@@ -1,0 +1,22 @@
+id: pypiserver-detect
+info:
+  name: PyPI Server Detect
+  severity: info
+  tags:
+  - tech
+  - pypiserver
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to pypiserver
+  - type: status
+    status:
+    - 200

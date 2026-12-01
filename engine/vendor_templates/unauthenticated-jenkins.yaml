@@ -1,0 +1,26 @@
+id: unauthenticated-jenkins
+info:
+  name: Jenkins Dashboard - Unauthenticated Access
+  severity: high
+  tags:
+  - jenkins
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/jenkins/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Dashboard [Jenkins]
+    - Dashboard - Jenkins
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jenkins

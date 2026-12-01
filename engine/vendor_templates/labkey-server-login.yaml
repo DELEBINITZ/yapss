@@ -1,0 +1,29 @@
+id: labkey-server-login
+info:
+  name: LabKey Server Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - labkey
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/labkey/home/login-login.view'
+  - '{{BaseURL}}/login/home/login.view'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'TCTU LabKey Server: /home'
+    - Powered by LabKey
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

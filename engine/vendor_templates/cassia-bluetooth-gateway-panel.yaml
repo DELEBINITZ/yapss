@@ -1,0 +1,24 @@
+id: cassia-bluetooth-gateway-panel
+info:
+  name: Cassia Bluetooth Gateway Panel - Detect
+  severity: info
+  tags:
+  - cassia
+  - gateway
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cassia/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Cassia Bluetooth Gateway Management Platform
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: postmates-phish
+info:
+  name: Postmates phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - postmates
+  - food-delivery
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Postmates
+    - Order delivery or pickup from more than 600,000 restaurants, retailers, grocers, and more all across your city. Download
+      the app now to get everything you crave, on-demand.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"postmates.com")'
+    condition: and

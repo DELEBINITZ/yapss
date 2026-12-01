@@ -1,0 +1,30 @@
+id: lutron-default-login
+info:
+  name: Lutron - Default Account
+  severity: critical
+  tags:
+  - default-login
+  - lutron
+  - iot
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login?login={{username}}&password={{password}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - LUTRON
+    - DeviceIP
+    - Get Database Info as XML
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

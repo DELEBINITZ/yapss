@@ -1,0 +1,22 @@
+id: open-mjpg-streamer
+info:
+  name: open-mjpg-streamer
+  severity: medium
+  tags:
+  - iot
+  - webcam
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?action=stream'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - MJPG-Streamer/0.2
+  - type: status
+    status:
+    - 200

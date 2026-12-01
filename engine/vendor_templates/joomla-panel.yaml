@@ -1,0 +1,23 @@
+id: joomla-panel
+info:
+  name: Joomla! Panel
+  severity: info
+  tags:
+  - panel
+  - joomla
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/administrator/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="generator" content="Joomla! - Open Source Content Management" />
+    - /administrator/templates/isis/images/joomla.png
+fingerprint:
+  technologies:
+  - joomla

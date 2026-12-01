@@ -1,0 +1,23 @@
+id: deployment-interface-exposed
+info:
+  name: Deployment Management Interface - Exposed
+  severity: medium
+  tags:
+  - deployment
+  - management
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Deployment Management Interface</title>
+  - type: status
+    status:
+    - 200

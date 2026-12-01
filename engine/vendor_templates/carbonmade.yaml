@@ -1,0 +1,23 @@
+id: carbonmade
+info:
+  name: Carbonmade User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - carbonmade
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.carbonmade.com/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s online portfolio

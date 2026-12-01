@@ -1,0 +1,23 @@
+id: twig-runtime-error
+info:
+  name: Twig Runtime Error - Page
+  severity: info
+  tags:
+  - error
+  - twig
+  - log
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Twig Runtime Error \u2013 Twig\\Error\\RuntimeError"
+  - type: status
+    status:
+    - 500

@@ -1,0 +1,47 @@
+id: apache-apollo-default-login
+info:
+  name: Apache Apollo - Default Login
+  severity: high
+  tags:
+  - apache
+  - apollo
+  - default-login
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'POST /api/json/session/signin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+
+
+    username={{username}}&password={{password}}
+
+    '
+  - 'GET /console/index.html HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: all
+    condition: or
+    regex:
+    - ^\s*true\s*$
+  - type: word
+    part: all
+    condition: and
+    words:
+    - '<strong>Log Details:'
+    - Store Status
+    - Logout</a>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

@@ -1,0 +1,23 @@
+id: allesovercrypto
+info:
+  name: Allesovercrypto User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-finance
+  - allesovercrypto
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://allesovercrypto.nl/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Favoriete coins

@@ -12,5 +12,4 @@ __pycache__/
 *.secret
 
 # vendored (synced) third-party templates — not committed
-engine/vendor_templates/
 .nuclei-src/

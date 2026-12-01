@@ -1,0 +1,41 @@
+id: easyreport-default-login
+info:
+  name: EasyReport - Default Login
+  severity: high
+  tags:
+  - easyreport
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /member/authenticate HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json, text/javascript, */*; q=0.01
+
+    Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+
+    X-Requested-With: XMLHttpRequest
+
+
+    account={{username}}&password={{password}}&rememberMe=false
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"code":'
+    - '"detailMsg":'
+    - '"data":true'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

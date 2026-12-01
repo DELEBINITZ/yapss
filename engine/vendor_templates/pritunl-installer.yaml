@@ -1,0 +1,20 @@
+id: pritunl-installer
+info:
+  name: Pritunl - Installation
+  severity: high
+  tags:
+  - pritunl
+  - misconfig
+  - installer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, '<title>Pritunl Database Setup</title>')
+    - status_code == 200
+    condition: and

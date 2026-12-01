@@ -1,0 +1,28 @@
+id: graphql-ruby-detect
+info:
+  name: Graphql Ruby Detect
+  severity: info
+  tags:
+  - tech
+  - graphql
+  - ruby
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/graphql'
+  - '{{BaseURL}}/api/graphql'
+  - '{{BaseURL}}/query'
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 400
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '''@skip'' can''t be applied to queries (allowed: fields, fragment spreads, inline fragments)'
+  body: '{"query":"query @skip {__typename}"}'

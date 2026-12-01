@@ -1,0 +1,27 @@
+id: godaddy-parked-domain
+info:
+  name: GoDaddy Parked Domain - Subdomain Takeover
+  severity: medium
+  tags:
+  - takeover
+  - godaddy
+  - parked-domain
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/lander'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - parking-lander
+    - window.LANDER_SYSTEM
+  - type: dsl
+    dsl:
+    - '!contains(host,"godaddy.com")'
+    - '!contains(host,"afternic.com")'
+    - '!contains(host,"wsimg.com")'
+    condition: and

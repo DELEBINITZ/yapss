@@ -1,0 +1,39 @@
+id: crushftp-anonymous-login
+info:
+  name: CrushFTP - Anonymous Login
+  severity: high
+  tags:
+  - default-logins
+  - anonymous
+  - crushftp
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /WebInterface/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /WebInterface/function/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    command=getUsername&random=0.4186510822713485&c2f={{auth}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - <username>anonymous</username>
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/xml

@@ -1,0 +1,34 @@
+id: trilithic-viewpoint-default
+info:
+  name: Trilithic Viewpoint Default Login
+  severity: high
+  tags:
+  - default-login
+  - trilithic
+  - viewpoint
+  - vuln
+requests:
+- raw:
+  - 'POST /ViewPoint/admin/Site/ViewPointLogin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+    Cookie: trilithic_win_auth=false
+
+
+    {u:"{{username}}", t:"undefined", p:"{{password}}", d:"", r:false, w:false}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"authorized":true'
+    - redirectUrl

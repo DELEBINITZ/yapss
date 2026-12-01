@@ -1,0 +1,25 @@
+id: redlion-hmi-panel
+info:
+  name: Red Lion HMI - Login Panel
+  severity: info
+  tags:
+  - panel
+  - redlion
+  - hmi
+  - ics
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Red Lion Controls
+    - www.redlion.net
+  - type: status
+    status:
+    - 200

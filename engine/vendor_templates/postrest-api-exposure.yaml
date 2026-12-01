@@ -1,0 +1,20 @@
+id: postrest-api-exposure
+info:
+  name: PostgREST API Server  - Exposure
+  severity: high
+  tags:
+  - postgrest
+  - misconfig
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "PostgREST API","pgrst.object")
+    - status_code == 200
+    condition: and

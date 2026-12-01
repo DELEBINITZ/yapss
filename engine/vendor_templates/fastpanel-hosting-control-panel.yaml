@@ -1,0 +1,22 @@
+id: fastpanel-hosting-control-panel
+info:
+  name: FASTPANEL Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fastpanel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/authentication'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - FASTPANEL HOSTING CONTROL
+  - type: status
+    status:
+    - 200

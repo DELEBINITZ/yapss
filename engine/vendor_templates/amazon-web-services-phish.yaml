@@ -1,0 +1,28 @@
+id: amazon-web-services-phish
+info:
+  name: amazon web services phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - amazon-web-services
+  - aws
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Amazon Web Services Sign-In
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"amazon.com")'
+    condition: and

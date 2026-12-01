@@ -1,0 +1,24 @@
+id: docmosis-tornado-server
+info:
+  name: Docmosis Tornado Server Exposure
+  severity: low
+  tags:
+  - misconfig
+  - tornado
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Docmosis Tornado
+    - href="WebServerDownload.css
+  - type: status
+    status:
+    - 200

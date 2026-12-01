@@ -1,0 +1,26 @@
+id: opencloud-detect
+info:
+  name: OpenCloud - Detect
+  severity: info
+  tags:
+  - tech
+  - opencloud
+  - detect
+  - oss
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ocs/v1.php/cloud/capabilities?format=json'
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(to_lower(body), '"product":"opencloud"', '"productname":"opencloud"')
+    - status_code == 200
+    condition: and
+  - type: dsl
+    dsl:
+    - contains_all(to_lower(body), '<title>opencloud</title>', 'id="opencloud"')
+    - status_code == 200
+    condition: and

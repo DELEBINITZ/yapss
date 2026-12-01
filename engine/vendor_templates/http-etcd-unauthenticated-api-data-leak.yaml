@@ -1,0 +1,33 @@
+id: http-etcd-unauthenticated-api-data-leak
+info:
+  name: etcd Unauthenticated HTTP API Leak
+  severity: high
+  tags:
+  - misconfig
+  - hackerone
+  - unauth
+  - etcd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/v2/auth/roles'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"roles"'
+    - '"permissions"'
+    - '"role"'
+    - '"kv"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+    - application/json
+  - type: status
+    status:
+    - 200

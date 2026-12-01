@@ -1,0 +1,27 @@
+id: webtitan-cloud-panel
+info:
+  name: WebTitan Cloud Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - webtitan
+  - cloud
+  - detect
+  - titanhq
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>WebTitan Cloud
+    - alt="WebTitan Cloud Logo
+    - title="WebTitan
+  - type: status
+    status:
+    - 200

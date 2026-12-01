@@ -1,0 +1,21 @@
+id: start-element-manager-panel
+info:
+  name: Start Element Manager Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Start Element Manager</title>
+  - type: status
+    status:
+    - 200

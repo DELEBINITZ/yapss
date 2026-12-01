@@ -1,0 +1,24 @@
+id: uservoice-takeover
+info:
+  name: Uservoice Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - uservoice
+  - hackerone
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - This UserVoice subdomain is currently available!

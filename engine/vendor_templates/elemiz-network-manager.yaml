@@ -1,0 +1,24 @@
+id: elemiz-network-manager
+info:
+  name: Elemiz Network Manager Login Panel - Detect
+  severity: info
+  tags:
+  - elemiz
+  - manager
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/login/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Elemiz Network Manager
+  - type: status
+    status:
+    - 200

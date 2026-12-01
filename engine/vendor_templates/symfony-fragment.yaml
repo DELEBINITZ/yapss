@@ -1,0 +1,22 @@
+id: symfony-fragment
+info:
+  name: Symfony _fragment - Detect
+  severity: unknown
+  tags:
+  - config
+  - exposure
+  - symfony
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_fragment'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 403
+    - contains(body, 'Symfony') || contains(body, '403 Forbidden')
+    - ("8b2f83102bc96e5068d36df80301a64d" == md5(body)) || ("4df206fbc337c398c3b669172934c8cb" == md5(body))
+    condition: and

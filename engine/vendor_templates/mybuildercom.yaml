@@ -1,0 +1,23 @@
+id: mybuildercom
+info:
+  name: MyBuilder.com User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mybuildercom
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.mybuilder.com/profile/view/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - feedback

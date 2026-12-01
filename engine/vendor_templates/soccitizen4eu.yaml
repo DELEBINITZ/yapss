@@ -1,0 +1,23 @@
+id: soccitizen4eu
+info:
+  name: Soc.citizen4.eu User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - soccitizen4eu
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://soc.citizen4.eu/profile/{{user}}/profile
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '@soc.citizen4.eu'

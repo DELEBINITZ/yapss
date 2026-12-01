@@ -1,0 +1,20 @@
+id: api-abstract-email-validation
+info:
+  name: Abstract Api Email Validation Test
+  severity: info
+  tags:
+  - token-spray
+  - abstractapi
+requests:
+- method: GET
+  path:
+  - https://emailvalidation.abstractapi.com/v1/?api_key={{token}}&email=johnsmith@gmail.com
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"email":'
+    - '"autocorrect":'
+    - '"is_valid_format":'

@@ -1,0 +1,22 @@
+id: default-iis7-page
+info:
+  name: IIS-7 Default Page
+  severity: info
+  tags:
+  - tech
+  - iis
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>IIS7</title>
+fingerprint:
+  technologies:
+  - iis

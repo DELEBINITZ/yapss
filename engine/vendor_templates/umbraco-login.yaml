@@ -1,0 +1,25 @@
+id: umbraco-login
+info:
+  name: Umbraco Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - umbraco
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/umbraco'
+  - '{{BaseURL}}/umbraco/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Umbraco.Sys
+    - <umb-auth
+  - type: status
+    status:
+    - 200

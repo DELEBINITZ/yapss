@@ -1,0 +1,23 @@
+id: apache-httpd-eol
+info:
+  name: Apache HTTP Server End-of-Life - Detect
+  severity: info
+  tags:
+  - tech
+  - apache
+  - eol
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(version, '<=2.2.34')
+    - contains(server, 'Apache')
+    condition: and
+fingerprint:
+  technologies:
+  - apache

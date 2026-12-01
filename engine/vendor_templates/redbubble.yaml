@@ -1,0 +1,23 @@
+id: redbubble
+info:
+  name: Redbubble User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-shopping
+  - redbubble
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.redbubble.com/people/{{user}}/shop
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Shop | Redbubble

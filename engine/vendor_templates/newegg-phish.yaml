@@ -1,0 +1,29 @@
+id: newegg-phish
+info:
+  name: Newegg phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - newegg
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Shop Newegg today for all of your gaming, PC & technology needs. Don\u2019t miss today\u2019s best electronics deals\
+      \ with fast shipping & great customer service!"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"newegg.com")'
+    condition: and

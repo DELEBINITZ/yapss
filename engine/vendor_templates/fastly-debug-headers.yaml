@@ -1,0 +1,31 @@
+id: fastly-debug-headers
+info:
+  name: Fastly CDN Debug Headers Exposure
+  severity: info
+  tags:
+  - fastly
+  - cdn
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)fastly-debug-path:\s*.+
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)fastly-debug-ttl:\s*.+
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)fastly-debug-digest:\s*.+

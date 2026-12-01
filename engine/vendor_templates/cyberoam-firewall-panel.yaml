@@ -1,0 +1,23 @@
+id: cyberoam-firewall-panel
+info:
+  name: Cyberoam Firewall - Login Panel
+  severity: info
+  tags:
+  - panel
+  - cyberoam
+  - firewall
+  - utm
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Cyberoam</title>
+  - type: status
+    status:
+    - 200

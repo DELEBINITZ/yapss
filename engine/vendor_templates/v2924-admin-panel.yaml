@@ -1,0 +1,27 @@
+id: v2924-admin-panel
+info:
+  name: V2924 Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - v2924
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>V2924</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

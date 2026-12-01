@@ -1,0 +1,22 @@
+id: documenso-panel
+info:
+  name: Documenso Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - documenso
+  - docusign
+  - signing
+  - selfhosted
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Documenso - The Open Source DocuSign Alternative", "@documenso")
+    condition: and

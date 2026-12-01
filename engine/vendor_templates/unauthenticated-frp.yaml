@@ -1,0 +1,23 @@
+id: unauthenticated-frp
+info:
+  name: FRPS Dashboard - Detect
+  severity: info
+  tags:
+  - frp
+  - unauth
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/static/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>frps dashboard</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,22 @@
+id: webroot-login
+info:
+  name: Webroot Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - webroot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Webroot - Login</title>
+  - type: status
+    status:
+    - 200

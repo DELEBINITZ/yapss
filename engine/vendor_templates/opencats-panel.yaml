@@ -1,0 +1,24 @@
+id: opencats-panel
+info:
+  name: OpenCATS Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - opencats
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/opencats/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>opencats - Login</title>
+    - <!-- CATS_LOGIN -->
+  - type: status
+    status:
+    - 200

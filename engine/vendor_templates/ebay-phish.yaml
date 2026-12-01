@@ -1,0 +1,27 @@
+id: ebay-phish
+info:
+  name: ebay phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - ebay
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Electronics, Cars, Fashion, Collectibles &amp; More | eBay
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"ebay.com")'
+    condition: and

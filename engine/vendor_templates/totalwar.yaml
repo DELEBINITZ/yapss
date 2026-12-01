@@ -1,0 +1,23 @@
+id: totalwar
+info:
+  name: TotalWar User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - totalwar
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://forums.totalwar.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Total War Forums

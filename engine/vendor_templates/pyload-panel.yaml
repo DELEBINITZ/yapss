@@ -1,0 +1,25 @@
+id: pyload-panel
+info:
+  name: PyLoad Login - Panel
+  severity: info
+  tags:
+  - panel
+  - pyload
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Login - pyLoad
+    - alt="Pyload
+  - type: status
+    status:
+    - 200

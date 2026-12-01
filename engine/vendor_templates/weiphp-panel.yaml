@@ -1,0 +1,23 @@
+id: weiphp-panel
+info:
+  name: Weiphp Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - weiphp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - _blank">WeiPHP
+    - /weiphp.css?
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,19 @@
+id: api-deviantart
+info:
+  name: DeviantArt API Test
+  severity: info
+  tags:
+  - token-spray
+  - deviantart
+requests:
+- method: POST
+  path:
+  - https://www.deviantart.com/api/v1/oauth2/placebo
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"status" : "success"'
+  body: access_token={{token}}

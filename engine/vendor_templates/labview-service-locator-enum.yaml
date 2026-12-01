@@ -1,0 +1,25 @@
+id: labview-service-locator-enum
+info:
+  name: LabVIEW/NI Service Locator
+  severity: info
+  tags:
+  - detect
+  - labview
+  - panel
+  - enumeration
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dumpinfo'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Service Locator URL Mappings
+    - National Instruments
+  - type: status
+    status:
+    - 200

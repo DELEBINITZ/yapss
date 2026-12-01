@@ -1,0 +1,29 @@
+id: xbox-phish
+info:
+  name: Xbox phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - xbox
+  - microsoft
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Xbox Official Site: Play Games Anywhere | Xbox'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"xbox.com")'
+    - '!contains(host,"microsoft.com")'
+    condition: and

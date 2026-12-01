@@ -1,0 +1,30 @@
+id: stripe-phish
+info:
+  name: Stripe phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - stripe
+  - payment
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Stripe is a suite of APIs powering online payment processing and commerce solutions for internet businesses of all sizes.
+      Accept payments and scale faster with AI.
+    - Stripe Dashboard
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"stripe.com")'
+    condition: and

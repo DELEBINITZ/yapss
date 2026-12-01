@@ -1,0 +1,22 @@
+id: xweb500-panel
+info:
+  name: Xweb500 Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - xweb500
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/xweb500.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Xweb500</title>
+  - type: status
+    status:
+    - 200

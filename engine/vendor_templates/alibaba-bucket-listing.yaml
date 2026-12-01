@@ -1,0 +1,26 @@
+id: alibaba-bucket-listing
+info:
+  name: Alibaba Cloud OSS Bucket - Public Listing Enabled
+  severity: unknown
+  tags:
+  - alibaba
+  - cloud
+  - bucket
+  - misconfig
+  - exposure
+  - devops
+  - cicd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/xml")
+    - contains(header, "AliyunOSS")
+    - contains_all(body, "<ListBucketResult", "<Name>", "<Contents>", "<Key>")
+    condition: and

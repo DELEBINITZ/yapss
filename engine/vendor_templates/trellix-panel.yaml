@@ -1,0 +1,23 @@
+id: trellix-panel
+info:
+  name: Trellix Login Panel
+  severity: info
+  tags:
+  - trellix
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login/login'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - Trellix
+  - type: status
+    status:
+    - 200

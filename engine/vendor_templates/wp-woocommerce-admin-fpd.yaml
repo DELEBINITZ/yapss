@@ -1,0 +1,26 @@
+id: wp-woocommerce-admin-fpd
+info:
+  name: WordPress Plugin WooCommerce Admin (woocommerce-admin) Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - fpd
+  - woocommerce-admin
+  - wp-plugin
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/woocommerce-admin/src/Loader.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "/woocommerce-admin/src/")
+    - contains_all(body, "Fatal error", "Uncaught Error:")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

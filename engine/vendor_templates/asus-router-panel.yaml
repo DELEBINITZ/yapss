@@ -1,0 +1,25 @@
+id: asus-router-panel
+info:
+  name: Asus Router Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - asus
+  - router
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Main_Login.asp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ASUS Login</title>
+    - Sign in with your ASUS router account
+  - type: status
+    status:
+    - 200

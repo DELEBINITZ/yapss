@@ -1,0 +1,19 @@
+id: sophos-mobile-panel
+info:
+  name: Sophos Mobile Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sophos
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.xhtml?faces-redirect=true'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Sophos Mobile</title>

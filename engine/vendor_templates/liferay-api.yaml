@@ -1,0 +1,29 @@
+id: liferay-api
+info:
+  name: Liferay /api/liferay - API Exposed
+  severity: info
+  tags:
+  - liferay
+  - exposure
+  - api
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/liferay'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - .*Internal Server Error.*An error occurred while accessing the requested resource\..*
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 404

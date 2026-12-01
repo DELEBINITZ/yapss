@@ -1,0 +1,29 @@
+id: gibbon-installer
+info:
+  name: Gibbon Installer - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - gibbon
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/installer/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Gibbon Installer</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

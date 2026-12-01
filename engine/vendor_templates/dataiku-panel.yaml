@@ -1,0 +1,24 @@
+id: dataiku-panel
+info:
+  name: Dataiku Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - dataiku
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Dataiku</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

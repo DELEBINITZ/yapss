@@ -1,0 +1,20 @@
+id: streamlit-detect
+info:
+  name: Streamlit - Detect
+  severity: info
+  tags:
+  - tech
+  - streamlit
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Streamlit")
+    - status_code == 200
+    condition: and

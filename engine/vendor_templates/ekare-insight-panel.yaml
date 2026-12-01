@@ -1,0 +1,21 @@
+id: ekare-insight-panel
+info:
+  name: eKare inSight Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - ekare
+  - insight
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>eKare inSight")
+    - status_code == 200
+    condition: and

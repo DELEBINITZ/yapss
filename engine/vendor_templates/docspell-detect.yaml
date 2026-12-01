@@ -1,0 +1,24 @@
+id: docspell-detect
+info:
+  name: Docspell - Detect
+  severity: info
+  tags:
+  - tech
+  - docspell
+  - dms
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Docspell</title>
+    - /assets/docspell-webapp/
+  - type: status
+    status:
+    - 200

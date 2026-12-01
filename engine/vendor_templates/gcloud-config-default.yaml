@@ -1,0 +1,26 @@
+id: gcloud-config-default
+info:
+  name: Google Cloud Default Config - Detect
+  severity: info
+  tags:
+  - google
+  - cloud
+  - devops
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/configurations/config_default'
+  - '{{BaseURL}}/.config/gcloud/configurations/config_default'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[core]'
+    - account
+  - type: status
+    status:
+    - 200

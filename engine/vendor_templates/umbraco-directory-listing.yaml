@@ -1,0 +1,22 @@
+id: umbraco-directory-listing
+info:
+  name: Umbraco CMS - Directory Listing Exposure
+  severity: medium
+  tags:
+  - umbraco
+  - misconfig
+  - exposure
+  - cms
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/App_Data/'
+  - '{{BaseURL}}/App_Plugins/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "/App_Plugins/", "[To Parent Directory]")
+    condition: and

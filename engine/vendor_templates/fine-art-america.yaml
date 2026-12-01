@@ -1,0 +1,23 @@
+id: fine-art-america
+info:
+  name: Fine art america User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-shopping
+  - fine-art-america
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://fineartamerica.com/profiles/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Shop for artwork by

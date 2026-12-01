@@ -1,0 +1,25 @@
+id: openwisp-detect
+info:
+  name: OpenWISP - Detect
+  severity: info
+  tags:
+  - tech
+  - openwisp
+  - network-management
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Log in | OpenWISP Admin</title>
+    - /static/admin/css/openwisp
+  - type: status
+    status:
+    - 200

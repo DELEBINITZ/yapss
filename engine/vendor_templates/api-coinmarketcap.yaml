@@ -1,0 +1,25 @@
+id: api-coinmarketcap
+info:
+  name: CoinMarketCap API Test
+  severity: info
+  tags:
+  - token-spray
+  - coinmarketcap
+requests:
+- raw:
+  - 'GET https://pro-api.coinmarketcap.com/v1/cryptocurrency/listings/latest HTTP/1.1
+
+    Host: pro-api.coinmarketcap.com
+
+    X-CMC_PRO_API_KEY: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"name"'
+    - '"symbol"'
+    - '"cmc_rank"'

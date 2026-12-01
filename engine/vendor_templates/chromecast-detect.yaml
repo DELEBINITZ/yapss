@@ -1,0 +1,27 @@
+id: chromecast-detect
+info:
+  name: Google Chromecast - Detect
+  severity: info
+  tags:
+  - google
+  - chromecast
+  - detect
+  - discovery
+requests:
+- raw:
+  - 'GET /setup/eureka_info HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"cast_build_revision":'
+    - '"ssdp_udn":'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,20 @@
+id: wingftp-panel
+info:
+  name: Wing FTP Server Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - wingftp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Wing FTP Server

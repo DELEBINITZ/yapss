@@ -1,0 +1,28 @@
+id: cadvisor-exposure
+info:
+  name: cAdvisor - Detect
+  severity: medium
+  tags:
+  - exposure
+  - misconfig
+  - dashboard
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/containers/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>cAdvisor - /</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

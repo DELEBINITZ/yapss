@@ -1,0 +1,25 @@
+id: deimos-c2
+info:
+  name: Deimos C2 - Detect
+  severity: info
+  tags:
+  - c2
+  - ir
+  - osint
+  - deimosc2
+  - panel
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Deimos C2</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: appian
+info:
+  name: Appian User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - appian
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://community.appian.com/members/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - User Profile

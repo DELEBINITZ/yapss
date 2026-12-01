@@ -1,0 +1,26 @@
+id: arcgis-panel
+info:
+  name: ArcGIS Enterprise Panel
+  severity: info
+  tags:
+  - docs
+  - arcgis
+  - cms
+  - panel
+  - esri
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/portal/portalhelp/en/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ArcGIS Enterprise
+    - Installation and Deployment
+  - type: status
+    status:
+    - 200

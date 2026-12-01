@@ -1,0 +1,20 @@
+id: api-abstract-exchange-rates
+info:
+  name: Abstract Api Exchange Rates Test
+  severity: info
+  tags:
+  - token-spray
+  - abstractapi
+requests:
+- method: GET
+  path:
+  - https://exchange-rates.abstractapi.com/v1/live/?api_key={{token}}&base=USD
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"base":'
+    - '"last_updated":'
+    - '"exchange_rate":'

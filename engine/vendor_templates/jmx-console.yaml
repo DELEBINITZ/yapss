@@ -1,0 +1,24 @@
+id: jmx-console
+info:
+  name: JBoss JMX Management Console Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - jmx
+  - jboss
+  - redhat
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jmx-console/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - JBoss JMX Management Console
+fingerprint:
+  technologies:
+  - jboss

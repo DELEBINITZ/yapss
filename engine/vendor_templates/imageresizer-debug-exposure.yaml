@@ -1,0 +1,28 @@
+id: imageresizer-debug-exposure
+info:
+  name: ImageResizer Debug - Information Exposure
+  severity: low
+  tags:
+  - exposure
+  - debug
+  - imageresizer
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/resizer.debug.ashx'
+  - '{{BaseURL}}/resizer.debug'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ImageResizer.
+    - Diagnostics
+    - 'Configuration:'
+    - 'Registered plugins:'
+  - type: status
+    status:
+    - 200

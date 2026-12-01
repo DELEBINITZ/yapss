@@ -1,0 +1,22 @@
+id: exposed-darcs
+info:
+  name: Darcs Configuration - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_darcs/prefs/binaries'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Binary file regexps
+  - type: status
+    status:
+    - 200

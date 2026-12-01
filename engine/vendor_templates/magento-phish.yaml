@@ -1,0 +1,32 @@
+id: magento-phish
+info:
+  name: Magento phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - magento
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Adobe Commerce (Magento) | Ecommerce Platform
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"magento.com")'
+    - '!contains(host,"adobe.com")'
+    condition: and
+fingerprint:
+  technologies:
+  - magento

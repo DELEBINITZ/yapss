@@ -1,0 +1,35 @@
+id: apache-fineract-default-login
+info:
+  name: Apache Fineract - Default Login
+  severity: high
+  tags:
+  - apache
+  - fineract
+  - mifos
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /fineract-provider/api/v1/authentication HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+    Fineract-Platform-TenantId: default
+
+
+    {"username":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains_all(body, "\"authenticated\":true","\"base64EncodedAuthenticationKey\":","\"username\":\"mifos\"")
+    condition: and
+fingerprint:
+  technologies:
+  - apache

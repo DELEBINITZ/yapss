@@ -1,0 +1,29 @@
+id: poshmark-phish
+info:
+  name: Poshmark phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - poshmark
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Poshmark
+    - '<title>Poshmark: Buy and sell fashion, home decor, beauty &amp; more'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"poshmark.com")'
+    condition: and

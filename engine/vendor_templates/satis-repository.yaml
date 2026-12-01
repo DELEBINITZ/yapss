@@ -1,0 +1,25 @@
+id: satis-repository
+info:
+  name: Satis Composer Repository - Detect
+  severity: info
+  tags:
+  - panel
+  - exposure
+  - composer
+  - satis
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - This is a private repository
+    - https://github.com/composer/satis
+  - type: status
+    status:
+    - 200

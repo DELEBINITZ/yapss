@@ -1,0 +1,24 @@
+id: api-webex
+info:
+  name: Cisco Webex API Test
+  severity: info
+  tags:
+  - token-spray
+  - cisco
+  - webex
+requests:
+- method: GET
+  path:
+  - https://webexapis.com/v1/rooms
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - id
+    - title
+    - type
+fingerprint:
+  technologies:
+  - cisco

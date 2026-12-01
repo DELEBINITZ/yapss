@@ -1,0 +1,22 @@
+id: stridercd-panel
+info:
+  name: Strider CD Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cicd
+  - oss
+  - stridercd
+  - strider
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Strider: Brilliant Continuous Deployment'

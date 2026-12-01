@@ -1,0 +1,26 @@
+id: symantec-phishing-panel
+info:
+  name: Symantec Phishing Readiness Platform Console
+  severity: info
+  tags:
+  - symantec
+  - panel
+  - login
+  - discovery
+requests:
+- raw:
+  - 'GET /users/sign_in HTTP/1.1
+
+    Host: {{company}}.securitytraining.io
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Symantec Phishing Readiness Platform</title>
+  - type: status
+    status:
+    - 200

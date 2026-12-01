@@ -1,0 +1,28 @@
+id: cafepress-phish
+info:
+  name: CafePress phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - cafepress
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - CafePress
+    - <title> CafePress | Best merchandise to express yourself
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"cafepress.com")'
+    condition: and

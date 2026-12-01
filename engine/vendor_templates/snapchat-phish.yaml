@@ -1,0 +1,28 @@
+id: snapchat-phish
+info:
+  name: Snapchat phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - snapchat
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Snapchat - Say It In A Snap
+    - Snapchat
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"snapchat.com")'
+    condition: and

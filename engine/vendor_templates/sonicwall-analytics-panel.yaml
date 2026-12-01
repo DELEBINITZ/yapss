@@ -1,0 +1,27 @@
+id: sonicwall-analytics-panel
+info:
+  name: SonicWall Analytics - Login Panel
+  severity: info
+  tags:
+  - panel
+  - sonicwall
+  - analytics
+  - firewall
+  - vpn
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SonicWall Analytics
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - sonicwall

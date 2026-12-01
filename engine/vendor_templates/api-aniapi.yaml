@@ -1,0 +1,19 @@
+id: api-aniapi
+info:
+  name: AniAPI API Test
+  severity: info
+  tags:
+  - token-spray
+  - aniapi
+requests:
+- method: GET
+  path:
+  - https://api.aniapi.com/v1/auth/me
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"username":'
+    - '"data":'

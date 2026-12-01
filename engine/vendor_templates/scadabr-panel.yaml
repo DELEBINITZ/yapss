@@ -1,0 +1,28 @@
+id: scadabr-panel
+info:
+  name: ScadaBR - Login Panel
+  severity: info
+  tags:
+  - panel
+  - scada
+  - ics
+  - scadabr
+  - mango
+  - open-source
+  - latin-america
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ScadaBR</title>
+    - ScadaBR Software
+  - type: status
+    status:
+    - 200

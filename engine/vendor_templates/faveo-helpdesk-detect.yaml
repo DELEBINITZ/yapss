@@ -1,0 +1,27 @@
+id: faveo-helpdesk-detect
+info:
+  name: Faveo Helpdesk - Detect
+  severity: info
+  tags:
+  - tech
+  - faveo
+  - helpdesk
+  - ticketing
+  - support
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Faveo HELPDESK</title>
+    - http-equiv="refresh"
+    - URL=public
+  - type: status
+    status:
+    - 200

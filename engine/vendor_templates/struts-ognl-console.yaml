@@ -1,0 +1,28 @@
+id: struts-ognl-console
+info:
+  name: Apache Struts - OGNL Console
+  severity: unknown
+  tags:
+  - apache
+  - struts
+  - ognl
+  - panel
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/struts/webconsole.html?debug=console'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to the OGNL console!
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

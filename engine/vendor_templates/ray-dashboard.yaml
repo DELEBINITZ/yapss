@@ -1,0 +1,23 @@
+id: ray-dashboard
+info:
+  name: Ray Dashboard Exposure
+  severity: critical
+  tags:
+  - misconfig
+  - exposure
+  - ray
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Ray Dashboard
+  - type: status
+    status:
+    - 200

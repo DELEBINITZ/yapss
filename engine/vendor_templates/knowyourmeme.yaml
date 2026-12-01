@@ -1,0 +1,23 @@
+id: knowyourmeme
+info:
+  name: KnowYourMeme User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - knowyourmeme
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://knowyourmeme.com/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Contributions

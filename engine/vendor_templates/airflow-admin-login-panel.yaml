@@ -1,0 +1,30 @@
+id: airflow-admin-login-panel
+info:
+  name: Apache Airflow Admin Login Panel
+  severity: info
+  tags:
+  - panel
+  - apache
+  - airflow
+  - admin
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login/'
+  - '{{BaseURL}}/admin/airflow/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Airflow - Login
+    - Sign In - Airflow
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache
+  - airflow

@@ -1,0 +1,23 @@
+id: internet-archive-account
+info:
+  name: Internet Archive Account User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - internet-archive-account
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://archive.org/details/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>User Account

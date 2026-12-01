@@ -1,0 +1,28 @@
+id: wordpress-redirection-plugin-listing
+info:
+  name: WordPress Redirection Plugin Directory Listing
+  severity: info
+  tags:
+  - wordpress
+  - listing
+  - plugin
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/redirection/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - /wp-content/plugins/redirection/
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

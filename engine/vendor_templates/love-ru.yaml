@@ -1,0 +1,23 @@
+id: love-ru
+info:
+  name: Love ru User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - love-ru
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://love.ru/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Love.ru</title>

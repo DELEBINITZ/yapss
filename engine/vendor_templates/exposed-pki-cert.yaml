@@ -1,0 +1,26 @@
+id: exposed-pki-cert
+info:
+  name: Exposed Internal PKI Infrastructure - Detect
+  severity: high
+  tags:
+  - pki
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "Certificate Services", "CRL Distribution Point", "OCSP Responder")
+    - '!regex("(?i)^\\s*This is an OCSP responder\\.?\\s*$", body)'
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - \\bCN=[A-Za-z0-9-]+-CA\\b
+    - (?i)href\s*=\s*"[^"]+\.(?:crl|cer|p7b)"

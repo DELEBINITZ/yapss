@@ -1,0 +1,30 @@
+id: windows-communication-foundation-detect
+info:
+  name: Windows Communication Foundation - Detect
+  severity: info
+  tags:
+  - tech
+  - wcf
+  - windows
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Endpoint not found.
+    - class="heading1">Service
+    - This is a Windows&#169; Communication Foundation service.
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Service</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: dokuwiki-installer
+info:
+  name: DokuWiki Install Exposure
+  severity: high
+  tags:
+  - misconfig
+  - dokuwiki
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DokuWiki Installer
+    - Superuser
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

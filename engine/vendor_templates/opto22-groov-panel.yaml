@@ -1,0 +1,27 @@
+id: opto22-groov-panel
+info:
+  name: Opto 22 groov - Panel
+  severity: info
+  tags:
+  - panel
+  - ics
+  - iot
+  - opto22
+  - groov
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Loading - groov View
+    - groovVersion
+    - groov View
+  - type: status
+    status:
+    - 200

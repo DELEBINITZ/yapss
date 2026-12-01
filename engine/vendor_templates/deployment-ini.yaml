@@ -1,0 +1,21 @@
+id: deployment-ini
+info:
+  name: FTP Deployment Config File - Exposure
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - dg
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - ^remote\s*=\s*
+    - ^\[(.*?)\]$

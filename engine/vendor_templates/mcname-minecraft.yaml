@@ -1,0 +1,23 @@
+id: mcname-minecraft
+info:
+  name: MCName (Minecraft) User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - mcname-minecraft
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://mcname.info/en/search?q={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - card mb-3 text-monospace

@@ -1,0 +1,28 @@
+id: metadata-service-aws
+info:
+  name: Amazon AWS Metadata Service Check
+  severity: critical
+  tags:
+  - exposure
+  - proxy
+  - aws
+  - amazon
+  - misconfig
+  - metadata
+  - vuln
+requests:
+- raw:
+  - 'GET http://{{hostval}}/latest/meta-data/ HTTP/1.1
+
+    Host: {{hostval}}
+
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - public-ipv4
+    - privateIp

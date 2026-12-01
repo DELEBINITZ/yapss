@@ -1,0 +1,19 @@
+id: openspeedtest-speedtest
+info:
+  name: OpenSpeedTest - Detect
+  severity: info
+  tags:
+  - tech
+  - openspeedtest
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SpeedTest by OpenSpeedTest

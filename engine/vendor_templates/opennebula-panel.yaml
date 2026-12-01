@@ -1,0 +1,24 @@
+id: opennebula-panel
+info:
+  name: OpenNebula Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - opennebula
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OpenNebula
+    - OpenNebula Systems
+    - target="_blank">OpenNebula
+  - type: status
+    status:
+    - 200

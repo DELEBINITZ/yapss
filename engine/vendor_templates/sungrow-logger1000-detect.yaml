@@ -1,0 +1,29 @@
+id: sungrow-logger1000-detect
+info:
+  name: SUNGROW Logger1000 Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - logger1000
+  - sungrow
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - htmlWebpackPlugin.options.title
+    - logger
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

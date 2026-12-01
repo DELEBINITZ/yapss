@@ -1,0 +1,25 @@
+id: exposed-bitkeeper
+info:
+  name: BitKeeper Configuration - Detect
+  severity: low
+  tags:
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/BitKeeper/etc/config'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - BitKeeper configuration
+    - logging
+    - email
+    - description
+  - type: status
+    status:
+    - 200

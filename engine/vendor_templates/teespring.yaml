@@ -1,0 +1,23 @@
+id: teespring
+info:
+  name: Teespring User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - teespring
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://commerce.teespring.com/v1/stores?slug={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - sellerToken

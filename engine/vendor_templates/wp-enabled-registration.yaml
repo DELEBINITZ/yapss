@@ -1,0 +1,23 @@
+id: wp-enabled-registration
+info:
+  name: WordPress user registration enabled
+  severity: info
+  tags:
+  - wordpress
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-login.php?action=register'
+  - '{{BaseURL}}/wp-signup.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "Register For This", "register_form_message", "registerform", "signup-form", "signup_form", "login-action-register","-register")
+    - contains_any(body, "/wp-includes", "/wp-content")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

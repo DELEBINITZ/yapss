@@ -1,0 +1,27 @@
+id: bootstrap-admin-panel-template
+info:
+  name: Bootstrap Admin Panel Template Panel - Detect
+  severity: info
+  tags:
+  - bootstrap
+  - panel
+  - misconfig
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Dashboard - Bootstrap Admin Template
+    - Bootstrap Responsive Admin Template
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Bootstrap Admin Template

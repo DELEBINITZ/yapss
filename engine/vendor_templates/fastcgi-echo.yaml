@@ -1,0 +1,33 @@
+id: fastcgi-echo
+info:
+  name: FastCGI Echo Endpoint Script - Detect
+  severity: info
+  tags:
+  - exposure
+  - logs
+  - oracle
+  - fastcgi
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/fcgi-bin/echo'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FastCGI echo</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

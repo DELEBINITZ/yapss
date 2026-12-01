@@ -1,0 +1,20 @@
+id: thingsboard-panel
+info:
+  name: ThingsBoard Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - thingsboard
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>thingsboard</title>")
+    condition: and

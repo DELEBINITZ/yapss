@@ -1,0 +1,33 @@
+id: salesforce-community-misconfig
+info:
+  name: Salesforce Community Misconfiguration
+  severity: medium
+  tags:
+  - aura
+  - unauth
+  - salesforce
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{RootURL}}/s/'
+  matchers-condition: or
+  matchers:
+  - type: status
+    status:
+    - 200
+- method: POST
+  path:
+  - '{{RootURL}}/s/sfsites/aura'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - recordTypeInfo
+  body: 'message={{url_encode(actions)}}&aura.context={{aura_context}}&aura.token=null
+
+    '

@@ -1,0 +1,36 @@
+id: odoo-panel
+info:
+  name: Odoo - Panel Detect
+  severity: info
+  tags:
+  - login
+  - panel
+  - odoo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web/login'
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Odoo</title>
+    - odoo.session_info
+    - web.layout.odooscript
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Log in
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

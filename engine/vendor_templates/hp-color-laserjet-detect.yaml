@@ -1,0 +1,26 @@
+id: hp-color-laserjet-detect
+info:
+  name: HP Color LaserJet Detection
+  severity: info
+  tags:
+  - iot
+  - hp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/hp/device/this.LCDispatcher'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - HP Color LaserJet
+    - <td class="mastheadTitle"><h1>HP Color LaserJet
+    - <strong class="product">HP Color LaserJet
+    - <a href="info_deviceStatus.html?
+  - type: status
+    status:
+    - 200

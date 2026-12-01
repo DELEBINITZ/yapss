@@ -1,0 +1,38 @@
+id: yealink-default-login
+info:
+  name: Yealink CTP18 - Default Login
+  severity: high
+  tags:
+  - default-login
+  - yealink
+  - vuln
+requests:
+- raw:
+  - 'POST /api/auth/login?p=Login&t=1 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Accept: application/json, text/plain, */*
+
+
+    username={{username}}&pwd={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{"ret":"ok","data":true}'
+    - '{"ret":"ok","data":"ok"}'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

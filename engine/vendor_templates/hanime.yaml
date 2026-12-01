@@ -1,0 +1,23 @@
+id: hanime
+info:
+  name: Hanime User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - hanime
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://hanime.tv/channels/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Channel Views

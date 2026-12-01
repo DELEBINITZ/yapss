@@ -1,0 +1,32 @@
+id: sphinxsearch-config
+info:
+  name: Sphinx Search Config - Exposure
+  severity: high
+  tags:
+  - sphinx
+  - sphinxsearch
+  - exposure
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config/development.sphinx.conf'
+  - '{{BaseURL}}/config/production.sphinx.conf'
+  - '{{BaseURL}}/configs/sphinx.conf'
+  - '{{BaseURL}}/search/configs/sphinx.conf'
+  - '{{BaseURL}}/sphinx.conf'
+  - '{{BaseURL}}/sphinx/sphinx.conf'
+  - '{{BaseURL}}/sphinxsearch/sphinx.conf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - sql_user
+    - sql_pass
+    - indexer
+  - type: status
+    status:
+    - 200

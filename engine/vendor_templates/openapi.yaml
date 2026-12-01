@@ -1,0 +1,29 @@
+id: openapi
+info:
+  name: OpenAPI - Detect
+  severity: info
+  tags:
+  - exposure
+  - api
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/openapi.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - openapi
+    - paths
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/openapi+json
+    - application/json
+  - type: status
+    status:
+    - 200

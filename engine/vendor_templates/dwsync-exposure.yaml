@@ -1,0 +1,30 @@
+id: dwsync-exposure
+info:
+  name: Dreamweaver Dwsync.xml Exposure
+  severity: info
+  tags:
+  - dwsync
+  - exposure
+  - dreamweaver
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_notes/dwsync.xml'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/xml
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <dwsync>
+    - </dwsync>

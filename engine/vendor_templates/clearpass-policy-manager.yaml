@@ -1,0 +1,23 @@
+id: clearpass-policy-manager
+info:
+  name: ClearPass Policy Manager Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - aruba
+  - arubanetworks
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/tips/tipsLogin.action'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ClearPass Policy Manager - Aruba Networks</title>
+  - type: status
+    status:
+    - 200

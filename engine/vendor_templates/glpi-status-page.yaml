@@ -1,0 +1,25 @@
+id: glpi-status-page
+info:
+  name: GLPI Status Page - Detect
+  severity: info
+  tags:
+  - tech
+  - status
+  - glpi
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/status.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - GLPI_DB_OK
+    - GLPI_SESSION_DIR_OK
+    - GLPI_OK
+  - type: status
+    status:
+    - 200

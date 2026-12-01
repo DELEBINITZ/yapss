@@ -1,0 +1,25 @@
+id: backstage-detect
+info:
+  name: Backstage - Detect
+  severity: info
+  tags:
+  - tech
+  - backstage
+  - developer-portal
+  - devops
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - content="Backstage is an open platform for building developer portals"
+    - module-backstage.
+  - type: status
+    status:
+    - 200

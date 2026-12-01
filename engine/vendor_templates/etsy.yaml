@@ -1,0 +1,23 @@
+id: etsy
+info:
+  name: Etsy User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-shopping
+  - etsy
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.etsy.com/people/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' on Etsy</title>'

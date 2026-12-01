@@ -1,0 +1,23 @@
+id: telerik-dialoghandler-detect
+info:
+  name: Detect Telerik Web UI Dialog Handler
+  severity: info
+  tags:
+  - tech
+  - telerik
+  - asp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Invalid length for a Base-64 char array

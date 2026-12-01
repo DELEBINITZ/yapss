@@ -1,0 +1,25 @@
+id: api-delighted
+info:
+  name: Delighted API Test
+  severity: info
+  tags:
+  - token-spray
+  - delighted
+requests:
+- method: GET
+  path:
+  - https://api.delighted.com/v1/metrics.json
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"nps"'
+    - '"promoter_count"'
+    - '"promoter_percent"'
+    - '"passive_count"'
+    - '"response_count"'
+  - type: status
+    status:
+    - 200

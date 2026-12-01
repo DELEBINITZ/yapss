@@ -1,0 +1,24 @@
+id: instagram
+info:
+  name: Instagram User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - instagram
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.instagram.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{"username":"{{user}}"}'
+    - Instagram photos and videos from
+  - type: status
+    status:
+    - 200

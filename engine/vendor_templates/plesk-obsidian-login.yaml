@@ -1,0 +1,24 @@
+id: plesk-obsidian-login
+info:
+  name: Plesk Obsidian Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - plesk
+  - login
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login_up.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Plesk Obsidian
+  - type: status
+    status:
+    - 200

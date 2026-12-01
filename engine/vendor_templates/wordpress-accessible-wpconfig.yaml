@@ -1,0 +1,35 @@
+id: wordpress-accessible-wpconfig
+info:
+  name: WordPress wp-config Detection
+  severity: high
+  tags:
+  - wordpress
+  - backup
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DB_NAME
+    - DB_PASSWORD
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DBNAME
+    - PASSWORD
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DB_USERNAME
+    - DB_PASSWORD
+fingerprint:
+  technologies:
+  - wordpress

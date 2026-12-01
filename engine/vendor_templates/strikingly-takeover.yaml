@@ -1,0 +1,24 @@
+id: strikingly-takeover
+info:
+  name: Strikingly Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - strikingly
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: and
+    words:
+    - But if you're looking to build your own website
+    - you've come to the right place.

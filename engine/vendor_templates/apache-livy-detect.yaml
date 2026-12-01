@@ -1,0 +1,27 @@
+id: apache-livy-detect
+info:
+  name: Apache Livy - Detect
+  severity: info
+  tags:
+  - apache
+  - livy
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Livy
+    - livy-
+    - livy-ui
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

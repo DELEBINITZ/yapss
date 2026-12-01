@@ -1,0 +1,24 @@
+id: ms-exchange-user-enum
+info:
+  name: Microsoft Exchange Autodiscover - User Enumeration
+  severity: info
+  tags:
+  - ms-exchange
+  - microsoft
+  - misconfig
+  - enum
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/autodiscover/autodiscover.json?Protocol=ActiveSync&Email={{rand_text_alpha(6)}}%40oast.pro&RedirectCount=1'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - /autodiscover/autodiscover.json?Email=
+  - type: status
+    status:
+    - 302

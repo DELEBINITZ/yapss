@@ -1,0 +1,26 @@
+id: spring-eureka
+info:
+  name: Spring Eureka Exposure
+  severity: low
+  tags:
+  - misconfig
+  - springboot
+  - exposure
+  - eureka
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Eureka
+    - Toggle navigation
+    - Last 1000 since startup
+  - type: status
+    status:
+    - 200

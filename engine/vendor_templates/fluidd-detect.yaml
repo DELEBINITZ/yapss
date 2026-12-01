@@ -1,0 +1,25 @@
+id: fluidd-detect
+info:
+  name: Fluidd - Detect
+  severity: info
+  tags:
+  - fluidd
+  - tech
+  - iot
+  - 3d-printing
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>fluidd</title>
+    - content="The Klipper web interface for managing your 3d printer"
+  - type: status
+    status:
+    - 200

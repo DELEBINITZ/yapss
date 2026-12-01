@@ -1,0 +1,32 @@
+id: akkoma-detect
+info:
+  name: Akkoma - Detect
+  severity: info
+  tags:
+  - akkoma
+  - pleroma
+  - fediverse
+  - social
+  - activitypub
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/instance'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"version"'
+    - 'compatible; Akkoma '
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

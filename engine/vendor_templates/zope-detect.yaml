@@ -1,0 +1,24 @@
+id: zope-detect
+info:
+  name: Zope Quick Start Detect
+  severity: info
+  tags:
+  - tech
+  - zope
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Zope QuickStart</title>
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Zope/

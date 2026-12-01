@@ -1,0 +1,28 @@
+id: cisco-ucm-detect
+info:
+  name: Cisco Unified Communications Manager - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - cisco
+  - ucm
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cucm-uds/version'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <versionInformation
+    - <version>
+fingerprint:
+  technologies:
+  - cisco

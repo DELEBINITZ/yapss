@@ -1,0 +1,25 @@
+id: tekton-dashboard
+info:
+  name: Tekton Dashboard Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - tekton
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/pipelines'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Tekton Dashboard
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

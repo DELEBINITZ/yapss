@@ -1,0 +1,26 @@
+id: axxon-client-panel
+info:
+  name: Axxon Next Client Login - Detect
+  severity: info
+  tags:
+  - panel
+  - axxon
+  - vms
+  - login
+  - detect
+  - axxonsoft
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Axxon Next client
+  - type: status
+    status:
+    - 200

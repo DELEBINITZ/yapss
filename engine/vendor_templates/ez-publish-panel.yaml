@@ -1,0 +1,24 @@
+id: ez-publish-panel
+info:
+  name: eZ Publish Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ez
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="eZ Publish
+  - type: word
+    part: header
+    condition: or
+    words:
+    - eZ Publish

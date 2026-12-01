@@ -1,0 +1,24 @@
+id: kyocera-printer-panel
+info:
+  name: Kyocera Printer Panel - Detect
+  severity: info
+  tags:
+  - iot
+  - panel
+  - kyocera
+  - printer
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /startwlm/Start_Wlm.htm
+  - type: status
+    status:
+    - 200

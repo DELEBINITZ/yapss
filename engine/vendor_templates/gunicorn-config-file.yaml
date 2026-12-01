@@ -1,0 +1,26 @@
+id: gunicorn-config-file
+info:
+  name: Gunicorn Config File - File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - files
+  - gunicorn
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/gunicorn.conf.py'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - bind =
+    - workers =
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/x-python

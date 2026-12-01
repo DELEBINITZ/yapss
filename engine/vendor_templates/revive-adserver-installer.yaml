@@ -1,0 +1,26 @@
+id: revive-adserver-installer
+info:
+  name: Revive Adserver - Exposed Installer
+  severity: high
+  tags:
+  - misconfig
+  - revive
+  - adserver
+  - exposure
+  - unauth
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/www/admin/install.php?action=welcome'
+  - '{{BaseURL}}/admin/install.php?action=welcome'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Installing Revive Adserver
+    - installer
+  - type: status
+    status:
+    - 200

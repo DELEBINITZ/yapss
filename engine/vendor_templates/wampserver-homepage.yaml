@@ -1,0 +1,22 @@
+id: wampserver-homepage
+info:
+  name: WampServer Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - wampserver
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>WAMPSERVER Homepage</title>
+  - type: status
+    status:
+    - 200

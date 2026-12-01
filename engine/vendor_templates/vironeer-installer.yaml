@@ -1,0 +1,24 @@
+id: vironeer-installer
+info:
+  name: Vironeer Installer - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - vironeer
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/information/database'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Vironeer Installer
+  - type: status
+    status:
+    - 200

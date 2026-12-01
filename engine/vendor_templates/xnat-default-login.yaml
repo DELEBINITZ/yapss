@@ -1,0 +1,31 @@
+id: xnat-default-login
+info:
+  name: XNAT - Default Login
+  severity: high
+  tags:
+  - default-login
+  - xnat
+  - vuln
+requests:
+- raw:
+  - 'POST /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    login_method=localdb&username={{username}}&password={{password}}&login=&XNAT_CSRF=
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - app/template/Index.vm?login=true
+    - JSESSIONID
+  - type: status
+    status:
+    - 302

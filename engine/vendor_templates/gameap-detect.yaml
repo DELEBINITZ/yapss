@@ -1,0 +1,25 @@
+id: gameap-detect
+info:
+  name: GameAP - Detect
+  severity: info
+  tags:
+  - gameap
+  - tech
+  - detect
+  - gaming
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>GameAP</title>
+    - gameap_ui_settings
+    - /api/config/public
+  - type: status
+    status:
+    - 200

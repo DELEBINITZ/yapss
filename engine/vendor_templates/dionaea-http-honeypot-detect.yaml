@@ -1,0 +1,32 @@
+id: dionaea-http-honeypot-detect
+info:
+  name: Dionaea HTTP Honeypot - Detect
+  severity: info
+  tags:
+  - dionaea
+  - honeypot
+  - ir
+  - cti
+  - discovery
+requests:
+- raw:
+  - 'AAAA / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 501
+  - type: word
+    part: header
+    condition: or
+    words:
+    - nginx
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <?xml version="1.0" encoding="ascii"?>

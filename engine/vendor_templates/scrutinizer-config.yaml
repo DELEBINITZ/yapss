@@ -1,0 +1,25 @@
+id: scrutinizer-config
+info:
+  name: Scrutinizer Config - Detect
+  severity: info
+  tags:
+  - exposure
+  - scrutinizer
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.scrutinizer.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'build:'
+    - 'filter:'
+    - 'tools:'
+  - type: status
+    status:
+    - 200

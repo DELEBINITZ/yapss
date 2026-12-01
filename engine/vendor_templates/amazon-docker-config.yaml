@@ -1,0 +1,22 @@
+id: amazon-docker-config
+info:
+  name: Dockerrun AWS Configuration Page - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - aws
+  - devops
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Dockerrun.aws.json'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - AWSEBDockerrunVersion
+    - containerDefinitions

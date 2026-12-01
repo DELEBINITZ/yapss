@@ -1,0 +1,23 @@
+id: megamodelspl
+info:
+  name: Megamodels.pl User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - megamodelspl
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://megamodels.pl/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Portfolio

@@ -1,0 +1,24 @@
+id: ubersmith-installer
+info:
+  name: Ubersmith Setup Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - ubersmith
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Ubersmith Setup
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: oracle-atg-commerce
+info:
+  name: Oracle ATG Commerce Panel - Detect
+  severity: info
+  tags:
+  - tech
+  - oracle
+  - atg
+  - commerce
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - x-atg-version
+    - atg_session_id
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

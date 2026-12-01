@@ -1,0 +1,25 @@
+id: web-suite-detect
+info:
+  name: Web Suite Detect
+  severity: info
+  tags:
+  - tech
+  - web-suite
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/ws2020/'
+  - '{{BaseURL}}/ws2021/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - www.bqe.com">BQE Software Inc.</a>
+    - Web Suite
+  - type: status
+    status:
+    - 200

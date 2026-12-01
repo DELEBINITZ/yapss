@@ -1,0 +1,25 @@
+id: paloalto-expedition-panel
+info:
+  name: Palo Alto Expedition Project Login - Detect
+  severity: info
+  tags:
+  - panel
+  - expedition
+  - palo-alto
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Expedition Project</title>
+  - type: status
+    status:
+    - 200

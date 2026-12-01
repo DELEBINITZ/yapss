@@ -1,0 +1,23 @@
+id: musiciansocial-mastodon-instance
+info:
+  name: Musician.social (Mastodon Instance) User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - musiciansocial-mastodon-instance
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://musician.social/api/v1/accounts/lookup?acct={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - display_name

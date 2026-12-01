@@ -1,0 +1,29 @@
+id: gpc-json
+info:
+  name: Global Privacy Control (GPC) File Disclosure
+  severity: info
+  tags:
+  - miscellaneous
+  - misc
+  - generic
+  - gpc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{RootURL}}/.well-known/gpc.json'
+  - '{{RootURL}}/gpc.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"gpc"'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - len(body) <= 1024 && len(body) > 0
+    condition: and

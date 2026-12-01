@@ -1,0 +1,24 @@
+id: dependency-track-panel
+info:
+  name: Dependency-Track Login - Panel
+  severity: info
+  tags:
+  - panel
+  - login
+  - dependency
+  - track
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login?redirect=%2Fdashboard'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Dependency-Track</title>
+  - type: status
+    status:
+    - 200

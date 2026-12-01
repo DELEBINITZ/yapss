@@ -1,0 +1,27 @@
+id: qdrant-telemetry-exposure
+info:
+  name: Qdrant - Telemetry Exposure
+  severity: medium
+  tags:
+  - qdrant
+  - vectordb
+  - exposure
+  - unauth
+  - ai
+  - misconfig
+requests:
+- raw:
+  - 'GET /telemetry HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "\"app\":{\"name\":\"qdrant\"", "\"collections\":{\"number_of_collections\"", "\"requests\":{\"rest\":",
+      "\"status\":\"ok\"")
+    - contains(content_type, "application/json")
+    - status_code == 200
+    condition: and

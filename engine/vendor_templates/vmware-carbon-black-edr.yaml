@@ -1,0 +1,25 @@
+id: vmware-carbon-black-edr
+info:
+  name: VMware Carbon Black EDR Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - vmware
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - VMware Carbon Black EDR
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - vmware

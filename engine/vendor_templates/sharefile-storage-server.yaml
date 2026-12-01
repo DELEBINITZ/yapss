@@ -1,0 +1,23 @@
+id: sharefile-storage-server
+info:
+  name: ShareFile Storage Server - Detect
+  severity: info
+  tags:
+  - tech
+  - citrix
+  - sharefile
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ShareFile Storage Server
+  - type: status
+    status:
+    - 200

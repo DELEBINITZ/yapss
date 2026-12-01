@@ -1,0 +1,24 @@
+id: hugegraph-studio-detect
+info:
+  name: HugeGraph Studio - Detect
+  severity: info
+  tags:
+  - hugegraph
+  - studio
+  - detect
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>HugeGraph Studio
+  - type: status
+    status:
+    - 200

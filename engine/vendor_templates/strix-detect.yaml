@@ -1,0 +1,23 @@
+id: strix-detect
+info:
+  name: Strix - Detect
+  severity: info
+  tags:
+  - tech
+  - strix
+  - detect
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Strix Results</title>
+  - type: status
+    status:
+    - 200

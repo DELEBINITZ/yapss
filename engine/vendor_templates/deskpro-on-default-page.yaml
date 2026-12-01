@@ -1,0 +1,20 @@
+id: deskpro-on-default-page
+info:
+  name: Deskpro On-Premise Controller - Default Page Detect
+  severity: info
+  tags:
+  - tech
+  - deskpro
+  - default-page
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, '<title>Deskpro On-Premise Controller</title>','OPC Default Page')
+    condition: and

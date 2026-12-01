@@ -1,0 +1,23 @@
+id: pewex
+info:
+  name: Pewex User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - pewex
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://retro.pewex.pl/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Zamieszcza eksponaty od:'

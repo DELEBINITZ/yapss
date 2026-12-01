@@ -1,0 +1,27 @@
+id: pnpm-lock
+info:
+  name: PNPM Lock Yaml File Disclosure
+  severity: info
+  tags:
+  - exposure
+  - files
+  - node
+  - npm
+  - pnpm
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pnpm-lock.yaml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'lockfileVersion:'
+    - 'specifiers:'
+    - 'packages:'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: sap-management-console-panel
+info:
+  name: SAP Management Console - Panel
+  severity: info
+  tags:
+  - panel
+  - sap
+  - sapmc
+  - ui
+  - discovery
+  - login
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sapmc/sapmc.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SAP Management Console</title>
+  - type: status
+    status:
+    - 200

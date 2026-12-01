@@ -1,0 +1,76 @@
+id: http-missing-security-headers
+info:
+  name: HTTP Missing Security Headers
+  severity: info
+  tags:
+  - misconfig
+  - headers
+  - generic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - '!regex(''(?i)strict-transport-security'', header)'
+    - status_code != 301 && status_code != 302
+    condition: and
+  - type: dsl
+    dsl:
+    - '!regex(''(?i)content-security-policy'', header)'
+    - status_code != 301 && status_code != 302
+    condition: and
+  - type: dsl
+    dsl:
+    - '!regex(''(?i)permissions-policy'', header)'
+    - status_code != 301 && status_code != 302
+    condition: and
+  - type: dsl
+    dsl:
+    - '!regex(''(?i)x-frame-options'', header)'
+    - status_code != 301 && status_code != 302
+    condition: and
+  - type: dsl
+    dsl:
+    - '!regex(''(?i)x-content-type-options'', header)'
+    - status_code != 301 && status_code != 302
+    condition: and
+  - type: dsl
+    dsl:
+    - '!regex(''(?i)x-permitted-cross-domain-policies'', header)'
+    - status_code != 301 && status_code != 302
+    condition: and
+  - type: dsl
+    dsl:
+    - '!regex(''(?i)referrer-policy'', header)'
+    - status_code != 301 && status_code != 302
+    condition: and
+  - type: dsl
+    dsl:
+    - '!regex(''(?i)cross-origin-embedder-policy'', header)'
+    - status_code != 301 && status_code != 302
+    condition: and
+  - type: dsl
+    dsl:
+    - '!regex(''(?i)cross-origin-opener-policy'', header)'
+    - status_code != 301 && status_code != 302
+    condition: and
+  - type: dsl
+    dsl:
+    - '!regex(''(?i)cross-origin-resource-policy'', header)'
+    - status_code != 301 && status_code != 302
+    condition: and
+  - type: dsl
+    dsl:
+    - '!regex(''(?i)content-type:'', header)'
+    - status_code == 200
+    condition: and
+  - type: dsl
+    dsl:
+    - regex('(?i)content-type:\s*text/html', header)
+    - '!regex(''(?i)content-type:.*charset='', header)'
+    - status_code == 200
+    condition: and

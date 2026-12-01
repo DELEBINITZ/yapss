@@ -1,0 +1,35 @@
+id: claude-settings-exposure
+info:
+  name: Claude Code Project Settings Exposure
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - claude
+  - claude-code
+  - anthropic
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.claude/settings.json'
+  - '{{BaseURL}}/.claude/settings.local.json'
+  - '{{BaseURL}}/.mcp.json'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "\"permissions\"", "\"hooks\"", "\"env\"", "\"mcpServers\"", "\"additionalDirectories\"", "\"enableAllProjectMcpServers\"",
+      "\"defaultMode\"")
+    condition: and
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+    - text/json
+    - text/plain
+    - application/octet-stream
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: chime-phish
+info:
+  name: Chime phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - chime
+  - fintech
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Chime
+    - No monthly fees. 60k+ ATMs. Build credit. Get fee-free overdraft up to $200.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"chime.com")'
+    condition: and

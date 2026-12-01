@@ -1,0 +1,19 @@
+id: api-github
+info:
+  name: GitHub API Test
+  severity: info
+  tags:
+  - token-spray
+  - github
+requests:
+- method: GET
+  path:
+  - https://api.github.com/user
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"login":'
+    - '"avatar_url":'

@@ -1,0 +1,24 @@
+id: keycloak-openid-config
+info:
+  name: Keycloak OpenID Configuration - Detect
+  severity: info
+  tags:
+  - keycloak
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.well-known/openid-configuration'
+  - '{{BaseURL}}/auth/realms/master/.well-known/openid-configuration'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "protocol/openid-connect", "jwks_uri", "issuer")
+    condition: and
+fingerprint:
+  technologies:
+  - keycloak

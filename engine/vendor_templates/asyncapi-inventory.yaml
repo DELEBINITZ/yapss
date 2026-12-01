@@ -1,0 +1,31 @@
+id: asyncapi-inventory
+info:
+  name: AsyncAPI Spec Inventory
+  severity: info
+  tags:
+  - exposure
+  - asyncapi
+  - api
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/asyncapi'
+  - '{{BaseURL}}/asyncapi.yaml'
+  - '{{BaseURL}}/asyncapi.yml'
+  - '{{BaseURL}}/asyncapi.json'
+  - '{{BaseURL}}/api/asyncapi'
+  - '{{BaseURL}}/api/docs/asyncapi'
+  - '{{BaseURL}}/docs/asyncapi'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)\basyncapi\s*:\s*['"]?[0-9.]+
+    - (?i)"asyncapi"\s*:\s*"([0-9.]+)"
+  - type: status
+    status:
+    - 200

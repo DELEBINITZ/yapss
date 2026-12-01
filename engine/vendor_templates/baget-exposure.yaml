@@ -1,0 +1,22 @@
+id: baget-exposure
+info:
+  name: BaGet - Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - glitchtip
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="BaGet"
+    - BaGet.Web
+  - type: status
+    status:
+    - 200

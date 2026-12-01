@@ -1,0 +1,26 @@
+id: cups-detect
+info:
+  name: CUPS - Detect
+  severity: info
+  tags:
+  - cups
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - '(?mi)^Server: CUPS\b'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Web Interface is Disabled - CUPS
+    - Forbidden - CUPS

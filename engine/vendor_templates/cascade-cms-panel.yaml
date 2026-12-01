@@ -1,0 +1,20 @@
+id: cascade-cms-panel
+info:
+  name: Cascade CMS Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cascade
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.act'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "cascade cms</title>", "window.cascade_")
+    condition: and

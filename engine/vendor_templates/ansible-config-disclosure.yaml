@@ -1,0 +1,20 @@
+id: ansible-config-disclosure
+info:
+  name: Ansible Configuration Page - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ansible.cfg'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[defaults]'
+    - '[inventory]'

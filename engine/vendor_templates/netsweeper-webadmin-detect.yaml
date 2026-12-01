@@ -1,0 +1,25 @@
+id: netsweeper-webadmin-detect
+info:
+  name: Netsweeper WebAdmin - Detect
+  severity: info
+  tags:
+  - tech
+  - netsweeper
+  - webadmin
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webadmin/start/'
+  - '{{BaseURL}}/webadmin/tools/systemstatus_remote.php'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - Powered by netsweeper
+    - Netsweeper Inc
+  - type: status
+    status:
+    - 200

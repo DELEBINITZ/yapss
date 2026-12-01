@@ -1,0 +1,24 @@
+id: eatery-restaurant-open-redirect
+info:
+  name: WordPress Eatery 2.2 - Open Redirect
+  severity: medium
+  tags:
+  - wordpress
+  - wp-theme
+  - redirect
+  - wp
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/themes/eatery/nav.php?-Menu-=https://interact.sh/'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?m)^(?:Location\s*?:\s*?)(?:https?://|//)?(?:[a-zA-Z0-9\-_\.@]*)interact\.sh.*$
+fingerprint:
+  technologies:
+  - wordpress

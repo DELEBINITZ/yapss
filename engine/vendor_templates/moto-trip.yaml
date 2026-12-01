@@ -1,0 +1,23 @@
+id: moto-trip
+info:
+  name: Moto-trip User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://moto-trip.com/profil/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /profil/{{user}}
+    - Membre
+  - type: status
+    status:
+    - 200

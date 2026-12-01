@@ -1,0 +1,19 @@
+id: bmc-panel-detect
+info:
+  name: BMC Discovery Outpost Admin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bmc
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/adminlogin'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>BMC Discovery Outpost: Login</title>'

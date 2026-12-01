@@ -1,0 +1,25 @@
+id: gnuboard-detect
+info:
+  name: Gnuboard CMS - Detect
+  severity: info
+  tags:
+  - tech
+  - gnuboard
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/LICENSE.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - GNU Board
+    - http://sir.kr
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain

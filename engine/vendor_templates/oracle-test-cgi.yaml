@@ -1,0 +1,30 @@
+id: oracle-test-cgi
+info:
+  name: Oracle Application Server test-cgi Page
+  severity: info
+  tags:
+  - oracle
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/test-cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SERVER_SOFTWARE =
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

@@ -1,0 +1,25 @@
+id: remote-spark-gateway-config
+info:
+  name: Remote Spark Gateway Configuration/Credentials - Exposure
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - remote-spark
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/gateway.conf'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - regex("credSSP\s*=\s*", body) && regex("html\s*=\s*", body) && regex("port\s*=\s*", body)
+    - regex("password\s*=\s*", body)
+    condition: or
+  - type: dsl
+    dsl:
+    - contains(content_type, "text/plain")
+    - status_code == 200
+    - '!contains_all(tolower(body), "<html", "<body")'
+    condition: and

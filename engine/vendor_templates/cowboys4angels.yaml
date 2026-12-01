@@ -1,0 +1,23 @@
+id: cowboys4angels
+info:
+  name: Cowboys4angels User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - cowboys4angels
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://cowboys4angels.com/cowboy/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' | Cowboys 4 Angels |'

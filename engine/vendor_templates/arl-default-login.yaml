@@ -1,0 +1,32 @@
+id: arl-default-login
+info:
+  name: ARL Default Admin Login
+  severity: high
+  tags:
+  - arl
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /api/user/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json; charset=UTF-8
+
+
+    {"username":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"message": "success"'
+    - '"username": "admin"'
+    - '"type": "login"'
+  - type: status
+    status:
+    - 200

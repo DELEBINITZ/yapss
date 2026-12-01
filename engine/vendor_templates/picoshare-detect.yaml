@@ -1,0 +1,24 @@
+id: picoshare-detect
+info:
+  name: PicoShare - Detect
+  severity: info
+  tags:
+  - tech
+  - picoshare
+  - file-sharing
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>PicoShare</title>
+    - github.com/mtlynch/picoshare
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,33 @@
+id: bitbucket-phish
+info:
+  name: Bitbucket phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - bitbucket
+  - atlassian
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Bitbucket
+    - <title> Bitbucket | Git solution for teams using Jira
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"bitbucket.org")'
+    - '!contains(host,"atlassian.com")'
+    condition: and
+fingerprint:
+  technologies:
+  - bitbucket

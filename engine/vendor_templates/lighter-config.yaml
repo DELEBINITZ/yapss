@@ -1,0 +1,26 @@
+id: lighter-config
+info:
+  name: Lighter - Config Exposed
+  severity: medium
+  tags:
+  - lighter
+  - exacaster
+  - spark
+  - config
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/lighter/api/configuration'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - sparkHistoryServerUrl
+    - externalLogsUrlTemplate
+    - sessionConfiguration
+  - type: status
+    status:
+    - 200

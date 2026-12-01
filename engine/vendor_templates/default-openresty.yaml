@@ -1,0 +1,22 @@
+id: default-openresty
+info:
+  name: OpenResty Default Page
+  severity: info
+  tags:
+  - tech
+  - openresty
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Welcome to OpenResty!</title>
+fingerprint:
+  technologies:
+  - openresty

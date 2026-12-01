@@ -1,0 +1,21 @@
+id: olympic-panel
+info:
+  name: OLYMPIC Banking System Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - olympic
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Connect.do'
+  - '{{BaseURL}}/javaScript/responsive/portal.js'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "olympic banking system", "olympic.action=")
+    condition: and

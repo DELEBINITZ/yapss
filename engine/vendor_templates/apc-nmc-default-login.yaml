@@ -1,0 +1,37 @@
+id: apc-nmc-default-login
+info:
+  name: Schneider Electric APC NMC - Default Login
+  severity: high
+  tags:
+  - apc
+  - default-login
+  - iot
+  - ups
+  - vuln
+requests:
+- raw:
+  - 'POST /Forms/login1 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    login_username={{username}}&login_password={{password}}&prefLanguage=00000000&submit=Log+On
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - '(?i)Location: .*/NMC/'
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - '(?i)Set-Cookie: APC[^=]+=[^;]+'
+  - type: status
+    status:
+    - 303

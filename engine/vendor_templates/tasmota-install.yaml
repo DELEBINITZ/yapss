@@ -1,0 +1,25 @@
+id: tasmota-install
+info:
+  name: Tasmota Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - tasmota
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Install Tasmota
+    - Tasmota Installer
+  - type: status
+    status:
+    - 200

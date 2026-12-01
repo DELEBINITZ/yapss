@@ -1,0 +1,29 @@
+id: dbs-phish
+info:
+  name: DBS Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - dbs
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DBS Bank
+    - "<title>DBS: Trusted as the World\u2019s Best Bank | DBS Bank"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"dbs.com")'
+    condition: and

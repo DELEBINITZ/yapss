@@ -1,0 +1,23 @@
+id: nationstates-nation
+info:
+  name: NationStates Nation User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - nationstates
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://nationstates.net/nation={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>NationStates | The Republic

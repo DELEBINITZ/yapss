@@ -1,0 +1,27 @@
+id: gude-default-login
+info:
+  name: GUDE - Default Login
+  severity: high
+  tags:
+  - gude
+  - default-login
+requests:
+- raw:
+  - 'GET /ov.html HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Control Panel
+    - Output Port
+  - type: status
+    status:
+    - 200

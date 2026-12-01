@@ -1,0 +1,29 @@
+id: fubo-phish
+info:
+  name: FuboTV phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - fubo
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Watch ABC, CBS, FOX, ESPN and other top channels live - without cable TV. On your phone, TV and more. No contract. DVR
+      included.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"fubo.tv")'
+    condition: and

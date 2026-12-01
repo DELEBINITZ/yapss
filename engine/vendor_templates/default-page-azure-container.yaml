@@ -1,0 +1,23 @@
+id: default-page-azure-container
+info:
+  name: Azure Container Instance Default Page
+  severity: info
+  tags:
+  - tech
+  - azure
+  - cloud
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Welcome to Azure Container Instances!</title>
+  - type: status
+    status:
+    - 200

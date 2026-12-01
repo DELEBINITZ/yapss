@@ -1,0 +1,25 @@
+id: ws-ftp-ini
+info:
+  name: WS FTP File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - ftp
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ws_ftp.ini'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - HOST=
+    - UID=
+    - DIR=
+  - type: status
+    status:
+    - 200

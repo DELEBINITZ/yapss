@@ -1,0 +1,22 @@
+id: mobotix-guest-camera
+info:
+  name: MOBOTIX Guest Camera Live View - Detect
+  severity: info
+  tags:
+  - iot
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/guestimage.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - MOBOTIX
+  - type: status
+    status:
+    - 200

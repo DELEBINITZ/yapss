@@ -1,0 +1,19 @@
+id: sap-hana-xsengine-panel
+info:
+  name: SAP HANA XS Engine Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sap
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sap/hana/xs/formLogin/login.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /sap/hana/xs/formLogin/images/sap.png

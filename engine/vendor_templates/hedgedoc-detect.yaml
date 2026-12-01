@@ -1,0 +1,20 @@
+id: hedgedoc-detect
+info:
+  name: HedgeDoc Collaborative Editor - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - hedgedoc
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(header), "hedgedoc-version:")
+    - contains_any(body, "HedgeDoc - Ideas", "Powered by <a href=\"https://hedgedoc.org\">HedgeDoc")
+    condition: or

@@ -1,0 +1,25 @@
+id: scrypted-detect
+info:
+  name: Scrypted - Detect
+  severity: info
+  tags:
+  - scrypted
+  - tech
+  - iot
+  - video
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Scrypted Management Console</title>
+    - href="img/icons/favicon-196.png"
+  - type: status
+    status:
+    - 200

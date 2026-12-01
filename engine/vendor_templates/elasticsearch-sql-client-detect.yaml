@@ -1,0 +1,26 @@
+id: elasticsearch-sql-client-detect
+info:
+  name: Elasticsearch - SQL Client Detection
+  severity: low
+  tags:
+  - elasticsearch
+  - tech
+  - sql
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Elasticsearch-sql client</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - elasticsearch

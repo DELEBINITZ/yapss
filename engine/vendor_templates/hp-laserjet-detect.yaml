@@ -1,0 +1,22 @@
+id: hp-laserjet-detect
+info:
+  name: HP LaserJet Professional Panel - Detect
+  severity: info
+  tags:
+  - iot
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/SSI/index.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - HP LaserJet Professional
+  - type: status
+    status:
+    - 200

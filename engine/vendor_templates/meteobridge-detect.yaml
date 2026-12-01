@@ -1,0 +1,23 @@
+id: meteobridge-detect
+info:
+  name: MeteoBridge - Detect
+  severity: info
+  tags:
+  - meteobridge
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/meteobridge.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Basic realm="MeteoBridge"
+  - type: status
+    status:
+    - 401

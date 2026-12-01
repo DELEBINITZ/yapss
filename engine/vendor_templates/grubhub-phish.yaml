@@ -1,0 +1,28 @@
+id: grubhub-phish
+info:
+  name: Grubhub phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - grubhub
+  - food-delivery
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Prepare your taste buds...
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"grubhub.com")'
+    condition: and

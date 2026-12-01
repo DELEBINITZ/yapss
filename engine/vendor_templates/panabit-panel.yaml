@@ -1,0 +1,22 @@
+id: panabit-panel
+info:
+  name: Panabit Login Panel - Detect
+  severity: info
+  tags:
+  - panabit
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login/login.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Panabit</title>
+  - type: status
+    status:
+    - 200

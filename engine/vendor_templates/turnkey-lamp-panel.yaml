@@ -1,0 +1,25 @@
+id: turnkey-lamp-panel
+info:
+  name: TurnKey LAMP Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - turnkey
+  - lamp
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - TurnKey LAMP</title>
+  - type: status
+    status:
+    - 200

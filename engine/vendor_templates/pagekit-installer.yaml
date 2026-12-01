@@ -1,0 +1,30 @@
+id: pagekit-installer
+info:
+  name: Pagekit Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - pagekit
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/installer'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Pagekit Installer
+    - Connect database
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

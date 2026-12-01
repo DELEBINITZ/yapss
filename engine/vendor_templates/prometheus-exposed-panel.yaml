@@ -1,0 +1,23 @@
+id: prometheus-exposed-panel
+info:
+  name: Prometheus Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - prometheus
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/graph'
+  - '{{BaseURL}}/prometheus/graph'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Prometheus Time Series Collection and Processing Server</title>
+fingerprint:
+  technologies:
+  - prometheus

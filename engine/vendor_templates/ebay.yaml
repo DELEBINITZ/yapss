@@ -1,0 +1,23 @@
+id: ebay
+info:
+  name: EBay User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-shopping
+  - ebay
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.ebay.com/usr/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - on eBay</title>

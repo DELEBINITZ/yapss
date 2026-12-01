@@ -1,0 +1,22 @@
+id: gitlist-disclosure
+info:
+  name: GitList Disclosure
+  severity: low
+  tags:
+  - gitlist
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - GitList</title>
+  - type: status
+    status:
+    - 200

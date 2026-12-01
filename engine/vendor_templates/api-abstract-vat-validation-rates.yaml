@@ -1,0 +1,20 @@
+id: api-abstract-vat-validation-rates
+info:
+  name: Abstract Api VAT Validation Rates Test
+  severity: info
+  tags:
+  - token-spray
+  - abstractapi
+requests:
+- method: GET
+  path:
+  - https://vat.abstractapi.com/v1/?api_key={{token}}&vat_number=SE556656688001
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"vat_number":'
+    - '"is_vat_valid":'
+    - '"company_name":'

@@ -1,0 +1,33 @@
+id: jira-unauthenticated-adminprojects
+info:
+  name: Jira Unauthenticated Admin Projects
+  severity: info
+  tags:
+  - atlassian
+  - jira
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/rest/menu/latest/admin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - key
+    - link
+    - label
+    - self
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - atlassian.xsrf.token
+fingerprint:
+  technologies:
+  - jira

@@ -1,0 +1,29 @@
+id: homeaway-phish
+info:
+  name: HomeAway phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - homeaway
+  - travel
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - HomeAway
+    - '<title>Vrbo | Book Your Vacation Home Rentals: Beach Houses, Cabins, Condos &amp; More'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"homeaway.com")'
+    condition: and

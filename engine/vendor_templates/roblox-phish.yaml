@@ -1,0 +1,28 @@
+id: roblox-phish
+info:
+  name: roblox phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - roblox
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Roblox is ushering in the next generation of entertainment. Imagine, create, and play together with millions of people
+      across an infinite variety of immersive, user-generated 3D worlds.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"roblox.com")'
+    condition: and

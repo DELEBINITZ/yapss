@@ -1,0 +1,24 @@
+id: symantec-iam-console
+info:
+  name: Symantec Identity Manager Management Console
+  severity: info
+  tags:
+  - symantec
+  - panel
+  - login
+  - broadcom
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/iam/immanage/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Management Console</title>
+  - type: status
+    status:
+    - 200

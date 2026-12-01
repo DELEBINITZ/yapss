@@ -1,0 +1,30 @@
+id: frontaccounting-detect
+info:
+  name: FrontAccounting - Detect
+  severity: info
+  tags:
+  - tech
+  - frontaccounting
+  - erp
+  - accounting
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>FrontAccounting[^<]+Login</title>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - logo_frontaccounting.png
+    - company_login_name
+  - type: status
+    status:
+    - 200

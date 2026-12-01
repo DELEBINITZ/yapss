@@ -1,0 +1,25 @@
+id: powerdns-admin-detect
+info:
+  name: PowerDNS-Admin - Detect
+  severity: info
+  tags:
+  - tech
+  - powerdns-admin
+  - dns
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Log In - PowerDNS-Admin</title>
+    - /static/generated/login.
+  - type: status
+    status:
+    - 200

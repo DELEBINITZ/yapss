@@ -1,0 +1,23 @@
+id: sentimente
+info:
+  name: Sentimente User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-dating
+  - sentimente
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.sentimente.com/amp/{{user}}.html
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Chat online with

@@ -1,0 +1,30 @@
+id: ventrilo-config
+info:
+  name: Ventrilo Configuration File - Detect
+  severity: high
+  tags:
+  - ventrilo
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ventrilo_srv.ini'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[Server]'
+    - Name
+    - Phonetic
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

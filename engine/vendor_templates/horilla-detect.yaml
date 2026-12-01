@@ -1,0 +1,26 @@
+id: horilla-detect
+info:
+  name: Horilla - Detect
+  severity: info
+  tags:
+  - tech
+  - horilla
+  - hrms
+  - hcm
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Login - Horilla Dashboard</title>
+    - /static/build/css/style.min.css
+    - '@horilla.com'
+  - type: status
+    status:
+    - 200

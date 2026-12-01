@@ -1,0 +1,23 @@
+id: setlistfm
+info:
+  name: Setlist.fm User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-music
+  - setlistfm
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.setlist.fm/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s setlist.fm | setlist.fm</title>

@@ -1,0 +1,21 @@
+id: api-hirak-rates
+info:
+  name: Hirak Exchange Rates API Test
+  severity: info
+  tags:
+  - token-spray
+  - hirak
+requests:
+- method: GET
+  path:
+  - https://rates.hirak.site/stat/?token={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"token":'
+    - '"plan":'
+    - '"hits":'
+    - '"remain":'

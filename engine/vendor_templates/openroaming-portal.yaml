@@ -1,0 +1,23 @@
+id: openroaming-portal
+info:
+  name: OpenRoaming Portal - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - openroaming
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - openroaming@wballiance.com
+    - Welcome to OpenRoaming Provisioning Service
+  - type: status
+    status:
+    - 200

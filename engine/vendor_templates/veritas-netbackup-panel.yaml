@@ -1,0 +1,26 @@
+id: veritas-netbackup-panel
+info:
+  name: Veritas NetBackup OpsCenter Analytics Login - Detect
+  severity: info
+  tags:
+  - panel
+  - veritas
+  - netbackup
+  - opscenter
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/opscenter/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Veritas NetBackup OpsCenter Analytics
+  - type: status
+    status:
+    - 200

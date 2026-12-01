@@ -1,0 +1,22 @@
+id: icecast-server-detect
+info:
+  name: Icecast Streaming Media Server Detection
+  severity: info
+  tags:
+  - tech
+  - icecast
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Icecast
+  - type: status
+    status:
+    - 200

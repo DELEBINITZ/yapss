@@ -1,0 +1,27 @@
+id: wp-sym404
+info:
+  name: Wordpress sym404 directory
+  severity: high
+  tags:
+  - wordpress
+  - listing
+  - wp
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-includes/sym404/root/etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

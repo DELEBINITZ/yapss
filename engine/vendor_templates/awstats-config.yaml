@@ -1,0 +1,28 @@
+id: awstats-config
+info:
+  name: AWStats Config - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - awstats
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/awstats/'
+  - '{{BaseURL}}/awstats.conf'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - AWSTATS CONFIGURE
+    - MAIN SETUP SECTION
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of /awstats
+    - Parent Directory

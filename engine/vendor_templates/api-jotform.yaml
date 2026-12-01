@@ -1,0 +1,26 @@
+id: api-jotform
+info:
+  name: Jotform API Test
+  severity: info
+  tags:
+  - token-spray
+  - jotform
+requests:
+- method: GET
+  path:
+  - https://api.jotform.com/user?apiKey={{token}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - email":"
+    - updated_at":"
+    - username":"
+    - responseCode":200
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json

@@ -1,0 +1,22 @@
+id: okiok-sfiler-portal
+info:
+  name: OKIOK S-Filer Portal Login Panel - Detect
+  severity: info
+  tags:
+  - okiok
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sfiler/Login.action'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>S-Filer Portal - Login</title>
+  - type: status
+    status:
+    - 200

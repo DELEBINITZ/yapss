@@ -1,0 +1,27 @@
+id: safeq-panel
+info:
+  name: YSoft SafeQ Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ysoft
+  - login
+  - safeq
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - YSoft SafeQ
+    - Y Soft Corporation, a.s.
+  - type: status
+    status:
+    - 200

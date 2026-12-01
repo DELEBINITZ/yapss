@@ -1,0 +1,23 @@
+id: scopeweaver-detect
+info:
+  name: ScopeWeaver - Detect
+  severity: info
+  tags:
+  - tech
+  - scopeweaver
+  - detect
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Console for an LLM-driven autonomous penetration testing system
+  - type: status
+    status:
+    - 200

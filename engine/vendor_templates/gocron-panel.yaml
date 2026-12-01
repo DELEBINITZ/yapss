@@ -1,0 +1,22 @@
+id: gocron-panel
+info:
+  name: Gocron Panel - Detect
+  severity: info
+  tags:
+  - gocron
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>gocron - (.*)</title>
+  - type: status
+    status:
+    - 200

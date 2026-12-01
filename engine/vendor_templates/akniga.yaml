@@ -1,0 +1,23 @@
+id: akniga
+info:
+  name: Akniga User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - akniga
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://akniga.org/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - " - \u0410\u0443\u0434\u0438\u043E\u043A\u043D\u0438\u0433\u0438 \u041A\u043B\u0443\u0431</title"

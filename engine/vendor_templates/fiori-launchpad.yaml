@@ -1,0 +1,30 @@
+id: fiori-launchpad
+info:
+  name: Fiori Launchpad Login Panel - Detect
+  severity: info
+  tags:
+  - sap
+  - fiori
+  - edb
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sap/bc/ui5_ui5/ui2/ushell/shells/abap/FioriLaunchpad.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Logon</title>
+    - SAP SE
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

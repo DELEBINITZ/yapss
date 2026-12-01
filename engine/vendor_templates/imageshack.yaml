@@ -1,0 +1,23 @@
+id: imageshack
+info:
+  name: ImageShack User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - imageshack
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://imageshack.com/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s Images</title>

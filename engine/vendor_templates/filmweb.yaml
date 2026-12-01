@@ -1,0 +1,23 @@
+id: filmweb
+info:
+  name: Filmweb User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - filmweb
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.filmweb.pl/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Na filmwebie od

@@ -1,0 +1,22 @@
+id: database-error
+info:
+  name: Database Error
+  severity: info
+  tags:
+  - misconfig
+  - database
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Database Error</title>
+  - type: status
+    status:
+    - 500

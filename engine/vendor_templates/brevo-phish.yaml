@@ -1,0 +1,30 @@
+id: brevo-phish
+info:
+  name: Brevo phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - brevo
+  - sendinblue
+  - email
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Brevo | All-in-one Marketing &amp; Sales Platform
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"brevo.com")'
+    - '!contains(host,"sendinblue.com")'
+    condition: and

@@ -1,0 +1,23 @@
+id: ulanzi-clock
+info:
+  name: Ulanzi Clock Detect
+  severity: info
+  tags:
+  - panel
+  - ulanzi
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Ulanzi Clock</title>
+  - type: status
+    status:
+    - 200

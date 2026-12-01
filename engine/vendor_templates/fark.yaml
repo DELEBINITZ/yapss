@@ -1,0 +1,23 @@
+id: fark
+info:
+  name: Fark User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - fark
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.fark.com/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Fark account number

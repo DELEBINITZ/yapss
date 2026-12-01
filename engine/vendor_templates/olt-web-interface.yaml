@@ -1,0 +1,28 @@
+id: olt-web-interface
+info:
+  name: OLT Web Management Interface Login Panel - Detect
+  severity: info
+  tags:
+  - edb
+  - panel
+  - olt
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/action/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - OLT Web Management Interface
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

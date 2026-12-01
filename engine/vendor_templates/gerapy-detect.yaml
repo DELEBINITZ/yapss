@@ -1,0 +1,23 @@
+id: gerapy-detect
+info:
+  name: Gerapy Panel - Detect
+  severity: info
+  tags:
+  - tech
+  - gerapy
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Gerapy</title>
+  - type: status
+    status:
+    - 200

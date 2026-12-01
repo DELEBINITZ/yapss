@@ -1,0 +1,26 @@
+id: adempiere-detect
+info:
+  name: ADempiere - Detect
+  severity: info
+  tags:
+  - tech
+  - adempiere
+  - erp
+  - crm
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>ADempiere Application Home</title>
+    - adempiere.jnlp
+    - ADempiere WebStart
+  - type: status
+    status:
+    - 200

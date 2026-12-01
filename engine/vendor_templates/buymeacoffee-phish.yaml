@@ -1,0 +1,28 @@
+id: buymeacoffee-phish
+info:
+  name: Buy Me a Coffee phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - buymeacoffee
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Buy Me a Coffee is the best way for creators and artists to accept support and membership from their fans.
+    - <title>Buy Me a Coffee
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"buymeacoffee.com")'
+    condition: and

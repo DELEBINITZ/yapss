@@ -1,0 +1,23 @@
+id: pornhub-users
+info:
+  name: Pornhub Users User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - pornhub-users
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.pornhub.com/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s Profile - Pornhub.com</title>

@@ -1,0 +1,28 @@
+id: ranger-detection
+info:
+  name: Apache Ranger Detection
+  severity: info
+  tags:
+  - tech
+  - apache
+  - ranger
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.jsp'
+  - '{{BaseURL}}/images/favicon.ico'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title> Ranger - Sign In</title>
+  - type: dsl
+    dsl:
+    - status_code==200 && ('1302629996' == mmh3(base64_py(body)))
+    condition: and
+fingerprint:
+  technologies:
+  - apache

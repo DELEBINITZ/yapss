@@ -1,0 +1,32 @@
+id: laravel-sessions-exposure
+info:
+  name: Laravel Sessions Folder Exposure
+  severity: high
+  tags:
+  - laravel
+  - exposure
+  - misconfig
+  - storage
+  - session
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/storage/framework/sessions/'
+  - '{{BaseURL}}/storage/sessions/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Index of
+    - Parent Directory
+    - <title>Index of
+    - Directory listing for
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - laravel

@@ -1,0 +1,25 @@
+id: zte-panel
+info:
+  name: ZTE Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zte
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ZTE Corporation. All rights reserved. </div>
+    - <form name="fLogin" id="fLogin" method="post"  onsubmit="return false;" action="">
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Mini web server 1.0 ZTE corp 2005.

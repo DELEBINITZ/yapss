@@ -1,0 +1,29 @@
+id: netis-router
+info:
+  name: Netis Router Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - netis
+  - router
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AP setup</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: netis'
+  - type: status
+    status:
+    - 200

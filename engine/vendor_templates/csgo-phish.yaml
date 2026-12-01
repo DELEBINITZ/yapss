@@ -1,0 +1,30 @@
+id: csgo-phish
+info:
+  name: CS:GO phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - csgo
+  - steam
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - VALVE_PUBLIC_PATH = "https:\/\/www.counter-strike.net\/\/public\/"
+    - https://www.counter-strike.net/public/
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"counter-strike.net")'
+    - '!contains(host,"steampowered.com")'
+    condition: and

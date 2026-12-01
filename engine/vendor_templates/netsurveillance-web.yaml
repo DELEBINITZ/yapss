@@ -1,0 +1,23 @@
+id: netsurveillance-web
+info:
+  name: NETSurveillance Web Panel - Detect
+  severity: info
+  tags:
+  - tech
+  - iot
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Login.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>NetSurveillance WEB</title>
+  - type: status
+    status:
+    - 200

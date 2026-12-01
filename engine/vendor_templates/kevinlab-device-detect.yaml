@@ -1,0 +1,27 @@
+id: kevinlab-device-detect
+info:
+  name: KevinLAB Devices Detection
+  severity: info
+  tags:
+  - iot
+  - kevinlab
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pages/'
+  - '{{BaseURL}}/dashboard/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>BEMS</title>
+    - ../http/index.php
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>HEMS</title>
+    - ../dashboard/proc.php

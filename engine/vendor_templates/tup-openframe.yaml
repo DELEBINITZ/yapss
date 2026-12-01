@@ -1,0 +1,30 @@
+id: tup-openframe
+info:
+  name: T-Up OpenFrame
+  severity: info
+  tags:
+  - exposure
+  - login
+  - tup
+  - openframe
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - T-Up OpenFrame
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

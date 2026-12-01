@@ -1,0 +1,32 @@
+id: springboot-threaddump
+info:
+  name: Detect Springboot Thread Dump page
+  severity: low
+  tags:
+  - springboot
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/threaddump'
+  - '{{BaseURL}}/actuator/threaddump'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"threads":'
+    - '"threadName":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - application/vnd.spring-boot.actuator
+    - application/vnd.spring-boot.actuator.v2+json
+    - application/vnd.spring-boot.actuator.v1+json
+  - type: status
+    status:
+    - 200

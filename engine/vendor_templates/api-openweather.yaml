@@ -1,0 +1,21 @@
+id: api-openweather
+info:
+  name: OpenWeather API Test
+  severity: info
+  tags:
+  - token-spray
+  - weather
+  - openweather
+requests:
+- method: GET
+  path:
+  - https://api.openweathermap.org/data/2.5/weather?q=Chicago&appid={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"coord":'
+    - '"weather":'
+    - '"base":'

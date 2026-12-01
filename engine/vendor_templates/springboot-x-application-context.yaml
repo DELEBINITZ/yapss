@@ -1,0 +1,20 @@
+id: springboot-x-application-context
+info:
+  name: Spring Boot `X-Application-Context` Header Exposure
+  severity: low
+  tags:
+  - springboot
+  - misconfig
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - regex("(?m)^X-Application-Context:\\s*\\S.+$", header)
+    condition: and

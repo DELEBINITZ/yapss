@@ -1,0 +1,21 @@
+id: omni-commerce-connect-detect
+info:
+  name: Omni Commerce Connect (OCC) Rest APIs
+  severity: info
+  tags:
+  - tech
+  - sap
+  - hybris
+  - omni
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/occ/v2/d2OzBcy'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Base site d2OzBcy doesn't exist

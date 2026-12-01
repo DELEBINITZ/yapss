@@ -1,0 +1,26 @@
+id: cloudpanel-login
+info:
+  name: CloudPanel Login - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - cloudpanel
+  - detect
+  - mgt-commerce
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - CloudPanel | Log In
+    - Forgot password
+  - type: status
+    status:
+    - 200

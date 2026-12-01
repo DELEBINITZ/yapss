@@ -1,0 +1,30 @@
+id: ms-exchange-web-service
+info:
+  name: Microsoft Exchange Web Service - Detect
+  severity: info
+  tags:
+  - ms
+  - microsoft
+  - exchange
+  - tech
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/EWS/Exchange.asmx'
+  - '{{BaseURL}}/owa/service.svc'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)(X-Owa-Version:)
+  - type: status
+    status:
+    - 401
+    - 302
+fingerprint:
+  technologies:
+  - exchange

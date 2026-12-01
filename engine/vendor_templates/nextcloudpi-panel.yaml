@@ -1,0 +1,21 @@
+id: nextcloudpi-panel
+info:
+  name: NextcloudPi Login - Panel
+  severity: info
+  tags:
+  - nextcloud
+  - nextcloudpi
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, 'NextcloudPi', 'https://nextcloudpi.com')
+    - status_code==200
+    condition: and

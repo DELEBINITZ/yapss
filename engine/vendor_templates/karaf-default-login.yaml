@@ -1,0 +1,33 @@
+id: karaf-default-login
+info:
+  name: Apache Karaf - Default Login
+  severity: high
+  tags:
+  - default-login
+  - apache
+  - karaf
+  - vuln
+requests:
+- raw:
+  - 'GET /system/console HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(''karaf:karaf'')}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Apache Karaf Web Console - Bundles
+    - Web Console</a>
+    - Log out</a>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

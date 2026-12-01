@@ -1,0 +1,26 @@
+id: navicat-server-panel
+info:
+  name: Navicat On-Prem Server Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - navicat
+  - on-prem
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Navicat On-Prem Server</title>
+    - content="Navicat On-Prem Server
+  - type: status
+    status:
+    - 200

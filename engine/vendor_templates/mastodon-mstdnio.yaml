@@ -1,0 +1,23 @@
+id: mastodon-mstdnio
+info:
+  name: Mastodon-mstdn.io User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mastodon-mstdnio
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://mstdn.io/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '@mstdn.io) - Mastodon'

@@ -1,0 +1,22 @@
+id: ibm-api-connect-detect
+info:
+  name: IBM API Connect Developer Portal - Detect
+  severity: info
+  tags:
+  - tech
+  - ibm
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/favicon.ico'
+  - '{{BaseURL}}/modules/ibm_apim/ibm_apim.info.yml'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains_any(to_lower(body), "ibm developer portal is ready", "package: ibm api developer")'
+    - ("801517258" == mmh3(base64_py(body)))
+    condition: or

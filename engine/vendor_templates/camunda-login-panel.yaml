@@ -1,0 +1,24 @@
+id: camunda-login-panel
+info:
+  name: Camunda Login Panel - Detect
+  severity: info
+  tags:
+  - camunda
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/app/welcome/default/#!/login'
+  - '{{BaseURL}}/camunda/app/welcome/default/#!/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Camunda Welcome
+  - type: status
+    status:
+    - 200

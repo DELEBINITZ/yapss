@@ -1,0 +1,29 @@
+id: wordpress-ninja-forms
+info:
+  name: "Ninja Forms \u2013 The Contact Form Builder That Grows With You Detection"
+  severity: info
+  tags:
+  - tech
+  - wordpress
+  - wp-plugin
+  - top-100
+  - top-200
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/ninja-forms/readme.txt'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)Stable.tag:\s?([\w.]+)
+fingerprint:
+  technologies:
+  - wordpress

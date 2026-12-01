@@ -1,0 +1,24 @@
+id: pandora-fms-installer
+info:
+  name: Pandora FMS Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - pandora-fms
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Pandora FMS - Installation Wizard
+  - type: status
+    status:
+    - 200

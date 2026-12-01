@@ -1,0 +1,28 @@
+id: anydo-phish
+info:
+  name: Any.do phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - anydo
+  - productivity
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>A simple to do list for you and your team
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"any.do")'
+    condition: and

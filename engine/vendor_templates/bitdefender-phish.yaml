@@ -1,0 +1,28 @@
+id: bitdefender-phish
+info:
+  name: bitdefender phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - bitdefender
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Bitdefender - Global Leader in Cybersecurity Software
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"bitdefender.com")'
+    - '!contains(host,"bitdefender.co.uk")'
+    condition: and

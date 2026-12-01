@@ -1,0 +1,22 @@
+id: iplanet-web-server
+info:
+  name: Detect iPlanet Webserver Detection
+  severity: info
+  tags:
+  - tech
+  - webserver
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - iPlanet
+  - type: status
+    status:
+    - 200

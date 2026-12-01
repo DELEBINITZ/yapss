@@ -1,0 +1,30 @@
+id: peacock-phish
+info:
+  name: Peacock phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - peacock
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Peacock
+    - Watch TV shows and movies online with Peacock. Stream iconic shows and movies, exclusive Peacock Originals, live news
+      and sports and more.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"peacocktv.com")'
+    condition: and

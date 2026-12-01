@@ -1,0 +1,30 @@
+id: caviar-phish
+info:
+  name: Caviar phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - caviar
+  - food-delivery
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Caviar
+    - et food, grocery, and retail essentials delivered fast. Shop same-day delivery from local stores and restaurants near
+      you.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"trycaviar.com")'
+    condition: and

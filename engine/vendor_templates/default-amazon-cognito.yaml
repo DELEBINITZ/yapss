@@ -1,0 +1,21 @@
+id: default-amazon-cognito
+info:
+  name: Amazon Cognito Developer Authentication Sample - Detect
+  severity: info
+  tags:
+  - aws
+  - cognito
+  - default
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "Amazon Cognito Developer Authentication Sample") && contains(body, "Congratulations!")
+    - status_code == 200
+    condition: and

@@ -1,0 +1,20 @@
+id: versa-analytics-server
+info:
+  name: Versa Analytics Server Detection
+  severity: info
+  tags:
+  - tech
+  - versa
+  - analytics
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Versa-Analytics-Server

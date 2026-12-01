@@ -1,0 +1,23 @@
+id: gigapan
+info:
+  name: Gigapan User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - gigapan
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.gigapan.com/profiles/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - width="100"

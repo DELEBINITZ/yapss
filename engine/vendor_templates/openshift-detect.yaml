@@ -1,0 +1,19 @@
+id: openshift-detect
+info:
+  name: OpenShift Monitoring Plugin - Detect
+  severity: info
+  tags:
+  - tech
+  - openshift
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/plugin-manifest.json'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "openshift console monitoring plugin")
+    condition: and

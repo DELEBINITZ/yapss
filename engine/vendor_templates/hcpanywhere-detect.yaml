@@ -1,0 +1,19 @@
+id: hcpanywhere-detect
+info:
+  name: HCP Anywhere - Detect
+  severity: info
+  tags:
+  - tech
+  - hcpanywhere
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/userportal/documentation/mapping.json'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "brandedUrl", "helpId", "url") && contains(body, "hcpaw")
+    condition: and

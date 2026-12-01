@@ -1,0 +1,30 @@
+id: dzzoffice-installer
+info:
+  name: DzzOffice - Installer Page Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - dzzoffice
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - DzzOffice
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u7B80\u4F53\u4E2D\u6587 UTF8 \u7248"
+    - Simplified Chinese UTF8 version
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: lobsters
+info:
+  name: Lobste.rs User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - lobsters
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://lobste.rs/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Joined

@@ -1,0 +1,27 @@
+id: oracle-webcenter-sites
+info:
+  name: Oracle WebCenter Sites
+  severity: info
+  tags:
+  - tech
+  - oracle
+  - webcenter
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/welcome_webcenter.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - FOR ORACLE
+    - WebCenter Framework
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

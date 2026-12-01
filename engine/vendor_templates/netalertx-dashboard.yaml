@@ -1,0 +1,27 @@
+id: netalertx-dashboard
+info:
+  name: NetAlert X Admin Dashboard - Exposed
+  severity: medium
+  tags:
+  - netalertx
+  - unauth
+  - dashboard
+  - misconfig
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/devices.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>NetAlertX
+    - Sign out</a>
+    - My Devices
+  - type: status
+    status:
+    - 200

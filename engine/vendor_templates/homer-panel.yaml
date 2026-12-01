@@ -1,0 +1,24 @@
+id: homer-panel
+info:
+  name: Homer Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - homer
+  - detect
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Homer</title>
+  - type: status
+    status:
+    - 200

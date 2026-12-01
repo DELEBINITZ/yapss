@@ -1,0 +1,24 @@
+id: deos-openview-panel
+info:
+  name: DEOS OPENview Admin Panel Unauthenticated Access
+  severity: high
+  tags:
+  - openview
+  - disclosure
+  - panel
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/client/index.html'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OPENview</title>

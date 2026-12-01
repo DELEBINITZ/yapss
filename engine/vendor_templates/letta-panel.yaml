@@ -1,0 +1,26 @@
+id: letta-panel
+info:
+  name: Letta Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - letta
+  - memgpt
+  - llm
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Letta</title>
+  - type: status
+    status:
+    - 200

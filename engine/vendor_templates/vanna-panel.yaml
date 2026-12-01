@@ -1,0 +1,31 @@
+id: vanna-panel
+info:
+  name: Vanna AI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - vanna
+  - ai
+  - sql
+  - chat
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*Vanna[^<]*</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - vanna-
+  - type: status
+    status:
+    - 200

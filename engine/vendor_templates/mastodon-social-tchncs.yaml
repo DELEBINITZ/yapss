@@ -1,0 +1,23 @@
+id: mastodon-social-tchncs
+info:
+  name: Mastodon-social tchncs User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mastodon-social-tchncs
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://social.tchncs.de/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - profile:username

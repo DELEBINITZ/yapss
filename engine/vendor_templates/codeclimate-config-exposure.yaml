@@ -1,0 +1,25 @@
+id: codeclimate-config-exposure
+info:
+  name: CodeClimate Configuration File - Exposure
+  severity: info
+  tags:
+  - exposure
+  - config
+  - codeclimate
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.codeclimate.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'languages:'
+    - 'engines:'
+    - 'exclude_paths:'
+  - type: status
+    status:
+    - 200

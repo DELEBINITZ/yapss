@@ -1,0 +1,29 @@
+id: zigbee2mqtt-detect
+info:
+  name: Zigbee2MQTT - Detect
+  severity: info
+  tags:
+  - zigbee2mqtt
+  - tech
+  - iot
+  - mqtt
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Zigbee2MQTT</title>
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - href="\./assets/favicon-[a-f0-9]+\.ico"
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,38 @@
+id: cucm-username-enumeration
+info:
+  name: Cisco Unified Communications Manager - User Enumeration
+  severity: medium
+  tags:
+  - cisco
+  - ucm
+  - enum
+  - users
+  - xml
+  - cucm
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cucm-uds/users'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <users
+    - <userName>
+    - <lastName>
+    - <phoneNumber>
+  - type: dsl
+    dsl:
+    - contains(tolower(content_type), 'application/xml')
+    - contains(tolower(content_type), 'text/xml')
+    condition: or
+fingerprint:
+  technologies:
+  - cisco

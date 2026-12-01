@@ -1,0 +1,20 @@
+id: landesk-csa
+info:
+  name: LANDESK(R) Cloud Services Appliance Detect
+  severity: info
+  tags:
+  - tech
+  - landesk
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - LANDESK(R)
+    - Cloud Services Appliance

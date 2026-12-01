@@ -1,0 +1,23 @@
+id: sms-installer
+info:
+  name: SMS Gateway Installation
+  severity: high
+  tags:
+  - misconfig
+  - sms
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SMS Gateway | Installation
+  - type: status
+    status:
+    - 200

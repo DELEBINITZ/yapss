@@ -1,0 +1,26 @@
+id: tiny-file-manager-unauth
+info:
+  name: Tiny File Manager - Unauthorized Access
+  severity: medium
+  tags:
+  - misconfig
+  - filemanager
+  - detect
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Tiny File Manager
+    - <th>Actions
+    - New Item
+    - Upload
+  - type: status
+    status:
+    - 200

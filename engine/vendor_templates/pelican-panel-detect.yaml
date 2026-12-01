@@ -1,0 +1,24 @@
+id: pelican-panel-detect
+info:
+  name: Pelican Panel - Detect
+  severity: info
+  tags:
+  - pelican
+  - tech
+  - detect
+  - gaming
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Pelican Panel
+    - https://pelican.dev/docs/#core-team
+  - type: status
+    status:
+    - 200

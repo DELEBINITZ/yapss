@@ -1,0 +1,24 @@
+id: qnap-qts-panel
+info:
+  name: QNAP Turbo NAS Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - qnap
+  - qts
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/'
+  - '{{BaseURL}}/cgi-bin/html/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - QNAP Turbo NAS</title>
+  - type: status
+    status:
+    - 200

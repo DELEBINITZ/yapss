@@ -1,0 +1,28 @@
+id: portainer-panel
+info:
+  name: Portainer Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - portainer
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/#!/auth'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Portainer
+    - ng-app="portainer
+    - content="Portainer
+    - alt="Portainer
+    - portainer.auth
+  - type: status
+    status:
+    - 200

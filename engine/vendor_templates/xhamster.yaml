@@ -1,0 +1,23 @@
+id: xhamster
+info:
+  name: XHamster User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - xhamster
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://xhamster.com/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s profile | xHamster</title>

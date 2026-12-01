@@ -1,0 +1,28 @@
+id: google-api-private-key
+info:
+  name: Google Api Private Key
+  severity: medium
+  tags:
+  - exposure
+  - cloud
+  - google
+  - devops
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/google-api-private-key.json'
+  - '{{BaseURL}}/app/config/pimcore/google-api-private-key.json'
+  - '{{BaseURL}}/pimcore/app/config/pimcore/google-api-private-key.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - private_key_id
+    - private_key
+  - type: status
+    status:
+    - 200

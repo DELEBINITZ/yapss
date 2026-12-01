@@ -1,0 +1,26 @@
+id: dashy-panel
+info:
+  name: Dashy Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - dashy
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Dashy
+    - content="Dashy
+    - /css/dashy.
+    - web-icons/dashy-logo.png
+  - type: status
+    status:
+    - 200

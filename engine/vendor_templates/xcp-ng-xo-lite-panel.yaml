@@ -1,0 +1,26 @@
+id: xcp-ng-xo-lite-panel
+info:
+  name: XCP-ng XO Lite - Login Panel
+  severity: info
+  tags:
+  - panel
+  - xcp-ng
+  - xo-lite
+  - vates
+  - virtualization
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>XO Lite</title>
+  - type: status
+    status:
+    - 200

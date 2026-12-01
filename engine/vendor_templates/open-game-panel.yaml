@@ -1,0 +1,22 @@
+id: open-game-panel
+info:
+  name: Open Game Panel Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Open Game Panel</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,32 @@
+id: zipkin-config-exposure
+info:
+  name: Zipkin Configuration - Exposure
+  severity: low
+  tags:
+  - zipkin
+  - exposure
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config.json'
+  - '{{BaseURL}}/zipkin/config.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"queryLimit":'
+    - '"environment":'
+    - '"instrumented":'
+    - '"defaultLookback":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

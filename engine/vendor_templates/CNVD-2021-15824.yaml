@@ -1,0 +1,26 @@
+id: CNVD-2021-15824
+info:
+  name: EmpireCMS 7.5 - Cross-Site Scripting
+  severity: high
+  tags:
+  - cnvd2021
+  - cnvd
+  - empirecms
+  - xss
+  - domxss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/e/ViewImg/index.html?url=javascript:alert(1)'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - if(Request("url")!=0)
+    - href=\""+Request("url")+"\"
+  - type: status
+    status:
+    - 200

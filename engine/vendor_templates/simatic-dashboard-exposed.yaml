@@ -1,0 +1,32 @@
+id: simatic-dashboard-exposed
+info:
+  name: Siemens SIMATIC 300 Dashboard - Exposed
+  severity: high
+  tags:
+  - siemens
+  - simatic
+  - plc
+  - scada
+  - iot
+  - misconfig
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Portal0000.htm'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - SIMATIC\s*300
+  - type: word
+    part: body
+    condition: or
+    words:
+    - alt="Simatic S7 CP"
+  - type: status
+    status:
+    - 200

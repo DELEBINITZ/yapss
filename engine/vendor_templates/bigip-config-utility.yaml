@@ -1,0 +1,37 @@
+id: bigip-config-utility
+info:
+  name: BIG-IP Configuration Utility detected
+  severity: info
+  tags:
+  - tech
+  - bigip
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/tmui/login.jsp'
+  - '{{BaseURL}}/tmui/tmui/login/welcome.jsp'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Welcome to the BIG-IP
+    - Configuration Utility
+- method: GET
+  path:
+  - '{{BaseURL}}/mgmt/tm/sys/management-ip'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - 'Www-Authenticate: Basic realm'
+    - Enterprise Manager
+  - type: word
+    part: body
+    condition: or
+    words:
+    - check your user-id and password and try again

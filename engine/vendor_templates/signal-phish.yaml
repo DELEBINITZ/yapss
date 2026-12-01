@@ -1,0 +1,28 @@
+id: signal-phish
+info:
+  name: signal phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - signal
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Say &quot;hello&quot; to a different messaging experience. An unexpected focus on privacy, combined with all of the
+      features you expect.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"signal.org")'
+    condition: and

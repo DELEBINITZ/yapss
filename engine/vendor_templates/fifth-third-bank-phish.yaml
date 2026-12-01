@@ -1,0 +1,28 @@
+id: fifth-third-bank-phish
+info:
+  name: Fifth Third Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - fifth-third-bank
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Personal Banking | Fifth Third Bank
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"53.com")'
+    condition: and

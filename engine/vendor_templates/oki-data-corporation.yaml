@@ -1,0 +1,23 @@
+id: oki-data-corporation
+info:
+  name: OKI Data Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - oki
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/status.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Oki Data Corporation
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: parameters-config
+info:
+  name: Parameters.yml - File Discovery
+  severity: high
+  tags:
+  - exposure
+  - cloud
+  - devops
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/parameters.yml'
+  - '{{BaseURL}}/app/config/parameters.yml'
+  - '{{BaseURL}}/parameters.yml.dist'
+  - '{{BaseURL}}/app/config/parameters.yml.dist'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'parameters:'
+    - database_user
+    - database_password
+  - type: status
+    status:
+    - 200

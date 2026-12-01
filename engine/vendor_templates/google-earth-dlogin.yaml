@@ -1,0 +1,28 @@
+id: google-earth-dlogin
+info:
+  name: Google Earth Enterprise Default Login
+  severity: high
+  tags:
+  - default-login
+  - google-earth
+  - vuln
+requests:
+- raw:
+  - 'GET /admin/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DashboardPanel
+    - Earth Enterprise Server

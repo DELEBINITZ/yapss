@@ -1,0 +1,30 @@
+id: pcoweb-default-login
+info:
+  name: pCOWeb - Default-Login
+  severity: high
+  tags:
+  - pcoweb
+  - default-login
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'GET /config/pw_left_bar.html HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: and
+    words:
+    - System is using
+    - pCOWeb
+    - Configuration
+  - type: status
+    status:
+    - 200

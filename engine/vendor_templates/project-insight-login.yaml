@@ -1,0 +1,23 @@
+id: project-insight-login
+info:
+  name: Project Insight Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - edb
+  - helpproject
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Project Insight - Login</title>
+  - type: status
+    status:
+    - 200

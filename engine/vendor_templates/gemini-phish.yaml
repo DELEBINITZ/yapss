@@ -1,0 +1,29 @@
+id: gemini-phish
+info:
+  name: Gemini phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - gemini
+  - crypto
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Gemini
+    - <title>Buy, Sell &amp; Trade Bitcoin, Solana, &amp; Other Cryptos with Gemini&#x27;s Best-in-class Platform | Gemini
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"gemini.com")'
+    condition: and

@@ -1,0 +1,23 @@
+id: litmindclub-mastodon-instance
+info:
+  name: Litmind.club (Mastodon Instance) User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - litmindclub-mastodon-instance
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://litmind.club/api/v1/accounts/lookup?acct={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - display_name

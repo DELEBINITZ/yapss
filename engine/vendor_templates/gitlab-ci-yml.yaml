@@ -1,0 +1,41 @@
+id: gitlab-ci-yml
+info:
+  name: GitLab CI YAML - Exposure
+  severity: medium
+  tags:
+  - exposure
+  - config
+  - cicd
+  - gitlab
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.gitlab-ci.yml'
+  - '{{BaseURL}}/gitlab-ci.yml'
+  - '{{BaseURL}}/.gitlab-ci/variables.yml'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'variables:'
+    - 'before_script:'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'stage: build'
+    - 'script:'
+    - 'image:'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'variables:'
+    - 'releasePath:'
+    - 'sshUser:'
+fingerprint:
+  technologies:
+  - gitlab

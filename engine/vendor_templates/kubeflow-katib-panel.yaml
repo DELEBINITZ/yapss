@@ -1,0 +1,27 @@
+id: kubeflow-katib-panel
+info:
+  name: Kubeflow Katib Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kubeflow-katib
+  - ml
+  - ai
+  - mlops
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/katib/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - base href="/katib/"
+    - /katib/static/
+  - type: status
+    status:
+    - 200

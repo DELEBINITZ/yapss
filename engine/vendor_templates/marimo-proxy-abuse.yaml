@@ -1,0 +1,32 @@
+id: marimo-proxy-abuse
+info:
+  name: Marimo > 0.9.20 - Proxy Abuse
+  severity: medium
+  tags:
+  - cve
+  - cve2026
+  - marimo
+  - proxy-abuse
+requests:
+- raw:
+  - 'GET /mpl/1234 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Connection refused"}
+    - 'detail":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 500

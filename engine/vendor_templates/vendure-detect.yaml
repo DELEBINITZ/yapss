@@ -1,0 +1,35 @@
+id: vendure-detect
+info:
+  name: Vendure - Detect
+  severity: info
+  tags:
+  - tech
+  - vendure
+  - detect
+requests:
+- raw:
+  - 'POST /shop-api HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"query":"{ __typename }"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - vendure-auth-token
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"data"'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: sensu-panel
+info:
+  name: Sensu by Sumo Logic Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sensu
+  - sumo
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Sensu
+  - type: status
+    status:
+    - 200

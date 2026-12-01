@@ -1,0 +1,23 @@
+id: eg-manager-detect
+info:
+  name: eG Manager Detect
+  severity: info
+  tags:
+  - tech
+  - eg
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/final/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title> eG Innovations, Inc.</title>
+    - eG Innovations, Inc. All Rights Reserved
+  - type: status
+    status:
+    - 200

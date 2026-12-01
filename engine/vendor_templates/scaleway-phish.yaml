@@ -1,0 +1,29 @@
+id: scaleway-phish
+info:
+  name: Scaleway phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - scaleway
+  - cloud
+  - hosting
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>European. Cloud. AI. | Scaleway
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"scaleway.com")'
+    condition: and

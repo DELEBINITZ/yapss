@@ -1,0 +1,24 @@
+id: yzmcms-panel
+info:
+  name: YzmCMS Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - yzmcms
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/index/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Powered By <a href="http://www.yzmcms.com"
+    - Powered By YzmCMS
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: blesta-installer
+info:
+  name: Blesta Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - blesta
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php/install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Blesta Installer
+    - Install via Web Browser
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

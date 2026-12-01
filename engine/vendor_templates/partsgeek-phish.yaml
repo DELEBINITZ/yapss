@@ -1,0 +1,30 @@
+id: partsgeek-phish
+info:
+  name: PartsGeek phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - partsgeek
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PartsGeek
+    - SHOP Partsgeek's online auto parts warehouse for original OEM & aftermarket replacement car parts. The dealer alternative
+      store for quality discount auto parts and accessories.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"partsgeek.com")'
+    condition: and

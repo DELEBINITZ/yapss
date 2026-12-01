@@ -1,0 +1,26 @@
+id: skycaiji-install
+info:
+  name: SkyCaiji - Exposed Installation
+  severity: high
+  tags:
+  - tech
+  - skycaiji
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?s=/install/index/index'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - "<title>\u84DD\u5929\u91C7\u96C6\u5668 SkyCaiji \u5B89\u88C5</title>"
+    - https://www.skycaiji.com
+    - <a href="/index.php?s=/Install/Index/step1" class="btn btn-lg btn-success">
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: rite-aid-phish
+info:
+  name: Rite Aid phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - rite-aid
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Rite Aid pharmacy offers products and services to help you lead a healthy, happy life. Visit our online pharmacy, shop
+      now, or find a store near you.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"riteaid.com")'
+    condition: and

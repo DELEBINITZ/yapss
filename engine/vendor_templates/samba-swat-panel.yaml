@@ -1,0 +1,19 @@
+id: samba-swat-panel
+info:
+  name: Samba SWAT Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - samba
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Basic realm="SWAT"

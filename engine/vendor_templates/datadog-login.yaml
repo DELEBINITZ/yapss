@@ -1,0 +1,22 @@
+id: datadog-login
+info:
+  name: Datadog Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - datadog
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/account/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Datadog: Log In</title>'
+  - type: status
+    status:
+    - 200

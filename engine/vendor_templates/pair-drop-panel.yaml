@@ -1,0 +1,24 @@
+id: pair-drop-panel
+info:
+  name: Pair Drop Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - pairdrop
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>PairDrop
+    - Peer2Peer
+  - type: status
+    status:
+    - 200

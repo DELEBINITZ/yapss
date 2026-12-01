@@ -1,0 +1,31 @@
+id: phpsec-config
+info:
+  name: phpspec Config - Detect
+  severity: info
+  tags:
+  - exposure
+  - phpsec
+  - php
+  - devops
+  - cicd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.phpspec.yml'
+  - '{{BaseURL}}/phpspec.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'suites:'
+    - 'main:'
+    - 'namespace:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - php

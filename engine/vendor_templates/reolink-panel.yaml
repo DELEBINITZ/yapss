@@ -1,0 +1,21 @@
+id: reolink-panel
+info:
+  name: Reolink Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - reolink
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "Reolink</title>")
+    - status_code == 200
+    condition: and

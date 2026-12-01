@@ -1,0 +1,23 @@
+id: subscribestar
+info:
+  name: Subscribestar User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - subscribestar
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://subscribestar.adult/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CREATOR STATS

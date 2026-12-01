@@ -1,0 +1,44 @@
+id: rocketlms-default-login
+info:
+  name: Rocket LMS - Default Login
+  severity: high
+  tags:
+  - default-login
+  - lms
+  - rocketlms
+  - vuln
+requests:
+- raw:
+  - 'GET /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Origin: {{RootURL}}
+
+    Referer: {{RootURL}}/login
+
+    '
+  - 'POST /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Origin: {{RootURL}}
+
+    Referer: {{RootURL}}/login
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    _token={{token}}&type=email&email={{username}}&country_code=&mobile=&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /panel
+  - type: status
+    status:
+    - 302

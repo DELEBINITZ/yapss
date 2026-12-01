@@ -1,0 +1,29 @@
+id: detect-dns-over-https
+info:
+  name: Detect DNS over HTTPS
+  severity: info
+  tags:
+  - miscellaneous
+  - dns
+  - doh
+  - misc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dns-query?dns=q80BAAABAAAAAAAAA3d3dwdleGFtcGxlA2NvbQAAAQAB'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/dns-message
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - '(C|c)ontent-(L|l)ength: 49'

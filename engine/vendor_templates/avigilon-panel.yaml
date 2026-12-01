@@ -1,0 +1,28 @@
+id: avigilon-panel
+info:
+  name: Avigilon Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - avigilon
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cfg/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login - Avigilon Control Center Gateway</title>
+    - "<title>Iniciar sesi\xF3n - Puerta de enlace de Avigilon Control Center</title>"
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

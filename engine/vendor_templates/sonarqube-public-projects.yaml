@@ -1,0 +1,27 @@
+id: sonarqube-public-projects
+info:
+  name: Sonarqube with public projects
+  severity: low
+  tags:
+  - sonarqube
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/components/suggestions?recentlyBrowsed='
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"results":'
+    - '"items":'
+    - '"more":'
+fingerprint:
+  technologies:
+  - sonarqube

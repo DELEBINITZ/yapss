@@ -1,0 +1,22 @@
+id: bamboo-detect
+info:
+  name: Bamboo - Detection
+  severity: info
+  tags:
+  - tech
+  - bamboo
+  - atlassian
+  - detect
+  - cicd
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(to_lower(body), "<title>log into atlassian - atlassian bamboo</title>")
+    - contains(to_lower(body), "meta name=\"application-name\" content=\"bamboo\" />")
+    condition: and

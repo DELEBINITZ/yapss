@@ -1,0 +1,28 @@
+id: webeditors-check-detect
+info:
+  name: Web Editor Check - Detect
+  severity: info
+  tags:
+  - panel
+  - webeditors
+  - ckeditor
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FCKeditor
+    - <title>CKEditor Samples</title>
+    - http://ckeditor.com</a>
+    - 'Custom Uploader URL:'
+    - init_spell()
+    - '''tip'':'''
+    - ':: Smart Editor 2'
+    - Replace Textareas by Class Name
+    - CKEditor - The text editor for the Internet

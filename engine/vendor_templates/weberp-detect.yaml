@@ -1,0 +1,30 @@
+id: weberp-detect
+info:
+  name: webERP - Detect
+  severity: info
+  tags:
+  - tech
+  - weberp
+  - erp
+  - accounting
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>webERP Login screen</title>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - name="CompanyNameField"
+    - name="UserNameEntryField"
+  - type: status
+    status:
+    - 200

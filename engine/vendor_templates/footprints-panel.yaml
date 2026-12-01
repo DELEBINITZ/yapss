@@ -1,0 +1,24 @@
+id: footprints-panel
+info:
+  name: FootPrints Service Core Login Panel - Detect
+  severity: info
+  tags:
+  - tech
+  - panel
+  - footprints
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/MRcgi/MRlogin.pl'
+  - '{{BaseURL}}/MRcgi/MRentrancePage.pl'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - FootPrints Service Core Login
+  - type: status
+    status:
+    - 200

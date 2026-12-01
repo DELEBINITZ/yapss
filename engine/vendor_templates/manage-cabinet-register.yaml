@@ -1,0 +1,23 @@
+id: manage-cabinet-register
+info:
+  name: Manage Cabinet Register - Exposed
+  severity: low
+  tags:
+  - misconfig
+  - cabinet
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/omniapp/pages/cabinet/managecabinet.jsf?Action=1'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Manage Cabinet [Register Cabinet]
+  - type: status
+    status:
+    - 200

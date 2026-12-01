@@ -1,0 +1,24 @@
+id: misp-panel
+info:
+  name: MISP Threat Intelligence Sharing Platform Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - misp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/users/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - https://github.com/MISP/MISP
+    - <title>Users - MISP</title>
+  - type: status
+    status:
+    - 200
+    - 500

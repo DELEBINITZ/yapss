@@ -1,0 +1,27 @@
+id: tyk-gateway-detect
+info:
+  name: Tyk API Gateway - Detection
+  severity: info
+  tags:
+  - tyk
+  - gateway
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/hello'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Tyk GW
+    - description
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json

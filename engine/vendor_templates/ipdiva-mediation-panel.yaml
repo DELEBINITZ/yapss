@@ -1,0 +1,27 @@
+id: ipdiva-mediation-panel
+info:
+  name: IPdiva Mediation Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ipdiva
+  - mediation
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/mediation/domains'
+  - '{{BaseURL}}/mediation/authenticate'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - IPdiva mediation
+  - type: word
+    part: body
+    condition: or
+    words:
+    - IPdiva Secure

@@ -1,0 +1,35 @@
+id: springboot-trace
+info:
+  name: Detect Springboot Trace Actuator
+  severity: low
+  tags:
+  - misconfig
+  - springboot
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/trace'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"timestamp"'
+    - '"info"'
+    - '"method"'
+    - '"path"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - application/vnd.spring-boot.actuator
+    - application/vnd.spring-boot.actuator.v1+json
+    - application/vnd.spring-boot.actuator.v2+json
+    - application/vnd.spring-boot.actuator.v3+json
+  - type: status
+    status:
+    - 200

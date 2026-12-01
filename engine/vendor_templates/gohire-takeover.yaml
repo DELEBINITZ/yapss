@@ -1,0 +1,26 @@
+id: gohire-takeover
+info:
+  name: GoHire Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - gohire
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - You may have followed an invalid link or the job you are looking for has been archived
+  - type: status
+    status:
+    - 404

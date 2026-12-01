@@ -1,0 +1,19 @@
+id: vaadin-detect
+info:
+  name: Vaadin Framework - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - vaadin
+  - framework
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(tolower(body), "/vaadin/", "v-generated-body", "v-app-loading", "vaadinbootstrap", "vaadin.", "vaadindirect")
+    condition: and

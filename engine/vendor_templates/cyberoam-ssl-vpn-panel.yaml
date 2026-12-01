@@ -1,0 +1,24 @@
+id: cyberoam-ssl-vpn-panel
+info:
+  name: Cyberoam SSL VPN Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cyberoam
+  - vpn
+  - sophos
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Cyberoam SSL VPN Portal</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,31 @@
+id: dell-idrac9-default-login
+info:
+  name: DELL iDRAC9 - Default Login
+  severity: high
+  tags:
+  - dell
+  - idrac
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /sysmgmt/2015/bmc/session HTTP/1.1
+
+    Host: {{Hostname}}
+
+    User: "{{username}}"
+
+    Password: "{{password}}"
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '"authResult"\s*:\s*0'
+  - type: status
+    status:
+    - 201
+    - 200

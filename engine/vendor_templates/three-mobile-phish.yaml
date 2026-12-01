@@ -1,0 +1,27 @@
+id: three-mobile-phish
+info:
+  name: three phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - three
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Three | Phones, Broadband &amp; SIM Only deals
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"three.co.uk")'
+    condition: and

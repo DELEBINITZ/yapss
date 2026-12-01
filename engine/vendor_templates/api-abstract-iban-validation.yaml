@@ -1,0 +1,19 @@
+id: api-abstract-iban-validation
+info:
+  name: Abstract Api IBAN Validation Test
+  severity: info
+  tags:
+  - token-spray
+  - abstractapi
+requests:
+- method: GET
+  path:
+  - https://ibanvalidation.abstractapi.com/v1/?api_key={{token}}&iban=BE71096123456769
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"iban":'
+    - '"is_valid":'

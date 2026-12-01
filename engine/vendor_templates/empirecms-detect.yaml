@@ -1,0 +1,19 @@
+id: empirecms-detect
+info:
+  name: EmpireCMS Detect
+  severity: info
+  tags:
+  - tech
+  - empirecms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <meta (.*)EmpireCMS(.*)>

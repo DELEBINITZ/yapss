@@ -1,0 +1,29 @@
+id: ntop-panel-exposed
+info:
+  name: ntop Network Traffix Exposed
+  severity: unknown
+  tags:
+  - misconfig
+  - ntop
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Configure ntop
+    - directory is properly installed
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

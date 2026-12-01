@@ -1,0 +1,23 @@
+id: default-windows-server-page
+info:
+  name: IIS Windows Server Default Page
+  severity: info
+  tags:
+  - tech
+  - windows
+  - iis
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>IIS Windows Server</title>
+fingerprint:
+  technologies:
+  - iis

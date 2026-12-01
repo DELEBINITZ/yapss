@@ -1,0 +1,44 @@
+id: grafana-default-login
+info:
+  name: Grafana Default Login
+  severity: high
+  tags:
+  - grafana
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json, text/plain, */*
+
+    Accept-Language: en-US,en;q=0.5
+
+    Referer: {{BaseURL}}
+
+    content-type: application/json
+
+
+    {"user":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - grafana_session
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Logged in
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - grafana

@@ -1,0 +1,25 @@
+id: connectwise-setup
+info:
+  name: ConnectWise Setup Wizard - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - connectwise
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/SetupWizard.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SetupWizardPage
+    - ContentPanel SetupWizard
+  - type: status
+    status:
+    - 200

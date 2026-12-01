@@ -1,0 +1,32 @@
+id: cheatsh-detect
+info:
+  name: cheat.sh Instance - Detection
+  severity: info
+  tags:
+  - tech
+  - cheatsh
+  - detection
+  - devtools
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - cheat.sh
+    - curl cheat.sh
+  - type: word
+    part: body
+    condition: or
+    words:
+    - :firstpage
+    - cht.sh
+    - /files/style.css
+  - type: status
+    status:
+    - 200

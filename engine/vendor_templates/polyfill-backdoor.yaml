@@ -1,0 +1,21 @@
+id: polyfill-backdoor
+info:
+  name: Polyfill.io - Backdoor
+  severity: info
+  tags:
+  - cdn
+  - polyfill-io
+  - backdoor
+  - malware
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <script[^>]* src=['"]https?://([a-zA-Z0-9-]*.)?polyfill.io[/'"]

@@ -1,0 +1,27 @@
+id: edge-phish
+info:
+  name: edge phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - edge
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sign in - edge Accounts
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"microsoft.com")'
+    condition: and

@@ -1,0 +1,24 @@
+id: neo4j-browser
+info:
+  name: Neo4j Browser - Detect
+  severity: info
+  tags:
+  - neo4j
+  - exposure
+  - unauth
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/browser/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Neo4j Browser</title>
+  - type: status
+    status:
+    - 200

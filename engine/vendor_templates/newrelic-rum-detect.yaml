@@ -1,0 +1,20 @@
+id: newrelic-rum-detect
+info:
+  name: New Relic Browser Monitoring (RUM) - Tech Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - rum
+  - newrelic
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 || status_code == 400
+    - contains_any(body, 'nreum.loader_config','newrelic-browser-agent','js-agent.newrelic.com','nreum','nr-data')
+    condition: and

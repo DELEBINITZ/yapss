@@ -1,0 +1,38 @@
+id: kubelet-healthz
+info:
+  name: Kubelet Healthz
+  severity: info
+  tags:
+  - tech
+  - k8s
+  - kubernetes
+  - devops
+  - kubelet
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/healthz'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - text/plain
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ok
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Kubernetes
+fingerprint:
+  technologies:
+  - kubernetes

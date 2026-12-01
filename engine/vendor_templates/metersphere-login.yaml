@@ -1,0 +1,29 @@
+id: metersphere-login
+info:
+  name: MeterSphere Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - metersphere
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/favicon.ico'
+  - '{{BaseURL}}/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==200
+    - ('1023469568' == mmh3(base64_py(body)))
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code==200
+    - contains(tolower(body), 'metersphere')
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(tolower(header), 'ms_session_id')
+    condition: and

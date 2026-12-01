@@ -1,0 +1,23 @@
+id: joplin-panel
+info:
+  name: Joplin Server Login - Panel
+  severity: info
+  tags:
+  - panel
+  - joplin
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Joplin Server - Login</title>
+  - type: status
+    status:
+    - 200

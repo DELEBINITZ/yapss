@@ -1,0 +1,29 @@
+id: codemeter-webadmin
+info:
+  name: CodeMeter Webadmin Dashboard
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - codemeter
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - WebAdmin | Dashboard
+    - CodeMeter
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: wazuh-panel
+info:
+  name: Wazuh Login Panel
+  severity: info
+  tags:
+  - panel
+  - wazuh
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/app/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '&quot;id&quot;:&quot;wazuh&quot;'
+    - '&quot;title&quot;:&quot;Wazuh&quot;'
+    - '&quot;icon&quot;:&quot;plugins/wazuh/img/icon_blue.png&quot;'
+    - '&quot;url&quot;:&quot;/app/wazuh&quot;'
+  - type: status
+    status:
+    - 200

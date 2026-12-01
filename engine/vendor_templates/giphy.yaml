@@ -1,0 +1,23 @@
+id: giphy
+info:
+  name: Giphy User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - giphy
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://giphy.com/channel/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Share on GIPHY</title>

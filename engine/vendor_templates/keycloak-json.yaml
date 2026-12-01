@@ -1,0 +1,29 @@
+id: keycloak-json
+info:
+  name: Keycloak JSON File
+  severity: info
+  tags:
+  - exposure
+  - keycloak
+  - config
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/keycloak.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - realm
+    - resource
+    - auth-server-url
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - keycloak

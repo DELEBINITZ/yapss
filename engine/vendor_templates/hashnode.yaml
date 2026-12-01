@@ -1,0 +1,24 @@
+id: hashnode
+info:
+  name: Hashnode User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - hashnode
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://hashnode.com/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Member Since
+    - '"username":"{{user}}"'
+  - type: status
+    status:
+    - 200

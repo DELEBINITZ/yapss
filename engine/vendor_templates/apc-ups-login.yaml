@@ -1,0 +1,22 @@
+id: apc-ups-login
+info:
+  name: APC UPS Login - Detect
+  severity: info
+  tags:
+  - iot
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/logon.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>APC | Log On</title>
+  - type: status
+    status:
+    - 200

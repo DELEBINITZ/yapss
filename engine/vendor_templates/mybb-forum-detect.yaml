@@ -1,0 +1,21 @@
+id: mybb-forum-detect
+info:
+  name: MyBB Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mybb
+  - forum
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/portal.php'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - MyBB Forum
+    - <title>MyBB

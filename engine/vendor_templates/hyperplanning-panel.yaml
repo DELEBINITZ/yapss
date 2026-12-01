@@ -1,0 +1,21 @@
+id: hyperplanning-panel
+info:
+  name: HYPERPLANNING Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - hyperplanning
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "hyperplanning</title>", "content=\"hyperplanning\"")
+    condition: and

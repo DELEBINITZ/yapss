@@ -1,0 +1,29 @@
+id: penpot-panel
+info:
+  name: Penpot - Login Panel
+  severity: info
+  tags:
+  - panel
+  - penpot
+  - design
+  - oss
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Penpot
+    - .penpotVersion
+    - penpotBuildDate
+    - penpotWorkerURI
+    - penpotTranslations
+    - content="Penpot
+  - type: status
+    status:
+    - 200

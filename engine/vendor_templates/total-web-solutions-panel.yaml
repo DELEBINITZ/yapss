@@ -1,0 +1,22 @@
+id: total-web-solutions-panel
+info:
+  name: Total Web Solutions Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Total Web Solutions</title>
+  - type: status
+    status:
+    - 200

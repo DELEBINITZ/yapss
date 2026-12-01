@@ -1,0 +1,39 @@
+id: springboot-sbom
+info:
+  name: Spring Boot Actuator SBOM - Exposure
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - springboot
+  - actuator
+  - sbom
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sbom'
+  - '{{BaseURL}}/actuator/sbom'
+  - '{{BaseURL}}/sbom/application'
+  - '{{BaseURL}}/actuator/sbom/application'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - application/vnd.spring-boot.actuator
+    - application/vnd.spring-boot.actuator.v1+json
+    - application/vnd.spring-boot.actuator.v2+json
+    - application/vnd.spring-boot.actuator.v3+json
+    - application/vnd.cyclonedx+json
+    - application/spdx+json
+    - application/vnd.syft+json
+  - type: dsl
+    dsl:
+    - contains_all(body, "\"ids\"", "\"application\"") || contains_all(body, "\"bomFormat\"", "\"specVersion\"") || contains_all(body,
+      "\"spdxVersion\"", "\"SPDXID\"") || contains_all(body, "\"artifacts\"", "\"source\"")
+    condition: and
+  - type: status
+    status:
+    - 200

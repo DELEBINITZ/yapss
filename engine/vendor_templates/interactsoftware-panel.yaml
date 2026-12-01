@@ -1,0 +1,26 @@
+id: interactsoftware-panel
+info:
+  name: Interact Software Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - interactsoftware
+  - interact
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - www.interactsoftware.com
+    - community.interact-intranet.com
+    - /InteractV
+  - type: status
+    status:
+    - 200

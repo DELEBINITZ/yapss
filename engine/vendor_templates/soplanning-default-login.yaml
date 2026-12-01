@@ -1,0 +1,32 @@
+id: soplanning-default-login
+info:
+  name: SOPlanning - Default Login
+  severity: high
+  tags:
+  - soplanning
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /process/login.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    login={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - title="Logout"
+    - title="Modify my profile"
+    - Settings
+  - type: status
+    status:
+    - 200

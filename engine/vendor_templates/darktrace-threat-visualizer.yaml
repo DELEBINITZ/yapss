@@ -1,0 +1,22 @@
+id: darktrace-threat-visualizer
+info:
+  name: Darktrace Threat Visualizer Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - darktrace
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login | Darktrace Threat Visualizer</title>
+  - type: status
+    status:
+    - 200

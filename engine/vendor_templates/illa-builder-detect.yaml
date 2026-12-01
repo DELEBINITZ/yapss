@@ -1,0 +1,25 @@
+id: illa-builder-detect
+info:
+  name: ILLA Builder - Detect
+  severity: info
+  tags:
+  - tech
+  - illa
+  - illa-builder
+  - low-code
+  - workflow
+  - automation
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "<title>ILLA Cloud</title>", "ILLA Builder - An open-source low-code Platform for Developers.")
+    - contains(body, "@illa-design-")
+    condition: and

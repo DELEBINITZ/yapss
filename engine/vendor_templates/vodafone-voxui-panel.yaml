@@ -1,0 +1,23 @@
+id: vodafone-voxui-panel
+info:
+  name: Vodafone Vox UI Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - vodafone
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.stm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Vodafone Vox UI
+    - Welcome to your EasyBox
+  - type: status
+    status:
+    - 200

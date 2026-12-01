@@ -1,0 +1,30 @@
+id: wp-cookie-law-info-fpd
+info:
+  name: WordPress Plugin GDPR Cookie Consent - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - gdpr
+  - cookie
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/cookie-law-info/includes/class-cookie-law-info.php'
+  - '{{BaseURL}}/wp-content/plugins/cookie-law-info/admin/class-cookie-law-info-admin.php'
+  - '{{BaseURL}}/wp-content/plugins/cookie-law-info/legacy/class-cookie-law-info.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 || status_code == 500
+    - contains(body, "cookie-law-info")
+    - contains_all(body, "Fatal error", "Uncaught Error:") || contains_all(body, "Warning:","failed to open stream")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

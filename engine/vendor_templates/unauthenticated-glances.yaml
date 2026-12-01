@@ -1,0 +1,23 @@
+id: unauthenticated-glances
+info:
+  name: Glances Unauthenticated Panel
+  severity: low
+  tags:
+  - exposure
+  - glances
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Monitor</title>

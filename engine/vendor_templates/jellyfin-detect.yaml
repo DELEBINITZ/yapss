@@ -1,0 +1,28 @@
+id: jellyfin-detect
+info:
+  name: Jellyfin detected
+  severity: info
+  tags:
+  - tech
+  - jellyfin
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/home.html'
+  - '{{BaseURL}}/web/home.html'
+  - '{{BaseURL}}/index.html'
+  - '{{BaseURL}}/web/index.html'
+  - '{{BaseURL}}/web/manifest.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - name="application-name" content="Jellyfin"
+    - class="page homePage libraryPage allLibraryPage backdropPage pageWithAbsoluteTabs withTabs"
+    - The Free Software Media System
+  - type: status
+    status:
+    - 200

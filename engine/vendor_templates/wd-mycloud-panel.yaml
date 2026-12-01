@@ -1,0 +1,29 @@
+id: wd-mycloud-panel
+info:
+  name: WD My Cloud Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - mycloud
+  - wd
+  - detect
+  - western_digital
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - WDMyCloud
+    - Cloud_Connection_StatusID
+    - my_cloud_os
+    - WD Privacy Statement
+  - type: status
+    status:
+    - 200

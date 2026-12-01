@@ -1,0 +1,21 @@
+id: api-notolytix
+info:
+  name: Notolytix API Test
+  severity: info
+  tags:
+  - notolytix
+  - token-spray
+requests:
+- method: GET
+  path:
+  - https://api.notolytix.com/1.0/deviceid
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'realIp":'
+    - 'route":'
+    - 'deviceId":'
+    - 'personaId":'

@@ -1,0 +1,26 @@
+id: documize-detect
+info:
+  name: Documize - Detect
+  severity: info
+  tags:
+  - tech
+  - documize
+  - documentation
+  - knowledge-base
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - name="documize/config/environment"
+    - <meta property="edition" content="Community"
+    - <title>Documize</title>
+  - type: status
+    status:
+    - 200

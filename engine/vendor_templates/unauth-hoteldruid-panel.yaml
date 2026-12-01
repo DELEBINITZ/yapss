@@ -1,0 +1,26 @@
+id: unauth-hoteldruid-panel
+info:
+  name: Hoteldruid Management Panel Access
+  severity: high
+  tags:
+  - hoteldruid
+  - panel
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/hoteldruid/inizio.php'
+  - '{{BaseURL}}/inizio.php'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title> HotelDruid </title>
+    - <b>INSERT:</b>
+    - <b>TABLES:</b>

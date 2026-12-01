@@ -1,0 +1,28 @@
+id: substack-phish
+info:
+  name: Substack phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - substack
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Substack
+    - <title data-rh="true">Home | Substack
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"substack.com")'
+    condition: and

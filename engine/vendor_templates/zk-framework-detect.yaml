@@ -1,0 +1,35 @@
+id: zk-framework-detect
+info:
+  name: ZK Framework - Detect
+  severity: info
+  tags:
+  - zk
+  - zkoss
+  - framework
+  - detect
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ZK Framework
+    - zk.wpd
+    - zkau/web
+    - zkau/zkau
+    - zkau/web/js/zk/zk.wpd
+    - '<!-- ZK '
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - ZK Framework v?([0-9.]+)
+    - <!-- ZK v?([0-9.]+) [\d\s\w]+ -->
+    - zkau/web/js/zk/zk\.wpd\?v=([0-9.]+)
+    - zkau/web/js/zk/zk\.js\?v=([0-9.]+)

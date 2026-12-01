@@ -1,0 +1,23 @@
+id: line
+info:
+  name: LINE User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - line
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://line.me/R/ti/p/@{{user}}?from=page
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Add LINE Friends via QR Code

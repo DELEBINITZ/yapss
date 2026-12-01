@@ -1,0 +1,20 @@
+id: huly-panel
+info:
+  name: Huly Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - huly
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login%3Acomponent%3ALoginApp'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>huly</title>")
+    condition: and

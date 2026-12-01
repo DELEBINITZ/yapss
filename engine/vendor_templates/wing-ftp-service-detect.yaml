@@ -1,0 +1,21 @@
+id: wing-ftp-service-detect
+info:
+  name: Wing FTP Service - Detect
+  severity: info
+  tags:
+  - tech
+  - ftp
+  - wing
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Wing FTP Server

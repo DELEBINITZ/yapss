@@ -1,0 +1,34 @@
+id: cisco-asa-detect
+info:
+  name: Cisco ASA - Detect
+  severity: info
+  tags:
+  - tech
+  - cisco
+  - detect
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    X-Aggregate-Auth: 1
+
+
+    TESTME
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - config-auth client="vpn"
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - cisco

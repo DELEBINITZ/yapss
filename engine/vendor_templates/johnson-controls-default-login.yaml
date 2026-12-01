@@ -1,0 +1,31 @@
+id: johnson-controls-default-login
+info:
+  name: Johnson Controls Frick Quantum HD Compressors - Default Login
+  severity: high
+  tags:
+  - default-login
+  - iot
+  - ics
+  - scada
+  - johnson-controls
+  - frick
+requests:
+- raw:
+  - 'POST /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    {"pin":"{{password}}"}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Authorized")
+    - contains_all(header, "PrimeUnity","Sessionid")
+    condition: and

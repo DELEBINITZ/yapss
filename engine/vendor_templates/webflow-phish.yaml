@@ -1,0 +1,28 @@
+id: webflow-phish
+info:
+  name: Webflow phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - webflow
+  - website-builder
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Webflow: Create a custom website | Visual website builder'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"webflow.com")'
+    condition: and

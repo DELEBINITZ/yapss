@@ -1,0 +1,25 @@
+id: asus-wl520GU-default-login
+info:
+  name: ASUS WL-520GU - Default Login
+  severity: high
+  tags:
+  - default-login
+  - asus
+  - wl-520gu
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ASUS
+    - WL-520GU
+    - return 'Connected
+  - type: status
+    status:
+    - 200

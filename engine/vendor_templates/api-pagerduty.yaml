@@ -1,0 +1,19 @@
+id: api-pagerduty
+info:
+  name: Pagerduty API Test
+  severity: info
+  tags:
+  - token-spray
+  - pagerduty
+requests:
+- method: GET
+  path:
+  - https://api.pagerduty.com/schedules
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"schedules":'
+    - '"id":'

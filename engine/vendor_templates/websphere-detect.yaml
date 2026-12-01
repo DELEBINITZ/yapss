@@ -1,0 +1,23 @@
+id: websphere-detect
+info:
+  name: IBM WebSphere Application Server
+  severity: info
+  tags:
+  - tech
+  - websphere
+  - ibm
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)WebSphere Application Server
+fingerprint:
+  technologies:
+  - websphere

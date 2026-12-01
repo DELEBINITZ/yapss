@@ -1,0 +1,27 @@
+id: thunderbird-phish
+info:
+  name: thunderbird phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - thunderbird
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Thunderbird \u2014 Free Your Inbox. \u2014 Thunderbird"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"thunderbird.net")'
+    condition: and

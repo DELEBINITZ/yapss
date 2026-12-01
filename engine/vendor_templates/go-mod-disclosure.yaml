@@ -1,0 +1,25 @@
+id: go-mod-disclosure
+info:
+  name: Go.mod Disclosure
+  severity: low
+  tags:
+  - exposure
+  - files
+  - go
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/go.mod'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - module
+    - go
+    - require (
+  - type: status
+    status:
+    - 200

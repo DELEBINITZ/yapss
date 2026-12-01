@@ -1,0 +1,29 @@
+id: sling-phish
+info:
+  name: Sling TV phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - sling
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Ditch cable & stream live TV for the best price with Sling. Watch live news, sports, movies, and entertainment + top
+      channels like ESPN, TNT, TBS and more.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"sling.com")'
+    condition: and

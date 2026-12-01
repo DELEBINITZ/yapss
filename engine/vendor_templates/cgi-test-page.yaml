@@ -1,0 +1,23 @@
+id: cgi-test-page
+info:
+  name: CGI Test page
+  severity: info
+  tags:
+  - cgi
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/test/test.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - HTTP_ACCEPT
+    - HTTP_ACCEPT_ENCODING
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: symfony-debug
+info:
+  name: Symfony Debug Mode
+  severity: high
+  tags:
+  - symfony
+  - debug
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/admin_dev.php'
+  - '{{BaseURL}}/index_dev.php'
+  - '{{BaseURL}}/app_dev.php'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - 'x-debug-token-link:'
+    - /_profiler/
+  - type: word
+    part: body
+    condition: or
+    words:
+    - debug mode</a> is enabled.
+    - id="sfWebDebugSymfony"

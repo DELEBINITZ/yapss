@@ -1,0 +1,29 @@
+id: alma-installer
+info:
+  name: Alma Installation Exposure
+  severity: high
+  tags:
+  - misconfig
+  - alma
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/start'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Setup wizard | Alma Installation</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

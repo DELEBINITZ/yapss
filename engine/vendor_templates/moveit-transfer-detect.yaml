@@ -1,0 +1,26 @@
+id: moveit-transfer-detect
+info:
+  name: Moveit File Transfer - Detect
+  severity: info
+  tags:
+  - tech
+  - moveit
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/human.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - stylesheet_MOVEit
+    - moveit.transfer
+    - MOVEitPopUp
+    - MOVEit Automation
+  - type: status
+    status:
+    - 200

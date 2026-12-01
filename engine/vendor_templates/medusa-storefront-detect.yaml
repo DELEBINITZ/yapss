@@ -1,0 +1,24 @@
+id: medusa-storefront-detect
+info:
+  name: Medusa Storefront - Detect
+  severity: info
+  tags:
+  - tech
+  - medusa
+  - commerce
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Medusa Next.js Starter Template</title>
+    - A performant frontend ecommerce starter template with Next.js
+  - type: status
+    status:
+    - 200

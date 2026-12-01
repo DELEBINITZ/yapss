@@ -1,0 +1,26 @@
+id: php-ini
+info:
+  name: Php.ini File Disclosure
+  severity: low
+  tags:
+  - config
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/php.ini'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[PHP]'
+    - short_open_tag
+    - safe_mode
+    - expose_php
+  - type: status
+    status:
+    - 200

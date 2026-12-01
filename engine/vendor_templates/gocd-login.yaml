@@ -1,0 +1,25 @@
+id: gocd-login
+info:
+  name: GoCD Login Panel - Detect
+  severity: info
+  tags:
+  - go
+  - panel
+  - gocd
+  - thoughtworks
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/go/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login - Go</title>
+    - gocd-params
+  - type: status
+    status:
+    - 200

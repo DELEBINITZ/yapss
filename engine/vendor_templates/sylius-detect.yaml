@@ -1,0 +1,30 @@
+id: sylius-detect
+info:
+  name: Sylius - Detect
+  severity: info
+  tags:
+  - tech
+  - sylius
+  - commerce
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sylius
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?:id="sylius-cart-button"|class="[^"]*sylius-product-name|data-route="sylius_shop_|/build/sylius-shop-|<title>Sylius
+      \|)
+  - type: status
+    status:
+    - 200
+    - 404

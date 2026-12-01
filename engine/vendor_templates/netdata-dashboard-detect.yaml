@@ -1,0 +1,23 @@
+id: netdata-dashboard-detect
+info:
+  name: Netdata Dashboard Panel - Detect
+  severity: info
+  tags:
+  - netdata
+  - panel
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>netdata dashboard</title>
+  - type: status
+    status:
+    - 200

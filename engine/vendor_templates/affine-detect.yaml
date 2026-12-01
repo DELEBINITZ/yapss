@@ -1,0 +1,26 @@
+id: affine-detect
+info:
+  name: AFFiNE - Detect
+  severity: info
+  tags:
+  - tech
+  - affine
+  - knowledge-base
+  - collaboration
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>AFFiNE</title>
+    - name="env:isSelfHosted" content="true"
+    - npm-blocksuite
+  - type: status
+    status:
+    - 200

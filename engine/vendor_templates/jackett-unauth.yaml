@@ -1,0 +1,26 @@
+id: jackett-unauth
+info:
+  name: Jackett UI - Unauthenticated
+  severity: high
+  tags:
+  - unauth
+  - misconfig
+  - exposure
+  - jackett-ui
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/UI/Dashboard'
+  - '{{BaseURL}}/jackett/UI/Dashboard'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Jackett
+    - 'API Key:'
+  - type: status
+    status:
+    - 200

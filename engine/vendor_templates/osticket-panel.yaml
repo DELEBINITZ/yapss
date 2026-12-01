@@ -1,0 +1,24 @@
+id: osticket-panel
+info:
+  name: osTicket Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - osticket
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - powered by osTicket
+    - content="osTicket
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,20 @@
+id: cloudflare-speedtest
+info:
+  name: Cloudflare Speedtest - Detect
+  severity: info
+  tags:
+  - tech
+  - cloudflare
+  - speedtest
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '@cloudflare/speedtest'

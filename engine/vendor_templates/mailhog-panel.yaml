@@ -1,0 +1,25 @@
+id: mailhog-panel
+info:
+  name: MailHog Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mailhog
+  - mail
+  - smtp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - MailHog
+    - SMTP server
+  - type: status
+    status:
+    - 200

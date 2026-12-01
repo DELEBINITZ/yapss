@@ -1,0 +1,23 @@
+id: bigip-icontrol-rest
+info:
+  name: F5 BIG-IP iControl REST Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bigip
+  - f5
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mgmt/shared/authn/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - resterrorresponse
+  - type: status
+    status:
+    - 401

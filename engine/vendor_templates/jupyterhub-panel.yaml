@@ -1,0 +1,26 @@
+id: jupyterhub-panel
+info:
+  name: JupyterHub Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - jupyterhub
+  - jupyter
+  - ml
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/hub/login'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*JupyterHub[^<]*</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: snapchat
+info:
+  name: Snapchat User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - snapchat
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://feelinsonice.appspot.com/web/deeplink/snapcode?username={{user}}&size=400&type=SVG
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - </clipPath>

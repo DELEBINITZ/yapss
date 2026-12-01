@@ -1,0 +1,23 @@
+id: trackmanialadder
+info:
+  name: TrackmaniaLadder User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - trackmanialadder
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://en.tm-ladder.com/{{user}}_rech.php
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Login type :'

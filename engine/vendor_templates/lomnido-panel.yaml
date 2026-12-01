@@ -1,0 +1,25 @@
+id: lomnido-panel
+info:
+  name: Lomnido Panel - Detect
+  severity: info
+  tags:
+  - lomnido
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Lomnido Login</title>
+    - /lomnido/saml
+  - type: status
+    status:
+    - 200

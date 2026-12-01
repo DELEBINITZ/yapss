@@ -1,0 +1,28 @@
+id: apache-licenserc
+info:
+  name: Apache License File
+  severity: low
+  tags:
+  - exposure
+  - file
+  - apache
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.licenserc.yaml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'header:'
+    - 'license:'
+    - 'copyright-owner:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

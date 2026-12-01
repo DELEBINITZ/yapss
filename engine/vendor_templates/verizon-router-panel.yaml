@@ -1,0 +1,23 @@
+id: verizon-router-panel
+info:
+  name: Verizon Router Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - verizon
+  - router
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Verizon Router</title>
+  - type: status
+    status:
+    - 200

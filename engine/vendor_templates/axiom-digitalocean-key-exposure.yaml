@@ -1,0 +1,26 @@
+id: axiom-digitalocean-key-exposure
+info:
+  name: DigitalOcean Key Exposure via Axiom
+  severity: critical
+  tags:
+  - axiom
+  - digitalocean
+  - key
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.axiom/accounts/do.json'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"do_key"'
+    - '"region"'
+    - '"provider"'

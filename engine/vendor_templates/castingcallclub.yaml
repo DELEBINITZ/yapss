@@ -1,0 +1,23 @@
+id: castingcallclub
+info:
+  name: CastingCallClub User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - castingcallclub
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.castingcall.club/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '| Casting Call Club'

@@ -1,0 +1,25 @@
+id: codemeter-webadmin-panel
+info:
+  name: CodeMeter - WebAdmin Panel Access
+  severity: info
+  tags:
+  - codemeter
+  - webadmin
+  - panel
+  - wibu
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: CmWebAdminSession'
+  - type: status
+    status:
+    - 301
+    - 302

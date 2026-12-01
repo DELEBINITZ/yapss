@@ -1,0 +1,29 @@
+id: joomla-file-listing
+info:
+  name: Joomla! Database File List
+  severity: medium
+  tags:
+  - exposure
+  - joomla
+  - listing
+  - database
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/libraries/joomla/database/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of /libraries/joomla/database
+    - Parent Directory
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - joomla

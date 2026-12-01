@@ -1,0 +1,24 @@
+id: calendarix-panel
+info:
+  name: Calendarix Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - calendarix
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/calendarix/admin/cal_login.php'
+  - '{{BaseURL}}/calendar/admin/cal_login.php'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Calendarix Admin Login

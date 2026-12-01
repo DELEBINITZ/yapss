@@ -1,0 +1,29 @@
+id: hp-switch-default-login
+info:
+  name: HP 1820-8G Switch J9979A Default Login
+  severity: high
+  tags:
+  - default-login
+  - hp
+  - vuln
+requests:
+- raw:
+  - 'POST /htdocs/login/login.lua HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    username={{username}}&password=
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"redirect": "/htdocs/pages/main/main.lsp"'
+    - '"error": ""'
+  - type: status
+    status:
+    - 200

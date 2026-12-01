@@ -1,0 +1,24 @@
+id: uisp-fiber-panel
+info:
+  name: UISP Fiber Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - uisp
+  - fiber
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>UISP Fiber - Login</title>
+  - type: status
+    status:
+    - 200

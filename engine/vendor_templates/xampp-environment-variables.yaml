@@ -1,0 +1,29 @@
+id: xampp-environment-variables
+info:
+  name: XAMPP Environment Variables Exposure
+  severity: low
+  tags:
+  - exposure
+  - xampp
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/printenv.pl'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <TITLE>Environment Variables</TITLE>
+    - 'Environment Variables:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

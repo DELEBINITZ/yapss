@@ -1,0 +1,23 @@
+id: pentagi-detect
+info:
+  name: PentAGI - Detect
+  severity: info
+  tags:
+  - tech
+  - pentagi
+  - detect
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>PentAGI</title>
+  - type: status
+    status:
+    - 200

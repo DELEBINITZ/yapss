@@ -1,0 +1,24 @@
+id: openedge-panel
+info:
+  name: OpenEdge Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openedge
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to Progress Application Server for OpenEdge
+  - type: status
+    status:
+    - 200

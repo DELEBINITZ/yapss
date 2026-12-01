@@ -1,0 +1,23 @@
+id: achecker-panel
+info:
+  name: AChecker Login - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - achecker
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/checker/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ': Web Accessibility Checker</title>'
+    - AChecker - Copyright
+  - type: status
+    status:
+    - 200

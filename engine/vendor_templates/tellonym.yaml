@@ -1,0 +1,23 @@
+id: tellonym
+info:
+  name: Tellonym User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - tellonym
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://tellonym.me/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - on Tellonym

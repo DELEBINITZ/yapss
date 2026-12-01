@@ -1,0 +1,25 @@
+id: sap-logon-error-message
+info:
+  name: SAP Logon Error Message
+  severity: info
+  tags:
+  - sap
+  - logon
+  - error
+  - log
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Logon Error Message
+    - SAP Internet Communication Framework Team
+  - type: status
+    status:
+    - 404

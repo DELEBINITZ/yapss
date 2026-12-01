@@ -1,0 +1,23 @@
+id: rstudio-panel
+info:
+  name: RStudio Sign In Panel - Detect
+  severity: info
+  tags:
+  - rstudio
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth-sign-in?appUri=%2F'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>RStudio Sign In</title>
+  - type: status
+    status:
+    - 200

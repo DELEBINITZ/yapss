@@ -1,0 +1,22 @@
+id: corebos-panel
+info:
+  name: coreBOS Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - corebos
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Powered by coreBOS
+  - type: status
+    status:
+    - 200

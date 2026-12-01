@@ -1,0 +1,26 @@
+id: wasabi-bucket-takeover
+info:
+  name: wasabi Bucket Takeover - Detection
+  severity: high
+  tags:
+  - takeover
+  - wasabi
+  - bucket
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    - contains(tolower(header), "wasabis3")
+    condition: and
+  - type: word
+    part: body
+    condition: and
+    words:
+    - The specified bucket does not exist
+    - BucketName

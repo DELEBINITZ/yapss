@@ -1,0 +1,19 @@
+id: maxforwards-headers-detect
+info:
+  name: Max-Forwards Header - Detect
+  severity: info
+  tags:
+  - miscellaneous
+  - misc
+  - max-forwards
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(to_lower(header), "max-forwards:")
+    condition: and

@@ -1,0 +1,24 @@
+id: web-config
+info:
+  name: Web Configuration File - Detect
+  severity: low
+  tags:
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web.config'
+  - '{{BaseURL}}/../../web.config'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <configuration>
+    - <system.webServer>
+  - type: status
+    status:
+    - 200

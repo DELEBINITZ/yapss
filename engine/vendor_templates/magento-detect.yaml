@@ -1,0 +1,29 @@
+id: magento-detect
+info:
+  name: Magento Detect
+  severity: info
+  tags:
+  - magento
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/graphql?query=+{customerDownloadableProducts+{+items+{+date+download_url}}+}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(header), "x-magento")
+    - status_code == 200
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(body, "graphql-authorization")
+    - contains(body, "The current customer")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - magento

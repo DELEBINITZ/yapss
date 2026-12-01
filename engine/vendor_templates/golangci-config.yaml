@@ -1,0 +1,28 @@
+id: golangci-config
+info:
+  name: GolangCI-Lint Configuration File - Detect
+  severity: info
+  tags:
+  - exposure
+  - golang
+  - devops
+  - cicd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.golangci.yml'
+  - '{{BaseURL}}/.golangci.yaml'
+  - '{{BaseURL}}/.golangci.toml'
+  - '{{BaseURL}}/.golangci.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'linters:'
+    - 'linters-settings:'
+  - type: status
+    status:
+    - 200

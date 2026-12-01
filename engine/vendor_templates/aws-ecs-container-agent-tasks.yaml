@@ -1,0 +1,26 @@
+id: aws-ecs-container-agent-tasks
+info:
+  name: aws-ecs-container-agent-tasks
+  severity: info
+  tags:
+  - miscellaneous
+  - aws
+  - docker
+  - ec2
+  - misc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/v1/metadata'
+  - '{{BaseURL}}/v1/tasks'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - arn:aws:ecs
+  - type: status
+    status:
+    - 200

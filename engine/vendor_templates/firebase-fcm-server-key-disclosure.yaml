@@ -1,0 +1,33 @@
+id: firebase-fcm-server-key-disclosure
+info:
+  name: Firebase Cloud Messaging - Server Key Disclosure
+  severity: medium
+  tags:
+  - firebase
+  - google
+  - fcm
+  - server-key
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  - '{{BaseURL}}/firebase-messaging-sw.js'
+  - '{{BaseURL}}/manifest.json'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - AAAA[A-Za-z0-9_-]{7}:[A-Za-z0-9_-]{140}
+  - type: word
+    part: body
+    condition: or
+    words:
+    - firebaseConfig
+    - serverKey
+  - type: status
+    status:
+    - 200

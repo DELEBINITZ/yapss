@@ -1,0 +1,23 @@
+id: avantfax-panel
+info:
+  name: AvantFAX Login Panel
+  severity: info
+  tags:
+  - panel
+  - avantfax
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>- AvantFAX - Login</title>
+  - type: status
+    status:
+    - 200

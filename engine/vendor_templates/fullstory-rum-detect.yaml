@@ -1,0 +1,23 @@
+id: fullstory-rum-detect
+info:
+  name: FullStory RUM - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - rum
+  - fullstory
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - _fs_org
+    - _fs_host
+    - _fs_script
+    - _fs_namespace

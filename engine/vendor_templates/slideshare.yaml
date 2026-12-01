@@ -1,0 +1,23 @@
+id: slideshare
+info:
+  name: Slideshare User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - slideshare
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.slideshare.net/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - photo user-photo

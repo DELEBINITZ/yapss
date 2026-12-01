@@ -1,0 +1,20 @@
+id: celebrus-detect
+info:
+  name: Celebrus - Detect
+  severity: info
+  tags:
+  - tech
+  - celebrus
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "content=\"celebrus technologies ltd", "<title>celebrus")
+    condition: and

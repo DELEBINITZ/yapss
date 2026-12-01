@@ -1,0 +1,27 @@
+id: codesys-webvisu-panel
+info:
+  name: CODESYS WebVisu - Panel
+  severity: info
+  tags:
+  - panel
+  - ics
+  - scada
+  - codesys
+  - webvisu
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - WebVisu Authentication
+    - WEBVISU LOGIN
+    - 4Tredir
+  - type: status
+    status:
+    - 200

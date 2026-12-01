@@ -1,0 +1,24 @@
+id: apple-cups-exposure
+info:
+  name: Apple CUPS Sources - Exposure
+  severity: unknown
+  tags:
+  - apple
+  - cups
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>Home \- CUPS ([0-9.]+)<\/title>
+  - type: status
+    status:
+    - 200

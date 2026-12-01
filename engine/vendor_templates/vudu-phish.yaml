@@ -1,0 +1,29 @@
+id: vudu-phish
+info:
+  name: Vudu phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - vudu
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Vudu
+    - title="Fandango at Home"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"vudu.com")'
+    condition: and

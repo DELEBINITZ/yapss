@@ -1,0 +1,21 @@
+id: wamp-xdebug-detect
+info:
+  name: WAMP Xdebug - Detect
+  severity: info
+  tags:
+  - debug
+  - config
+  - wamp
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?phpinfo=-1'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - xdebug.remote_connect_back</td><td class="v">On</td><td class="v">On</td>

@@ -1,0 +1,23 @@
+id: mastodon-rigczclub
+info:
+  name: Mastodon-rigcz.club User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mastodon-rigczclub
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://rigcz.club/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '@rigcz.club'

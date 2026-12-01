@@ -1,0 +1,27 @@
+id: sophos-phish
+info:
+  name: sophos phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - sophos
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Cybersecurity as a Service Delivered | Sophos
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"sophos.com")'
+    condition: and

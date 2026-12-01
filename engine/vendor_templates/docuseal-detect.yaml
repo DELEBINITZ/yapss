@@ -1,0 +1,25 @@
+id: docuseal-detect
+info:
+  name: DocuSeal Detect
+  severity: info
+  tags:
+  - tech
+  - docuseal
+  - signing
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - data-theme="docuseal"
+    - og:site_name" content="DocuSeal"
+  - type: status
+    status:
+    - 200

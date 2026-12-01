@@ -1,0 +1,26 @@
+id: avtech-avn801-camera-panel
+info:
+  name: Avtech AVN801 Network Camera Admin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - avtech
+  - iot
+  - camera
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - IP Surveillance for Your Life
+    - avtech
+    - /cgi-bin/guest/Login.cgi?rnd=
+  - type: status
+    status:
+    - 200

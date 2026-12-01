@@ -1,0 +1,22 @@
+id: cleo-detect
+info:
+  name: Cleo Technology - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - cleo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Cleo VLTrader
+    - Cleo Harmony
+    - Cleo LexiCom

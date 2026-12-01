@@ -1,0 +1,24 @@
+id: ampguard-wifi-setup
+info:
+  name: AmpGuard Wifi Setup
+  severity: info
+  tags:
+  - ampguard
+  - iot
+  - setup
+  - wifi
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - AmpGuard wifi setup
+  - type: status
+    status:
+    - 200

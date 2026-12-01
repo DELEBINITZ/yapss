@@ -1,0 +1,22 @@
+id: danfoss-ak-sm-800a-panel
+info:
+  name: Danfoss AK-SM 800A Web Management - Detect
+  severity: info
+  tags:
+  - panel
+  - danfoss
+  - iot
+  - scada
+  - detect
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "StoreView - Login", "StoreView Web", "Danfoss - StoreView") && contains(body, "AK-SM 800A")
+    - status_code == 200
+    condition: and

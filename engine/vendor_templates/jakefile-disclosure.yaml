@@ -1,0 +1,24 @@
+id: jakefile-disclosure
+info:
+  name: Jakefile Build Configuration - Disclosure
+  severity: info
+  tags:
+  - exposure
+  - devops
+  - jakefile
+  - nodejs
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Jakefile'
+  - '{{BaseURL}}/Jakefile.js'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - '!contains_any(body, "<!DOCTYPE", "<html", "<HTML")'
+    - contains(body, "task(") && contains_any(body, "desc(", "jake.", "namespace(")
+    condition: and

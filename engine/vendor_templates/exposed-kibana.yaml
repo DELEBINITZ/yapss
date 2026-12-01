@@ -1,0 +1,30 @@
+id: exposed-kibana
+info:
+  name: Exposed Kibana
+  severity: medium
+  tags:
+  - kibana
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/app/kibana'
+  - '{{BaseURL}}/app/kibana/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - kibanaWelcomeView
+    - kibanaWelcomeLogo
+    - kibanaWelcomeTitle
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - kibana

@@ -1,0 +1,25 @@
+id: v2x-control
+info:
+  name: V2X Control - Dashboard Exposure
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - v2x
+  - control
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>V2X control</title>
+    - Chemtronics
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: creatio-login-panel
+info:
+  name: Creatio Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - creatio
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Login/NuiLogin.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /creatio/widget
+    - creatio-sdk/
+    - Creatio Debug mode
+  - type: status
+    status:
+    - 200

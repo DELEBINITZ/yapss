@@ -1,0 +1,29 @@
+id: intercom-phish
+info:
+  name: Intercom phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - intercom
+  - customer-support
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>The AI customer service company
+    - Intercom
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"intercom.com")'
+    condition: and

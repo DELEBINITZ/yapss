@@ -1,0 +1,22 @@
+id: sgp-login-panel
+info:
+  name: SGP Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sgp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/accounts/login?next=/admin/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SGP</title>
+  - type: status
+    status:
+    - 200

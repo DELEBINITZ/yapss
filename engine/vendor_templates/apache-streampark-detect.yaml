@@ -1,0 +1,27 @@
+id: apache-streampark-detect
+info:
+  name: Apache Streampark - Detect
+  severity: info
+  tags:
+  - tech
+  - apache
+  - streampark
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Apache StreamPark</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

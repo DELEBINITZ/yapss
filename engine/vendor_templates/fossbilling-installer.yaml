@@ -1,0 +1,24 @@
+id: fossbilling-installer
+info:
+  name: FOSSBilling - Installation
+  severity: high
+  tags:
+  - fossbilling
+  - install
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FOSSBilling setup
+    - <title>FOSSBilling Installation
+  - type: status
+    status:
+    - 200

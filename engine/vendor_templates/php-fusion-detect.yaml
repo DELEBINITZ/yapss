@@ -1,0 +1,26 @@
+id: php-fusion-detect
+info:
+  name: PHP Fusion Detect
+  severity: info
+  tags:
+  - php
+  - tech
+  - php-fusion
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - PHP-Fusion
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - php

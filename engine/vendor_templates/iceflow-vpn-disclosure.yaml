@@ -1,0 +1,39 @@
+id: iceflow-vpn-disclosure
+info:
+  name: ICEFlow VPN Disclosure
+  severity: low
+  tags:
+  - exposure
+  - files
+  - iceflow
+  - logs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/log/system.log'
+  - '{{BaseURL}}/log/vpn.log'
+  - '{{BaseURL}}/log/access.log'
+  - '{{BaseURL}}/log/warn.log'
+  - '{{BaseURL}}/log/error.log'
+  - '{{BaseURL}}/log/debug.log'
+  - '{{BaseURL}}/log/mobile.log'
+  - '{{BaseURL}}/log/firewall.log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'ICEFLOW VPN:'
+    - ICEFLOW SYSTEM
+    - ICEFLOW
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: and
+    words:
+    - text/plain
+    - ICEFLOW

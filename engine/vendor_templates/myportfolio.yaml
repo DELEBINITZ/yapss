@@ -1,0 +1,23 @@
+id: myportfolio
+info:
+  name: Myportfolio User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - myportfolio
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.myportfolio.com/work
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - class="page-title

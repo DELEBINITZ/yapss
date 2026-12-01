@@ -1,0 +1,23 @@
+id: froxlor-installer
+info:
+  name: Froxlor Server Management - Installer
+  severity: high
+  tags:
+  - misconfig
+  - froxlor
+  - installer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Froxlor Server Management Panel - Installation
+  - type: status
+    status:
+    - 200

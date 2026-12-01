@@ -1,0 +1,23 @@
+id: bugcrowd
+info:
+  name: Bugcrowd User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - bugcrowd
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://bugcrowd.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s researcher profile on Bugcrowd

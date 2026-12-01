@@ -1,0 +1,24 @@
+id: juniper-panel
+info:
+  name: Juniper J-Web Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - juniper
+  - vpn
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (i?)<title>(Log In - )?Juniper Web Device Manager</title>
+  - type: status
+    status:
+    - 200

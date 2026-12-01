@@ -1,0 +1,30 @@
+id: cvs-phish
+info:
+  name: CVS phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - cvs
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - CVS
+    - Refill and transfer prescriptions online or find a CVS Pharmacy near you. Shop online, see ExtraCare deals, find MinuteClinic
+      locations and more.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"cvs.com")'
+    condition: and

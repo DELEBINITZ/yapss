@@ -1,0 +1,25 @@
+id: macos-server-panel
+info:
+  name: macOS Server Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - macos-server
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - macOS Server
+    - apple-system
+  - type: status
+    status:
+    - 200

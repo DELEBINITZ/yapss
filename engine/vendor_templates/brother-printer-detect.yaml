@@ -1,0 +1,23 @@
+id: brother-printer-detect
+info:
+  name: Brother Printer
+  severity: low
+  tags:
+  - iot
+  - printer
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/general/status.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Brother Industries
+  - type: status
+    status:
+    - 200

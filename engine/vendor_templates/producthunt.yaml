@@ -1,0 +1,23 @@
+id: producthunt
+info:
+  name: Producthunt User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - producthunt
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.producthunt.com/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s profile on Product Hunt

@@ -1,0 +1,23 @@
+id: selenium-grid
+info:
+  name: Selenium Grid Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - unauth
+  - selenium
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Selenium Grid</title>
+  - type: status
+    status:
+    - 200

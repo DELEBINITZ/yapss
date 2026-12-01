@@ -1,0 +1,30 @@
+id: seeyon-config-exposure
+info:
+  name: Seeyon OA A6 config.jsp - Information Disclosure
+  severity: medium
+  tags:
+  - seeyon
+  - oa
+  - config
+  - info-leak
+  - vuln
+requests:
+- raw:
+  - 'GET /yyoa/ext/trafaxserver/SystemManage/config.jsp HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DatabaseName=
+    - "\u8BF7\u5728\u6587\u672C\u6846\u5185\u914D\u7F6E\u4F20\u771F\u63D2\u4EF6\u6240\u9700\u670D\u52A1\u5668\u7684\u4FE1\u606F"
+  - type: status
+    status:
+    - 200

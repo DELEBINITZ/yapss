@@ -1,0 +1,23 @@
+id: wishlistr
+info:
+  name: Wishlistr User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-shopping
+  - wishlistr
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.wishlistr.com/profile/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s profile</title>

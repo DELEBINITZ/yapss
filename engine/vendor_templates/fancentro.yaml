@@ -1,0 +1,23 @@
+id: fancentro
+info:
+  name: FanCentro User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - fancentro
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://fancentro.com/api/profile.get?profileAlias={{user}}&limit=1
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"status" :true'

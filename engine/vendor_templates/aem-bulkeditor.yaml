@@ -1,0 +1,24 @@
+id: aem-bulkeditor
+info:
+  name: AEM BulkEditor
+  severity: unknown
+  tags:
+  - misconfig
+  - aem
+  - adobe
+  - editor
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/etc/importers/bulkeditor.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AEM BulkEditor</title>
+  - type: status
+    status:
+    - 200

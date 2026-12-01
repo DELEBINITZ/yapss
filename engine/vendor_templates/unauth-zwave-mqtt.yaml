@@ -1,0 +1,25 @@
+id: unauth-zwave-mqtt
+info:
+  name: Unauthenticated ZWave To MQTT Console
+  severity: low
+  tags:
+  - misconfig
+  - zwave
+  - mqtt
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ZWave To MQTT
+    - content="Zwavejs2Mqtt"
+  - type: status
+    status:
+    - 200

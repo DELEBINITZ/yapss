@@ -1,0 +1,25 @@
+id: yourls-detect
+info:
+  name: YOURLS - Detection
+  severity: info
+  tags:
+  - tech
+  - yourls
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>YOURLS
+    - content="YOURLS
+    - alt="YOURLS
+    - /yourls-logo
+  - type: status
+    status:
+    - 200

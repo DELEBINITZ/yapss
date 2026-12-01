@@ -1,0 +1,32 @@
+id: opencats-default-login
+info:
+  name: OpenCATS - Default Login
+  severity: high
+  tags:
+  - default-login
+  - opencats
+  - vuln
+requests:
+- raw:
+  - 'POST /index.php?m=login&a=attemptLogin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>OpenCATS - Home</title>
+    - CATS Administrator
+    - Dashboard
+  - type: status
+    status:
+    - 200

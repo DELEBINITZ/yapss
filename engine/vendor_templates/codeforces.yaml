@@ -1,0 +1,23 @@
+id: codeforces
+info:
+  name: Codeforces User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - codeforces
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://codeforces.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' - Codeforces</title>'

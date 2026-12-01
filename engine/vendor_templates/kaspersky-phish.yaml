@@ -1,0 +1,28 @@
+id: kaspersky-phish
+info:
+  name: kaspersky phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - kaspersky
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Kaspersky Cyber Security Solutions for Home and Business  | Kaspersky
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"kaspersky.co.uk")'
+    - '!contains(host,"kaspersky.com")'
+    condition: and

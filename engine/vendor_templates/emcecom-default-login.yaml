@@ -1,0 +1,29 @@
+id: emcecom-default-login
+info:
+  name: Dell EMC ECOM - Default Login
+  severity: high
+  tags:
+  - dell
+  - emc
+  - ecom
+  - default-login
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: ECOMSecurity'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to ECOM
+  - type: status
+    status:
+    - 200

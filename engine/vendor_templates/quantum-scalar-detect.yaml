@@ -1,0 +1,23 @@
+id: quantum-scalar-detect
+info:
+  name: Quantum Scalar i500 Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - quantum
+  - scalar
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>QUANTUM - Scalar (.*) Login Screen
+  - type: status
+    status:
+    - 200

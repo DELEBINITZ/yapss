@@ -1,0 +1,22 @@
+id: delta-login-panel
+info:
+  name: Delta Controls Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - delta
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/deltaweb/hmi_login.asp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Delta Controls ORCAview
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: akhq-panel
+info:
+  name: AKHQ Panel - Detect
+  severity: info
+  tags:
+  - akhq
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AKHQ</title>
+    - AKHQ_PREFIX_UI
+  - type: status
+    status:
+    - 200

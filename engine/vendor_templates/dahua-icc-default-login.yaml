@@ -1,0 +1,32 @@
+id: dahua-icc-default-login
+info:
+  name: Dahua ICC Default Login
+  severity: high
+  tags:
+  - dahua
+  - icc
+  - default-login
+requests:
+- raw:
+  - 'POST /evo-apigw/evo-oauth/oauth/token HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{username}}&password={{password}}&grant_type=password&client_id=web_client&client_secret=web_client&public_key=
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"success":'
+    - '"access_token":'
+    - '"token_type":'
+  - type: status
+    status:
+    - 200

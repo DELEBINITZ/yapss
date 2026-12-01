@@ -1,0 +1,27 @@
+id: prusalink-detect
+info:
+  name: PrusaLink - Detect
+  severity: info
+  tags:
+  - prusalink
+  - prusa
+  - tech
+  - iot
+  - 3d-printing
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>PrusaLink</title>
+    - href="/#dashboard"
+    - href="#files"
+  - type: status
+    status:
+    - 200

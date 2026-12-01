@@ -1,0 +1,21 @@
+id: api-instatus
+info:
+  name: Instatus API Test
+  severity: info
+  tags:
+  - token-spray
+  - instatus
+requests:
+- method: GET
+  path:
+  - https://api.instatus.com/v1/pages
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"subdomain":'
+    - '"name":'
+    - '"logoUrl":'

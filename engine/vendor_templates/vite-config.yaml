@@ -1,0 +1,27 @@
+id: vite-config
+info:
+  name: Vite Configuration - File Exposure
+  severity: low
+  tags:
+  - devops
+  - exposure
+  - files
+  - vite
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/vite.config.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - export default defineConfig
+    - 'plugins:'
+    - laravel
+  - type: status
+    status:
+    - 200

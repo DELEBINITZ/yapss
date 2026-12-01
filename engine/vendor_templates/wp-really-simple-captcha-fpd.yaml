@@ -1,0 +1,28 @@
+id: wp-really-simple-captcha-fpd
+info:
+  name: WordPress Plugin Really Simple CAPTCHA - Full Path Disclosure
+  severity: low
+  tags:
+  - wordpress
+  - wp
+  - wp-plugin
+  - fpd
+  - wp-really-simple-captcha
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/really-simple-captcha/really-simple-captcha.php'
+  - '{{BaseURL}}/wp-content/plugins/really-simple-captcha/includes/filesystem.php'
+  - '{{BaseURL}}/wp-content/plugins/really-simple-captcha/uninstall.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error:") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "really-simple-captcha")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

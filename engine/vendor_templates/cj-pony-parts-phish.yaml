@@ -1,0 +1,29 @@
+id: cj-pony-parts-phish
+info:
+  name: CJ Pony Parts phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - cj-pony-parts
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Empowering enthusiasts to build their dream vehicles with top aftermarket parts for Ford Mustangs, Broncos, Focus STs,
+      F-100s, and Chevy C10s. Shop now!
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"cjponyparts.com")'
+    condition: and

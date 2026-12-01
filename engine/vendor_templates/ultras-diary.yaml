@@ -1,0 +1,23 @@
+id: ultras-diary
+info:
+  name: Ultras Diary User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - ultras-diary
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://ultrasdiary.pl/u/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Mecze wyjazdowe:'

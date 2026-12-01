@@ -1,0 +1,24 @@
+id: evlink-panel
+info:
+  name: EVlink Local Controller - Detection
+  severity: info
+  tags:
+  - panel
+  - evlink
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - EVlink Local Controller</title>
+  - type: status
+    status:
+    - 200

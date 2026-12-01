@@ -1,0 +1,28 @@
+id: vivotex-web-console-detect
+info:
+  name: VIVOTEK Web Console Detect
+  severity: info
+  tags:
+  - tech
+  - vivotex
+  - console
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>VIVOTEK Web Console</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

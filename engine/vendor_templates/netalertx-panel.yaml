@@ -1,0 +1,21 @@
+id: netalertx-panel
+info:
+  name: NetAlert X Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - netalertx
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>NetAlert X | Log in")
+    - status_code == 200
+    condition: and

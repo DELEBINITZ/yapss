@@ -1,0 +1,23 @@
+id: owly
+info:
+  name: Ow.ly User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - owly
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://ow.ly/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Images

@@ -1,0 +1,24 @@
+id: splash-rendering-service
+info:
+  name: Splash - Detect
+  severity: info
+  tags:
+  - tech
+  - splash
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Splash
+    - splash.loadExample
+  - type: status
+    status:
+    - 200

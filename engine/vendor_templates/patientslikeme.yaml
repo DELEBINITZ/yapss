@@ -1,0 +1,23 @@
+id: patientslikeme
+info:
+  name: PatientsLikeMe User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-health
+  - patientslikeme
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.patientslikeme.com/members/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s profile | PatientsLikeMe</title>

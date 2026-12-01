@@ -1,0 +1,23 @@
+id: phpunit
+info:
+  name: phpunit.xml File Disclosure
+  severity: info
+  tags:
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/phpunit.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <phpunit
+    - </phpunit>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,22 @@
+id: ibm-http-server
+info:
+  name: Default IBM HTTP Server
+  severity: info
+  tags:
+  - tech
+  - ibm
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>IBM HTTP Server</title>
+  - type: status
+    status:
+    - 200

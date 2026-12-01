@@ -1,0 +1,26 @@
+id: asustor-adm-panel
+info:
+  name: ASUSTOR ADM - Login Panel
+  severity: info
+  tags:
+  - panel
+  - asustor
+  - adm
+  - nas
+  - storage
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Asustor Inc. All rights reserved.
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: skype-phish
+info:
+  name: skype phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - skype
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Skype | Stay connected with free video calls worldwide
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"skype.com")'
+    condition: and

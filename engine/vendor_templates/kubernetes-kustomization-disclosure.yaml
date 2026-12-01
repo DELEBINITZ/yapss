@@ -1,0 +1,34 @@
+id: kubernetes-kustomization-disclosure
+info:
+  name: Kubernetes Kustomize Configuration - Detect
+  severity: medium
+  tags:
+  - exposure
+  - config
+  - kubernetes
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/kustomization.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'apiVersion:'
+    - 'resources:'
+    - 'namespace:'
+    - 'commonLabels:'
+    - Kustomization
+  - type: dsl
+    dsl:
+    - contains(tolower(header), 'application/yaml')
+    condition: and
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - kubernetes

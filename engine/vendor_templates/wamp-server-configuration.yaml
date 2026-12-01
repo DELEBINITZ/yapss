@@ -1,0 +1,22 @@
+id: wamp-server-configuration
+info:
+  name: default-wamp-server-page
+  severity: medium
+  tags:
+  - wamp
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(body), "wampserver")
+    condition: and
+  - type: status
+    status:
+    - 200

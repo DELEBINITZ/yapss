@@ -1,0 +1,24 @@
+id: minio-console
+info:
+  name: MinIO Console Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - minio
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(body), '<title>minio console</title>')
+    condition: and
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - minio

@@ -1,0 +1,29 @@
+id: footlocker-phish
+info:
+  name: Foot Locker phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - footlocker
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Foot Locker
+    - Sneakers, Apparel &amp; More | Foot Locker
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"footlocker.com")'
+    condition: and

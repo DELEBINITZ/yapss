@@ -1,0 +1,26 @@
+id: openllm-panel
+info:
+  name: OpenLLM Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openllm
+  - bentoml
+  - llm
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*OpenLLM[^<]*</title>
+  - type: status
+    status:
+    - 200

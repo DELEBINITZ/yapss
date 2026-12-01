@@ -1,0 +1,30 @@
+id: actual-budget-panel
+info:
+  name: Actual Budget - Panel
+  severity: info
+  tags:
+  - panel
+  - actual-budget
+  - actual
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Actual</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /site.webmanifest
+  - type: status
+    status:
+    - 200

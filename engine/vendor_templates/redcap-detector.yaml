@@ -1,0 +1,23 @@
+id: redcap-detector
+info:
+  name: REDCap detector
+  severity: info
+  tags:
+  - redcap
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - REDCap
+    - Vanderbilt University
+  - type: status
+    status:
+    - 200

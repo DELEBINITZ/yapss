@@ -1,0 +1,33 @@
+id: wordpress-imsanity-fpd
+info:
+  name: WordPress Plugin Imsanity - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - imsanity
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/imsanity/libs/imagecreatefrombmp.php'
+  - '{{BaseURL}}/wp-content/plugins/imsanity/ajax.php'
+  - '{{BaseURL}}/wp-content/plugins/imsanity/settings.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Fatal error
+    - plugins/imsanity
+    - 'Uncaught Error:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

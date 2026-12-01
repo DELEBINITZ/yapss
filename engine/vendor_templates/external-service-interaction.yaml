@@ -1,0 +1,22 @@
+id: external-service-interaction
+info:
+  name: External Service Interaction
+  severity: info
+  tags:
+  - miscellaneous
+  - http
+  - misc
+  - oast
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http
+    - dns

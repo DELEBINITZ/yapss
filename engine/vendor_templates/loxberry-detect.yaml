@@ -1,0 +1,26 @@
+id: loxberry-detect
+info:
+  name: LoxBerry - Detect
+  severity: info
+  tags:
+  - loxberry
+  - loxone
+  - tech
+  - iot
+  - home-automation
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>LoxBerry</title>
+    - URL=/admin/system/index.cgi
+  - type: status
+    status:
+    - 200

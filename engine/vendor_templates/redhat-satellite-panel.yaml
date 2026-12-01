@@ -1,0 +1,25 @@
+id: redhat-satellite-panel
+info:
+  name: Red Hat Satellite Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - redhat
+  - satellite
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/users/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Satellite
+    - redhat
+    - LoginPage
+  - type: status
+    status:
+    - 200

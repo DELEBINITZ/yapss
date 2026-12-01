@@ -1,0 +1,26 @@
+id: oxid-eshop-installer
+info:
+  name: Oxid EShop Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - oxid
+  - eshop
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Setup/index.php/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - OXID eShop installation
+    - System Requirements
+  - type: status
+    status:
+    - 200

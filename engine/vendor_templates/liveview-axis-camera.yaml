@@ -1,0 +1,26 @@
+id: liveview-axis-camera
+info:
+  name: AXIS Network Camera Live View - Detect
+  severity: info
+  tags:
+  - axis
+  - edb
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/view/viewer_index.shtml'
+  - '{{BaseURL}}/pics/logo_70x29px.gif'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(body), "live view  - axis")
+    - contains(tolower(body), "live view - axis")
+    condition: or
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - '"1106649083" == mmh3(base64_py(body))'
+    condition: and

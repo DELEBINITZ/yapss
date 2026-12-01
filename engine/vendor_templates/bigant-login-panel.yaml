@@ -1,0 +1,22 @@
+id: bigant-login-panel
+info:
+  name: BigAnt Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bigant
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php/Home/login/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>BigAnt Admin </title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,35 @@
+id: powerjob-default-login
+info:
+  name: PowerJob - Default Login
+  severity: high
+  tags:
+  - powerjob
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /appInfo/assert HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"appName":{{username}},"password":{{password}}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{"success":true,"data":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

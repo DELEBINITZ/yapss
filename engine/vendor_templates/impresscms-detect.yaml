@@ -1,0 +1,22 @@
+id: impresscms-detect
+info:
+  name: ImpressCMS Detect
+  severity: info
+  tags:
+  - tech
+  - impresscms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)(ImpressCMS)
+  - type: status
+    status:
+    - 200

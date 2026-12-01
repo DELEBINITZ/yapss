@@ -1,0 +1,23 @@
+id: tplink-r470t-panel
+info:
+  name: TP-LINK Router R470T - Detect
+  severity: info
+  tags:
+  - tplink
+  - r470t
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: and
+    words:
+    - userRpm
+    - R470T

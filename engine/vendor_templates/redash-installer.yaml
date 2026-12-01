@@ -1,0 +1,29 @@
+id: redash-installer
+info:
+  name: Redash Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - redash
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Redash Initial Setup
+    - Admin User
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

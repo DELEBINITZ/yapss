@@ -1,0 +1,35 @@
+id: bigant-default-login
+info:
+  name: BigAnt - Default Password
+  severity: critical
+  tags:
+  - default-login
+  - bigant
+  - vuln
+requests:
+- raw:
+  - 'GET /index.php/Home/login/index.html HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /index.php/Home/Login/login_post.html HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+
+
+    saas=default&account={{username}}&password={{base64(password)}}&to=admin&app=&__hash__={{hash}}&__hash__={{hash}}&submit=
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: and
+    words:
+    - Login Successfully! Loading...
+  - type: status
+    status:
+    - 200

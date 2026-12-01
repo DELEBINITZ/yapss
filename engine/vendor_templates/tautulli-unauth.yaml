@@ -1,0 +1,26 @@
+id: tautulli-unauth
+info:
+  name: Tautulli Panel - Unauthenticated Access
+  severity: medium
+  tags:
+  - panel
+  - misconfig
+  - tautulli
+  - unauth
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/home'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Tautulli - Home
+    - Libraries</a>
+  - type: status
+    status:
+    - 200

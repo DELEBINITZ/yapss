@@ -1,0 +1,23 @@
+id: ctflearn
+info:
+  name: CTFLearn User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - ctflearn
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://ctflearn.com/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Profile -  CTFlearn
+  - type: status
+    status:
+    - 200

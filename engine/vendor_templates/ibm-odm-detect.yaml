@@ -1,0 +1,24 @@
+id: ibm-odm-detect
+info:
+  name: IBM Operational Decision Manager - Detect
+  severity: info
+  tags:
+  - ibm
+  - decision-center
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>IBM ODM</title>
+  - type: status
+    status:
+    - 200

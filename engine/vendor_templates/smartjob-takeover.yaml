@@ -1,0 +1,24 @@
+id: smartjob-takeover
+info:
+  name: Smartjob Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Job Board Is Unavailable
+    - This job board website is either expired
+    - This job board website is either expired or its domain name is invalid.

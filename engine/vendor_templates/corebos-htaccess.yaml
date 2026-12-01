@@ -1,0 +1,25 @@
+id: corebos-htaccess
+info:
+  name: CoreBos - .htaccess File Exposure
+  severity: info
+  tags:
+  - exposure
+  - corebos
+  - huntr
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/htaccess.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Options -Indexes
+    - <FilesMatch
+  - type: status
+    status:
+    - 200

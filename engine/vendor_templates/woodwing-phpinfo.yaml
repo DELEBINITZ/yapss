@@ -1,0 +1,23 @@
+id: woodwing-phpinfo
+info:
+  name: Woodwing Studio Server - Phpinfo Config
+  severity: medium
+  tags:
+  - misconfig
+  - woodwing
+  - phpinfo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/StudioServer/server/wwtest/phpinfo.php'
+  - '{{BaseURL}}/server/wwtest/phpinfo.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(body), 'woodwing')
+    - contains(tolower(body), 'php extension')
+    - contains(tolower(body), 'php version')
+    - status_code == 200
+    condition: and

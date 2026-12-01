@@ -1,0 +1,24 @@
+id: scrutiny-detect
+info:
+  name: Scrutiny - Detect
+  severity: info
+  tags:
+  - tech
+  - scrutiny
+  - monitoring
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>scrutiny</title>
+    - assets/images/logo/scrutiny-logo-white.svg
+  - type: status
+    status:
+    - 200

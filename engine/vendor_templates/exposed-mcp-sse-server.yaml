@@ -1,0 +1,29 @@
+id: exposed-mcp-sse-server
+info:
+  name: MCP SSE API Exposed - Detect
+  severity: unknown
+  tags:
+  - mcp
+  - devtools
+  - exposure
+  - api
+  - ai
+  - llm
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/sse'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 && contains(content_type, 'text/event-stream')
+    - status_code == 406 && contains(content_type, 'application/json')
+    condition: or
+  - type: dsl
+    dsl:
+    - 'contains(body, ''event: endpoint'')'
+    - 'contains(body, ''Not Acceptable: Client must accept text/event-stream'')'
+    condition: or

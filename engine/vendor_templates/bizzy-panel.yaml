@@ -1,0 +1,20 @@
+id: bizzy-panel
+info:
+  name: BIZZY Login - Panel
+  severity: info
+  tags:
+  - panel
+  - bizzy
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(to_lower(body), "login - bizzy")
+    - status_code == 200
+    condition: and

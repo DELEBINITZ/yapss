@@ -1,0 +1,29 @@
+id: unauth-mautic-upgrade
+info:
+  name: Unauthenticated Mautic Upgrade.php Exposure
+  severity: high
+  tags:
+  - misconfig
+  - unauth
+  - mautic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/upgrade.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Upgrade Mautic
+    - Click here to start upgrade
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

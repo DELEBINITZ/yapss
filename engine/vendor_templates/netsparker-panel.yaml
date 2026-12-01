@@ -1,0 +1,23 @@
+id: netsparker-panel
+info:
+  name: Netsparker Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - netsparker
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/account/signin?ReturnUrl=%2f'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Netsparker Ltd
+    - Netsparker Enterprise
+  - type: status
+    status:
+    - 200

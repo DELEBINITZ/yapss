@@ -1,0 +1,23 @@
+id: sitecore-cms
+info:
+  name: Sitecore CMS - Detect
+  severity: info
+  tags:
+  - cms
+  - sitecore
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/-/media/doo-doo.ashx'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - 'Location: /sitecore/service/notfound.aspx'
+  - type: status
+    status:
+    - 302

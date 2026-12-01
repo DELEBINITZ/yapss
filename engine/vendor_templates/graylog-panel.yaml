@@ -1,0 +1,21 @@
+id: graylog-panel
+info:
+  name: Graylog Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - graylog
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "<title>Graylog Web Interface")
+    condition: and

@@ -1,0 +1,31 @@
+id: springboot-logfile
+info:
+  name: Detects Springboot Logfile Actuator
+  severity: low
+  tags:
+  - misconfig
+  - springboot
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/logfile'
+  - '{{BaseURL}}/actuator/logfile'
+  - '{{BaseURL}}/actuators/logfile'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - springframework.web.HttpRequestMethodNotSupportedException
+    - INFO
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

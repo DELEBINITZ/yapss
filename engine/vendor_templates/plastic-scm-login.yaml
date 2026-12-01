@@ -1,0 +1,22 @@
+id: plastic-scm-login
+info:
+  name: Unity Plastic SCM Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - plastic
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/account'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Log in - Plastic SCM</title>
+  - type: status
+    status:
+    - 200

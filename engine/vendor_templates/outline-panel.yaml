@@ -1,0 +1,23 @@
+id: outline-panel
+info:
+  name: Outline Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - outline
+  - wiki
+  - knowledge-base
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>outline</title>") || contains(body, "data-outline-team")
+    - contains(body, "outline")
+    condition: and

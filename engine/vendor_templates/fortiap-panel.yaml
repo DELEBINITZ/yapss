@@ -1,0 +1,28 @@
+id: fortiap-panel
+info:
+  name: FortiAP Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fortinet
+  - fortiap
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FortiAP</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

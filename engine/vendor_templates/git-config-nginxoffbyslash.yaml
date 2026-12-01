@@ -1,0 +1,23 @@
+id: git-config-nginxoffbyslash
+info:
+  name: Nginx - Git Configuration Exposure
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - nginx
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '[core]'
+fingerprint:
+  technologies:
+  - nginx

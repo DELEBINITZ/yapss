@@ -1,0 +1,24 @@
+id: drone-ci-panel
+info:
+  name: Drone CI Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - droneci
+  - cicd
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/welcome'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Drone CI</title>
+    - <title>Drone | Continuous Integration</title>
+  - type: status
+    status:
+    - 200

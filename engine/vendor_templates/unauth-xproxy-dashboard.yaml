@@ -1,0 +1,23 @@
+id: unauth-xproxy-dashboard
+info:
+  name: X-Proxy Dashboard Panel - Detect
+  severity: info
+  tags:
+  - xproxy
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>X-Proxy</title>
+    - Dashboard</a>
+  - type: status
+    status:
+    - 200

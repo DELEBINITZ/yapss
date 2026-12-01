@@ -1,0 +1,25 @@
+id: akamai-bot-manager-detect
+info:
+  name: Akamai Bot Manager Protection - Detect
+  severity: info
+  tags:
+  - akamai
+  - bot
+  - security
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - Set-Cookie:\s*_abck=
+    - Set-Cookie:\s*bm_sv=
+    - Set-Cookie:\s*ak_bmsc=
+    - Set-Cookie:\s*bm_sz=
+    - Set-Cookie:\s*bm_mi=

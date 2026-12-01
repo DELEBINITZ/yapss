@@ -1,0 +1,27 @@
+id: clearscada-panel
+info:
+  name: Schneider Electric ClearSCADA - Panel
+  severity: info
+  tags:
+  - panel
+  - ics
+  - scada
+  - schneider
+  - clearscada
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ClearSCADA Home
+    - ClearSCADA
+    - /webservices
+  - type: status
+    status:
+    - 200

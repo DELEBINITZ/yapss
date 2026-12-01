@@ -1,0 +1,27 @@
+id: wp-ajax-search-lite-fpd
+info:
+  name: WordPress Ajax Search Lite - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - ajax-search-lite
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/ajax-search-lite/includes/classes/widgets/class-search-widget.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "ajax-search-lite")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

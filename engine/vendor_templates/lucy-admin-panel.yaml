@@ -1,0 +1,24 @@
+id: lucy-admin-panel
+info:
+  name: Lucy Security Admin Panel
+  severity: info
+  tags:
+  - tech
+  - lucy
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/admin/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - title="Lucy"
+    - aria-label="Lucy
+  - type: status
+    status:
+    - 200

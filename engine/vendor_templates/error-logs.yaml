@@ -1,0 +1,33 @@
+id: error-logs
+info:
+  name: Common Error Log Files
+  severity: low
+  tags:
+  - logs
+  - exposure
+  - error
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Segmentation Fault
+    - coredump
+    - Broken pipe
+    - FastCGI sent in stderr
+    - 'Fatal error:'
+    - 'Stack trace:'
+  - type: dsl
+    dsl:
+    - 'contains(tolower(header), ''content-type: text/plain'') || contains(tolower(header), ''content-type: application/octet-stream'')
+      || !contains(tolower(header), ''content-type:'')'
+    condition: and
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,41 @@
+id: wp-yoast-user-enumeration
+info:
+  name: WordPress Yoast SEO Plugin - User Enumeration
+  severity: info
+  tags:
+  - wp
+  - wp-plugin
+  - wordpress
+  - username
+  - disclosure
+  - vuln
+requests:
+- raw:
+  - '@timeout: 15s
+
+    GET /author-sitemap.xml HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <?xml
+    - <lastmod>
+    - <loc>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/xml
+    - text/xml
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

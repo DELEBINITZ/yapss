@@ -1,0 +1,25 @@
+id: eset-protect-panel
+info:
+  name: Eset Protect Login Panel - Detect
+  severity: info
+  tags:
+  - login
+  - eset
+  - panel
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/era/webconsole/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ESET PROTECT
+    - window.eset
+  - type: status
+    status:
+    - 200

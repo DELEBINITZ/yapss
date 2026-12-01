@@ -1,0 +1,19 @@
+id: api-moonpay
+info:
+  name: MoonPay API Test
+  severity: info
+  tags:
+  - token-spray
+  - moonpay
+  - cryptocurrencies
+requests:
+- method: GET
+  path:
+  - https://api.moonpay.com/v3/currencies/btc/buy_quote?apiKey={{token}}&baseCurrencyAmount=1
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"accountId":'

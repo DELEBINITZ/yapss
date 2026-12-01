@@ -1,0 +1,23 @@
+id: openwrt-luci-panel
+info:
+  name: Opentwrt luCI - Admin Login Page
+  severity: info
+  tags:
+  - panel
+  - default-login
+  - openwrt
+  - x-wrt
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/luci'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - OpenWrt
+    - LuCI
+    - login

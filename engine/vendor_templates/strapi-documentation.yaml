@@ -1,0 +1,30 @@
+id: strapi-documentation
+info:
+  name: Strapi CMS Documentation Login Panel - Detect
+  severity: info
+  tags:
+  - strapi
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/documentation'
+  - '{{BaseURL}}/documentation/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - x-strapi-config
+    - https://strapi.io/documentation/
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Swagger UI</title>
+    - <title>Login - Documentation</title>
+  - type: status
+    status:
+    - 200

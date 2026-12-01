@@ -1,0 +1,22 @@
+id: payroll-management-system-panel
+info:
+  name: Payroll Management System Web Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - payroll
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Admin | Employee's Payroll Management System</title>
+  - type: status
+    status:
+    - 200

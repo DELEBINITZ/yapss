@@ -1,0 +1,23 @@
+id: issabel-login
+info:
+  name: Issabel Login Panel - Detect
+  severity: info
+  tags:
+  - issabel
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <a href="http://www.issabel.org"
+    - <title>Issabel - Login page</title>
+  - type: status
+    status:
+    - 200

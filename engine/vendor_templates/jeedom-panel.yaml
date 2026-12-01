@@ -1,0 +1,24 @@
+id: jeedom-panel
+info:
+  name: Jeedom Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - jeedom
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?v=d'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Jeedom</title>
+    - JEEDOM_PRODUCT_NAME
+  - type: status
+    status:
+    - 200

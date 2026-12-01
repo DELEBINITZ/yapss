@@ -1,0 +1,21 @@
+id: imgproxy-unauth
+info:
+  name: Imgproxy Unauthorized Access
+  severity: low
+  tags:
+  - imgproxy
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_/resize:fill:10:10:0/gravity:sm/plain/{{img_url}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==200
+    - contains(content_type, "image/png")
+    - ("386116288" == mmh3(base64_py(body)))
+    condition: and

@@ -1,0 +1,25 @@
+id: itop-panel
+info:
+  name: Combodo iTop Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - itop
+  - combodo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pages/UI.php'
+  - '{{BaseURL}}/simple/pages/UI.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to iTop
+    - iTop login
+  - type: status
+    status:
+    - 200

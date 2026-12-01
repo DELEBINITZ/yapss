@@ -1,0 +1,21 @@
+id: brute-ratel-c4
+info:
+  name: Brute Ratel C4 - Detect
+  severity: info
+  tags:
+  - c2
+  - bruteratel
+  - c4
+  - panel
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, '404 file not found')
+    - ("1a279f5df4103743b823ec2a6a08436fdf63fe30" == sha1(body))
+    condition: and

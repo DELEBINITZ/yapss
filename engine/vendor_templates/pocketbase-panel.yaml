@@ -1,0 +1,24 @@
+id: pocketbase-panel
+info:
+  name: PocketBase Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - pocketbase
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_/#/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>PocketBase
+  - type: status
+    status:
+    - 200

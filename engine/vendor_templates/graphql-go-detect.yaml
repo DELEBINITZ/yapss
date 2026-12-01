@@ -1,0 +1,28 @@
+id: graphql-go-detect
+info:
+  name: Graphql Go Detect
+  severity: info
+  tags:
+  - tech
+  - graphql
+  - go
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/graphql'
+  - '{{BaseURL}}/api/graphql'
+  - '{{BaseURL}}/query'
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 400
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Must provide an operation.
+  body: '{"query":""}'

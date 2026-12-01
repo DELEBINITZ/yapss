@@ -1,0 +1,22 @@
+id: sitecore-login
+info:
+  name: Sitecore Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sitecore
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sitecore/login/default.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /sitecore/shell/Themes/Standard/Default/Login.css
+  - type: status
+    status:
+    - 200

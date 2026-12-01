@@ -1,0 +1,25 @@
+id: pipeline-configuration
+info:
+  name: Pipeline Configuration Exposure
+  severity: info
+  tags:
+  - devops
+  - exposure
+  - cicd
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pipeline.yaml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'system:'
+    - 'project_name:'
+  - type: status
+    status:
+    - 200

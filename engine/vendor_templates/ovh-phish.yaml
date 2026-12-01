@@ -1,0 +1,30 @@
+id: ovh-phish
+info:
+  name: OVHcloud phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - ovh
+  - cloud
+  - hosting
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Global Cloud Service Provider
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"ovhcloud.com")'
+    - '!contains(host,"ovh.com")'
+    condition: and

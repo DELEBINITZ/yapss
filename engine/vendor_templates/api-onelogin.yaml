@@ -1,0 +1,21 @@
+id: api-onelogin
+info:
+  name: OneLogin API Test
+  severity: info
+  tags:
+  - token-spray
+  - onelogin
+requests:
+- method: GET
+  path:
+  - https://api.us.onelogin.com/api/2/apps
+  - https://api.eu.onelogin.com/api/2/apps
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"connector_id":'
+    - '"auth_method":'

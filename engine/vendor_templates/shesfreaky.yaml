@@ -1,0 +1,23 @@
+id: shesfreaky
+info:
+  name: Shesfreaky User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - shesfreaky
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.shesfreaky.com/profile/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s Profile - ShesFreaky</title>

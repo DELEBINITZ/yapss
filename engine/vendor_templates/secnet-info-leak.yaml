@@ -1,0 +1,24 @@
+id: secnet-info-leak
+info:
+  name: Secnet Intelligent Routing System actpt_5g.data - Information Leak
+  severity: high
+  tags:
+  - info-leak
+  - secnet
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/actpt_5g.data'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"http_username":'
+    - '"http_passwd":'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: planka-panel
+info:
+  name: Planka Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - planka
+  - kanban
+  - login
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <meta name="description" content="PLANKA is the kanban-style project mastering tool for everyone" />
+    - <title>PLANKA
+  - type: status
+    status:
+    - 200

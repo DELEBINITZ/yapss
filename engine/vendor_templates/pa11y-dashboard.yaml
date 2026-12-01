@@ -1,0 +1,29 @@
+id: pa11y-dashboard
+info:
+  name: Pa11y Dashboard Exposure
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - pa11y
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Pa11y Dashboard
+    - Add new URL
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: feast-detect
+info:
+  name: Feast Feature Store - Detect
+  severity: info
+  tags:
+  - tech
+  - feast
+  - feature-store
+  - ml
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/p/automl_pipeline'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Feast Feature Store
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,20 @@
+id: meteor-detect
+info:
+  name: Meteor.js Framework - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - meteor
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - __meteor_runtime_config__
+    - __meteor-css__

@@ -1,0 +1,21 @@
+id: airbyte-panel
+info:
+  name: Airbyte Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - airbyte
+  - login
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/api/v1/health'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(to_lower(body), "<title>airbyte", "name=\"airbyte:")
+    - status_code == 200
+    condition: and

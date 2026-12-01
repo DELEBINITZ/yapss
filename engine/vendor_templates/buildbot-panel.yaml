@@ -1,0 +1,24 @@
+id: buildbot-panel
+info:
+  name: Buildbot Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - buildbot
+  - cicd
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title(.*)>Buildbot</title>
+    - buildbot_config
+  - type: status
+    status:
+    - 200

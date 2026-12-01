@@ -1,0 +1,26 @@
+id: coldfusion-cfide-dir-listing
+info:
+  name: Adobe ColdFusion CFIDE - Directory Listing
+  severity: medium
+  tags:
+  - misconfig
+  - coldfusion
+  - adobe
+  - exposure
+  - listing
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/CFIDE/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Index of", "CFIDE")
+    - contains_any(body, "administrator", "scripts", "componentutils", "wizards", "adminapi")
+    condition: and
+fingerprint:
+  technologies:
+  - coldfusion

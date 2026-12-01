@@ -1,0 +1,25 @@
+id: webvirtcloud-detect
+info:
+  name: WebVirtCloud - Detect
+  severity: info
+  tags:
+  - tech
+  - webvirtcloud
+  - libvirt
+  - virtualization
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - WebVirtCloud
+    - /static/css/signin.css
+  - type: status
+    status:
+    - 200

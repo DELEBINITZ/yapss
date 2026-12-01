@@ -1,0 +1,23 @@
+id: championat
+info:
+  name: Championat User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-news
+  - championat
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.championat.com/user/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u041B\u0438\u0447\u043D\u044B\u0439 \u043F\u0440\u043E\u0444\u0438\u043B"

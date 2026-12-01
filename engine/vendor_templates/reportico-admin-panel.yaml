@@ -1,0 +1,26 @@
+id: reportico-admin-panel
+info:
+  name: Reportico Administration Page - Detect
+  severity: info
+  tags:
+  - panel
+  - reportico
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/run.php?project=admin&execute_mode=ADMIN&clear_session=1'
+  - '{{BaseURL}}/reportico/run.php?project=admin&execute_mode=ADMIN&clear_session=1'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Reportico Administration
+    - reportico_
+  - type: status
+    status:
+    - 200

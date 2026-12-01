@@ -1,0 +1,23 @@
+id: apex-legends
+info:
+  name: Apex Legends User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - apex-legends
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://apex.tracker.gg/apex/profile/origin/{{user}}/overview
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Overview

@@ -1,0 +1,27 @@
+id: slack-phish
+info:
+  name: slack phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - slack
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Slack is a new way to communicate with your team. It\u2019s faster, better organised and more secure than email."
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"slack.com")'
+    condition: and

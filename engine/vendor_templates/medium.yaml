@@ -1,0 +1,23 @@
+id: medium
+info:
+  name: Medium User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - medium
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://medium.com/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Followers

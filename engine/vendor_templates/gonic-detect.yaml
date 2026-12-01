@@ -1,0 +1,23 @@
+id: gonic-detect
+info:
+  name: gonic - Detect
+  severity: info
+  tags:
+  - gonic
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>gonic</title>
+    - /admin/static/gonic.png
+  - type: status
+    status:
+    - 200

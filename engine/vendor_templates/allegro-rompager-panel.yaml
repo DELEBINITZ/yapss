@@ -1,0 +1,25 @@
+id: allegro-rompager-panel
+info:
+  name: Allegro RomPager - Panel
+  severity: info
+  tags:
+  - tech
+  - allegro
+  - rompager
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Allegro-Software-RomPager/
+  - type: status
+    status:
+    - 200

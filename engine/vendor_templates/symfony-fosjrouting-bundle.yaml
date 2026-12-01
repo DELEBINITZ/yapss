@@ -1,0 +1,28 @@
+id: symfony-fosjrouting-bundle
+info:
+  name: Symfony FOSJsRoutingBundle
+  severity: info
+  tags:
+  - misconfig
+  - symfony
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/js/routing?callback=fos.Router.setDatafoobarfoo'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /**/fos.Router.setDatafoobarfoo({
+    - routes
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/javascript
+  - type: status
+    status:
+    - 200

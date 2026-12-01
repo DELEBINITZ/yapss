@@ -1,0 +1,24 @@
+id: rubygems
+info:
+  name: RubyGems User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - rubygems
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://rubygems.org/profiles/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Total gems
+    - RubyGems
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: flowise-chatflows-exposure
+info:
+  name: Flowise AI - Unauthenticated Chatflows API Exposure
+  severity: high
+  tags:
+  - flowise
+  - flowiseai
+  - exposure
+  - unauth
+  - mlops
+  - ai
+  - llm
+requests:
+- raw:
+  - 'GET /api/v1/chatflows HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "flowData") && contains(body, "\"deployed\"")
+    - status_code == 200
+    condition: and

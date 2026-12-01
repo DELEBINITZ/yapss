@@ -1,0 +1,19 @@
+id: api-heroku
+info:
+  name: Heroku API Test
+  severity: info
+  tags:
+  - token-spray
+  - heroku
+requests:
+- method: POST
+  path:
+  - https://api.heroku.com/apps
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"created_at":'
+    - '"git_url":'

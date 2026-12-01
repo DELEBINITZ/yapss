@@ -1,0 +1,28 @@
+id: raneto-detect
+info:
+  name: Raneto - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - raneto
+  - wiki
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - var rn_base_url =
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /styles/raneto.css
+  - type: status
+    status:
+    - 200

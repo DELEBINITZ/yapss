@@ -1,0 +1,24 @@
+id: speedtest-panel
+info:
+  name: Speedtest Panel - Detection
+  severity: info
+  tags:
+  - speedtest
+  - tracker
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Login -  Speedtest Tracker
+  - type: status
+    status:
+    - 200

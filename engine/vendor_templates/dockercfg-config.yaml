@@ -1,0 +1,30 @@
+id: dockercfg-config
+info:
+  name: Detect .dockercfg
+  severity: high
+  tags:
+  - docker
+  - exposure
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.dockercfg'
+  - '{{BaseURL}}/.docker/config.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"email":'
+    - '"auth":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: frappe-panel
+info:
+  name: Frappe Panel - Detect
+  severity: info
+  tags:
+  - frappe
+  - login
+  - web
+  - erp
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login#login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <h4>Login to Frappe</h4>
+    - frappe.csrf_token
+    - frappe.boot
+  - type: status
+    status:
+    - 200

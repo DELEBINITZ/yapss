@@ -1,0 +1,27 @@
+id: trading212-phish
+info:
+  name: trading212 phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - trading212
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Commission-free investing for everyone | Trading 212
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"trading212.com")'
+    condition: and

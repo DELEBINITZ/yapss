@@ -1,0 +1,24 @@
+id: node-ecstatic-listing
+info:
+  name: Node ecstatic Directory Listing
+  severity: low
+  tags:
+  - node
+  - js
+  - listing
+  - ecstatic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/img/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Index of /img/</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: chatwoot-super-admin-panel
+info:
+  name: Chatwoot Super Admin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - chatwoot
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/super_admin/sign_in'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - new_super_admin
+    - Chatwoot
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,31 @@
+id: go-pprof-debug
+info:
+  name: Go pprof Debug Page
+  severity: low
+  tags:
+  - logs
+  - exposure
+  - go
+  - pprof
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/debug/pprof/heap?debug=1'
+  - '{{BaseURL}}/pprof/heap?debug=1'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'heap profile:'
+    - Alloc
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

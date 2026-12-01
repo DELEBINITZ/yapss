@@ -1,0 +1,29 @@
+id: coder-detect
+info:
+  name: Coder - Detect
+  severity: info
+  tags:
+  - tech
+  - coder
+  - detect
+  - development
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Coder</title>
+    - meta property="build-info"
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'X-Coder-Build-Version:'
+  - type: status
+    status:
+    - 200

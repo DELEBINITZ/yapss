@@ -1,0 +1,24 @@
+id: mongod-exposure
+info:
+  name: MongoD Server - Exposure
+  severity: low
+  tags:
+  - mongod
+  - exposure
+  - info-leak
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>mongod
+    - List all commands
+  - type: status
+    status:
+    - 200

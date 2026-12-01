@@ -1,0 +1,26 @@
+id: osquery-fleet-detect
+info:
+  name: OSQuery Fleet Detection Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fleet
+  - osquery
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Fleet
+    - osquery
+    - /assets/bundle
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,34 @@
+id: ibm-mqseries-default-login
+info:
+  name: IBM MQSeries Web Console Default Login
+  severity: high
+  tags:
+  - ibm
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /ibmmq/console/j_security_check HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Origin: {{RootURL}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Referer: {{RootURL}}/ibmmq/console/login.html
+
+
+    j_username={{username}}&j_password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - LtpaToken2_
+  - type: status
+    status:
+    - 302

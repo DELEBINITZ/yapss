@@ -1,0 +1,26 @@
+id: headplane-detect
+info:
+  name: Headplane - Detect
+  severity: info
+  tags:
+  - tech
+  - headplane
+  - headscale
+  - remote-access
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Headplane</title>
+    - /admin/assets/entry.client-
+  - type: status
+    status:
+    - 200

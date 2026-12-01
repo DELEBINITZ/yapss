@@ -1,0 +1,32 @@
+id: springboot-info
+info:
+  name: Spring Boot Information Panel - Detect
+  severity: info
+  tags:
+  - springboot
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/info'
+  - '{{BaseURL}}/actuator/info'
+  - '{{BaseURL}}/management'
+  - '{{BaseURL}}/management/info'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(tolower(content_type), 'application/json', 'application/vnd.spring-boot')
+    - contains_all(body, "\"java\"", "\"version\"")
+    - status_code == 200
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"os"'
+    - '"runtime"'
+    - '"jvm"'
+    - '"build"'
+    - '"vendor"'

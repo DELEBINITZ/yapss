@@ -1,0 +1,20 @@
+id: api-proxycrawl
+info:
+  name: ProxyCrawl API Test
+  severity: info
+  tags:
+  - token-spray
+  - proxycrawl
+requests:
+- method: GET
+  path:
+  - https://api.proxycrawl.com/leads?token={{token}}&domain=www.amazon.com
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"remaining_requests"'
+    - '"domain"'
+    - '"leads"'

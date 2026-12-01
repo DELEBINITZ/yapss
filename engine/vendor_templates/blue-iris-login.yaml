@@ -1,0 +1,23 @@
+id: blue-iris-login
+info:
+  name: Blue Iris Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - blueiris
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Blue Iris Login</title>
+  - type: status
+    status:
+    - 200

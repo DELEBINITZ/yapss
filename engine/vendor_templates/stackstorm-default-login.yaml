@@ -1,0 +1,31 @@
+id: stackstorm-default-login
+info:
+  name: StackStorm Default Login
+  severity: high
+  tags:
+  - stackstorm
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /auth/tokens HTTP/1.1
+
+    Host: {{BaseURL}}
+
+    Content-Type: application/json
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"user":'
+    - '"token":'
+    - '"expiry":'
+  - type: status
+    status:
+    - 201

@@ -1,0 +1,33 @@
+id: wordpress-wp-env-exposure
+info:
+  name: WordPress Configuration wp-env - Exposure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - config
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.wp-env.json'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - len(body) > 10
+    - contains(content_type, 'application/json')
+    condition: and
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"phpVersion"'
+    - '"plugins"'
+    - '"themes"'
+fingerprint:
+  technologies:
+  - wordpress

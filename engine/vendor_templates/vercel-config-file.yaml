@@ -1,0 +1,27 @@
+id: vercel-config-file
+info:
+  name: Vercel Config File - File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - files
+  - vercel
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/vercel.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"builds": ['
+    - '"routes": ['
+    - '"use": "@vercel'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json

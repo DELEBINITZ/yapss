@@ -1,0 +1,29 @@
+id: openshift-installer-panel
+info:
+  name: OpenShift Assisted Installer Panel - Detect
+  severity: medium
+  tags:
+  - panel
+  - openshift
+  - cluster
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/clusters'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - OpenShift Assisted Installer
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

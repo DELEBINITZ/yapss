@@ -1,0 +1,31 @@
+id: imm-default-login
+info:
+  name: Integrated Management Module - Default Login
+  severity: high
+  tags:
+  - imm
+  - ibm
+  - default-login
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/data/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <authResult>0</authResult>
+    - authResult":"0
+  - type: word
+    part: body
+    condition: and
+    words:
+    - index-console.php
+    - home.php
+  - type: status
+    status:
+    - 200
+  body: user=USERID&password=PASSW0RD

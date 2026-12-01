@@ -1,0 +1,30 @@
+id: roboform-phish
+info:
+  name: roboform phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - roboform
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Best Password Manager: No more writing down passwords'
+    - Multi-platform secure solution to simplify your online experience. One click login on Chrome, Firefox, Safari, IE, Opera,
+      Edge, Windows, Mac, iOS, Android.
+    - roboform
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"roboform.com")'
+    condition: and

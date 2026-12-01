@@ -1,0 +1,36 @@
+id: unauthenticated-duplicator-disclosure
+info:
+  name: WordPress Duplicator Plugin - Information disclosure
+  severity: medium
+  tags:
+  - wordpress
+  - wp
+  - wp-plugin
+  - misconfig
+  - disclosure
+  - unauth
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/backups-dup-lite/tmp/'
+  - '{{BaseURL}}/wp-content/backups-dup-lite'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Index of /wp-content/backups-dup-lite/
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

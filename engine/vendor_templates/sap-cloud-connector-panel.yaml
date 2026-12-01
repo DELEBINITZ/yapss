@@ -1,0 +1,20 @@
+id: sap-cloud-connector-panel
+info:
+  name: SAP Cloud Connector Panel
+  severity: info
+  tags:
+  - panel
+  - sap
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(to_lower(body), "text:'cloud connector login'", "<title>login</title>")
+    - status_code == 200
+    condition: and

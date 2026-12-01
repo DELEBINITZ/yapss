@@ -1,0 +1,20 @@
+id: api-mac-address-lookup
+info:
+  name: MAC Address Lookup API Test
+  severity: info
+  tags:
+  - token-spray
+  - macaddresslookup
+requests:
+- method: GET
+  path:
+  - https://api.macaddress.io/v1?apiKey={{token}}&output=json&search=44:38:39:ff:ef:57
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"vendorDetails"'
+    - '"companyName"'
+    - '"companyAddress"'

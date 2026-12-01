@@ -1,0 +1,24 @@
+id: ubiquiti-edgerouter-panel
+info:
+  name: Ubiquiti EdgeRouter - Login Panel
+  severity: info
+  tags:
+  - panel
+  - ubiquiti
+  - edgerouter
+  - vpn
+  - router
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - EdgeOS
+  - type: status
+    status:
+    - 200

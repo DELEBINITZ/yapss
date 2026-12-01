@@ -1,0 +1,33 @@
+id: wp-iwp-client-fpd
+info:
+  name: WordPress Plugin InfiniteWP Client - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - iwp-client
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/iwp-client/lib/IWPClass.php'
+  - '{{BaseURL}}/wp-content/plugins/iwp-client/backup/backup.class.php'
+  - '{{BaseURL}}/wp-content/plugins/iwp-client/lib/phpseclib/Crypt/AES.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Fatal error
+    - iwp-client
+    - 'Uncaught Error:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

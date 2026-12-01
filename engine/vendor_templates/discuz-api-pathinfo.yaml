@@ -1,0 +1,29 @@
+id: discuz-api-pathinfo
+info:
+  name: Discuz! X2.5 - Path Disclosure
+  severity: low
+  tags:
+  - discuz
+  - info
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api.php?mod[]=auto'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - .php</b> on line
+    - function.array
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

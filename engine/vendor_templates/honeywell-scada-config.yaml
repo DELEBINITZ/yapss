@@ -1,0 +1,25 @@
+id: honeywell-scada-config
+info:
+  name: Honeywell Scada Configuration File - Detect
+  severity: low
+  tags:
+  - scada
+  - config
+  - exposure
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web_caps/webCapsConfig'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DeviceSubClass
+    - IPAddress
+  - type: status
+    status:
+    - 200

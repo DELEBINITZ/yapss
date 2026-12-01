@@ -1,0 +1,24 @@
+id: whatsup-gold-panel
+info:
+  name: Whatsup Gold Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - whatsup-gold
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/NmConsole'
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>WhatsUp Gold</title>
+  - type: status
+    status:
+    - 200

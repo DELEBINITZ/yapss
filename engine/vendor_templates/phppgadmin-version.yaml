@@ -1,0 +1,22 @@
+id: phppgadmin-version
+info:
+  name: PhpPgAdmin Version Information - Detect
+  severity: info
+  tags:
+  - tech
+  - phppgadmin
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/phppgadmin/intro.php'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <span class="appname">phpPgAdmin</span> <span class="version">.*</span>
+  - type: status
+    status:
+    - 200

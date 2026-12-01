@@ -1,0 +1,24 @@
+id: tmdb
+info:
+  name: TMDB User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - tmdb
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.themoviedb.org/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Total Edits
+    - Stats
+  - type: status
+    status:
+    - 200

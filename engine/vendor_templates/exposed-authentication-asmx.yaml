@@ -1,0 +1,23 @@
+id: exposed-authentication-asmx
+info:
+  name: Authentication.asmx - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_vti_bin/Authentication.asmx?op=Mode'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Authentication Web Service
+  - type: status
+    status:
+    - 200

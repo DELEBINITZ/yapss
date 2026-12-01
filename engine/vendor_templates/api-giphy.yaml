@@ -1,0 +1,19 @@
+id: api-giphy
+info:
+  name: Giphy API Test
+  severity: info
+  tags:
+  - token-spray
+  - giphy
+requests:
+- method: GET
+  path:
+  - https://api.giphy.com/v1/gifs/trending?api_key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"data":'
+    - '"type":"gif"'

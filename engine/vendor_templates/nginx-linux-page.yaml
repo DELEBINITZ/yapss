@@ -1,0 +1,23 @@
+id: nginx-linux-page
+info:
+  name: Nginx HTTP Server Amazon Linux
+  severity: info
+  tags:
+  - tech
+  - nginx
+  - amazon
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Test Page for the Nginx HTTP Server on Amazon Linux</title>
+fingerprint:
+  technologies:
+  - nginx

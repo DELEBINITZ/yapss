@@ -1,0 +1,23 @@
+id: dissenter
+info:
+  name: Dissenter User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-political
+  - dissenter
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://dissenter.com/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Dissenter | The Comment Section of the Internet

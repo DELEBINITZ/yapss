@@ -1,0 +1,23 @@
+id: pinkbike
+info:
+  name: PinkBike User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - pinkbike
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.pinkbike.com/u/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - on Pinkbike</title>

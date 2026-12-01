@@ -1,0 +1,24 @@
+id: ejbca-enterprise-installer
+info:
+  name: EJBCA Enterprise Cloud Configuration Wizard - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - ejbca
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - EJBCA Enterprise Cloud Configuration Wizard
+  - type: status
+    status:
+    - 200

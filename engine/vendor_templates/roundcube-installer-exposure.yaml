@@ -1,0 +1,27 @@
+id: roundcube-installer-exposure
+info:
+  name: Roundcube Webmail Installer - Exposure
+  severity: high
+  tags:
+  - roundcube
+  - webmail
+  - installer
+  - config
+  - misconfig
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/installer/'
+  - '{{BaseURL}}/installer/index.php?_step=2'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Roundcube Webmail Installer", "wiki/Installation", "General configuration")
+    condition: and
+fingerprint:
+  technologies:
+  - roundcube

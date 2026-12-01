@@ -1,0 +1,28 @@
+id: hotjar-phish
+info:
+  name: Hotjar phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - hotjar
+  - analytics
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Hotjar: Website Heatmaps &amp; Behavior Analytics Tools'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"hotjar.com")'
+    condition: and

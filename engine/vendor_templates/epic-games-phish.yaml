@@ -1,0 +1,28 @@
+id: epic-games-phish
+info:
+  name: Epic Games phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - epic-games
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - The Epic Games Store is now open.
+    - Epic Games
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"epicgames.com")'
+    condition: and

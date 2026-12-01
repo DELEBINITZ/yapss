@@ -1,0 +1,20 @@
+id: expect-ct-misconfigured
+info:
+  name: Expect-CT Header - Misconfigured
+  severity: info
+  tags:
+  - headers
+  - expect-ct
+  - misconfiguration
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(header), "expect-ct")
+    - contains(tolower(header), "max-age=0") || !contains(tolower(header), "enforce")
+    condition: and

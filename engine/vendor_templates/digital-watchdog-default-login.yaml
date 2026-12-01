@@ -1,0 +1,29 @@
+id: digital-watchdog-default-login
+info:
+  name: Digital Watchdog - Default Login
+  severity: high
+  tags:
+  - digital-watchdog
+  - default-login
+  - dw-Spectrum
+  - vuln
+requests:
+- raw:
+  - 'POST /web/rest/v1/login/sessions HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"username":"{{user}}","password":"{{pass}}","setCookie":true}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(set_cookie, "x-runtime-guid=")
+    - contains(body, "token\":")
+    - status_code == 200
+    condition: and

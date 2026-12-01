@@ -1,0 +1,23 @@
+id: orchid-vms-panel
+info:
+  name: Orchid Core VMS Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - orchid
+  - ipconfigure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Orchid Core VMS - IPConfigure, Inc.</title>
+  - type: status
+    status:
+    - 200

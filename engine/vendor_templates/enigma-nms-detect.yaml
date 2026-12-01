@@ -1,0 +1,22 @@
+id: enigma-nms-detect
+info:
+  name: Enigma NMS - Detection
+  severity: info
+  tags:
+  - tech
+  - enigma
+  - nms
+  - detection
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/protected/main.cgi'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(header), "enigma")
+    - status_code == 401
+    - contains(tolower(header), "www-authenticate")
+    condition: and

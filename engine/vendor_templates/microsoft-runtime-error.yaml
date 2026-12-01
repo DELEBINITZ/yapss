@@ -1,0 +1,28 @@
+id: microsoft-runtime-error
+info:
+  name: Microsoft Runtime Error Page
+  severity: info
+  tags:
+  - iis
+  - error
+  - microsoft
+  - log
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Runtime Error</title>
+  - type: status
+    status:
+    - 500
+    - 404
+fingerprint:
+  technologies:
+  - iis

@@ -1,0 +1,23 @@
+id: shiori-panel
+info:
+  name: Shiori Bookmark Manager - Detect
+  severity: info
+  tags:
+  - panel
+  - shiori
+  - detect
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "shiori-token", "<title>Shiori - Bookmarks Manager</title>")
+    condition: and

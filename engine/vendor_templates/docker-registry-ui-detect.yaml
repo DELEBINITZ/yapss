@@ -1,0 +1,23 @@
+id: docker-registry-ui-detect
+info:
+  name: Docker Registry UI - Detect
+  severity: info
+  tags:
+  - tech
+  - docker-registry-ui
+  - detect
+  - docker
+  - registry
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "<title>Docker Registry UI</title>", "property=\"og:site_name\" content=\"Docker Registry UI\"",
+      "docker-registry-ui.js") || contains_all(body, "<title>Docker Registry UI</title>", "github.com/jc21/docker-registry-ui",
+      "/images/favicons/browserconfig.xml")
+    condition: and

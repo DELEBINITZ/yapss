@@ -1,0 +1,28 @@
+id: wp-toc-plus-fpd
+info:
+  name: WordPress Plugin Table of Contents Plus - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - table-of-contents-plus
+  - fpd
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/table-of-contents-plus/toc-plus.php'
+  - '{{BaseURL}}/wp-content/plugins/table-of-contents-plus/toc.php'
+  - '{{BaseURL}}/wp-content/plugins/table-of-contents-plus/includes/class-toc.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Fatal error", "undefined function", "table-of-contents-plus")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

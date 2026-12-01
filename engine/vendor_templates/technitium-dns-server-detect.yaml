@@ -1,0 +1,25 @@
+id: technitium-dns-server-detect
+info:
+  name: Technitium DNS Server - Detect
+  severity: info
+  tags:
+  - tech
+  - technitium
+  - dns
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Technitium DNS Server</title>
+    - js/main.js
+  - type: status
+    status:
+    - 200

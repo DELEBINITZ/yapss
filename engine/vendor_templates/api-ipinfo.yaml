@@ -1,0 +1,22 @@
+id: api-ipinfo
+info:
+  name: IPinfo API Test
+  severity: info
+  tags:
+  - token-spray
+  - ipinfo
+requests:
+- method: GET
+  path:
+  - https://ipinfo.io/?token={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"ip"'
+    - '"city"'
+    - '"org"'
+    - '"postal"'
+    - '"timezone"'

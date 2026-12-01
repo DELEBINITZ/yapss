@@ -1,0 +1,23 @@
+id: opensearch-dashboard-panel
+info:
+  name: OpenSearch Dashboard Panel - Detect
+  severity: info
+  tags:
+  - opensearch
+  - dashboard
+  - login
+  - panel
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/app/login?'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - OpenSearch Dashboard
+    - login

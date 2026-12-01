@@ -1,0 +1,23 @@
+id: uid
+info:
+  name: Uid User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - uid
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://uid.me/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '- uID.me'

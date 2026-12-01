@@ -1,0 +1,23 @@
+id: pokerstrategy
+info:
+  name: Pokerstrategy User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - pokerstrategy
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://www.pokerstrategy.net/user/{{user}}/profile/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - User profile for

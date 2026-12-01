@@ -1,0 +1,23 @@
+id: omniampx-panel
+info:
+  name: Omnia MPX Node Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - omnia
+  - omniampx
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Omnia MPX Node | Login
+  - type: status
+    status:
+    - 200

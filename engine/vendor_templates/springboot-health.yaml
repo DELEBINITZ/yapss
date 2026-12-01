@@ -1,0 +1,35 @@
+id: springboot-health
+info:
+  name: Spring Boot Health Actuator Panel - Detect
+  severity: info
+  tags:
+  - springboot
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/health'
+  - '{{BaseURL}}/actuator/health'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "\"status\"", "\"UP\"")
+    - contains_any(tolower(content_type), 'application/json', 'application/vnd.spring-boot')
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"components"'
+    - '"diskSpace"'
+    - '"mongo"'
+    - '"jms"'
+    - '"ping"'
+    - '"db"'
+    - '"redis"'
+    - '"livenessState"'
+    - '"readinessState"'

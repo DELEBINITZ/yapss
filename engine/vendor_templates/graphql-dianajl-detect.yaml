@@ -1,0 +1,28 @@
+id: graphql-dianajl-detect
+info:
+  name: Graphql Dianajl Detect
+  severity: info
+  tags:
+  - tech
+  - graphql
+  - dianajl
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/graphql'
+  - '{{BaseURL}}/api/graphql'
+  - '{{BaseURL}}/query'
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 400
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Syntax Error GraphQL request (1:1) Unexpected Name "queryy"
+  body: '{"query":"queryy { __typename }"}'

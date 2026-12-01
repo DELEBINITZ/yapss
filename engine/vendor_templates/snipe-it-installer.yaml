@@ -1,0 +1,25 @@
+id: snipe-it-installer
+info:
+  name: Snipe-IT Setup Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - snipe-it
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Snipe-IT Setup
+    - Create Admin User
+  - type: status
+    status:
+    - 200

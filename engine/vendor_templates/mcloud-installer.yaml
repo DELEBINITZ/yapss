@@ -1,0 +1,24 @@
+id: mcloud-installer
+info:
+  name: mCloud Panel - Installer
+  severity: critical
+  tags:
+  - panel
+  - mcloud
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/clusterList'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>mcloud-installer-web
+  - type: status
+    status:
+    - 200

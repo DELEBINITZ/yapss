@@ -1,0 +1,26 @@
+id: shellhub-detect
+info:
+  name: ShellHub - Detect
+  severity: info
+  tags:
+  - tech
+  - shellhub
+  - ssh
+  - remote-access
+  - remote-management
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>ShellHub</title>
+    - /env.js
+  - type: status
+    status:
+    - 200

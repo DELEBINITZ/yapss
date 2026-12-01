@@ -1,0 +1,26 @@
+id: apache-cloudstack-detect
+info:
+  name: Apache CloudStack - Detect
+  severity: info
+  tags:
+  - tech
+  - apache
+  - cloudstack
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Apache CloudStack</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

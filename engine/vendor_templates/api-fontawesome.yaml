@@ -1,0 +1,22 @@
+id: api-fontawesome
+info:
+  name: FontAwesome API Test
+  severity: info
+  tags:
+  - token-spray
+  - fontawesome
+requests:
+- method: GET
+  path:
+  - https://api.fontawesome.com/token
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"access_token":'
+    - '"scopes":'

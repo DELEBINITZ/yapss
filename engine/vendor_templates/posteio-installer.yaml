@@ -1,0 +1,25 @@
+id: posteio-installer
+info:
+  name: First Poste.io Configuration Installation Wizard
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - poste
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/install/server'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Initial server configuration
+    - Generate</button>
+  - type: status
+    status:
+    - 200

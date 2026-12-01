@@ -1,0 +1,27 @@
+id: symfony-security
+info:
+  name: Symfony security.yml File Disclosure
+  severity: info
+  tags:
+  - symfony
+  - devops
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/security.yml'
+  - '{{BaseURL}}/config/security.yml'
+  - '{{BaseURL}}/app/config/security.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'security:'
+    - 'providers:'
+  - type: status
+    status:
+    - 200

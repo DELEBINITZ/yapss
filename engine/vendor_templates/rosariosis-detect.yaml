@@ -1,0 +1,22 @@
+id: rosariosis-detect
+info:
+  name: Rosariosis Detect
+  severity: info
+  tags:
+  - tech
+  - rosariosis
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - RosarioSIS=
+  - type: status
+    status:
+    - 200

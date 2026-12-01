@@ -1,0 +1,26 @@
+id: fork-installer
+info:
+  name: Fork CMS - Installer
+  severity: critical
+  tags:
+  - misconfig
+  - exposure
+  - fork
+  - cms
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/2'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Install Fork CMS
+    - Settings
+  - type: status
+    status:
+    - 200

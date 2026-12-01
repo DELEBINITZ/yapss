@@ -1,0 +1,35 @@
+id: oracle-reports-services
+info:
+  name: Oracle Reports Services - Servlet
+  severity: info
+  tags:
+  - exposure
+  - oracle
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/reports/'
+  - '{{BaseURL}}/ora/reports/'
+  - '{{BaseURL}}/oracle/reports/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Valid Reports Servlet Commands
+    - rwservlet
+    - killengine
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

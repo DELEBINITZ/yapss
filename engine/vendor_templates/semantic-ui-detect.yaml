@@ -1,0 +1,20 @@
+id: semantic-ui-detect
+info:
+  name: Semantic UI Framework - Detect
+  severity: info
+  tags:
+  - tech
+  - semantic-ui
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)href=["'][^"']*semantic(?:[\.-]min)?\.css
+    - (?i)src=["'][^"']*semantic(?:[\.-]min)?\.js

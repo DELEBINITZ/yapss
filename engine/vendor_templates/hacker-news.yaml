@@ -1,0 +1,23 @@
+id: hacker-news
+info:
+  name: Hacker News User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - hacker-news
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://news.ycombinator.com/user?id={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'created:'

@@ -1,0 +1,25 @@
+id: metabase-panel
+info:
+  name: Metabase Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - metabase
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Metabase</title>
+    - window.MetabaseBootstrap
+    - window.MetabaseRoot

@@ -1,0 +1,23 @@
+id: eporner
+info:
+  name: EPORNER User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - eporner
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.eporner.com/profile/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Video/Pics views

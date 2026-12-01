@@ -1,0 +1,28 @@
+id: uob-phish
+info:
+  name: UOB phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - uob
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - United Overseas Bank
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"uob.com.sg")'
+    condition: and

@@ -1,0 +1,30 @@
+id: couchdb-detect
+info:
+  name: CouchDB - Detect
+  severity: info
+  tags:
+  - couchdb
+  - tech
+  - detect
+  - db
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"couchdb":'
+    - '"vendor":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

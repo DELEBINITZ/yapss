@@ -1,0 +1,19 @@
+id: sql-server-reporting
+info:
+  name: Detect Microsoft SQL Server Reporting
+  severity: info
+  tags:
+  - tech
+  - microsoft
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Reports/Pages/Folder.aspx'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Report Manager

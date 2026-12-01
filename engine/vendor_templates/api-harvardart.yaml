@@ -1,0 +1,20 @@
+id: api-harvardart
+info:
+  name: Harvard Art Museums API Test
+  severity: info
+  tags:
+  - token-spray
+  - harvardart
+requests:
+- method: GET
+  path:
+  - https://api.harvardartmuseums.org/color/34838442?apikey={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"colorid"'
+    - '"name"'
+    - '"hex"'

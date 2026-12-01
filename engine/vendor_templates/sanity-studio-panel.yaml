@@ -1,0 +1,21 @@
+id: sanity-studio-panel
+info:
+  name: Sanity Studio Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sanity
+  - tech
+  - discovery
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "<title>Sanity Studio", "window.__sanityErrorChannel", "__sanityError")
+    - status_code == 200 || status_code == 302
+    condition: and

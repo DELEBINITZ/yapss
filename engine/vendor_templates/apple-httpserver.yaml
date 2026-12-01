@@ -1,0 +1,22 @@
+id: apple-httpserver
+info:
+  name: Apple HttpServer Detect
+  severity: info
+  tags:
+  - tech
+  - apple
+  - httpserver
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - X-Apple-Jingle-Correlation-Key
+    - AppleHttpServer
+    - X-Apple-Request-UUID

@@ -1,0 +1,23 @@
+id: yapishu
+info:
+  name: Yapishu User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - yapishu
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://yapishu.net/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - for_profile

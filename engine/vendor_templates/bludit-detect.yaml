@@ -1,0 +1,29 @@
+id: bludit-detect
+info:
+  name: Bludit - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - bludit
+  - cms
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="generator" content="Bludit"
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /bl-kernel/
+    - /bl-themes/
+  - type: status
+    status:
+    - 200

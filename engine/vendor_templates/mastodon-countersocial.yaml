@@ -1,0 +1,23 @@
+id: mastodon-countersocial
+info:
+  name: Mastodon-counter.social User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mastodon-countersocial
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://counter.social/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '@counter.social) - CounterSocial</title>'

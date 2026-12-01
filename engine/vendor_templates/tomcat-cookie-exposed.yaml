@@ -1,0 +1,29 @@
+id: tomcat-cookie-exposed
+info:
+  name: Tomcat Cookie Exposed
+  severity: low
+  tags:
+  - misconfig
+  - apache
+  - tomcat
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/examples/servlets/servlet/CookieExample'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Cookies Example
+    - 'Your browser is sending the following cookies:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache
+  - tomcat

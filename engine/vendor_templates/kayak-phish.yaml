@@ -1,0 +1,27 @@
+id: kayak-phish
+info:
+  name: kayak phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - kayak
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Search Flights, Hotels &amp; Car Hire | KAYAK
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"kayak.co.uk")'
+    condition: and

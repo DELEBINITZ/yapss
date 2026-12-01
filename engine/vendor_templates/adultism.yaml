@@ -1,0 +1,23 @@
+id: adultism
+info:
+  name: Adultism User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - adultism
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.adultism.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - static/r-1OqQ4o/css/www/main.css

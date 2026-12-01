@@ -1,0 +1,21 @@
+id: api-googlebooks
+info:
+  name: Google Books API Test
+  severity: info
+  tags:
+  - token-spray
+  - google
+  - books
+requests:
+- method: GET
+  path:
+  - https://www.googleapis.com/books/v1/volumes/zyTCAlFPjgYC?key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - kind
+    - id
+    - etag

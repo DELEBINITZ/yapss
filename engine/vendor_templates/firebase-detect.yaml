@@ -1,0 +1,19 @@
+id: firebase-detect
+info:
+  name: firebase detect
+  severity: low
+  tags:
+  - tech
+  - firebase
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.settings/rules.json?auth=FIREBASE_SECRET'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Could not parse auth token

@@ -1,0 +1,25 @@
+id: proxy-wpad-exposure
+info:
+  name: Web Proxy Auto-Discovery Configuration File - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - proxy
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wpad.dat'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - FindProxyForURL
+    - url
+    - host
+  - type: status
+    status:
+    - 200

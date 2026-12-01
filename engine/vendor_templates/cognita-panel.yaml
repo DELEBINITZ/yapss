@@ -1,0 +1,26 @@
+id: cognita-panel
+info:
+  name: Cognita Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cognita
+  - llm
+  - ai
+  - rag
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Cognita
+  - type: status
+    status:
+    - 200

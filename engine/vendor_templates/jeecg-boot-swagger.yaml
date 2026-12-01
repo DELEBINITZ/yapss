@@ -1,0 +1,21 @@
+id: jeecg-boot-swagger
+info:
+  name: Jeecg Boot Swagger Bootstrap UI - Detect
+  severity: info
+  tags:
+  - jeecg
+  - swagger
+  - detect
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jeecg-boot/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Swagger-Bootstrap-UI</title>

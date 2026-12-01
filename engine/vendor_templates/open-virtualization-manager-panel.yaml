@@ -1,0 +1,25 @@
+id: open-virtualization-manager-panel
+info:
+  name: Open Virtualization Userportal & Webadmin Panel Detection
+  severity: info
+  tags:
+  - panel
+  - ovirt
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ovirt-engine/userportal/'
+  - '{{BaseURL}}/ovirt-engine/webadmin/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"application_title":"oVirt Engine User Portal"'
+    - '"application_title":"oVirt Engine Web Administration"'
+  - type: status
+    status:
+    - 200

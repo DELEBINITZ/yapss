@@ -1,0 +1,28 @@
+id: robots-txt-endpoint
+info:
+  name: robots.txt endpoint prober
+  severity: info
+  tags:
+  - miscellaneous
+  - misc
+  - generic
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/robots.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'User-agent:'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

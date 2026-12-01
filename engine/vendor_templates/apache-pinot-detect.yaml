@@ -1,0 +1,27 @@
+id: apache-pinot-detect
+info:
+  name: Apache Pinot - Detect
+  severity: info
+  tags:
+  - tech
+  - pinot
+  - apache
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Apache Pinot</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

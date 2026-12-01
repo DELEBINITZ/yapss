@@ -1,0 +1,26 @@
+id: combodo-itop-installer
+info:
+  name: Combodo iTop Installer/Upgrade - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - itop
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/wizard.php'
+  - '{{BaseURL}}/itop/setup/wizard.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - iTop Installation Wizard
+    - /setup.js
+  - type: status
+    status:
+    - 200

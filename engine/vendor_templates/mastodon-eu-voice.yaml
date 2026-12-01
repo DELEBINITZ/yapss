@@ -1,0 +1,23 @@
+id: mastodon-eu-voice
+info:
+  name: Mastodon-EU Voice User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mastodon-eu-voice
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://social.network.europa.eu/api/v1/accounts/lookup?acct={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - social.network.europa.eu

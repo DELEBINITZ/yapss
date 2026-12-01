@@ -1,0 +1,24 @@
+id: mini-start-page
+info:
+  name: Miniweb Start Page Login Panel - Detect
+  severity: info
+  tags:
+  - edb
+  - panel
+  - miniweb_http_server_project
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/start.html'
+  - '{{BaseURL}}/www/start.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Miniweb Start Page</title>
+  - type: status
+    status:
+    - 200

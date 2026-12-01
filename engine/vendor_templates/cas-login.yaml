@@ -1,0 +1,21 @@
+id: cas-login
+info:
+  name: CAS Login Panel - Detect
+  severity: info
+  tags:
+  - apereo
+  - cas
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cas/login'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Central Authentication Service

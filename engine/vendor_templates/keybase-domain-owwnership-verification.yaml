@@ -1,0 +1,23 @@
+id: keybase-domain-owwnership-verification
+info:
+  name: Keybase Domain Ownership Verification
+  severity: info
+  tags:
+  - keybase
+  - identity
+  - well-known
+  - pgp
+  - discovery
+  - osint
+  - misc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.well-known/keybase.txt'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 && contains(body, 'https://keybase.io/')
+    condition: and

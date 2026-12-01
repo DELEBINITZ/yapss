@@ -1,0 +1,25 @@
+id: pipfile-config
+info:
+  name: Pipfile Config - Detect
+  severity: info
+  tags:
+  - exposure
+  - pip
+  - devops
+  - cicd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Pipfile'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[[source]]'
+    - '[packages]'
+  - type: status
+    status:
+    - 200

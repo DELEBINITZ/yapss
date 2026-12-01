@@ -1,0 +1,19 @@
+id: woodwing-panel
+info:
+  name: Woodwing Studio Server Panel - Detect
+  severity: info
+  tags:
+  - woodwing
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/StudioServer/server/apps/login.php'
+  - '{{BaseURL}}/server/apps/login.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(body), 'woodwing studio server')
+    condition: and

@@ -1,0 +1,27 @@
+id: dgraph-dashboard-exposure
+info:
+  name: Dgraph Ratel Dashboard Exposure Panel - Detect
+  severity: info
+  tags:
+  - exposure
+  - unauth
+  - panel
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?dev'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Choose a version of the Ratel interface
+    - <title>Dgraph Ratel Dashboard</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

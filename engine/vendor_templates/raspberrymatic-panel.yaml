@@ -1,0 +1,23 @@
+id: raspberrymatic-panel
+info:
+  name: RaspberryMatic Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - raspberrymatic
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>RaspberryMatic WebUI</title>
+  - type: status
+    status:
+    - 200

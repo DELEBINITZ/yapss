@@ -1,0 +1,28 @@
+id: apache-allura-detect
+info:
+  name: Apache Allura - Detection
+  severity: info
+  tags:
+  - tech
+  - allura
+  - apache
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/neighborhood'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>All Neighborhoods</title>
+    - '>Apache Allura</a>'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

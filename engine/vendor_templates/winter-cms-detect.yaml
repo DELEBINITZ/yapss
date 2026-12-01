@@ -1,0 +1,28 @@
+id: winter-cms-detect
+info:
+  name: Winter CMS - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - wintercms
+  - cms
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="generator" content="Winter CMS"
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /themes/
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,21 @@
+id: slims-cms-detect
+info:
+  name: Slims CMS - Detect
+  severity: info
+  tags:
+  - tech
+  - slims
+  - cms
+  - senayan
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="SLiMS

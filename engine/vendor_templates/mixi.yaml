@@ -1,0 +1,23 @@
+id: mixi
+info:
+  name: Mixi User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mixi
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://mixi.jp/view_community.pl?id={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "| mixi\u30B3\u30DF\u30E5\u30CB\u30C6\u30A3</title>"

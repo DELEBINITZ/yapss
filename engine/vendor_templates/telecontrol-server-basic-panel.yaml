@@ -1,0 +1,22 @@
+id: telecontrol-server-basic-panel
+info:
+  name: Telecontrol Server Basic Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - siemens
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Telecontrol Server Basic","login")
+    - status_code == 200
+    condition: and

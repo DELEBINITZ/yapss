@@ -1,0 +1,32 @@
+id: oracle-business-intelligence
+info:
+  name: Oracle Business Intelligence Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - oracle
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/saw.dll?bieehome&startPage=1'
+  - '{{BaseURL}}/analytics/saw.dll?bieehome&startPage=1'
+  - '{{BaseURL}}/analytics/saw.dll?Dashboard'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Oracle Business Intelligence Sign In</title>
+    - <title>Oracle Business Intelligence</title>
+    - Oracle BI Presentation Services
+    - use Oracle BIEE
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

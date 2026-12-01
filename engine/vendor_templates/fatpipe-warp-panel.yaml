@@ -1,0 +1,23 @@
+id: fatpipe-warp-panel
+info:
+  name: FatPipe WARP - Panel Detect
+  severity: info
+  tags:
+  - tech
+  - fatpipe
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/fpui/jsp/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FatPipe WARP&nbsp;| Log in</title>
+  - type: status
+    status:
+    - 200

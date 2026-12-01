@@ -1,0 +1,24 @@
+id: rustdesk-server-pro-panel
+info:
+  name: RustDesk Server Pro - Login Panel
+  severity: info
+  tags:
+  - panel
+  - rustdesk
+  - server-pro
+  - login
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_admin/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Rustdesk API Admin</title>
+  - type: status
+    status:
+    - 200

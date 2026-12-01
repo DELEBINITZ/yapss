@@ -1,0 +1,25 @@
+id: onlyoffice-installer
+info:
+  name: OnlyOffice Wizard Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - onlyoffice
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Wizard.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Portal Setup
+    - onlyoffice
+  - type: status
+    status:
+    - 200

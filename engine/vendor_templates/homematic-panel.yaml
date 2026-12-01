@@ -1,0 +1,25 @@
+id: homematic-panel
+info:
+  name: Homematic Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - homematic
+  - iot
+  - eq-3
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - HomeMatic Logo
+    - <title>HomeMatic WebUI</title>
+  - type: status
+    status:
+    - 200

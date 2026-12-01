@@ -1,0 +1,51 @@
+id: ispconfig-admin-default-login
+info:
+  name: ISPConfig Admin - Default Password
+  severity: high
+  tags:
+  - default-login
+  - ispconfig
+  - vuln
+requests:
+- raw:
+  - 'GET /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /login/index.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Origin: {{BaseURL}}
+
+    Connection: close
+
+    Referer: {{RootURL}}/login/
+
+
+    username={{username}}&password={{password}}&s_mod=login&s_pg=index
+
+    '
+  - 'GET /sites/web_vhost_domain_list.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    X-Requested-With: XMLHttpRequest
+
+    Referer: {{RootURL}}/index.php
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: and
+    words:
+    - Tools
+    - Websites
+  - type: status
+    status:
+    - 200

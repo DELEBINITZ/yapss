@@ -1,0 +1,34 @@
+id: wp-svg-support-fpd
+info:
+  name: WordPress SVG Support - Full Path Disclosure
+  severity: low
+  tags:
+  - wordpress
+  - fpd
+  - disclosure
+  - wp
+  - wp-plugin
+  - svg-support
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/svg-support/vendor/composer/InstalledVersions.php'
+  - '{{BaseURL}}/wp-content/plugins/svg-support/vendor/autoload.php'
+  - '{{BaseURL}}/wp-content/plugins/svg-support/vendor/composer/autoload_real.php'
+  - '{{BaseURL}}/wp-content/plugins/svg-support/vendor/composer/ClassLoader.php'
+  - '{{BaseURL}}/wp-content/plugins/svg-support/vendor/composer/autoload_static.php'
+  - '{{BaseURL}}/wp-content/plugins/svg-support/svg-support.php'
+  - '{{BaseURL}}/wp-content/plugins/svg-support/functions/mime-types.php'
+  - '{{BaseURL}}/wp-content/plugins/svg-support/includes/svg-tags.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error:") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "svg-support")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

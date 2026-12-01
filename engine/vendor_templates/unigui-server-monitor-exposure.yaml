@@ -1,0 +1,25 @@
+id: unigui-server-monitor-exposure
+info:
+  name: UniGUI Server Monitor Panel - Exposure
+  severity: low
+  tags:
+  - exposure
+  - unigui
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/server'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "uniGUI Standalone Server", "uniGUI License Information", "Server Statistics")
+    - status_code == 200
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(body, "layout:\"fit\",title:\"uniGUI Standalone Server\"")
+    - contains(body, "layout:\"absolute\",title:\"Server Statistics\"")
+    condition: or

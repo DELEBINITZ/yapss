@@ -1,0 +1,20 @@
+id: zipkin-exposure
+info:
+  name: Zipkin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zipkin
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/zipkin/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - webpackJsonpzipkin-lens

@@ -1,0 +1,26 @@
+id: wordpress
+info:
+  name: WordPress User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-blog
+  - wordpress
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://profiles.wordpress.org/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - user-member-since
+fingerprint:
+  technologies:
+  - wordpress

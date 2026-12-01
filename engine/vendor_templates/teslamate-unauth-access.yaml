@@ -1,0 +1,24 @@
+id: teslamate-unauth-access
+info:
+  name: TeslaMate - Unauthenticated Access
+  severity: medium
+  tags:
+  - misconfig
+  - teslamate
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/settings'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - "Settings \xB7 TeslaMate"
+    - URLs</h2>
+  - type: status
+    status:
+    - 200

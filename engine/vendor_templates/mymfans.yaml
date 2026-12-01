@@ -1,0 +1,23 @@
+id: mymfans
+info:
+  name: Mym.fans User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mymfans
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://mym.fans/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - posts

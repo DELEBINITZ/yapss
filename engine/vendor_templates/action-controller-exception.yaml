@@ -1,0 +1,21 @@
+id: action-controller-exception
+info:
+  name: Action Controller Exception - Page
+  severity: info
+  tags:
+  - error
+  - debug
+  - log
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Action Controller: Exception caught'
+    - config.hosts

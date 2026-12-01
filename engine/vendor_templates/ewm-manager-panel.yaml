@@ -1,0 +1,24 @@
+id: ewm-manager-panel
+info:
+  name: EWM Manager Login Panel - Detect
+  severity: info
+  tags:
+  - ewm
+  - manager
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wfc/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>EWM Manager
+  - type: status
+    status:
+    - 200

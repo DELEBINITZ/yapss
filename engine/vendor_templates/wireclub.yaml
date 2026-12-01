@@ -1,0 +1,23 @@
+id: wireclub
+info:
+  name: Wireclub User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - wireclub
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.wireclub.com/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Chat With

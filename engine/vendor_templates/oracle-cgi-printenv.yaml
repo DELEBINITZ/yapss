@@ -1,0 +1,31 @@
+id: oracle-cgi-printenv
+info:
+  name: Oracle CGI printenv - Information Disclosure
+  severity: medium
+  tags:
+  - exposure
+  - oracle
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/printenv'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - DOCUMENT_ROOT="
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

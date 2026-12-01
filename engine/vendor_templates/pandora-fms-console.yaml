@@ -1,0 +1,23 @@
+id: pandora-fms-console
+info:
+  name: Pandora FMS Mobile Console Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - edb
+  - pandorafms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pandora_console/mobile/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Pandora FMS mobile</title>
+  - type: status
+    status:
+    - 200

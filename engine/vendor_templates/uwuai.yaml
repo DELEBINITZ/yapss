@@ -1,0 +1,23 @@
+id: uwuai
+info:
+  name: Uwu.ai User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - uwuai
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.uwu.ai/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - property="twitter:card"

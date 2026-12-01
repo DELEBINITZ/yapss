@@ -1,0 +1,25 @@
+id: pangolin-detect
+info:
+  name: Pangolin - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - pangolin
+  - vpn
+  - proxy
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Dashboard - Pangolin</title>
+    - NEXT_REDIRECT;replace;/auth/login;307;
+  - type: status
+    status:
+    - 200

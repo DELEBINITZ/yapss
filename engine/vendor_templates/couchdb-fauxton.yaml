@@ -1,0 +1,23 @@
+id: couchdb-fauxton
+info:
+  name: Apache CouchDB Fauxton Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - apache
+  - couchdb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Project Fauxton</title>
+fingerprint:
+  technologies:
+  - apache

@@ -1,0 +1,19 @@
+id: teradici-pcoip
+info:
+  name: Teradici PCoIP Detection
+  severity: info
+  tags:
+  - tech
+  - pcoip
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/info/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - PCoIP Connection Manager

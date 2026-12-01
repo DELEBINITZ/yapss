@@ -1,0 +1,25 @@
+id: sidekiq-dashboard
+info:
+  name: Sidekiq Dashboard Panel - Detect
+  severity: medium
+  tags:
+  - unauth
+  - panel
+  - sidekiq
+  - contribsys
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sidekiq'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Sidekiq</title>
+    - <title>Sidekiq Enterprise</title>
+  - type: status
+    status:
+    - 200

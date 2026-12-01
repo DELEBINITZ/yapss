@@ -1,0 +1,24 @@
+id: growi-installer
+info:
+  name: GROWI Installer - Exposure
+  severity: high
+  tags:
+  - install
+  - growi
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/installer'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Installer - GROWI</title>
+  - type: status
+    status:
+    - 200

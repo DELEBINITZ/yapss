@@ -1,0 +1,32 @@
+id: apache-drill-exposure
+info:
+  name: Apache Drill Exposure
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - apache
+  - drill
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Apache Drill</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

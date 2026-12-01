@@ -1,0 +1,28 @@
+id: pulsar-admin-console
+info:
+  name: Pulsar Admin Console Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - pulsar
+  - console
+  - admin
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/admin/dashboard'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Pulsar Admin Console
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

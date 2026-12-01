@@ -1,0 +1,29 @@
+id: codis-dashboard
+info:
+  name: Codis Dashboard Exposure
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - codis
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - "Codis \u2022 Dashboard"
+    - Sessions
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

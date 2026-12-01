@@ -1,0 +1,23 @@
+id: soundcloud
+info:
+  name: SoundCloud User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-music
+  - soundcloud
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://soundcloud.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SoundCloud</title>

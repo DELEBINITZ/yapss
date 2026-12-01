@@ -1,0 +1,31 @@
+id: tomcat-default-login
+info:
+  name: Apache Tomcat Manager Default Login
+  severity: high
+  tags:
+  - tomcat
+  - apache
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /manager/html HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Apache Tomcat", "Server Information")
+    - contains_any(body, "Tomcat Version", "JVM Version", "JVM Vendor", "OS Name", "OS Version", "OS Architecture", "Hostname",
+      "IP Address")
+    condition: and
+fingerprint:
+  technologies:
+  - tomcat
+  - apache

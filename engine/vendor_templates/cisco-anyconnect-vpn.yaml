@@ -1,0 +1,27 @@
+id: cisco-anyconnect-vpn
+info:
+  name: Cisco AnyConnect VPN Panel - Detect
+  severity: info
+  tags:
+  - cisco
+  - panel
+  - vpn
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/CACHE/sdesktop/data.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <config>
+    - <hostscan>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - cisco

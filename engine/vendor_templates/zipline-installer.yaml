@@ -1,0 +1,26 @@
+id: zipline-installer
+info:
+  name: Zipline - Installer
+  severity: critical
+  tags:
+  - misconfig
+  - setup
+  - zipline
+  - installer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Setup Zipline
+    - Configuration
+    - Create a super-admin account
+  - type: status
+    status:
+    - 200

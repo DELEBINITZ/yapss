@@ -1,0 +1,21 @@
+id: sap-netweaver-webgui
+info:
+  name: SAP NetWeaver WebGUI Detection
+  severity: info
+  tags:
+  - sap
+  - webserver
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sap/bc/gui/sap/its/webgui'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - sap-system-login
+    - <title>Logon</title>

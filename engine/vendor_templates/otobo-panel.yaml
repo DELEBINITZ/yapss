@@ -1,0 +1,22 @@
+id: otobo-panel
+info:
+  name: OTOBO Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - otobo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/otobo/index.pl'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>(.*)OTOBO(.*)</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: chirpstack-default-login
+info:
+  name: ChirpStack - Default Login
+  severity: high
+  tags:
+  - default-login
+  - chirpstack
+  - vuln
+requests:
+- raw:
+  - 'POST /api.InternalService/Login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/grpc-web-text
+
+    Accept: application/grpc-web-text
+
+
+    AAAAAA4KBWFkbWluEgVhZG1pbg==
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(content_type, 'application/grpc-web-text+proto')
+    - status_code==200
+    - contains(body, 'AAAAA')
+    condition: and

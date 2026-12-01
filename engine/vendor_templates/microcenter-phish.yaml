@@ -1,0 +1,27 @@
+id: microcenter-phish
+info:
+  name: microcenter phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - microcenter
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Micro Center - Computer & Electronics Retailer - Shop Now
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"microcenter.com")'
+    condition: and

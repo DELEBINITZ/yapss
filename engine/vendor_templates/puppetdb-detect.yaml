@@ -1,0 +1,28 @@
+id: puppetdb-detect
+info:
+  name: PuppetDB Detection
+  severity: info
+  tags:
+  - puppet
+  - tech
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pdb/meta/v1/version'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '"version"\s:\s"([0-9.]+)"'

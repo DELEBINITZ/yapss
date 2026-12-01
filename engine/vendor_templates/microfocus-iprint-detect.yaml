@@ -1,0 +1,20 @@
+id: microfocus-iprint-detect
+info:
+  name: Micro Focus iPrint Appliance - Detect
+  severity: info
+  tags:
+  - tech
+  - microfocus
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/welcome/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "micro focus iprint appliance", "/ippdocs/clients/", "micro focus iprint", "iprint appliance")
+    condition: and

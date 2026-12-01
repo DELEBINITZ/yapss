@@ -1,0 +1,26 @@
+id: api-segment
+info:
+  name: Segment API Test
+  severity: info
+  tags:
+  - token-spray
+  - segment
+requests:
+- raw:
+  - 'GET https://platform.segmentapis.com/v1beta/workspaces/myworkspace HTTP/1.1
+
+    Host: platform.segmentapis.com
+
+    Authorization: Bearer {{token}}
+
+    Content-Type: application/json
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"name":'
+    - '"id"'

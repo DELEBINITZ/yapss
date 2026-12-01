@@ -1,0 +1,31 @@
+id: anthropic-phish
+info:
+  name: Anthropic phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - anthropic
+  - claude
+  - ai
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Anthropic
+    - <title>Home \ Anthropic
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"anthropic.com")'
+    - '!contains(host,"claude.ai")'
+    condition: and

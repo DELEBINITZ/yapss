@@ -1,0 +1,28 @@
+id: wordpress-really-simple-captcha
+info:
+  name: Really Simple CAPTCHA Detection
+  severity: info
+  tags:
+  - tech
+  - wordpress
+  - wp-plugin
+  - top-200
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/really-simple-captcha/readme.txt'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)Stable.tag:\s?([\w.]+)
+fingerprint:
+  technologies:
+  - wordpress

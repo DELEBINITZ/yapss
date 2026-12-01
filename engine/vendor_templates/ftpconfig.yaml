@@ -1,0 +1,28 @@
+id: ftpconfig
+info:
+  name: Atom remote-ssh ftpconfig Exposure
+  severity: high
+  tags:
+  - atom
+  - ftp
+  - config
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.ftpconfig'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"protocol":'
+    - '"host":'
+    - '"user":'
+    - '"passphrase":'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: disneyplus-phish
+info:
+  name: disneyplus phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - disneyplus
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Disney+ | Stream new Originals, blockbusters and series
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"disneyplus.com")'
+    condition: and

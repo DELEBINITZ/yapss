@@ -1,0 +1,27 @@
+id: sync-phish
+info:
+  name: sync storage phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - sync
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sync | Secure Cloud Storage, File Sharing and Document Collaboration
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"sync.com")'
+    condition: and

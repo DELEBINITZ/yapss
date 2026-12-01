@@ -1,0 +1,19 @@
+id: api-adafruit-io
+info:
+  name: Adafruit IO API Test
+  severity: info
+  tags:
+  - token-spray
+  - adafruit
+requests:
+- method: GET
+  path:
+  - https://io.adafruit.com/api/v2/user
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"username":'
+    - '"id":'

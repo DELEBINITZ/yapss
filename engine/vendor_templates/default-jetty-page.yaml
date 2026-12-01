@@ -1,0 +1,22 @@
+id: default-jetty-page
+info:
+  name: Jetty Default Page
+  severity: info
+  tags:
+  - tech
+  - jetty
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>Powered By Jetty</TITLE>
+fingerprint:
+  technologies:
+  - jetty

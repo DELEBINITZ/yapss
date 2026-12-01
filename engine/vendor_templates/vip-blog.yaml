@@ -1,0 +1,23 @@
+id: vip-blog
+info:
+  name: VIP-blog User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-blog
+  - vip-blog
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://{{user}}.vip-blog.com
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'blog : '

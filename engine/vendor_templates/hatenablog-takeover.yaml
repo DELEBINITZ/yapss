@@ -1,0 +1,23 @@
+id: hatenablog-takeover
+info:
+  name: Hatenablog Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - hatenablog
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 404 Blog is not found

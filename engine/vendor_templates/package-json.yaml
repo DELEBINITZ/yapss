@@ -1,0 +1,31 @@
+id: package-json
+info:
+  name: NPM package.json Disclosure
+  severity: low
+  tags:
+  - config
+  - exposure
+  - node
+  - npm
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/package.json'
+  - '{{BaseURL}}/package-lock.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - name
+    - version
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

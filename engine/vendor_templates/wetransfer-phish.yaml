@@ -1,0 +1,27 @@
+id: wetransfer-phish
+info:
+  name: wetransfer phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - wetransfer
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - WeTransfer - Send Large Files &amp; Share Photos Online
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"wetransfer.com")'
+    condition: and

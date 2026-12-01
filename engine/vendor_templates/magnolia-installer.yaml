@@ -1,0 +1,30 @@
+id: magnolia-installer
+info:
+  name: Magnolia CMS Installer
+  severity: info
+  tags:
+  - magnolia
+  - exposure
+  - installer
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Magnolia Installation
+    - Welcome to Magnolia
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: girlfriendsmeet
+info:
+  name: Girlfriendsmeet User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-dating
+  - girlfriendsmeet
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://www.girlfriendsmeet.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - online dating profile

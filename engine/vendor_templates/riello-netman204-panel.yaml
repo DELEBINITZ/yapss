@@ -1,0 +1,21 @@
+id: riello-netman204-panel
+info:
+  name: Riello UPS NetMan 204 Panel - Detect
+  severity: info
+  tags:
+  - netman
+  - panel
+  - detect
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body,"Netman 204")
+    - status_code == 200
+    condition: and

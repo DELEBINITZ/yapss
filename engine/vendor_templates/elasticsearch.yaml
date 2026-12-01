@@ -1,0 +1,39 @@
+id: elasticsearch
+info:
+  name: ElasticSearch Information Disclosure
+  severity: low
+  tags:
+  - elastic
+  - unauth
+  - elasticsearch
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?pretty'
+  - '{{BaseURL}}/_cat/indices?v'
+  - '{{BaseURL}}/_all/_search'
+  - '{{BaseURL}}/_cluster/health?pretty'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"took":'
+    - '"number" :'
+    - '"number_of_nodes"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - application/vnd.api+json
+    - text/plain
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - elasticsearch

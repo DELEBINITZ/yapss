@@ -1,0 +1,24 @@
+id: ntfy-web-exposure
+info:
+  name: NTFY Web - Exposure
+  severity: medium
+  tags:
+  - exposure
+  - ntfy
+  - web
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/settings'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ntfy web</title>
+  - type: status
+    status:
+    - 200

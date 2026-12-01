@@ -1,0 +1,26 @@
+id: leantime-detect
+info:
+  name: Leantime - Detect
+  severity: info
+  tags:
+  - tech
+  - leantime
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="Leantime
+    - name="leantime-version
+    - window.leantime.currentProject
+    - .leantimeLogo {
+    - class="leantimeLogo
+  - type: status
+    status:
+    - 200

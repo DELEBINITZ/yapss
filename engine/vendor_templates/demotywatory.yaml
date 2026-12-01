@@ -1,0 +1,23 @@
+id: demotywatory
+info:
+  name: Demotywatory User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - demotywatory
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://demotywatory.pl/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Z nami od:'

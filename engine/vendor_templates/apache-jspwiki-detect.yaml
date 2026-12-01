@@ -1,0 +1,25 @@
+id: apache-jspwiki-detect
+info:
+  name: Apache JSPWiki - Detect
+  severity: info
+  tags:
+  - tech
+  - jspwiki
+  - apache
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains_any(body, "JSPWiki: Main", "JSPWiki: Login")'
+    - contains(body, "/jspwiki")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - apache

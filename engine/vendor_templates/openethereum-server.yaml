@@ -1,0 +1,33 @@
+id: openethereum-server
+info:
+  name: OpenEthereum JSON-RPC HTTP Server Detect
+  severity: info
+  tags:
+  - tech
+  - openethereum
+  - ethereum
+  - web3
+  - blockchain
+  - discovery
+requests:
+- raw:
+  - 'POST / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+    Content-Length: 66
+
+
+    {"method":"web3_clientVersion","params":[],"id":1,"jsonrpc":"2.0"}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(header, "application/json")
+    - contains(body, "OpenEthereum")
+    condition: and

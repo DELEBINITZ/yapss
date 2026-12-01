@@ -1,0 +1,23 @@
+id: hp-device-info-detect
+info:
+  name: HP Device Info Detection
+  severity: low
+  tags:
+  - iot
+  - hp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/hp/device/DeviceInformation/View'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Device Information
+    - hp
+  - type: status
+    status:
+    - 200

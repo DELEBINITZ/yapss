@@ -1,0 +1,30 @@
+id: traccar-settings-disclosure
+info:
+  name: Traccar Server Settings - Disclosure
+  severity: low
+  tags:
+  - traccar
+  - disclosure
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/server'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"version":'
+    - '"forceSettings":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

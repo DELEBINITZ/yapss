@@ -1,0 +1,23 @@
+id: openclaw-control-detect
+info:
+  name: OpenClaw Control - Detect
+  severity: info
+  tags:
+  - exposed-panel
+  - openclaw
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OpenClaw Control
+    - <openclaw-app>
+  - type: status
+    status:
+    - 200

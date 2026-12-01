@@ -1,0 +1,24 @@
+id: ibm-decision-server-runtime
+info:
+  name: IBM Decision Server Runtime Panel- Detect
+  severity: info
+  tags:
+  - ibm
+  - detect
+  - tech
+  - decision-server
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/DecisionService/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Hosted Transparent Decision Service</title>
+  - type: status
+    status:
+    - 200

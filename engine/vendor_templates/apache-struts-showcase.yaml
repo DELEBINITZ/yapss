@@ -1,0 +1,29 @@
+id: apache-struts-showcase
+info:
+  name: Apache Struts - ShowCase Application Exposure
+  severity: low
+  tags:
+  - apache
+  - struts
+  - showcase
+  - misconfig
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/struts2-showcase/showcase.action'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Struts2 Showcase
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

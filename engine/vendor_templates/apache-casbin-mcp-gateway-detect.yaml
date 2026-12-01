@@ -1,0 +1,26 @@
+id: apache-casbin-mcp-gateway-detect
+info:
+  name: Apache Casbin MCP Gateway - Detection
+  severity: info
+  tags:
+  - tech
+  - casbin-mcp-gateway
+  - apache
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/health'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"service": "mcp-gateway"'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

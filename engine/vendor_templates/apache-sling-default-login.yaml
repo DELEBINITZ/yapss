@@ -1,0 +1,61 @@
+id: apache-sling-default-login
+info:
+  name: Apache Sling - Default Login
+  severity: high
+  tags:
+  - apache
+  - sling
+  - default-login
+requests:
+- raw:
+  - 'POST /j_security_check HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryBCQeiTztQvBDyNxA
+
+
+    ------WebKitFormBoundaryBCQeiTztQvBDyNxA
+
+    Content-Disposition: form-data; name="_charset_"
+
+
+    UTF-8
+
+    ------WebKitFormBoundaryBCQeiTztQvBDyNxA
+
+    Content-Disposition: form-data; name="resource"
+
+
+    /
+
+    ------WebKitFormBoundaryBCQeiTztQvBDyNxA
+
+    Content-Disposition: form-data; name="j_username"
+
+
+    {{username}}
+
+    ------WebKitFormBoundaryBCQeiTztQvBDyNxA
+
+    Content-Disposition: form-data; name="j_password"
+
+
+    {{password}}
+
+    ------WebKitFormBoundaryBCQeiTztQvBDyNxA--
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: sling.formauth'
+  - type: status
+    status:
+    - 302
+fingerprint:
+  technologies:
+  - apache

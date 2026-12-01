@@ -1,0 +1,24 @@
+id: luaniaoagent-detect
+info:
+  name: LuaN1aoAgent - Detect
+  severity: info
+  tags:
+  - tech
+  - luaniaoagent
+  - detect
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u9E3E\u9E1F\u6E17\u900F\u667A\u80FD\u4F53"
+    - "\u9E3E\u9E1FAgent"
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: saltstack-config-panel
+info:
+  name: SaltStack Config Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - vmware
+  - login
+  - saltstack
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SaltStack Config
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - vmware

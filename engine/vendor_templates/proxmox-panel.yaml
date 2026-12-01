@@ -1,0 +1,24 @@
+id: proxmox-panel
+info:
+  name: Proxmox Virtual Environment Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - proxmox
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Proxmox Virtual Environment</title>
+    - 'auth_cookie_name: ''PVEAuthCookie'''
+  - type: status
+    status:
+    - 200

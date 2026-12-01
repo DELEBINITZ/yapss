@@ -1,0 +1,23 @@
+id: formbricks-detect
+info:
+  name: Formbricks - Detect
+  severity: info
+  tags:
+  - formbricks
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Formbricks</title>
+    - <meta name="description" content="Open-Source Survey Suite"
+  - type: status
+    status:
+    - 200

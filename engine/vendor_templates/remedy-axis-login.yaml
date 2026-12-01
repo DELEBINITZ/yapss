@@ -1,0 +1,25 @@
+id: remedy-axis-login
+info:
+  name: Remedy Axis Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - remedy
+  - bmc
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/arsys/shared/login.jsp'
+  - '{{BaseURL}}/rsso/admin/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - BMC&nbsp;Remedy&nbsp;Mid&nbsp;Tier&nbsp;
+    - Remedy Login Page
+    - BMC Remedy
+    - BMC Smart Reporting

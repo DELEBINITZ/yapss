@@ -1,0 +1,27 @@
+id: evcc-detect
+info:
+  name: EVCC - Detect
+  severity: info
+  tags:
+  - evcc
+  - tech
+  - iot
+  - ev
+  - energy
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>evcc</title>
+    - content="evcc - Sonne tanken
+    - name="application-name" content="evcc"
+  - type: status
+    status:
+    - 200

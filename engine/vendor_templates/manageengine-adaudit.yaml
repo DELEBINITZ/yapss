@@ -1,0 +1,29 @@
+id: manageengine-adaudit
+info:
+  name: ZOHO ManageEngine ADAudit/ADManager Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zoho
+  - manageengine
+  - zohocorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/authorization.do'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ManageEngine - ADManager Plus
+    - ADAudit Plus
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - manageengine

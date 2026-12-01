@@ -1,0 +1,36 @@
+id: aws-buildspec-exposure
+info:
+  name: AWS CodeBuild Build Spec - Exposure
+  severity: low
+  tags:
+  - aws
+  - codebuild
+  - exposure
+  - config
+  - devops
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/buildspec.yml'
+  - '{{BaseURL}}/buildspec.yaml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'version:'
+    - 'phases:'
+    - 'build:'
+    - 'commands:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/yaml
+    - text/plain
+    - application/x-yaml
+  - type: status
+    status:
+    - 200

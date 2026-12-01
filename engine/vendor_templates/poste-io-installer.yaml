@@ -1,0 +1,25 @@
+id: poste-io-installer
+info:
+  name: Poste.io - Installer
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - poste-io
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/install/server'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Initial server configuration
+    - poste
+  - type: status
+    status:
+    - 200

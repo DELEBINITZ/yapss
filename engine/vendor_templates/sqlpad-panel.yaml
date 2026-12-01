@@ -1,0 +1,21 @@
+id: sqlpad-panel
+info:
+  name: SQLPad Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - sqlpad
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/signin'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "<title>SQLPad</title>", "webpackJsonpsqlpad")
+    - status_code == 200
+    condition: and

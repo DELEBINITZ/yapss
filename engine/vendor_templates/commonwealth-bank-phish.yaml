@@ -1,0 +1,29 @@
+id: commonwealth-bank-phish
+info:
+  name: Commonwealth Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - commonwealth-bank
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Commonwealth Bank
+    - CommBank offers personal banking, business solutions, institutional banking, company information, and more
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"commbank.com.au")'
+    condition: and

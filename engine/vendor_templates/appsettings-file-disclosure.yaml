@@ -1,0 +1,28 @@
+id: appsettings-file-disclosure
+info:
+  name: Application Setting file disclosure
+  severity: high
+  tags:
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/appsettings.json'
+  - '{{BaseURL}}/appsettings.Production.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ConnectionStrings
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

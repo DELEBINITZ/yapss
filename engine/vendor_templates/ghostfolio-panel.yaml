@@ -1,0 +1,22 @@
+id: ghostfolio-panel
+info:
+  name: Ghostfolio Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ghostfolio
+  - finance
+  - selfhosted
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "<gf-root", "Ghostfolio")
+    condition: and

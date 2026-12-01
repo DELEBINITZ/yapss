@@ -1,0 +1,23 @@
+id: watcher-panel
+info:
+  name: Watcher Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - watcher
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/vsaas/v2/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Watcher</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,19 @@
+id: mikrotik-httpproxy
+info:
+  name: MikroTik httpproxy
+  severity: info
+  tags:
+  - tech
+  - mikrotik
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: Mikrotik HttpProxy'

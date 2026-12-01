@@ -1,0 +1,21 @@
+id: a-blog-cms-detect
+info:
+  name: a-blog cms - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - cms
+  - a-blog-cms
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - a-blog cms
+    - acms-js

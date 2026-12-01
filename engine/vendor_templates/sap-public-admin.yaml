@@ -1,0 +1,25 @@
+id: sap-public-admin
+info:
+  name: SAP ICM Admin Web Interface
+  severity: low
+  tags:
+  - sap
+  - misconfig
+  - admin
+  - dashboard
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sap/admin/public/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Administration</title>
+    - sap.ui
+  - type: status
+    status:
+    - 200

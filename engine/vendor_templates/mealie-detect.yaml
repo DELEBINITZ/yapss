@@ -1,0 +1,20 @@
+id: mealie-detect
+info:
+  name: Mealie - Detect
+  severity: info
+  tags:
+  - tech
+  - mealie
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/app/about'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "json")
+    - contains_all(body, "\"allowPasswordLogin\"", "\"defaultHouseholdSlug\"", "\"allowedIframeHosts\"")
+    condition: and

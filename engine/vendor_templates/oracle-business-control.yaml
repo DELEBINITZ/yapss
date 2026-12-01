@@ -1,0 +1,29 @@
+id: oracle-business-control
+info:
+  name: Oracle Commerce Business Control Center Login Panel - Detect
+  severity: info
+  tags:
+  - oracle
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/atg/bcc'
+  - '{{BaseURL}}/atg/user/html/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Oracle Commerce Business Control Center</title>
+    - /atg/userprofiling/InternalProfileFormHandler.loginSuccessURL
+    - /atg/userprofiling/InternalProfileFormHandler.loginErrorURL
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

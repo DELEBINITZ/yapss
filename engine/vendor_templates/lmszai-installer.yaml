@@ -1,0 +1,30 @@
+id: lmszai-installer
+info:
+  name: LMSZAI Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - blesta
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - LMSZAI - Learning Management System
+    - Configuaration
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

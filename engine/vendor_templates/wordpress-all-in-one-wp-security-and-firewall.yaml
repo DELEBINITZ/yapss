@@ -1,0 +1,29 @@
+id: wordpress-all-in-one-wp-security-and-firewall
+info:
+  name: "All-In-One Security (AIOS) \u2013 Security and Firewall Detection"
+  severity: info
+  tags:
+  - tech
+  - wordpress
+  - wp-plugin
+  - top-100
+  - top-200
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/all-in-one-wp-security-and-firewall/readme.txt'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)Stable.tag:\s?([\w.]+)
+fingerprint:
+  technologies:
+  - wordpress

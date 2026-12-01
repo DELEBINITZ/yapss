@@ -1,0 +1,38 @@
+id: versa-flexvnf-default-login
+info:
+  name: Versa FlexVNF - Default Login
+  severity: high
+  tags:
+  - default-login
+  - versa
+  - flexvnf
+  - vuln
+requests:
+- raw:
+  - 'GET /authenticate HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /authenticate HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json;charset=UTF-8
+
+    CSRF-Token: {{xsrf_token}}
+
+
+    {"username":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{"username":"{{username}}","error":false}'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: cwp-webpanel
+info:
+  name: Control Web Panel Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - centos
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Login | CentOS WebPanel
+    - "CWP |\u7528\u6237"
+    - http://centos-webpanel.com
+    - CentOS WebPanel
+  - type: word
+    part: header
+    condition: or
+    words:
+    - cwpsrv

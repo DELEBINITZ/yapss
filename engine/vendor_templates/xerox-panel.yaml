@@ -1,0 +1,24 @@
+id: xerox-panel
+info:
+  name: Xerox Fuji/VersaLink Login - Panel
+  severity: info
+  tags:
+  - panel
+  - xerox
+  - discovery
+  - login
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/home/index.html#hashHome'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /XUX-nwave/
+    - xuxInitialize
+  - type: status
+    status:
+    - 200

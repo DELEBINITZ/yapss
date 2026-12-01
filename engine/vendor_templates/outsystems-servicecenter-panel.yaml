@@ -1,0 +1,28 @@
+id: outsystems-servicecenter-panel
+info:
+  name: OutSystems Service Center Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - outsystems
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Login.aspx'
+  - '{{BaseURL}}/ServiceCenter/Login.aspx'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Enter your OutSystems credentials")
+    condition: and
+  - type: word
+    part: all
+    condition: or
+    words:
+    - osVisitor=
+    - osVisit=

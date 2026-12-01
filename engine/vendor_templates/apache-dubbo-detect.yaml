@@ -1,0 +1,23 @@
+id: apache-dubbo-detect
+info:
+  name: Apache dubbo detect
+  severity: info
+  tags:
+  - apache
+  - dubbo
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Basic realm="dubbo"
+fingerprint:
+  technologies:
+  - apache

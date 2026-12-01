@@ -1,0 +1,28 @@
+id: openx-panel
+info:
+  name: OpenX/Revive Adserver Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openx
+  - revive
+  - adserver
+  - login
+  - revive-adserver
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/www/admin/index.php'
+  - '{{BaseURL}}/admin/index.php'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>OpenX</title>
+    - <title>Revive Adserver</title>
+  - type: status
+    status:
+    - 200

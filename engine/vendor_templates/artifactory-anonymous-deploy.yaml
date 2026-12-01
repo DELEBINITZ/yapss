@@ -1,0 +1,30 @@
+id: artifactory-anonymous-deploy
+info:
+  name: Artifactory anonymous deploy
+  severity: high
+  tags:
+  - artifactory
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/artifactory/ui/repodata?deploy=true'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"repoKey"'
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+fingerprint:
+  technologies:
+  - artifactory

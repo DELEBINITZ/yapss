@@ -1,0 +1,27 @@
+id: openfire-admin-panel
+info:
+  name: Openfire Admin Console Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openfire
+  - admin
+  - console
+  - igniterealtime
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Openfire Admin Console
+    - 'Openfire, Version:'
+  - type: status
+    status:
+    - 200

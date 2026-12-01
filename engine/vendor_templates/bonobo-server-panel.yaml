@@ -1,0 +1,26 @@
+id: bonobo-server-panel
+info:
+  name: Bonobo Git Server Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bonobo
+  - git
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/git'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <a href="https://github.com/jakubgarfield/Bonobo-Git-Server">
+  - type: status
+    status:
+    - 200

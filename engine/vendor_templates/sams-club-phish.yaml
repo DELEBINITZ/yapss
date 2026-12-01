@@ -1,0 +1,29 @@
+id: sams-club-phish
+info:
+  name: Sam's Club phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - sams-club
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Shop Samsclub.com today for Every Day Low Prices. Join Sam's Club as a Plus Member and get free same-day or next-day
+      delivery from your club & free shipping on eligible items totaling $50 or more.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"samsclub.com")'
+    condition: and

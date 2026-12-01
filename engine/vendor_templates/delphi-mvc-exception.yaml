@@ -1,0 +1,22 @@
+id: delphi-mvc-exception
+info:
+  name: Delphi MVC Exception - Page
+  severity: info
+  tags:
+  - error
+  - dmvc
+  - log
+  - delphi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DMVCFramework Exception
+    - DelphiMVCFramework

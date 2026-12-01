@@ -1,0 +1,30 @@
+id: wordpress-storefront-fpd
+info:
+  name: WordPress Storefront Theme - Full Path Disclosure
+  severity: low
+  tags:
+  - wordpress
+  - wp
+  - wp-theme
+  - fpd
+  - disclosure
+  - storefront
+  - woocommerce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/themes/storefront/functions.php'
+  - '{{BaseURL}}/wp-content/themes/storefront/header.php'
+  - '{{BaseURL}}/wp-content/themes/storefront/footer.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error:") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "/storefront")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

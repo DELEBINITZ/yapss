@@ -1,0 +1,34 @@
+id: linkerd-badrule-detect
+info:
+  name: Linkerd detection via bad rule
+  severity: info
+  tags:
+  - tech
+  - linkerd
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?mi)^Via\s*?:.*?linkerd.*$
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?mi)^l5d-err:.*$
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - '(?mi)^l5d-success-class: 0.*$'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - expected but end of input found at

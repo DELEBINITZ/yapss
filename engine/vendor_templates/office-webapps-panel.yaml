@@ -1,0 +1,29 @@
+id: office-webapps-panel
+info:
+  name: Office Web Apps Server Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - office-webapps
+  - login
+  - microsoft
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/op/generate.aspx'
+  - '{{BaseURL}}/op/wrongfiletype.htm'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Provide a link that opens Word
+    - PowerPoint files in a web browser
+  - type: word
+    part: body
+    condition: and
+    words:
+    - _OFUError
+    - Wrong file type

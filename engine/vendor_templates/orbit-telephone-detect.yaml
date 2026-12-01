@@ -1,0 +1,22 @@
+id: orbit-telephone-detect
+info:
+  name: Orbit Telephone System - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Orbit Telephone System: Administration</title>'
+  - type: status
+    status:
+    - 200

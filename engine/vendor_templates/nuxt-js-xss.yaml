@@ -1,0 +1,26 @@
+id: nuxt-js-xss
+info:
+  name: Nuxt.js Error Page - Cross-Site Scripting
+  severity: medium
+  tags:
+  - huntr
+  - xss
+  - nuxtjs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/__nuxt_error?stack=%0A{{url_encode(payload)}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{{payload}}'
+    - window.__NUXT__
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

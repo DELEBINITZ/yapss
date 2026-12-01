@@ -1,0 +1,33 @@
+id: jboss-juddi-panel
+info:
+  name: JBoss WS JUDDI Console Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - jboss
+  - juddi
+  - redhat
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/juddi/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - JBoss JUDDI
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jboss

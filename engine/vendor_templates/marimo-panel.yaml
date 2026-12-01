@@ -1,0 +1,27 @@
+id: marimo-panel
+info:
+  name: Marimo Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - marimo
+  - notebook
+  - python
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - data-marimo="true"
+    - marimo-version
+  - type: status
+    status:
+    - 200

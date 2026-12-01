@@ -1,0 +1,24 @@
+id: tautulli-install
+info:
+  name: Tautulli - Exposed Installation
+  severity: high
+  tags:
+  - misconfig
+  - tautulli
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/welcome'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Tautulli - Welcome
+    - Tautulli Setup Wizard
+  - type: status
+    status:
+    - 200

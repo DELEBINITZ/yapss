@@ -1,0 +1,27 @@
+id: mailtrain-detect
+info:
+  name: Mailtrain - Detect
+  severity: info
+  tags:
+  - tech
+  - mailtrain
+  - newsletter
+  - marketing
+  - mail
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - content="Self hosted email newsletter app"
+    - window.mailtrainConfig
+    - /client/mailtrain.css
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: krayin-installer
+info:
+  name: Krayin CMS - Installer
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - krayin
+  - crm
+  - install
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Krayin Installer
+    - Welcome to Installation
+  - type: status
+    status:
+    - 200

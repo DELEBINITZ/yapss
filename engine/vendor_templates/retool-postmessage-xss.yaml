@@ -1,0 +1,30 @@
+id: retool-postmessage-xss
+info:
+  name: Retool Self-Hosted - postMessage XSS via Custom Component Collections
+  severity: high
+  tags:
+  - retool
+  - xss
+  - postmessage
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/custom-component-collections.html'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Custom Component", "custom-component-collections")
+    condition: and
+- method: GET
+  path:
+  - '{{BaseURL}}/{{js-bundle}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "customComponentCode", "data:text/javascript", "addEventListener(\"message\"")
+    condition: and

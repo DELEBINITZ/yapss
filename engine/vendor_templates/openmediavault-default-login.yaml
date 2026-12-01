@@ -1,0 +1,36 @@
+id: openmediavault-default-login
+info:
+  name: OpenMediaVault - Default Login
+  severity: high
+  tags:
+  - default-login
+  - openmediavault
+  - vuln
+requests:
+- raw:
+  - 'POST /rpc.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"service":"Session","method":"login","params":{"username":"{{username}}","password":"{{password}}"},"options":null}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"authenticated":true'
+    - '"permissions":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

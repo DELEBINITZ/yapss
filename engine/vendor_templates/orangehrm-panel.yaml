@@ -1,0 +1,27 @@
+id: orangehrm-panel
+info:
+  name: OrangeHRM Login Panel - Detect
+  severity: info
+  tags:
+  - orangehrm
+  - hrm
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/symfony/web/index.php/auth/login'
+  - '{{BaseURL}}/web/index.php/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OrangeHRM</title>
+    - OrangeHRM, Inc. All rights reserved
+  - type: status
+    status:
+    - 200

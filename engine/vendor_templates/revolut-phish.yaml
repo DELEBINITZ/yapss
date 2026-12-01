@@ -1,0 +1,29 @@
+id: revolut-phish
+info:
+  name: Revolut phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - revolut
+  - fintech
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Revolut
+    - Log in
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"revolut.com")'
+    condition: and

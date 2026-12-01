@@ -1,0 +1,27 @@
+id: transmission-dashboard
+info:
+  name: Transmission Dashboard - Detect
+  severity: medium
+  tags:
+  - misconfig
+  - transmission
+  - exposure
+  - dashboard
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/transmission/web/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - The Transmission Project
+    - Transmission Web Interface
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Transmission

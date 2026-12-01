@@ -1,0 +1,23 @@
+id: devto
+info:
+  name: Dev.to User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - devto
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://dev.to/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '- DEV'

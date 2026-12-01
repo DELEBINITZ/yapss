@@ -1,0 +1,29 @@
+id: cogent-datahub-panel
+info:
+  name: Cogent DataHub (OPC DataHub) - Panel
+  severity: info
+  tags:
+  - panel
+  - cogent
+  - datahub
+  - opc
+  - scada
+  - ics
+  - ot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - DataHub Web Server
+    - dhwebserver.css
+    - Cogent
+  - type: status
+    status:
+    - 200

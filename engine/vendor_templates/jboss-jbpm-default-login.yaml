@@ -1,0 +1,49 @@
+id: jboss-jbpm-default-login
+info:
+  name: JBoss jBPM Administration Console Default Login - Detect
+  severity: high
+  tags:
+  - jboss
+  - jbpm
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /jbpm-console/app/tasks.jsf HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /jbpm-console/app/j_security_check HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    j_username={{user}}&j_password={{pass}}
+
+    '
+  - 'GET /jbpm-console/app/tasks.jsf HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - JBoss jBPM Administration Console
+  - type: word
+    part: all
+    condition: or
+    words:
+    - </span>Tasks
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jboss

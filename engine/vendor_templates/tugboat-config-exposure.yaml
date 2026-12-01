@@ -1,0 +1,25 @@
+id: tugboat-config-exposure
+info:
+  name: Tugboat Configuration File Exposure
+  severity: critical
+  tags:
+  - tugboat
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.tugboat'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - authentication
+    - access_token
+    - ssh_user

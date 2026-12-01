@@ -1,0 +1,32 @@
+id: openreplay-rum-detect
+info:
+  name: OpenReplay RUM - Tech Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - rum
+  - openreplay
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code >= 200 && status_code < 400
+    - contains(tolower(all_headers), 'text/html')
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - static\.openreplay\.com/(?:latest|[0-9.]+)/openreplay\.js
+    - projectKey["']?\s*:\s*["'][A-Za-z0-9]{10,}["']
+    - ingestPoint["']?\s*:\s*["']https?://[^"']+/ingest["']
+    - '[a-z0-9-]+\.openreplay\.cloud/ingest'
+    - window\.OpenReplay\s*=\s*\[
+    - openReplay\s*:\s*\{\s*projectKey
+    - window\.asayer\s*=\s*\[
+    - asayer\.io/ingest

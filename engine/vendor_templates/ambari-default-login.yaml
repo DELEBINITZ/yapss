@@ -1,0 +1,29 @@
+id: ambari-default-login
+info:
+  name: Apache Ambari Default Login
+  severity: high
+  tags:
+  - ambari
+  - default-login
+  - apache
+  - vuln
+requests:
+- raw:
+  - 'GET /api/v1/users/admin?fields=*,privileges/PrivilegeInfo/cluster_name,privileges/PrivilegeInfo/permission_name HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"Users" : {'
+    - AMBARI.
+fingerprint:
+  technologies:
+  - apache

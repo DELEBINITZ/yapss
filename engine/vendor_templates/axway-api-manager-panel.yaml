@@ -1,0 +1,22 @@
+id: axway-api-manager-panel
+info:
+  name: Axway API Manager Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - axway
+  - detect
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/portal/v1.4/appinfo'
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "axway api manager login", "vordel/apiportal/app-login")
+    condition: and

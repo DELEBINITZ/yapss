@@ -1,0 +1,23 @@
+id: mspcontrol-login
+info:
+  name: MSPControl Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mspcontrol
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Default.aspx?pid=Login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - MSPControl - Sign In
+    - Sign In to Control Panel
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: yeswiki-detect
+info:
+  name: YesWiki Panel - Detect
+  severity: info
+  tags:
+  - yeswiki
+  - panel
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - yeswiki-search
+    - yeswiki-base
+  - type: status
+    status:
+    - 200

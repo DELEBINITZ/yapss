@@ -1,0 +1,23 @@
+id: pillowfort
+info:
+  name: Pillowfort User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - pillowfort
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.pillowfort.social/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta property="og:site_name" content="Pillowfort">

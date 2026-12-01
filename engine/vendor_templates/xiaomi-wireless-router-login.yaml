@@ -1,0 +1,23 @@
+id: xiaomi-wireless-router-login
+info:
+  name: Xiaomi Wireless Router Admin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - xiaomi
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/luci/web'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "<title>\u5C0F\u7C73\u8DEF\u7531\u5668</title>"
+    - "<title>Redmi\u8DEF\u7531\u5668</title>"
+  - type: status
+    status:
+    - 200

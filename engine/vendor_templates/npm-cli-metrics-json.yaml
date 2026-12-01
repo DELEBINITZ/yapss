@@ -1,0 +1,26 @@
+id: npm-cli-metrics-json
+info:
+  name: NPM Anonymous CLI Metrics Json
+  severity: low
+  tags:
+  - npm
+  - devops
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/anonymous-cli-metrics.json'
+  - '{{BaseURL}}/.npm/anonymous-cli-metrics.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"metricId"'
+    - '"metrics"'
+  - type: status
+    status:
+    - 200

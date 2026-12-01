@@ -1,0 +1,29 @@
+id: matomo-panel
+info:
+  name: Matomo Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - matomo
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/index.php'
+  - '{{BaseURL}}/plugins/CoreHome/images/favicon.png'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sign in - Matomo
+    - content="Matomo
+    - title="Matomo
+  - type: dsl
+    dsl:
+    - status_code==200 && ("-2023266783" == mmh3(base64_py(body)))
+    condition: and

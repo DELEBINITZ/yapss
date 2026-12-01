@@ -1,0 +1,25 @@
+id: cypress-web-config
+info:
+  name: Cypress Oxygen Configuration Page - Detect
+  severity: info
+  tags:
+  - exposure
+  - cypress
+  - pendinginstallvzw
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PendingInstallVZW - Web Page Configuration
+    - alt="Cypress Oxygen-3
+  - type: status
+    status:
+    - 200

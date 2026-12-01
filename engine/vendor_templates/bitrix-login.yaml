@@ -1,0 +1,22 @@
+id: bitrix-login
+info:
+  name: Bitrix Login Panel
+  severity: info
+  tags:
+  - panel
+  - bitrix
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/bitrix/admin/'
+  - '{{BaseURL}}/bitrix/components/bitrix/map.yandex.view/settings/settings.php'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - USER_LOGIN
+    - /bitrix/js/main/

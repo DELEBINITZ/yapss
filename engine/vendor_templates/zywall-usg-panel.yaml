@@ -1,0 +1,23 @@
+id: zywall-usg-panel
+info:
+  name: ZyXEL ZyWALL USG - Login Panel
+  severity: info
+  tags:
+  - panel
+  - zyxel
+  - zywall
+  - firewall
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ZyWALL USG
+  - type: status
+    status:
+    - 200

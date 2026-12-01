@@ -1,0 +1,21 @@
+id: concrete5-panel
+info:
+  name: Concrete5 Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - concrete5
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php/login'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?mi)<title>(.*)concrete5(.*)<\/title>
+    - (?mi)content="concrete5 - (.*)

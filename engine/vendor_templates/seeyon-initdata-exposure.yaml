@@ -1,0 +1,27 @@
+id: seeyon-initdata-exposure
+info:
+  name: Seeyon OA A6 initDataAssess.jsp - Information Disclosure
+  severity: medium
+  tags:
+  - seeyon
+  - oa
+  - info-leak
+  - vuln
+requests:
+- raw:
+  - 'GET /yyoa/assess/js/initDataAssess.jsp HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - personList
+    - personHash.Add
+  - type: status
+    status:
+    - 200

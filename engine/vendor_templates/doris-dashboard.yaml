@@ -1,0 +1,27 @@
+id: doris-dashboard
+info:
+  name: Doris Dashboard - Exposed
+  severity: medium
+  tags:
+  - doris
+  - exposure
+  - unauth
+  - logs
+  - misconfig
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Doris</title>
+    - CPU Profile</a>
+    - Heap Profile</a>
+  - type: status
+    status:
+    - 200

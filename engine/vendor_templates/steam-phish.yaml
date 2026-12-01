@@ -1,0 +1,28 @@
+id: steam-phish
+info:
+  name: steam phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - steam
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to Steam
+    - Steam is the ultimate destination for playing, discussing, and creating games.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"steampowered.com")'
+    condition: and

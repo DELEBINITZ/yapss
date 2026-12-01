@@ -1,0 +1,28 @@
+id: openmrs-default-login
+info:
+  name: OpenMRS - Default Login
+  severity: high
+  tags:
+  - openmrs
+  - emr
+  - healthcare
+  - default-login
+requests:
+- raw:
+  - 'GET /openmrs/ws/rest/v1/session HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "json")
+    - contains_all(body, "\"authenticated\":true", "\"systemId\":\"admin\"")
+    condition: and

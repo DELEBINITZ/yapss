@@ -1,0 +1,24 @@
+id: gargoyle-router-detect
+info:
+  name: Gargoyle Router Management Utility - Detect
+  severity: info
+  tags:
+  - tech
+  - router
+  - gargoyle
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Gargoyle Router Management Utility</title>
+    - gargoyle
+  - type: status
+    status:
+    - 200

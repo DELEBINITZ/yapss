@@ -1,0 +1,25 @@
+id: nest-owasp
+info:
+  name: OWASP NEST User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - owasp
+  - nest
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://nest.owasp.org/members/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - userInteractionCount
+    - dateCreated
+  - type: status
+    status:
+    - 200

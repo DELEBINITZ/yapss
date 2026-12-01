@@ -1,0 +1,23 @@
+id: tinder
+info:
+  name: Tinder User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-dating
+  - tinder
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://tinder.com/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ) | Tinder</title><meta

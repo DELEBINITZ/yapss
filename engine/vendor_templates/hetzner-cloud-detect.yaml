@@ -1,0 +1,23 @@
+id: hetzner-cloud-detect
+info:
+  name: Hetzner Cloud Detect
+  severity: info
+  tags:
+  - tech
+  - hetzner
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Hetzner Cloud
+    - Hetzner Logo
+  - type: status
+    status:
+    - 200

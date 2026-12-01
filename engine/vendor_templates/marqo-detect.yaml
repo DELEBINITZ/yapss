@@ -1,0 +1,26 @@
+id: marqo-detect
+info:
+  name: Marqo Vector Search Engine - Detect
+  severity: info
+  tags:
+  - tech
+  - marqo
+  - vector-db
+  - search
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to Marqo
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: hfs-exposure
+info:
+  name: HFS Panel - Exposure
+  severity: unknown
+  tags:
+  - misconfig
+  - hfs
+  - exposure
+  - panel
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - HFS =
+    - 'Build-time:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,35 @@
+id: tomcat-scripts
+info:
+  name: Apache Tomcat Example Scripts - Detect
+  severity: info
+  tags:
+  - apache
+  - tomcat
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/examples/servlets/index.html'
+  - '{{BaseURL}}/examples/jsp/index.html'
+  - '{{BaseURL}}/examples/websocket/index.xhtml'
+  - '{{BaseURL}}/examples/servlets/servlet/SessionExample'
+  - '{{BaseURL}}/..;/examples/servlets/index.html'
+  - '{{BaseURL}}/..;/examples/jsp/index.html'
+  - '{{BaseURL}}/..;/examples/websocket/index.xhtml'
+  - '{{BaseURL}}/..;/examples/servlets/servlet/SessionExample'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - JSP Examples
+    - JSP Samples
+    - Servlets Examples
+    - WebSocket Examples
+    - GET based form
+fingerprint:
+  technologies:
+  - apache
+  - tomcat

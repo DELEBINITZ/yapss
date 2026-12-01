@@ -1,0 +1,23 @@
+id: brickset
+info:
+  name: Brickset User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - brickset
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://forum.brickset.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Activity</h2>

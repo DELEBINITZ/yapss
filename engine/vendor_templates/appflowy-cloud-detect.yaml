@@ -1,0 +1,25 @@
+id: appflowy-cloud-detect
+info:
+  name: AppFlowy Cloud - Detect
+  severity: info
+  tags:
+  - tech
+  - appflowy
+  - appflowy-cloud
+  - detect
+  - self-hosted
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>AppFlowy</title>
+    - APPFLOWY_GOTRUE_BASE_URL
+  - type: status
+    status:
+    - 200

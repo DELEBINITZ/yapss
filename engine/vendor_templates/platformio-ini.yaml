@@ -1,0 +1,25 @@
+id: platformio-ini
+info:
+  name: Platformio Config File Disclosure
+  severity: low
+  tags:
+  - config
+  - exposure
+  - platformio
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/platformio.ini'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[platformio]'
+    - platform =
+    - board =
+  - type: status
+    status:
+    - 200

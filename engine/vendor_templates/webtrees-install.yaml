@@ -1,0 +1,23 @@
+id: webtrees-install
+info:
+  name: WebTrees Exposed Installation
+  severity: high
+  tags:
+  - misconfig
+  - webtrees
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Setup wizard for webtrees
+  - type: status
+    status:
+    - 200

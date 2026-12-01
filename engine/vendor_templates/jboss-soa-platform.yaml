@@ -1,0 +1,30 @@
+id: jboss-soa-platform
+info:
+  name: JBoss SOA Platform Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - jboss
+  - soa
+  - redhat
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/css/footer.js'
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to the JBoss SOA Platform
+    - 'JBoss Enterprise SOA Platform: Embedded ESB Server'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jboss

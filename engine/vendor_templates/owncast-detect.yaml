@@ -1,0 +1,25 @@
+id: owncast-detect
+info:
+  name: Owncast - Detect
+  severity: info
+  tags:
+  - owncast
+  - tech
+  - detect
+  - streaming
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Owncast</title>
+    - href="/api/auth/provider/indieauth"
+    - /js/web_modules/videojs/video-js.min.css
+  - type: status
+    status:
+    - 200

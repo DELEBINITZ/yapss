@@ -1,0 +1,24 @@
+id: openvpn-as-config-exposure
+info:
+  name: OpenVPN Access Server - Configuration Exposure
+  severity: high
+  tags:
+  - openvpn
+  - config
+  - exposure
+  - misconfig
+  - vpn
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/rest/GetUserlogin'
+  - '{{BaseURL}}/rest/GetAutologin'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/x-openvpn-profile")
+    - contains_all(body, "-----BEGIN PRIVATE KEY-----", "-----BEGIN CERTIFICATE-----", "OVPN_ACCESS_SERVER")
+    condition: and

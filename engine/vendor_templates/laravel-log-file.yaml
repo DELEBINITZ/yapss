@@ -1,0 +1,35 @@
+id: laravel-log-file
+info:
+  name: Laravel log file publicly accessible
+  severity: high
+  tags:
+  - laravel
+  - logs
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/storage/logs/laravel.log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - InvalidArgumentException
+    - local.ERROR
+    - ErrorException
+    - syntax error
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+    - text/x-log
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - laravel

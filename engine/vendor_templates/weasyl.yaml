@@ -1,0 +1,23 @@
+id: weasyl
+info:
+  name: Weasyl User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - weasyl
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.weasyl.com/~{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "&#39;s profile \u2014 Weasyl</title>"

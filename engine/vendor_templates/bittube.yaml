@@ -1,0 +1,23 @@
+id: bittube
+info:
+  name: Bittube User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-video
+  - bittube
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://bittube.video/c/{{user}}/videos
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '- BitTube</title>'

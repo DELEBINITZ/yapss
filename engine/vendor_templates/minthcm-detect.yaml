@@ -1,0 +1,26 @@
+id: minthcm-detect
+info:
+  name: MintHCM - Detect
+  severity: info
+  tags:
+  - tech
+  - minthcm
+  - hcm
+  - hrms
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>MintHCM</title>
+    - ./assets/index.
+    - <div id="app"></div>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: ambassador-api-diagnostics-exposure
+info:
+  name: Ambassador API Gateway Diagnostics - Exposure
+  severity: medium
+  tags:
+  - exposure
+  - ambassador
+  - api
+  - gateway
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ambassador/v0/diag/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Ambassador Diagnostic Overview", "Ambassador version")
+    - contains_any(body, "Cluster ID", "Ambassador Route Table", "Ambassador namespace")
+    condition: and

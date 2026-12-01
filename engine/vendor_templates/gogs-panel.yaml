@@ -1,0 +1,24 @@
+id: gogs-panel
+info:
+  name: Gogs Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - gogs
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/user/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta property="og:description" content="Gogs is a painless self-hosted Git service.">
+    - <meta name="description" content="Gogs is a painless self-hosted Git service" />
+    - <title>Sign In - Gogs</title>
+  - type: status
+    status:
+    - 200

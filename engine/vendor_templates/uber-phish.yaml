@@ -1,0 +1,27 @@
+id: uber-phish
+info:
+  name: uber phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - uber
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Explore the Uber Platform | Uber
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"uber.com")'
+    condition: and

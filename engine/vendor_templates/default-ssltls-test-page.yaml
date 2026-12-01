@@ -1,0 +1,19 @@
+id: default-ssltls-test-page
+info:
+  name: SSL/TLS-aware Test Page
+  severity: info
+  tags:
+  - tech
+  - ssltls
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>Test Page for the SSL/TLS-aware Apache Installation on Web Site</TITLE>

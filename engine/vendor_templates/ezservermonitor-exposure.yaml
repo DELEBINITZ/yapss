@@ -1,0 +1,34 @@
+id: ezservermonitor-exposure
+info:
+  name: eZ Server Monitor - Exposure
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - ezservermonitor
+  - monitoring
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  - '{{BaseURL}}/esm/'
+  - '{{BaseURL}}/monitoring/'
+  - '{{BaseURL}}/ezservermonitor/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>eZ Server Monitor
+    - eZ Server Monitor - v
+  - type: word
+    part: body
+    condition: or
+    words:
+    - web/css/frontend.css
+    - <span class="icon-gauge"></span>eSM
+  - type: status
+    status:
+    - 200

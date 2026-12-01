@@ -1,0 +1,23 @@
+id: okta-panel
+info:
+  name: Okta Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - okta
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Okta - Sign In</title>
+  - type: status
+    status:
+    - 200

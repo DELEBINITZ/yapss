@@ -1,0 +1,35 @@
+id: jetbrains-webservers
+info:
+  name: JetBrains WebServers File - Detect
+  severity: info
+  tags:
+  - jetbrains
+  - config
+  - edb
+  - files
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.idea/WebServers.xml'
+  - '{{BaseURL}}/.idea/webServers.xml'
+  - '{{BaseURL}}/.idea/webservers.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <?xml
+    - WebServers
+    - </project>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/xml
+    - text/xml
+  - type: status
+    status:
+    - 200

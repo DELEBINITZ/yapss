@@ -1,0 +1,21 @@
+id: domibus-detect
+info:
+  name: Domibus - Detect
+  severity: info
+  tags:
+  - tech
+  - domibus
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/domibus/rest/application/info'
+  - '{{BaseURL}}/domibus/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title>domibus", "domibus-msh")
+    condition: and

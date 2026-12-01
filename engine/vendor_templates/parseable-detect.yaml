@@ -1,0 +1,31 @@
+id: parseable-detect
+info:
+  name: Parseable - Detect
+  severity: info
+  tags:
+  - tech
+  - parseable
+  - observability
+  - logs
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '(?i)<title>Parseable(?: Log Storage| \| (?:Fast )?Observability[^<]*)</title>'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Fast Observability on Object Store
+    - Observability for agents, apps and systems
+    - Parseable Log Storage
+  - type: status
+    status:
+    - 200

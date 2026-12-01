@@ -1,0 +1,27 @@
+id: gimp-phish
+info:
+  name: gimp phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - gimp
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - GIMP - GNU Image Manipulation Program
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"gimp.org")'
+    condition: and

@@ -1,0 +1,20 @@
+id: api-abstract-company-enrichment
+info:
+  name: Abstract Api Company Enrichment Test
+  severity: info
+  tags:
+  - token-spray
+  - abstractapi
+requests:
+- method: GET
+  path:
+  - https://companyenrichment.abstractapi.com/v1/?api_key={{token}}&domain=airbnb.com
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"name":'
+    - '"domain":'
+    - '"year_founded":'

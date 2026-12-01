@@ -1,0 +1,25 @@
+id: one-identity-safeguard-spp-panel
+info:
+  name: One Identity Safeguard for Privileged Passwords - Login Panel
+  severity: info
+  tags:
+  - panel
+  - oneidentity
+  - safeguard
+  - spp
+  - pam
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Safeguard for Privileged Passwords</title>
+    - /images/SafeguardLogo.png
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: zhihu
+info:
+  name: Zhihu User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - zhihu
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.zhihu.com/people/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - zhihu:voteupCount

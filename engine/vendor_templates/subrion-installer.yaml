@@ -1,0 +1,25 @@
+id: subrion-installer
+info:
+  name: Subrion CMS Web Installer - Exposure
+  severity: high
+  tags:
+  - subrion
+  - cms
+  - install
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Subrion CMS Web Installer
+    - Installation wizard
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: api-digitalocean
+info:
+  name: DigitalOcean API Test
+  severity: info
+  tags:
+  - token-spray
+  - digitalocean
+requests:
+- raw:
+  - 'GET https://api.digitalocean.com/v2/droplets HTTP/1.1
+
+    Host: api.digitalocean.com
+
+    Authorization: Bearer {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"droplets":'
+    - '"meta":'

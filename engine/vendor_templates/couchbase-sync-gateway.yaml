@@ -1,0 +1,24 @@
+id: couchbase-sync-gateway
+info:
+  name: Couchbase Sync Gateway
+  severity: info
+  tags:
+  - tech
+  - couchbase
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Couchbase Sync Gateway
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

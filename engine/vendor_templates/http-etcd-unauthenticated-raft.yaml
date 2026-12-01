@@ -1,0 +1,29 @@
+id: http-etcd-unauthenticated-raft
+info:
+  name: etcd RAFT Unauthenticated API
+  severity: high
+  tags:
+  - misconfig
+  - unauth
+  - etcd
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/members'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - peerURLs
+    - clientURLs
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

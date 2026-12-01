@@ -1,0 +1,28 @@
+id: g2a-phish
+info:
+  name: G2A phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - g2a
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - G2A
+    - G2A.COM - Open the Gate 2 Adventure in the Digital World
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"g2a.com")'
+    condition: and

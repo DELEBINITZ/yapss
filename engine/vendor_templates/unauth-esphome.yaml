@@ -1,0 +1,21 @@
+id: unauth-esphome
+info:
+  name: ESPHome Web Server access - Unauthenticated Access
+  severity: high
+  tags:
+  - esphome
+  - iot
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "<title>Dashboard - ESPHome")
+    condition: and

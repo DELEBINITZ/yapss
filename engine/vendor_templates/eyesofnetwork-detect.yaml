@@ -1,0 +1,23 @@
+id: eyesofnetwork-detect
+info:
+  name: EyesOfNetwork Detect
+  severity: info
+  tags:
+  - tech
+  - cisa
+  - eyesofnetwork
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>EyesOfNetwork</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: terramaster-login
+info:
+  name: Terramaster Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - terramaster
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>TOS Loading</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: TOS'
+    - 'X-Powered-By: TerraMaster'

@@ -1,0 +1,30 @@
+id: shuffle-soar-detect
+info:
+  name: Shuffle SOAR - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - shuffle
+  - soar
+  - security
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/manifest.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"short_name": "Shuffle"'
+    - '"name": "Shuffle webapp"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

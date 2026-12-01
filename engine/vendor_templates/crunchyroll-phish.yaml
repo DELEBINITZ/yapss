@@ -1,0 +1,29 @@
+id: crunchyroll-phish
+info:
+  name: Crunchyroll phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - crunchyroll
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - crunchyroll.com
+    - Crunchyroll
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"crunchyroll.com")'
+    condition: and

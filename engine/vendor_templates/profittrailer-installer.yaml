@@ -1,0 +1,24 @@
+id: profittrailer-installer
+info:
+  name: ProfitTrailer Setup Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - profittrailer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/license'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ProfitTrailer Setup
+  - type: status
+    status:
+    - 200

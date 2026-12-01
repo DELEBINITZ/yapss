@@ -1,0 +1,25 @@
+id: solaredge-monitoring-panel
+info:
+  name: SolarEdge Monitoring - Login Panel
+  severity: info
+  tags:
+  - panel
+  - solaredge
+  - ics
+  - solar
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SolarEdge Telematics
+    - SolarEdge
+  - type: status
+    status:
+    - 200

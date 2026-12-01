@@ -1,0 +1,23 @@
+id: novnc-login-panel
+info:
+  name: noVNC Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - novnc
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/vnc.html'
+  - '{{BaseURL}}:6080/vnc.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>noVNC</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: api-clickup
+info:
+  name: ClickUp API Test
+  severity: info
+  tags:
+  - token-spray
+  - clickup
+requests:
+- raw:
+  - 'GET https://api.clickup.com/api/v2/user HTTP/1.1
+
+    Host: api.clickup.com
+
+    Authorization: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"username":'
+    - '"email":'

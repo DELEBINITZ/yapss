@@ -1,0 +1,19 @@
+id: api-jumpcloud
+info:
+  name: JumpCloud API Test
+  severity: info
+  tags:
+  - token-spray
+  - jumpcloud
+requests:
+- method: GET
+  path:
+  - https://console.jumpcloud.com/api/systems
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"_id":'
+    - '"agentServer":'

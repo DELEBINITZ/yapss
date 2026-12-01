@@ -1,0 +1,29 @@
+id: oracle-opera-login
+info:
+  name: Oracle Opera Login - Detect
+  severity: info
+  tags:
+  - panel
+  - opera
+  - oracle
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/OperaLogin/Welcome.do'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Oracle, OPERA</title>
+    - <title>OPERA Login
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

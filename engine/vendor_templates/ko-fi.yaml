@@ -1,0 +1,23 @@
+id: ko-fi
+info:
+  name: Ko-Fi User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - ko-fi
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://ko-fi.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '>  Buy a Coffee for'

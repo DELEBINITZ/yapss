@@ -1,0 +1,24 @@
+id: solarview-compact-panel
+info:
+  name: SolarView Compact Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - solarview
+  - iot
+  - contec
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Solar_Menu.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SolarViewCompact
+  - type: status
+    status:
+    - 200

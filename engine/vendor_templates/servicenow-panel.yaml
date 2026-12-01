@@ -1,0 +1,29 @@
+id: servicenow-panel
+info:
+  name: ServiceNow Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - servicenow
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.do'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ServiceNow
+    - window.NOW.
+    - NOW.user.userID
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - servicenow

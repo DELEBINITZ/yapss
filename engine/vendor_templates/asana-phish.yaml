@@ -1,0 +1,29 @@
+id: asana-phish
+info:
+  name: Asana phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - asana
+  - productivity
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - window.AsanaStorage.optanonWrapperInitialized
+    - Asana
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"asana.com")'
+    condition: and

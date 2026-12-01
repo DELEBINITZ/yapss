@@ -1,0 +1,25 @@
+id: exposed-service-now
+info:
+  name: ITMS-Misconfigured
+  severity: info
+  tags:
+  - misconfig
+  - servicenow
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/kb_view_customer.do?sysparm_article=KB00xxxx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Unfortunately the article you are looking for could not be found.
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - servicenow

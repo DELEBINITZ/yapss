@@ -1,0 +1,26 @@
+id: sdwebui-detect
+info:
+  name: Stable Diffusion WebUI - Detect
+  severity: info
+  tags:
+  - tech
+  - stable-diffusion
+  - sdwebui
+  - ai
+  - image-generation
+  - detect
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "hires_fix.js", "AUTOMATIC1111", "gradio_config")
+    - status_code == 200
+    condition: and

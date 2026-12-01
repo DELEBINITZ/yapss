@@ -1,0 +1,25 @@
+id: hestia-panel
+info:
+  name: Hestia Control Panel Login - Detect
+  severity: info
+  tags:
+  - panel
+  - hestia
+  - detect
+  - hestiacp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Hestia Control Panel
+    - Welcome to Hestia Control
+  - type: status
+    status:
+    - 200

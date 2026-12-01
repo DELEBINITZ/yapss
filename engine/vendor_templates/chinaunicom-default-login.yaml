@@ -1,0 +1,28 @@
+id: chinaunicom-default-login
+info:
+  name: China Unicom Modem Default Login
+  severity: high
+  tags:
+  - chinaunicom
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /cu.html HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    frashnum=&action=login&Frm_Logintoken=1&Username={{username}}&Password={{password}}&Username=&Password=
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 302
+  - type: word
+    part: header
+    condition: or
+    words:
+    - /menu.gch

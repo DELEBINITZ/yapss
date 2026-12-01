@@ -1,0 +1,23 @@
+id: homebridge-panel
+info:
+  name: Homebridge Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - homebridge
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Homebridge</title>
+  - type: status
+    status:
+    - 200

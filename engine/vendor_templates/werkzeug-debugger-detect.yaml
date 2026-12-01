@@ -1,0 +1,19 @@
+id: werkzeug-debugger-detect
+info:
+  name: Werkzeug debugger console
+  severity: info
+  tags:
+  - tech
+  - werkzeug
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/console'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <h1>Interactive Console</h1>

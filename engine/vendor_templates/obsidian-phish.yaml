@@ -1,0 +1,28 @@
+id: obsidian-phish
+info:
+  name: Obsidian phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - obsidian
+  - notes
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Obsidian - Sharpen your thinking
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"obsidian.md")'
+    condition: and

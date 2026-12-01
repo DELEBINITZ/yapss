@@ -1,0 +1,25 @@
+id: acemanager-login
+info:
+  name: ACEmanager Detection
+  severity: info
+  tags:
+  - panel
+  - login
+  - tech
+  - acemanager
+  - sierrawireless
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '<title>::: ACEmanager :::</title>'
+  - type: status
+    status:
+    - 200

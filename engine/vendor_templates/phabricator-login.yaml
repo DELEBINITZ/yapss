@@ -1,0 +1,23 @@
+id: phabricator-login
+info:
+  name: Phabricator Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - phabricator
+  - phacility
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - phabricator-standard-page
+  - type: status
+    status:
+    - 200

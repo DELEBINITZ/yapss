@@ -1,0 +1,22 @@
+id: circleci-config
+info:
+  name: CircleCI Configuration File - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - circleci
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.circleci/config.yml'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'regex("^version: ", body) && contains(body, "jobs:")'
+    condition: and
+  - type: status
+    status:
+    - 200

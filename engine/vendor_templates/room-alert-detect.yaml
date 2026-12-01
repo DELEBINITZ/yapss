@@ -1,0 +1,31 @@
+id: room-alert-detect
+info:
+  name: AVTECH Room Alert Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - room-alert
+  - avtech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.html'
+  - '{{BaseURL}}/gateway'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Room Alert - Account Log In
+    - AVTECH Software, Inc. - Room Alert
+    - alt="Room Alert"
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

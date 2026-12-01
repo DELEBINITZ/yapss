@@ -1,0 +1,23 @@
+id: engadget
+info:
+  name: Engadget User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - engadget
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.engadget.com/about/editors/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '- Engadget</title>'

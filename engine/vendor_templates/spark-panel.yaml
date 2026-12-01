@@ -1,0 +1,26 @@
+id: spark-panel
+info:
+  name: Apache Spark Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - spark
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - url=servlet/hype
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

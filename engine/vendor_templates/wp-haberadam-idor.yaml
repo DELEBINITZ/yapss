@@ -1,0 +1,36 @@
+id: wp-haberadam-idor
+info:
+  name: WordPress Themes Haberadam JSON API - IDOR and Path Disclosure
+  severity: low
+  tags:
+  - wordpress
+  - idor
+  - wp-theme
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/themes/haberadam/api/mobile-info.php?id='
+  - '{{BaseURL}}/blog/wp-content/themes/haberadam/api/mobile-info.php?id='
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"status"'
+    - '"hava"'
+    - '"degree"'
+    - '"icon"'
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,23 @@
+id: bimpos
+info:
+  name: Bimpos User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - bimpos
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://ask.bimpos.com/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>User '

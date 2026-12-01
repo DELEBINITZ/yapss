@@ -1,0 +1,28 @@
+id: https-to-http-redirect
+info:
+  name: HTTPS to HTTP redirect Misconfiguration
+  severity: info
+  tags:
+  - misconfig
+  - http
+  - https
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - startswith(tolower(location), "http://")
+    - startswith(tostring(BaseURL), "https://")
+    - (status_code == 300 || status_code == 301 || status_code == 302 || status_code == 303 || status_code == 307 || status_code
+      == 308)
+    condition: and
+  - type: dsl
+    dsl:
+    - startswith(tostring(BaseURL), "https://")
+    - status_code == 200
+    - contains(tolower(body), "<meta http-equiv=\"refresh\" content=\"0; url=http://")
+    condition: and

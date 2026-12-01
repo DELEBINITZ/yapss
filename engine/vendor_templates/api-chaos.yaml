@@ -1,0 +1,21 @@
+id: api-chaos
+info:
+  name: Chaos API Test
+  severity: info
+  tags:
+  - recon
+  - chaos
+  - token-spray
+  - projectdiscovery
+requests:
+- method: GET
+  path:
+  - https://dns.projectdiscovery.io/dns/projectdiscovery.io
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"domain":'
+    - '"subdomains":'

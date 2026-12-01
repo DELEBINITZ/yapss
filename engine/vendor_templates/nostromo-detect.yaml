@@ -1,0 +1,19 @@
+id: nostromo-detect
+info:
+  name: Nostromo Web Server
+  severity: info
+  tags:
+  - tech
+  - nostromo
+  - server
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(header, "nostromo")
+    condition: and

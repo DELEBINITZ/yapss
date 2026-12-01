@@ -1,0 +1,29 @@
+id: star-printer-default-login
+info:
+  name: Star Micronics TSP100III Printer - Default Login
+  severity: medium
+  tags:
+  - default-login
+  - star
+  - starmicronics
+  - printer
+  - tsp100iii
+requests:
+- raw:
+  - 'GET /html/main.htm HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - logged_in
+  - type: status
+    status:
+    - 200

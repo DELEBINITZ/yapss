@@ -1,0 +1,22 @@
+id: mitel-micollab-panel
+info:
+  name: Mitel MiCollab Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mitel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wd/en-us/wapplink.asp'
+  - '{{BaseURL}}/portal/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), 'micollab', 'mitel_logo', 'micollab end user portal')
+    condition: and

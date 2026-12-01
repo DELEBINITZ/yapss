@@ -1,0 +1,23 @@
+id: authorstream
+info:
+  name: AuthorSTREAM User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - authorstream
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://www.authorstream.com/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Presentations on authorSTREAM

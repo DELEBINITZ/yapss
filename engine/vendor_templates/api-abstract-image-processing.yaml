@@ -1,0 +1,30 @@
+id: api-abstract-image-processing
+info:
+  name: Abstract Api Image Processing Test
+  severity: info
+  tags:
+  - token-spray
+  - abstractapi
+requests:
+- raw:
+  - 'POST https://images.abstractapi.com/v1/url/ HTTP/1.1
+
+    Host: images.abstractapi.com
+
+    Content-Type: application/json
+
+    Accept: application/json
+
+
+    {"api_key": "{{token}}", "lossy": true, "url": "https://s3.amazonaws.com/static.abstractapi.com/test-images/dog.jpg"}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"original_size":'
+    - '"original_height":'
+    - '"original_width":'

@@ -1,0 +1,25 @@
+id: mythic-c2
+info:
+  name: Mythic C2 - Detect
+  severity: info
+  tags:
+  - c2
+  - ir
+  - osint
+  - mythic
+  - panel
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/new/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Mythic</title><
+  - type: status
+    status:
+    - 200

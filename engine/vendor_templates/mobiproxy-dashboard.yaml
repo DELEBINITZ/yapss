@@ -1,0 +1,26 @@
+id: mobiproxy-dashboard
+info:
+  name: MobiProxy Dashboard - Detect
+  severity: medium
+  tags:
+  - dashboard
+  - exposure
+  - mobiproxy
+  - misconfig
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>MobiProxy
+    - Dashboard
+    - Setting
+  - type: status
+    status:
+    - 200

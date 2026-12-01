@@ -1,0 +1,23 @@
+id: greatpages-takeover
+info:
+  name: GreatPages - Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - greatpages
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "P\xE1gina n\xE3o encontrada (Erro 404)"

@@ -1,0 +1,23 @@
+id: figma
+info:
+  name: Figma User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - figma
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.figma.com/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ) on Figma Community

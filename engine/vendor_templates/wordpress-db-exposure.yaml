@@ -1,0 +1,27 @@
+id: wordpress-db-exposure
+info:
+  name: WordPress Database Backup File - Exposure
+  severity: high
+  tags:
+  - exposure
+  - wordpress
+  - backup
+  - database
+  - sql
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(content_type, "application/x-sql")
+    - contains_any(body, "CREATE TABLE", "INSERT INTO", "DROP TABLE", "MySQL", "phpMyAdmin")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

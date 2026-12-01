@@ -1,0 +1,23 @@
+id: dwr-index-detect
+info:
+  name: DWR detect test page detection
+  severity: low
+  tags:
+  - tech
+  - misconfig
+  - dwr
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dwr/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>DWR Test Index</title>
+  - type: status
+    status:
+    - 200

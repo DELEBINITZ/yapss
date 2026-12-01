@@ -1,0 +1,23 @@
+id: sicom-mgrng-login
+info:
+  name: Sicom MGRNG - Administrative Login Found
+  severity: info
+  tags:
+  - sicom
+  - mgrng
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/~sicom/mgrng/LoginForm.php'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>MGRNG Login</title>

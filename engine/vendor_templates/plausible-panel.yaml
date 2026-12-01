@@ -1,0 +1,24 @@
+id: plausible-panel
+info:
+  name: Plausible Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - plausible
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Login
+    - "Plausible \xB7 Web analytics"
+  - type: status
+    status:
+    - 200

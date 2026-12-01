@@ -1,0 +1,38 @@
+id: deluge-default-login
+info:
+  name: Deluge - Default Login
+  severity: high
+  tags:
+  - deluge
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /json HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"method":"auth.login","params":["{{password}}"],"id":51}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'result": true'
+    - 'error": null'
+    - 'id": 51'
+  - type: word
+    part: header
+    condition: and
+    words:
+    - _session_id=
+    - application/json
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: shanii-writes
+info:
+  name: Shanii Writes User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - shanii-writes
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://forum.shanniiwrites.com/u/{{user}}/summary.json
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - topics

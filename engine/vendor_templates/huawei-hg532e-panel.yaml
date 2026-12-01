@@ -1,0 +1,22 @@
+id: huawei-hg532e-panel
+info:
+  name: Huawei HG532e Router Panel - Detect
+  severity: info
+  tags:
+  - huawei
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>HG532e</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: queer
+info:
+  name: QUEER User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - queer
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://queer.pl/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Spo\U000142ECzno\u015B\u0107"

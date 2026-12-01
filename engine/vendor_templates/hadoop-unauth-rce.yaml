@@ -1,0 +1,30 @@
+id: hadoop-unauth-rce
+info:
+  name: Apache Hadoop YARN ResourceManager - Remote Code Execution
+  severity: critical
+  tags:
+  - vulhub
+  - apache
+  - hadoop
+  - unauth
+  - rce
+  - msf
+  - misconfig
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/ws/v1/cluster/apps/new-application'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"application-id"'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

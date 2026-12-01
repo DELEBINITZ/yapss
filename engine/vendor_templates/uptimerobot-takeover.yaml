@@ -1,0 +1,30 @@
+id: uptimerobot-takeover
+info:
+  name: uptimerobot takeover detection
+  severity: low
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - ^page not found$
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: Caddy'
+  - type: status
+    status:
+    - 404

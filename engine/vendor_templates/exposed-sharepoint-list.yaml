@@ -1,0 +1,28 @@
+id: exposed-sharepoint-list
+info:
+  name: Sharepoint List - Detect
+  severity: medium
+  tags:
+  - hackerone
+  - config
+  - exposure
+  - sharepoint
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_vti_bin/lists.asmx?WSDL'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - GetListResponse
+    - GetList
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - sharepoint

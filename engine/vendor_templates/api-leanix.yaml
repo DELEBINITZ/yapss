@@ -1,0 +1,20 @@
+id: api-leanix
+info:
+  name: LeanIX API Test
+  severity: info
+  tags:
+  - token-spray
+  - leanix
+requests:
+- method: GET
+  path:
+  - https://us.leanix.net/services/integration-api/v1/examples/starterExample
+  - https://eu.leanix.net/services/integration-api/v1/examples/starterExample
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"input":'
+    - '"connectorType":'

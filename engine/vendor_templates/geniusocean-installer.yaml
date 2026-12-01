@@ -1,0 +1,30 @@
+id: geniusocean-installer
+info:
+  name: GeniusOcean Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - geniusocean
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/?step=1'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - GeniusOcean - Script Installer
+    - GeniusOcean Installer
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

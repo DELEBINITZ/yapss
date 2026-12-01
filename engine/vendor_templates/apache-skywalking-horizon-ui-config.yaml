@@ -1,0 +1,32 @@
+id: apache-skywalking-horizon-ui-config
+info:
+  name: Apache SkyWalking Horizon UI - Config Exposure
+  severity: low
+  tags:
+  - apache
+  - skywalking-horizon-ui
+  - config
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/auth/oidc/providers'
+  - '{{BaseURL}}/api/auth/health'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, '"backend":', '"configured":', '"ldap":')
+    - contains_all(body, '"passwordLogin":', '"providers":')
+    condition: or
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

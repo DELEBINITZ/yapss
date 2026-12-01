@@ -1,0 +1,30 @@
+id: clickhouse-unauth-api
+info:
+  name: ClickHouse API Database Interface - Improper Authorization
+  severity: high
+  tags:
+  - misconfig
+  - clickhouse
+  - unauth
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?query=SHOW%20DATABASES'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - default
+    - system
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/tab-separated-values
+  - type: status
+    status:
+    - 200

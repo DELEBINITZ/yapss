@@ -1,0 +1,21 @@
+id: audiobookshelf-installer
+info:
+  name: Audiobookshelf - Installer
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - audiobookshelf
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/status'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains_all(body, "\"app\":\"audiobookshelf\"", "\"isInit\":false", "\"ConfigPath\"")
+    condition: and

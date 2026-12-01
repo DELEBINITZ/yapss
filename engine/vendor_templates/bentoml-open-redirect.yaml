@@ -1,0 +1,21 @@
+id: bentoml-open-redirect
+info:
+  name: BentoML v1.3.9 - Open Redirect
+  severity: medium
+  tags:
+  - gradio
+  - redirect
+  - oss
+  - bentoml
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/gradio_api/file=https://oast.me'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?m)^(?:Location\s*?:\s*?)(?:https?://|//)?(?:[a-zA-Z0-9\-_\.@]*)oast\.me.*$

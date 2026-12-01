@@ -1,0 +1,28 @@
+id: wordpress-popup-builder
+info:
+  name: "Popup Builder \u2013 Create highly converting, mobile friendly marketing popups. Detection"
+  severity: info
+  tags:
+  - tech
+  - wordpress
+  - wp-plugin
+  - top-200
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/popup-builder/readme.txt'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)Stable.tag:\s?([\w.]+)
+fingerprint:
+  technologies:
+  - wordpress

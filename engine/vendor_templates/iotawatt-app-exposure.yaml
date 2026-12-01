@@ -1,0 +1,24 @@
+id: iotawatt-app-exposure
+info:
+  name: IoTaWatt Configuration App Exposure
+  severity: high
+  tags:
+  - iot
+  - exposure
+  - vuln
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <h3>Configure IoTaWatt Device</h3>
+    - <title>IoTaWatt Configuration app</title>
+  - type: status
+    status:
+    - 200

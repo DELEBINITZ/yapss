@@ -1,0 +1,28 @@
+id: segment-phish
+info:
+  name: Segment phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - segment
+  - analytics
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Twilio Segment - Customer Data Platform | Twilio Segment
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"segment.com")'
+    condition: and

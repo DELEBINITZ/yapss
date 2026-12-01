@@ -1,0 +1,23 @@
+id: babypips
+info:
+  name: BabyPips User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - babypips
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://forums.babypips.com/u/{{user}}.json
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - user_badges

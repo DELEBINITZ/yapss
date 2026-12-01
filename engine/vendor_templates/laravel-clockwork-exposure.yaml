@@ -1,0 +1,32 @@
+id: laravel-clockwork-exposure
+info:
+  name: Laravel Clockwork - Sensitive Information Exposure
+  severity: medium
+  tags:
+  - laravel
+  - clockwork
+  - misconfig
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/__clockwork'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"__meta":'
+    - '"toolbar":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - laravel

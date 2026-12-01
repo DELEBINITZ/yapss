@@ -1,0 +1,27 @@
+id: mcafee-phish
+info:
+  name: mcafee phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - mcafee
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Antivirus, VPN, Identity &amp; Privacy Protection | McAfee
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"mcafee.com")'
+    condition: and

@@ -1,0 +1,30 @@
+id: orthanc-detect
+info:
+  name: Orthanc - Detect
+  severity: info
+  tags:
+  - tech
+  - orthanc
+  - dicom
+  - medical-imaging
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Orthanc Explorer</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - src="explorer.js"
+    - src="../plugins/explorer.js"
+  - type: status
+    status:
+    - 200

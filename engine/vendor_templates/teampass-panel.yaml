@@ -1,0 +1,23 @@
+id: teampass-panel
+info:
+  name: TeamPass Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - teampass
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/teampass'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>(.*)Teampass(.*)</title>
+  - type: status
+    status:
+    - 200

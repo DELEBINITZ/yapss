@@ -1,0 +1,31 @@
+id: h2o-driverless-ai-panel
+info:
+  name: H2O Driverless AI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - h2o-driverless-ai
+  - ml
+  - ai
+  - automl
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: H2O Driverless AI'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - DRIVERLESS AI
+  - type: status
+    status:
+    - 200

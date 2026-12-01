@@ -1,0 +1,40 @@
+id: dragonfly-public-signup
+info:
+  name: DragonFly Public - Signup Enabled
+  severity: high
+  tags:
+  - dragonfly
+  - misconfig
+  - register
+  - signup
+  - vuln
+requests:
+- raw:
+  - 'POST /api/v1/users/signup HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json;charset=UTF-8
+
+
+    {"name":"{{username}}","password":"{{password}}","email":"{{email}}","passwordT":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"created_at":'
+    - '"updated_at":'
+    - '"state":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

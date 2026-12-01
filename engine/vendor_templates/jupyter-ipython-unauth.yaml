@@ -1,0 +1,24 @@
+id: jupyter-ipython-unauth
+info:
+  name: Jupyter ipython - Authorization Bypass
+  severity: critical
+  tags:
+  - unauth
+  - jupyter
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ipython/tree'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ipython/static/components
+    - ipython/kernelspecs

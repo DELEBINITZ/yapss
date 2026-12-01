@@ -1,0 +1,27 @@
+id: nuget-config-exposure
+info:
+  name: NuGet.config Package Source Credentials - Exposure
+  severity: high
+  tags:
+  - exposure
+  - config
+  - nuget
+  - dotnet
+  - credentials
+  - files
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/nuget.config'
+  - '{{BaseURL}}/NuGet.Config'
+  - '{{BaseURL}}/.nuget/nuget.config'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "<configuration>", "packageSourceCredentials", "Username")
+    - contains_any(tolower(body), "cleartextpassword", "\"password\"")
+    - '!contains_any(tolower(body), "<html", "<!doctype", "<script", "<meta", "application/json", "application/javascript",
+      "application/x-javascript", "application/xml", "text/xml", "image/", "response xmlns", "mongodb over http")'
+    condition: and

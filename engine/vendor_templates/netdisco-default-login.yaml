@@ -1,0 +1,27 @@
+id: netdisco-default-login
+info:
+  name: Netdisco Admin - Default Login
+  severity: critical
+  tags:
+  - netdisco
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{username}}&password={{password}}&return_url=%2Finventory
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "User Management", "/admin/discoverall", "Logged in as")
+    - status_code == 200
+    condition: and

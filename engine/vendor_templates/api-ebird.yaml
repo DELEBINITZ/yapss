@@ -1,0 +1,21 @@
+id: api-ebird
+info:
+  name: eBird API Test
+  severity: info
+  tags:
+  - token-spray
+  - ebird
+requests:
+- method: GET
+  path:
+  - https://api.ebird.org/v2/data/obs/KZ/recent
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"speciesCode":'
+    - '"comName":'
+    - '"sciName":'
+    - '"locId":'

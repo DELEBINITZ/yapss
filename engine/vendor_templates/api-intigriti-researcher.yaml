@@ -1,0 +1,31 @@
+id: api-intigriti-researcher
+info:
+  name: Intigriti-Researcher API Test
+  severity: info
+  tags:
+  - token-spray
+  - intigriti
+requests:
+- method: GET
+  path:
+  - https://api.intigriti.com/external/researcher/v1/programs
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"records"'
+    - '"webLinks"'
+    - '"detail"'
+    - '"handle"'
+    - '"value"'
+    - '"status"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

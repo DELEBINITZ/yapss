@@ -1,0 +1,30 @@
+id: qdpm-login-panel
+info:
+  name: qdPM Login Panel
+  severity: info
+  tags:
+  - panel
+  - qdpm
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/index.php/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - qdPM
+    - /index.php/login/restorePassword
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

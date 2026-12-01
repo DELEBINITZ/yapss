@@ -1,0 +1,29 @@
+id: alibaba-canal-info-leak
+info:
+  name: Alibaba Canal Config - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - alibaba
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/canal/config/1/1'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: and
+    words:
+    - application/json
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ncanal.aliyun.accessKey
+    - ncanal.aliyun.secretKey

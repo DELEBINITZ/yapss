@@ -1,0 +1,26 @@
+id: sound4-directory-listing
+info:
+  name: SOUND4 Impact/Pulse/First/Eco <=2.x - Information Disclosure
+  severity: medium
+  tags:
+  - misconfig
+  - listing
+  - sound4
+  - disclosure
+  - packetstorm
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/log/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Index of /log</title>
+    - Parent Directory
+  - type: status
+    status:
+    - 200

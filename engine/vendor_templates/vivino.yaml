@@ -1,0 +1,23 @@
+id: vivino
+info:
+  name: Vivino User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-video
+  - vivino
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.vivino.com/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <!-- User details -->

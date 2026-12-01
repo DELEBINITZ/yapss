@@ -1,0 +1,20 @@
+id: api-ipfind
+info:
+  name: IPFind API Test
+  severity: info
+  tags:
+  - token-spray
+  - ipfind
+requests:
+- method: GET
+  path:
+  - https://app.ipfind.io/api/iplocation?apikey={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"continent"'
+    - '"country"'
+    - '"zipCode"'

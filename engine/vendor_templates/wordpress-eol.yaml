@@ -1,0 +1,26 @@
+id: wordpress-eol
+info:
+  name: WordPress End-of-Life - Detect
+  severity: info
+  tags:
+  - tech
+  - wordpress
+  - eol
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(to_lower(body), "/wp-content/","/wp-includes/","/wp-json/")
+    condition: or
+  - type: dsl
+    dsl:
+    - len(version) > 0
+    - compare_versions(version, "<6.9")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

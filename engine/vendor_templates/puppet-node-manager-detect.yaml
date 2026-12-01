@@ -1,0 +1,22 @@
+id: puppet-node-manager-detect
+info:
+  name: Puppet Node Manager
+  severity: info
+  tags:
+  - node
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Puppet Node Manager</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,35 @@
+id: psalm-config
+info:
+  name: Psalm Configuration Exposure - Detect
+  severity: low
+  tags:
+  - devops
+  - exposure
+  - php
+  - psalm
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/psalm.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <psalm
+    - <projectFiles
+    - xmlns:xsi
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/xml
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - php

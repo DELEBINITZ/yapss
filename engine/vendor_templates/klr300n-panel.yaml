@@ -1,0 +1,25 @@
+id: klr300n-panel
+info:
+  name: KLR 300N Router Panel - Detect
+  severity: info
+  tags:
+  - keo
+  - klr300n
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.asp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Roteador Wireless KLR 300N</title>
+    - login
+  - type: status
+    status:
+    - 200

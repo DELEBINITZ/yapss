@@ -1,0 +1,28 @@
+id: santander-phish
+info:
+  name: Santander Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - santander
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Our purpose is to help people and businesses prosper. We strive to make all we do Simple, Personal and Fair.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"santander.com")'
+    condition: and

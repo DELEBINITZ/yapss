@@ -1,0 +1,30 @@
+id: magento-cacheleak
+info:
+  name: Magento Cacheleak
+  severity: high
+  tags:
+  - magento
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/var/resource_config.json'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - media_directory
+    - allowed_resources
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+fingerprint:
+  technologies:
+  - magento

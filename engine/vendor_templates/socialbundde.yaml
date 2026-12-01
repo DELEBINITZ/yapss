@@ -1,0 +1,23 @@
+id: socialbundde
+info:
+  name: Social.bund.de User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - socialbundde
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://social.bund.de/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '@social.bund.de) - social.bund.de</title>'

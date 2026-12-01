@@ -1,0 +1,26 @@
+id: npm-debug-log
+info:
+  name: NPM Debug Log Disclosure
+  severity: low
+  tags:
+  - exposure
+  - npm
+  - logs
+  - debug
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/npm-debug.log'
+  - '{{BaseURL}}/assets/npm-debug.log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - verbose cli
+    - verbose stack
+  - type: status
+    status:
+    - 200

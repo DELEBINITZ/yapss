@@ -1,0 +1,39 @@
+id: vscode-settings
+info:
+  name: Visual Studio Code Settings - Credential Exposure
+  severity: low
+  tags:
+  - exposure
+  - config
+  - vscode
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.vscode/settings.json'
+  - '{{BaseURL}}/settings.json'
+  - '{{BaseURL}}/.vscode/launch.json'
+  - '{{BaseURL}}/.vscode/tasks.json'
+  - '{{BaseURL}}/.vscode-server/data/Machine/settings.json'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains_all(body, "launch", "configurations")
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains_any(body, "ignoreLimitWarning", "yaml.schemas", "search.exclude", "sqltools.connections", "python", "livePreview",
+      "multipliers", "matchCommandLine", "errorSquiggles", "editor")
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains_all(body, "version", "tasks")
+    condition: and

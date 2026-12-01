@@ -1,0 +1,32 @@
+id: joomla-installer
+info:
+  name: Joomla! Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - joomla
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/installation/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Joomla! Web Installer
+    - Configuration
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - joomla

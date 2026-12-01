@@ -1,0 +1,21 @@
+id: chatwoot-installer
+info:
+  name: Chatwoot - Installation
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - chatwoot
+  - unauth
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/installation/onboarding'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "SuperAdmin | Chatwoot", "Howdy, Welcome to Chatwoot", "Finish Setup")
+    - status_code == 200
+    condition: and

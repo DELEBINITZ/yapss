@@ -1,0 +1,24 @@
+id: akeeba-installer
+info:
+  name: Akeeba Backup Installer - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - akeeba
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/installation/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Akeeba Backup Installer
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,31 @@
+id: wp-add-to-any-fpd
+info:
+  name: WordPress AddToAny Share Buttons Plugin - Full Path Disclosure
+  severity: low
+  tags:
+  - wordpress
+  - wp
+  - wp-plugin
+  - fpd
+  - disclosure
+  - add-to-any
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/add-to-any/add-to-any.php'
+  - '{{BaseURL}}/wp-content/plugins/add-to-any/addtoany.php'
+  - '{{BaseURL}}/wp-content/plugins/add-to-any/includes/addtoany.class.php'
+  - '{{BaseURL}}/wp-content/plugins/add-to-any/admin/class-addtoany-admin.php'
+  - '{{BaseURL}}/wp-content/plugins/add-to-any/admin/settings.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error:") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "add-to-any")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

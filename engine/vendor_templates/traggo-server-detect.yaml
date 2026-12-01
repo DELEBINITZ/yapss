@@ -1,0 +1,34 @@
+id: traggo-server-detect
+info:
+  name: Traggo Time Tracking Server - Detect
+  severity: info
+  tags:
+  - tech
+  - traggo
+  - detect
+  - graphql
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /graphql HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"query":"{ version { name commit buildDate } }"}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body_1, "<title>Traggo</title>") && contains(body_1, "webpackJsonpui") && contains(body_2, "\"data\"") && contains(body_2,
+      "\"version\"")
+    condition: and

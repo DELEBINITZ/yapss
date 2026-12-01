@@ -1,0 +1,22 @@
+id: chatwoot-login-panel
+info:
+  name: Chatwoot Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - chatwoot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/app/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Chatwoot")
+    - contains(body, "window.chatwootConfig")
+    - contains(body, "\"INSTALLATION_NAME\":\"Chatwoot")
+    condition: and

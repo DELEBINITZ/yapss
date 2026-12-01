@@ -1,0 +1,20 @@
+id: twonky-server-exposure
+info:
+  name: Twonky Server - Exposure
+  severity: high
+  tags:
+  - twonky
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, '<title>TwonkyMedia</title>','Settings')
+    - status_code == 200
+    condition: and

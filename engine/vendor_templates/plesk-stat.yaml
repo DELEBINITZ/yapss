@@ -1,0 +1,32 @@
+id: plesk-stat
+info:
+  name: Webalizer Log Analyzer Configuration - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - plesk
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/plesk-stat/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of /plesk-stat
+    - Parent Directory
+  - type: word
+    part: body
+    condition: or
+    words:
+    - anon_ftpstat
+    - ftpstat
+    - webstat-ssl
+    - webstat

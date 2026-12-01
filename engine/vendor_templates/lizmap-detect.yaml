@@ -1,0 +1,30 @@
+id: lizmap-detect
+info:
+  name: Lizmap - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - lizmap
+  - geospatial
+  - qgis
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*Lizmap[^<]*</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /lizmap/assets/js/view.js
+    - /assets/js/view.js
+  - type: status
+    status:
+    - 200

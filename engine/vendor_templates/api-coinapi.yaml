@@ -1,0 +1,25 @@
+id: api-coinapi
+info:
+  name: CoinAPI API Test
+  severity: info
+  tags:
+  - token-spray
+  - coinapi
+requests:
+- raw:
+  - 'GET https://rest.coinapi.io/v1/exchanges HTTP/1.1
+
+    Host: rest.coinapi.io
+
+    X-CoinAPI-Key: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"exchange_id":'
+    - '"website":'
+    - '"name":'

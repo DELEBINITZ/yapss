@@ -1,0 +1,27 @@
+id: avast-phish
+info:
+  name: avast phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - avast
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Avast | Download Free Antivirus &amp; VPN | 100% Free &amp; Easy
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"avast.com")'
+    condition: and

@@ -1,0 +1,22 @@
+id: symantec-pgp-global-directory
+info:
+  name: Symantec PGP Global Directory Panel - Detect
+  severity: info
+  tags:
+  - symantec
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/vkd/GetWelcomeScreen.event'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>PGP Global Directory</TITLE>
+  - type: status
+    status:
+    - 200

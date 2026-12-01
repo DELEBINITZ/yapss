@@ -1,0 +1,29 @@
+id: latemodel-restoration-phish
+info:
+  name: Late Model Restoration phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - latemodel-restoration
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - lmr.com
+    - <title>Ford Mustang Parts &amp; Accessories | Late Model Restoration
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"lmr.com")'
+    condition: and

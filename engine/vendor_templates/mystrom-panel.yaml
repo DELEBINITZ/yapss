@@ -1,0 +1,23 @@
+id: mystrom-panel
+info:
+  name: MyStrom Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mystrom
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.html#en'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>myStrom</title>
+  - type: status
+    status:
+    - 200

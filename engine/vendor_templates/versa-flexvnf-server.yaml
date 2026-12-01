@@ -1,0 +1,24 @@
+id: versa-flexvnf-server
+info:
+  name: Versa FlexVNF Server
+  severity: info
+  tags:
+  - tech
+  - versa
+  - flexvnf
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/&?=?'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - 'Server: Versa'
+    - FlexVNF
+  - type: status
+    status:
+    - 200

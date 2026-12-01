@@ -1,0 +1,34 @@
+id: activemq-artemis-default-login
+info:
+  name: Apache ActiveMQ Artemis Console Default Login
+  severity: high
+  tags:
+  - apache
+  - activemq
+  - artemis
+  - default-login
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/console/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(content_type, "application/json")
+    condition: and
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{"credentials"'
+    - '"principals":['
+    - org.apache.activemq
+  - type: status
+    status:
+    - 200
+  body: '{"username":"{{username}}","password":"{{password}}"}'
+fingerprint:
+  technologies:
+  - apache

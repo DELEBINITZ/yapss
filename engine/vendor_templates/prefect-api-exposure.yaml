@@ -1,0 +1,23 @@
+id: prefect-api-exposure
+info:
+  name: Prefect Server Unauthenticated API Exposure
+  severity: medium
+  tags:
+  - prefect
+  - exposure
+  - misconfig
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/openapi.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Prefect REST API
+    - '"openapi"'
+  - type: status
+    status:
+    - 200

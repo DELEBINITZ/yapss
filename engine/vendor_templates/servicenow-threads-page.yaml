@@ -1,0 +1,23 @@
+id: servicenow-threads-page
+info:
+  name: ServiceNow Threads Page - Detection
+  severity: info
+  tags:
+  - servicenow
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/threads.do'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(tolower(body), "servlet thread information", "java.base")
+    condition: and
+fingerprint:
+  technologies:
+  - servicenow

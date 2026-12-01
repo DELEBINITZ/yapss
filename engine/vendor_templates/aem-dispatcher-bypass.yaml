@@ -1,0 +1,28 @@
+id: aem-dispatcher-bypass
+info:
+  name: Adobe Experience Manager - Dispatcher Bypass
+  severity: medium
+  tags:
+  - adobe
+  - aem
+  - dispatcher
+  - vuln
+requests:
+- raw:
+  - 'GET {{paths}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"success":true'
+    - '"results":'
+    - '"hits":'
+  - type: status
+    status:
+    - 200

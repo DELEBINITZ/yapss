@@ -1,0 +1,30 @@
+id: unauth-kubecost
+info:
+  name: KubeCost - Unauthenticated Dashboard Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - exposure
+  - unauth
+  - kubecost
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/overview.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Cluster Overview | Kubecost</title>
+    - <title>Kubecost</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

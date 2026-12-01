@@ -1,0 +1,21 @@
+id: api-zoomeye
+info:
+  name: ZoomEye API Test
+  severity: info
+  tags:
+  - recon
+  - zoomeye
+  - token-spray
+requests:
+- method: GET
+  path:
+  - https://api.zoomeye.org/resources-info
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"plan"'
+    - '"stats"'
+    - '"user_info"'

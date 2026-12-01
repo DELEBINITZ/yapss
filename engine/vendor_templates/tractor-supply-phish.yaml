@@ -1,0 +1,29 @@
+id: tractor-supply-phish
+info:
+  name: Tractor Supply phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - tractor-supply
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Tractor Supply
+    - <title>For Life Out Here | Tractor Supply Co.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"tractorsupply.com")'
+    condition: and

@@ -1,0 +1,24 @@
+id: apache-tapestry-detect
+info:
+  name: Apache Tapestry Framework detect
+  severity: info
+  tags:
+  - apache
+  - tapestry
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="Apache Tapestry Framework
+    - content="Tapestry Application Framework
+fingerprint:
+  technologies:
+  - apache

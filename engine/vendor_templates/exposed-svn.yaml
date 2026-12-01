@@ -1,0 +1,28 @@
+id: exposed-svn
+info:
+  name: SVN Configuration - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - svn
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.svn/entries'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (^\d\s*dir|\.svn-base|has-props|svn:\/\/|([\da-f]{32}[\S+\r\n\s]+[\d]{4}-[\d]{2}-[\d]{2}T[\d]{2}:[\d]{2}:[\d]{2}.[\d]{6}Z))
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain

@@ -1,0 +1,22 @@
+id: open-virtualization-manager-detect
+info:
+  name: Open Virtualization Manager Detection
+  severity: info
+  tags:
+  - tech
+  - ovirt
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ovirt-engine/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to Open Virtualization Manager
+    - <title>Ovirt-Engine</title>
+    - <title>oVirt Engine</title>
+    - <title>oVirt Engine Error</title>

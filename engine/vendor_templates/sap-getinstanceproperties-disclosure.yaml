@@ -1,0 +1,28 @@
+id: sap-getinstanceproperties-disclosure
+info:
+  name: SAPControl Webmethods - Disclosure
+  severity: medium
+  tags:
+  - misconfig
+  - sap
+  - sapcontrol
+  - soap
+  - exposure
+requests:
+- raw:
+  - "POST / HTTP/1.1\nHost: {{Hostname}}\nContent-Type: text/xml; charset=UTF-8\nSOAPAction: '\"\"'\n\n<?xml version=\"1.0\"\
+    \ encoding=\"utf-8\"?>\n<SOAP-ENV:Envelope xmlns:SOAP-ENV=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <SOAP-ENV:Header>\n\
+    \    <sapsess:Session xmlns:sapsess=\"http://www.sap.com/webas/630/soap/features/session/\">\n      <enableSession>true</enableSession>\n\
+    \    </sapsess:Session>\n  </SOAP-ENV:Header>\n  <SOAP-ENV:Body>\n    <ns1:GetInstanceProperties xmlns:ns1=\"urn:SAPControl\"\
+    />\n  </SOAP-ENV:Body>\n</SOAP-ENV:Envelope>\n"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - GetInstancePropertiesResponse
+    - <property>Webmethods</property>
+  - type: status
+    status:
+    - 200

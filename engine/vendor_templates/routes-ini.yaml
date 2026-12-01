@@ -1,0 +1,28 @@
+id: routes-ini
+info:
+  name: routes.ini File Exposure
+  severity: info
+  tags:
+  - routes
+  - config
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - defaults.action
+    - routes.admin
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[routes]'
+    - GET /

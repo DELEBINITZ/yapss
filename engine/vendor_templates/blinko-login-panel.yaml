@@ -1,0 +1,20 @@
+id: blinko-login-panel
+info:
+  name: Blinko - Login Panel Detection
+  severity: info
+  tags:
+  - panel
+  - blinko
+  - login
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/signin'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "<title>Blinko</title>", "Blinko self-hosted personal note")
+    condition: and

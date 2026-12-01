@@ -1,0 +1,23 @@
+id: gotweb-detect
+info:
+  name: GotWeb Detect
+  severity: info
+  tags:
+  - tech
+  - got
+  - gotweb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <link rel="stylesheet" type="text/css" href="/gotweb.css" />
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,18 @@
+id: network-camera-detect
+info:
+  name: Various Online Devices Detection (Network Camera)
+  severity: info
+  tags:
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/CgiStart?page=Single'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>Network Camera</TITLE>

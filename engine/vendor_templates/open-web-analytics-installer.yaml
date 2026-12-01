@@ -1,0 +1,24 @@
+id: open-web-analytics-installer
+info:
+  name: Open Web Analytics Installer - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - open-web-analytics
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Installation - Open Web Analytics
+  - type: status
+    status:
+    - 200

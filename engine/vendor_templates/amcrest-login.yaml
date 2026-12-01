@@ -1,0 +1,25 @@
+id: amcrest-login
+info:
+  name: Amcrest Login
+  severity: info
+  tags:
+  - panel
+  - camera
+  - amcrest
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Amcrest Technologies
+    - LDAPUser
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,33 @@
+id: magento-installer
+info:
+  name: Magento Installation Wizard
+  severity: high
+  tags:
+  - misconfig
+  - magento
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Magento Installation Wizard
+    - Welcome to Magento's Installation Wizard!
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - magento

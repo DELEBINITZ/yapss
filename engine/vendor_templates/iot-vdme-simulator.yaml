@@ -1,0 +1,30 @@
+id: iot-vdme-simulator
+info:
+  name: IoT vDME Simulator Panel - Detect
+  severity: medium
+  tags:
+  - exposure
+  - misconfig
+  - panel
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>IoT vDME Simulator</title>
+    - Configuration Repository
+    - Current configuration
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

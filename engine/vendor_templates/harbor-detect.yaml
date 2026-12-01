@@ -1,0 +1,26 @@
+id: harbor-detect
+info:
+  name: Harbor Detect
+  severity: info
+  tags:
+  - tech
+  - harbor
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v2.0/systeminfo'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"auth_mode"'
+    - '"harbor_version"'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - harbor

@@ -1,0 +1,27 @@
+id: azure-kubernetes-service
+info:
+  name: Detect Azure Kubernetes Service
+  severity: info
+  tags:
+  - tech
+  - azure
+  - k8s
+  - kubernetes
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Welcome to Azure Kubernetes Service (AKS)</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - kubernetes

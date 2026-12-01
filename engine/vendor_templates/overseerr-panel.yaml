@@ -1,0 +1,23 @@
+id: overseerr-panel
+info:
+  name: Overseerr Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - overseerr
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sign In - Overseerr
+  - type: status
+    status:
+    - 200

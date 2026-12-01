@@ -1,0 +1,22 @@
+id: elfiq-panel
+info:
+  name: Elfiq Link Balancer - Login Panel
+  severity: info
+  tags:
+  - panel
+  - elfiq
+  - loadbalancer
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Elfiq Link Balancer Management
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: icc-pro-login
+info:
+  name: ICC PRO Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - icc-pro
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Account/Login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login to ICC PRO system</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

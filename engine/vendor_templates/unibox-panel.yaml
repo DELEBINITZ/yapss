@@ -1,0 +1,29 @@
+id: unibox-panel
+info:
+  name: Unibox Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - unibox
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Unibox Administration</title>
+    - Please Login to continue
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

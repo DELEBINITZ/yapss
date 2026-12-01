@@ -1,0 +1,31 @@
+id: weebly-detect
+info:
+  name: Weebly Detection
+  severity: info
+  tags:
+  - weebly
+  - detect
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/robots.txt'
+  - '{{BaseURL}}/sitemap.xml'
+  - '{{BaseURL}}/favicon.ico'
+  - '{{BaseURL}}/index.php'
+  - '{{BaseURL}}/weebly/'
+  - '{{BaseURL}}/site/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Powered by Weebly
+    - weebly.com
+    - X-Powered-By-Weebly
+  - type: status
+    status:
+    - 200
+    - 403

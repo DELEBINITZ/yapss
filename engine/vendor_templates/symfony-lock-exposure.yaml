@@ -1,0 +1,26 @@
+id: symfony-lock-exposure
+info:
+  name: Symfony Lock File - Exposure
+  severity: low
+  tags:
+  - symfony
+  - exposure
+  - composer
+  - php
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/symfony.lock'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains_all(body, "version\":", ": {", "branch\":")'
+    - contains_any(body, "symfony/", "php\":")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - php

@@ -1,0 +1,29 @@
+id: tianqing-info-leak
+info:
+  name: Tianqing Info Leak
+  severity: medium
+  tags:
+  - tianqing
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/dbstat/gettablessize'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - schema_name
+    - table_name
+    - table_size
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

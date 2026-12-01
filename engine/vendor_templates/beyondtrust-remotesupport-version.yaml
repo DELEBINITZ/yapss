@@ -1,0 +1,24 @@
+id: beyondtrust-remotesupport-version
+info:
+  name: BeyondTrust Remote Support Version - Detect
+  severity: info
+  tags:
+  - tech
+  - beyondtrust
+  - version
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/get_rdf?comp=sdcust&locale_code=en-us'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: all
+    condition: or
+    words:
+    - BeyondTrust

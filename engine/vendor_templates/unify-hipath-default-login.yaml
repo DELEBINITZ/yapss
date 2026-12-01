@@ -1,0 +1,38 @@
+id: unify-hipath-default-login
+info:
+  name: Unify HiPath Cordless IP - Default Login
+  severity: high
+  tags:
+  - default-login
+  - unify
+  - hipath
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /html/wbm_login.html
+- raw:
+  - 'POST /cgi-bin/ikon_button.exe?page=1500&button=51&line=0&eventid=0&WbmSessionId=nosession&Username={{user}}&Password={{pass}}&CountryCode=en&NoSessionTimeout=false&SwitchLanguage=false
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{"success":true'
+    - There is another user logged in

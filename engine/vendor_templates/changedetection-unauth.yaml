@@ -1,0 +1,24 @@
+id: changedetection-unauth
+info:
+  name: Changedetection.io Dashboard - Exposure
+  severity: medium
+  tags:
+  - changedetection
+  - unauth
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SETTINGS</a>
+    - Change Detection
+  - type: status
+    status:
+    - 200

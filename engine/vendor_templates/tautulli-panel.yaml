@@ -1,0 +1,27 @@
+id: tautulli-panel
+info:
+  name: Tautulli Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - tautulli
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Tautulli - Login
+    - content="Tautulli
+    - alt="Tautulli
+    - Sign In with Tautulli
+  - type: status
+    status:
+    - 200

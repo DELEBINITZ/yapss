@@ -1,0 +1,26 @@
+id: nagios-logserver-panel
+info:
+  name: Nagios Log Server - Detect
+  severity: info
+  tags:
+  - panel
+  - nagios
+  - nagios-logserver
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Nagios Log Server
+    - /nagioslogserver/
+fingerprint:
+  technologies:
+  - nagios

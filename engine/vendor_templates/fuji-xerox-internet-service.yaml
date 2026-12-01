@@ -1,0 +1,23 @@
+id: fuji-xerox-internet-service
+info:
+  name: Fuji Xerox Internet Services Panel - Detect
+  severity: info
+  tags:
+  - iot
+  - edb
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/default.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Internet Services</title>
+  - type: status
+    status:
+    - 200

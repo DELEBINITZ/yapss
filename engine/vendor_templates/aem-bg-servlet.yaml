@@ -1,0 +1,22 @@
+id: aem-bg-servlet
+info:
+  name: AEM BG-Servlets
+  severity: info
+  tags:
+  - aem
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/system/bgservlets/test.css'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <br/>Flushing output<br/>

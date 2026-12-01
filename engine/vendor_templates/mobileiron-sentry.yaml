@@ -1,0 +1,19 @@
+id: mobileiron-sentry
+info:
+  name: MobileIron Sentry Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mobileiron
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mics/login.jsp'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - MobileIron System Manager

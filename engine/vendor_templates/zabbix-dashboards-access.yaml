@@ -1,0 +1,30 @@
+id: zabbix-dashboards-access
+info:
+  name: zabbix-dashboards-access
+  severity: medium
+  tags:
+  - edb
+  - packetstorm
+  - zabbix
+  - unauth
+  - misconfig
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/zabbix/zabbix.php?action=dashboard.list'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Create dashboard
+    - Zabbix SIA
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - zabbix

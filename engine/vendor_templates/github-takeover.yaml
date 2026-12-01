@@ -1,0 +1,32 @@
+id: github-takeover
+info:
+  name: Github Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - github
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - There isn't a GitHub Pages site here.
+    - For root URLs (like http://example.com/) you must provide an index.html file
+    - The site configured at this address does not contain the requested file.
+    - For root URLs (like <code>http://example.com/</code>)
+  - type: dsl
+    dsl:
+    - '!contains(host,"githubapp.com")'
+    - '!contains(host,"github.com")'
+    - '!contains(host,"github.io")'
+    condition: and

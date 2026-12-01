@@ -1,0 +1,22 @@
+id: bitdefender-gravityzone
+info:
+  name: Bitdefender GravityZone Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bitdefender
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Bitdefender GravityZone</title>
+  - type: status
+    status:
+    - 200

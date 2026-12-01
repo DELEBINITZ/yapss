@@ -1,0 +1,27 @@
+id: chrome-phish
+info:
+  name: chrome phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - chrome
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Google Chrome \u2013 Download the fast, secure browser from Google"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"google.com")'
+    condition: and

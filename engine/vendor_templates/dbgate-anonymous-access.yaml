@@ -1,0 +1,32 @@
+id: dbgate-anonymous-access
+info:
+  name: DbGate Anonymous Access - Detection
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - unauth
+  - anonymous
+  - dbgate
+requests:
+- raw:
+  - 'POST /auth/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"amoid":"none"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{"accessToken":"'
+  - type: status
+    status:
+    - 200

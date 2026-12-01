@@ -1,0 +1,26 @@
+id: cloudfoundry-detect
+info:
+  name: Cloudfoundry Detect
+  severity: info
+  tags:
+  - cloudfoundry
+  - tech
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'GET / HTTP/1.1
+
+    Host: {{randstr}}.com
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(header, "X-Vcap-Request-Id:") || contains(header, "X-Cf-Routererror:")
+    condition: and

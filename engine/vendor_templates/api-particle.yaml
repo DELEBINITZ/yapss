@@ -1,0 +1,22 @@
+id: api-particle
+info:
+  name: Particle Cloud API Test
+  severity: info
+  tags:
+  - token-spray
+  - particle
+requests:
+- method: GET
+  path:
+  - https://api.particle.io/v1/user?access_token={{token}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"account_info":'
+    - '"username":'

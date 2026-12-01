@@ -1,0 +1,21 @@
+id: kaeser-sigma-air-manager-panel
+info:
+  name: Kaeser Sigma Air Manager - Panel
+  severity: info
+  tags:
+  - kaeser
+  - login
+  - panel
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/HMI/login.html'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "SIGMA AIR MANAGER")
+    - status_code == 200
+    condition: and

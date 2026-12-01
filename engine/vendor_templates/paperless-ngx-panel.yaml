@@ -1,0 +1,21 @@
+id: paperless-ngx-panel
+info:
+  name: Paperless-ngx Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - paperless-ngx
+  - paperless
+  - discovery
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/accounts/login/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Paperless-ngx", "Paperless-ngx project and contributors")
+    condition: and

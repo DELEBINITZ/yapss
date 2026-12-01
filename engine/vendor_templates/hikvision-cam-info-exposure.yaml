@@ -1,0 +1,22 @@
+id: hikvision-cam-info-exposure
+info:
+  name: Hikvision IP Camera - Info Exposure
+  severity: high
+  tags:
+  - hikvision
+  - iot
+  - camera
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Security/users?auth={{b64auth}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "userName","userLevel")
+    - contains(content_type,"application/xml")
+    - status_code == 200
+    condition: and

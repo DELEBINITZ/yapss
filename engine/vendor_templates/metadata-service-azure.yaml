@@ -1,0 +1,31 @@
+id: metadata-service-azure
+info:
+  name: Microsoft Azure Cloud Metadata Service Check
+  severity: critical
+  tags:
+  - exposure
+  - config
+  - azure
+  - microsoft
+  - proxy
+  - misconfig
+  - metadata
+  - vuln
+requests:
+- raw:
+  - 'GET http://{{hostval}}/metadata/instance?api-version=2021-02-01 HTTP/1.1
+
+    Host: {{hostval}}
+
+    Metadata: true
+
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - osType
+    - ipAddress

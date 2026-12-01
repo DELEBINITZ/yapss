@@ -1,0 +1,22 @@
+id: zammad-helpdesk-panel
+info:
+  name: Zammad Helpdesk Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zammad
+  - detect
+  - helpdesk
+  - ticketing
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title>zammad helpdesk</title>", "zammad_form_script")
+    condition: and

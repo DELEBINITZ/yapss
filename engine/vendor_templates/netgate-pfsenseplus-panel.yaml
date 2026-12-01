@@ -1,0 +1,23 @@
+id: netgate-pfsenseplus-panel
+info:
+  name: Netgate pfSense Plus - Login Panel
+  severity: info
+  tags:
+  - panel
+  - netgate
+  - pfsense
+  - firewall
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Netgate pfSense Plus
+  - type: status
+    status:
+    - 200

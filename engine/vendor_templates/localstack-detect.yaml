@@ -1,0 +1,24 @@
+id: localstack-detect
+info:
+  name: LocalStack - Detect
+  severity: info
+  tags:
+  - localstack
+  - aws
+  - cloud
+  - detect
+  - discovery
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_localstack/health'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "\"services\"")
+    - contains(body, "\"edition\"") || contains(body, "\"version\"")
+    - contains(to_lower(header), "application/json")
+    condition: and

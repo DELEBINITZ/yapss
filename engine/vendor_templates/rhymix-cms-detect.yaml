@@ -1,0 +1,24 @@
+id: rhymix-cms-detect
+info:
+  name: Rhymix CMS Detect
+  severity: info
+  tags:
+  - tech
+  - rhymix
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - rx_sesskey1
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="generator" content="Rhymix" />

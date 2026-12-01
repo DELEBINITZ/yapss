@@ -1,0 +1,30 @@
+id: aem-crx-namespace
+info:
+  name: Adobe AEM CRX Namespace Editor Exposure
+  severity: low
+  tags:
+  - exposure
+  - aem
+  - adobe
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/crx/explorer/ui/namespace_editor.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Namespaces</title>
+    - 'The following namespaces are registered in the repository:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

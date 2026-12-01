@@ -1,0 +1,28 @@
+id: jirafeau-detect
+info:
+  name: Jirafeau - Detect
+  severity: info
+  tags:
+  - tech
+  - jirafeau
+  - file-sharing
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>Jirafeau[^<]*</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - media/courgette/favicon.ico
+  - type: status
+    status:
+    - 200

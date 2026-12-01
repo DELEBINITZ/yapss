@@ -1,0 +1,28 @@
+id: phpldapadmin-panel
+info:
+  name: PHP LDAP Admin Panel - Detect
+  severity: info
+  tags:
+  - php
+  - phpldapadmin
+  - panel
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/phpldapadmin'
+  - '{{BaseURL}}/htdocs/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - phpLDAPadmin (
+    - /projects/phpldapadmin
+    - alt="phpLDAPadmin logo
+fingerprint:
+  technologies:
+  - php

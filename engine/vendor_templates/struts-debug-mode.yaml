@@ -1,0 +1,26 @@
+id: struts-debug-mode
+info:
+  name: Apache Struts setup in Debug-Mode
+  severity: low
+  tags:
+  - logs
+  - struts
+  - apache
+  - exposure
+  - setup
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <debug>
+    - <struts.actionMapping>
+fingerprint:
+  technologies:
+  - apache

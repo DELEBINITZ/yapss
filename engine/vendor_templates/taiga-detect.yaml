@@ -1,0 +1,24 @@
+id: taiga-detect
+info:
+  name: Taiga - Detect
+  severity: info
+  tags:
+  - tech
+  - taiga
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Taiga</title>
+    - window.TAIGA_VERSION =
+  - type: status
+    status:
+    - 200

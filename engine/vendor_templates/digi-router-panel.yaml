@@ -1,0 +1,27 @@
+id: digi-router-panel
+info:
+  name: Digi International Router - Login Panel
+  severity: info
+  tags:
+  - panel
+  - ics
+  - digi
+  - router
+  - industrial
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Digi Router</title>
+    - __meteor_runtime_config__
+    - meteorRelease
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: clever-takeover
+info:
+  name: Clever Cloud - Subdomain Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: and
+    words:
+    - The application you're trying to access doesn't seem to exist
+    - support@clever-cloud.com

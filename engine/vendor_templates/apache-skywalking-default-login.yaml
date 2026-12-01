@@ -1,0 +1,35 @@
+id: apache-skywalking-default-login
+info:
+  name: Apache SkyWalking Horizon UI - Default Login
+  severity: high
+  tags:
+  - apache
+  - skywalking-horizon-ui
+  - default-login
+requests:
+- raw:
+  - 'POST /api/auth/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    content-type: application/json
+
+
+    {"username":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"username":"skywalking"'
+    - '"authSource":'
+    - '"roles":'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

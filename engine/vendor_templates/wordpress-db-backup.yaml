@@ -1,0 +1,26 @@
+id: wordpress-db-backup
+info:
+  name: WordPress DB Backup
+  severity: medium
+  tags:
+  - wordpress
+  - backups
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/backup-db/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of /
+    - .sql">
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

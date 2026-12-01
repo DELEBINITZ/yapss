@@ -1,0 +1,20 @@
+id: plesk-eol
+info:
+  name: Plesk End-of-Life - Detect
+  severity: info
+  tags:
+  - tech
+  - plesk
+  - eol
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login_up.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - len(version) > 0
+    - compare_versions(version, "<18.0.75")
+    condition: and

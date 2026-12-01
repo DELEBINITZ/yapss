@@ -1,0 +1,25 @@
+id: webpack-mix-js
+info:
+  name: Webpack Mix File Disclosure
+  severity: info
+  tags:
+  - config
+  - exposure
+  - devops
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webpack.mix.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Mix Asset Management
+    - const mix
+  - type: status
+    status:
+    - 200

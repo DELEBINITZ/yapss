@@ -1,0 +1,32 @@
+id: mcp-streamable-http-exposure
+info:
+  name: MCP Streamable HTTP Server - Unauthenticated Initialize
+  severity: unknown
+  tags:
+  - mcp
+  - jsonrpc
+  - exposure
+  - api
+  - ai
+  - llm
+  - unauth
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}{{path}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '"protocolVersion"\s*:\s*"\d{4}-\d{2}-\d{2}"'
+  - type: dsl
+    dsl:
+    - contains_all(body, "serverInfo", "capabilities", "jsonrpc")
+    - contains(content_type, "application/json") || contains(content_type, "text/event-stream")
+    - status_code == 200
+    condition: and
+  body: '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"nuclei","version":"1.0"}}}
+
+    '

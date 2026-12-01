@@ -1,0 +1,25 @@
+id: honeypot-detect
+info:
+  name: Honeypot Detection
+  severity: info
+  tags:
+  - honeypot
+  - tech
+  - cti
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?{{rand1}}=../../../../../../../../etc/passwd&{{rand3}}=1%20and%20updatexml(1,concat(0x7e,(select%20md5({{rand2}}))),1)'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{{md5({{rand2}})}}'

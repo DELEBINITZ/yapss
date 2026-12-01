@@ -1,0 +1,28 @@
+id: coolify-panel
+info:
+  name: Coolify Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - coolify
+  - cloud
+  - devops
+  - docker
+  - login
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Coolify
+    - Sign in to manage your applications and infrastructure
+  - type: status
+    status:
+    - 200

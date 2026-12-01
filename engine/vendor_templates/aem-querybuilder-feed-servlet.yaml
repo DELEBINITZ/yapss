@@ -1,0 +1,22 @@
+id: aem-querybuilder-feed-servlet
+info:
+  name: AEM QueryBuilder Feed Servlet
+  severity: info
+  tags:
+  - aem
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/bin/querybuilder.feed'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CQ Feed

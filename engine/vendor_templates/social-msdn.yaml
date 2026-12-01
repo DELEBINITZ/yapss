@@ -1,0 +1,23 @@
+id: social-msdn
+info:
+  name: Social msdn User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - social-msdn
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://social.msdn.microsoft.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Member Since

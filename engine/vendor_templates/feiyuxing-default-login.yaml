@@ -1,0 +1,37 @@
+id: feiyuxing-default-login
+info:
+  name: Feiyuxing Enterprise-Level Management System - Default Login
+  severity: high
+  tags:
+  - feiyuxing
+  - default-login
+  - iot
+  - vuln
+requests:
+- raw:
+  - 'POST /send_order.cgi?parameter=login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+
+
+    {"username":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"msg":"ok"'
+    - '"type":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - hash_key=
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: tibco-spotfire-panel
+info:
+  name: TIBCO Spotfire Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - tibco
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/spotfire/login.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>TIBCO Spotfire Server
+    - content="TIBCO Spotfire
+    - /spotfire/ui/

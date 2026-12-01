@@ -1,0 +1,31 @@
+id: iobroker-detect
+info:
+  name: ioBroker - Detect
+  severity: info
+  tags:
+  - iobroker
+  - tech
+  - iot
+  - home-automation
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ioBroker
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Admin</title>
+    - <title>Web Login (ioBroker)</title>
+    - <title>ioBroker</title>
+  - type: status
+    status:
+    - 200

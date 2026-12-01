@@ -1,0 +1,35 @@
+id: kubeflow-pipelines-panel
+info:
+  name: Kubeflow Pipelines Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kubeflow
+  - kubernetes
+  - mlops
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Kubeflow Pipelines</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - window.KFP_FLAGS
+    - KFP_FLAGS
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - kubernetes

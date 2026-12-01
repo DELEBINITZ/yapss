@@ -1,0 +1,26 @@
+id: listmonk-installer
+info:
+  name: Listmonk Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - listmonk
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/login?next=%2Fadmin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - This is a fresh install
+    - Super Admin account
+    - listmonk
+  - type: status
+    status:
+    - 200

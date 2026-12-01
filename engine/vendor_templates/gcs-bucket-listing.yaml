@@ -1,0 +1,23 @@
+id: gcs-bucket-listing
+info:
+  name: Google Cloud Storage - Public Bucket Listing
+  severity: unknown
+  tags:
+  - exposure
+  - gcs
+  - google
+  - cloud
+  - bucket
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "ListBucketResult", "<Contents>", "<Generation>")
+    condition: and

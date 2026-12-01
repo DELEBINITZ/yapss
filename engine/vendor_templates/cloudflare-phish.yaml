@@ -1,0 +1,29 @@
+id: cloudflare-phish
+info:
+  name: Cloudflare phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - cloudflare
+  - cdn
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Cloudflare
+    - Make employees, applications and networks faster and more secure everywhere, while reducing complexity and cost.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"cloudflare.com")'
+    condition: and

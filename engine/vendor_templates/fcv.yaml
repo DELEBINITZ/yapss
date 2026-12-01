@@ -1,0 +1,23 @@
+id: fcv
+info:
+  name: Fcv User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - fcv
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://fcv.if.ua/index.php/component/comprofiler/userprofile/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u0441\u0442\u043E\u0440\u0456\u043D\u043A\u0430 \u043F\u0440\u043E\u0444\u0456\u043B\u044E"

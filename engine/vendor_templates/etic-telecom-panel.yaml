@@ -1,0 +1,25 @@
+id: etic-telecom-panel
+info:
+  name: ETIC Telecom Device Login - Panel
+  severity: info
+  tags:
+  - etic
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.htm'
+  - '{{BaseURL}}/common.etic_cgi_portal/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Please identify yourself
+    - ETIC Telecom device login
+  - type: status
+    status:
+    - 200

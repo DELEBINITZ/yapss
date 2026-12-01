@@ -1,0 +1,25 @@
+id: pimatic-detect
+info:
+  name: pimatic - Detect
+  severity: info
+  tags:
+  - pimatic
+  - tech
+  - iot
+  - home-automation
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>pimatic</title>
+    - src="api/decl-api-client.js"
+  - type: status
+    status:
+    - 200

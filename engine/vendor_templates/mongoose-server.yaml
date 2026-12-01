@@ -1,0 +1,22 @@
+id: mongoose-server
+info:
+  name: Mongoose Server
+  severity: info
+  tags:
+  - tech
+  - mongoose
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: Mongoose'
+  - type: status
+    status:
+    - 200

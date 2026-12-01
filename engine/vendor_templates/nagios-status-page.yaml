@@ -1,0 +1,26 @@
+id: nagios-status-page
+info:
+  name: Nagios Current Status Page - Detect
+  severity: medium
+  tags:
+  - exposure
+  - nagios
+  - status
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/nagios/cgi-bin/status.cgi'
+  - '{{BaseURL}}/cgi-bin/nagios4/status.cgi'
+  - '{{BaseURL}}/cgi-bin/nagios3/status.cgi'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Current Network Status
+fingerprint:
+  technologies:
+  - nagios

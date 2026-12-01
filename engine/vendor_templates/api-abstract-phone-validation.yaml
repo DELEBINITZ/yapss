@@ -1,0 +1,20 @@
+id: api-abstract-phone-validation
+info:
+  name: Abstract Api Phone Validation Test
+  severity: info
+  tags:
+  - token-spray
+  - abstractapi
+requests:
+- method: GET
+  path:
+  - https://phonevalidation.abstractapi.com/v1/?api_key={{token}}&number=14154582468
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"number":'
+    - '"is_valid_number":'
+    - '"local_format":'

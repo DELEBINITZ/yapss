@@ -1,0 +1,55 @@
+id: servicenow-widget-misconfig
+info:
+  name: ServiceNow Widget-Simple-List - Misconfiguration
+  severity: unknown
+  tags:
+  - servicenow
+  - widget
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - '@once
+
+    GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - '@once
+
+    GET /login.do HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /api/now/sp/widget/widget-simple-list?{{table_list}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json
+
+    X-UserToken: {{user-token}}
+
+    Content-Type: application/json
+
+
+    {}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"isValid":true'
+    - '"count":'
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '"display_value":"(.*)",'
+fingerprint:
+  technologies:
+  - servicenow

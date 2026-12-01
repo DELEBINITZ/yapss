@@ -1,0 +1,27 @@
+id: cisco-cm-panel
+info:
+  name: Cisco Unified CM Console - Panel
+  severity: info
+  tags:
+  - cisco
+  - ciscocm
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ccmadmin/showHome.do'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Cisco Unified CM Console
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - cisco

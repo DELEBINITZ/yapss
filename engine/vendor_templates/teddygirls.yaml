@@ -1,0 +1,23 @@
+id: teddygirls
+info:
+  name: Teddygirls User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - teddygirls
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://teddysgirls.net/models/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ;s exclusive page to subscribe to her

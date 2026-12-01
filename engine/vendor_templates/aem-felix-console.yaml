@@ -1,0 +1,30 @@
+id: aem-felix-console
+info:
+  name: Adobe Experience Manager Felix Console - Default Login
+  severity: high
+  tags:
+  - default-login
+  - misconfig
+  - aem
+  - adobe
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/system/console/bundles'
+  - '{{BaseURL}}///system///console///bundles'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Adobe Experience Manager Web Console - Bundles</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: proftpd-config
+info:
+  name: ProFTPD Configuration File - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - proftpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/proftpd.conf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ProFTPD
+    - ServerName
+  - type: status
+    status:
+    - 200

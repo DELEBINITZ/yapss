@@ -1,0 +1,26 @@
+id: db-schema
+info:
+  name: Discover db schema files
+  severity: info
+  tags:
+  - exposure
+  - backup
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/db/schema.rb'
+  - '{{BaseURL}}/database/schema.rb'
+  - '{{BaseURL}}/schema.rb'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - This file is auto-generated from the current state of the database.
+    - ActiveRecord::Schema.define
+  - type: status
+    status:
+    - 200

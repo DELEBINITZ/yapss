@@ -1,0 +1,25 @@
+id: thingspanel-detect
+info:
+  name: ThingsPanel - Detect
+  severity: info
+  tags:
+  - thingspanel
+  - tech
+  - iot
+  - device-management
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>ThingsPanel</title>
+    - clarity', 'script', 'no47mbcicr'
+  - type: status
+    status:
+    - 200

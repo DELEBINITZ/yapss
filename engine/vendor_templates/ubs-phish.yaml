@@ -1,0 +1,28 @@
+id: ubs-phish
+info:
+  name: UBS phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - ubs
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - UBS is a global firm providing financial services in over 50 countries. Visit our site to find out what we offer.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"ubs.com")'
+    condition: and

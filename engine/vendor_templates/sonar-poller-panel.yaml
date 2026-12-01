@@ -1,0 +1,23 @@
+id: sonar-poller-panel
+info:
+  name: Sonar Poller Login - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Sonar Poller
+    - <label for="sonarUrl" class="sr-only">Sonar Instance URL</label>
+  - type: status
+    status:
+    - 200

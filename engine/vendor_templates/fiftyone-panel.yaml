@@ -1,0 +1,28 @@
+id: fiftyone-panel
+info:
+  name: FiftyOne Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fiftyone
+  - ml
+  - ai
+  - computer-vision
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>FiftyOne</title>
+    - Explore, Analyze, Curate
+    - id="colorModal"
+  - type: status
+    status:
+    - 200

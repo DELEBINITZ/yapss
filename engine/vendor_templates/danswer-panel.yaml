@@ -1,0 +1,21 @@
+id: danswer-panel
+info:
+  name: Danswer Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - danswer
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "<title>Danswer</title>", "Log In to Danswer")
+    - status_code == 200
+    condition: and

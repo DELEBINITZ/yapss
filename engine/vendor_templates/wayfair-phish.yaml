@@ -1,0 +1,28 @@
+id: wayfair-phish
+info:
+  name: Wayfair phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - wayfair
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - px-captcha
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"wayfair.com")'
+    condition: and

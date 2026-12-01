@@ -1,0 +1,28 @@
+id: squarespace-phish
+info:
+  name: Squarespace phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - squarespace
+  - website-builder
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Website Builder &mdash; Easily Create Your Own Website &mdash; Squarespace
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"squarespace.com")'
+    condition: and

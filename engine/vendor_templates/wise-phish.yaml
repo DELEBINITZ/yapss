@@ -1,0 +1,28 @@
+id: wise-phish
+info:
+  name: Wise phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - wise
+  - fintech
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 160+ countries, 40 currencies, one account. Save when you send, spend and manage your money internationally.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"wise.com")'
+    condition: and

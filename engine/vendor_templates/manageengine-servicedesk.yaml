@@ -1,0 +1,28 @@
+id: manageengine-servicedesk
+info:
+  name: ZOHO ManageEngine ServiceDesk Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zoho
+  - manageengine
+  - zohocorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ManageEngine ServiceDesk Plus</title>
+    - <title>ManageEngine ServiceDesk Plus - MSP</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - manageengine

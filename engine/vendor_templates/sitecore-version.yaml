@@ -1,0 +1,22 @@
+id: sitecore-version
+info:
+  name: Sitecore version detection
+  severity: info
+  tags:
+  - sitecore
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sitecore/shell/sitecore.version.xml'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sitecore Corporation

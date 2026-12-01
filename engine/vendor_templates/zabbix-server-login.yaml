@@ -1,0 +1,25 @@
+id: zabbix-server-login
+info:
+  name: Zabbix Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zabbix
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>zabbix-server: Zabbix</title>'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - zabbix

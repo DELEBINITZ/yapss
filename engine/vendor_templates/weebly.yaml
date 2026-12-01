@@ -1,0 +1,23 @@
+id: weebly
+info:
+  name: Weebly User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - weebly
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.weebly.com/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <div id="navigation">

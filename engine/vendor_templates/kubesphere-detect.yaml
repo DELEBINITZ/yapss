@@ -1,0 +1,30 @@
+id: kubesphere-detect
+info:
+  name: KubeSphere - Detect
+  severity: info
+  tags:
+  - tech
+  - kubesphere
+  - kubernetes
+  - devops
+  - platform
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>KubeSphere</title>
+    - href="/assets/favicon.ico"
+    - class="pageLoading"
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - kubernetes

@@ -1,0 +1,27 @@
+id: firefox-phish
+info:
+  name: firefox phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - firefox
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Download Firefox for Desktop \u2014 Mozilla"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"mozilla.org")'
+    condition: and

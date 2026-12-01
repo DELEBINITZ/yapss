@@ -1,0 +1,29 @@
+id: rbc-phish
+info:
+  name: RBC phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - rbc
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - RBC
+    - Sign On
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"rbc.com")'
+    condition: and

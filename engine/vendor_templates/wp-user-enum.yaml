@@ -1,0 +1,36 @@
+id: wp-user-enum
+info:
+  name: WordPress REST API User Enumeration
+  severity: low
+  tags:
+  - cve2017
+  - cve
+  - wordpress
+  - wp
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-json/wp/v2/users/'
+  - '{{BaseURL}}/?rest_route=/wp/v2/users/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"name":'
+    - '"slug":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

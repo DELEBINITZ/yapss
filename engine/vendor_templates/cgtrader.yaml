@@ -1,0 +1,23 @@
+id: cgtrader
+info:
+  name: CGTrader User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-creative
+  - cgtrader
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.cgtrader.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 3D Model Designer | CGTrader

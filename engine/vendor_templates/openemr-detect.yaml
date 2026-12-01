@@ -1,0 +1,23 @@
+id: openemr-detect
+info:
+  name: OpenEMR Product Registration Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openemr
+  - open-emr
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/interface/login/login.php?site=default'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"title":"OpenEMR Product Registration"'
+  - type: status
+    status:
+    - 200

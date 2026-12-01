@@ -1,0 +1,22 @@
+id: weblocal-craft-login
+info:
+  name: Web Local Craft Terminal Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/home.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - WEB Local Craft Terminal
+  - type: status
+    status:
+    - 200

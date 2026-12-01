@@ -1,0 +1,28 @@
+id: apache-hertzbeat-detect
+info:
+  name: Apache Hertzbeat - Detect
+  severity: info
+  tags:
+  - tech
+  - hertzbeat
+  - apache
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/assets/app-data.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"name": "HertzBeat"'
+    - hertzbeat.apache.org
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

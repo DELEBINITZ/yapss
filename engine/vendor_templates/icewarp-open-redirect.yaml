@@ -1,0 +1,24 @@
+id: icewarp-open-redirect
+info:
+  name: IceWarp - Open Redirect
+  severity: medium
+  tags:
+  - icewarp
+  - redirect
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}///interact.sh/%2F..'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - IceWarp
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?m)^(?:Location\s*?:\s*?)(?:https?:\/\/|\/\/|\/\\\\|\/\\)(?:[a-zA-Z0-9\-_\.@]*)interact\.sh\/?(\/|[^.].*)?$

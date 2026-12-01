@@ -1,0 +1,19 @@
+id: hashicorp-boundary-detect
+info:
+  name: HashiCorp Boundary Detect
+  severity: info
+  tags:
+  - tech
+  - hashicorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - HashiCorp Boundary

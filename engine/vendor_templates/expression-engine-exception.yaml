@@ -1,0 +1,21 @@
+id: expression-engine-exception
+info:
+  name: ExpressionEngine Exception - Page
+  severity: info
+  tags:
+  - error
+  - expressionengine
+  - log
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Exception - ExpressionEngine
+    - Exception Caught

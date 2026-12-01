@@ -1,0 +1,24 @@
+id: private-key-exposure
+info:
+  name: Private key exposure via helper detector
+  severity: high
+  tags:
+  - exposure
+  - node
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/node_modules/mqtt/test/helpers/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of /node_modules/mqtt/test/helpers
+    - Parent Directory

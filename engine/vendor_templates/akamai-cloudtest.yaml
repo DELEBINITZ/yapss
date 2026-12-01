@@ -1,0 +1,23 @@
+id: akamai-cloudtest
+info:
+  name: Akamai CloudTest Panel
+  severity: info
+  tags:
+  - panel
+  - akamai
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/concerto/Login?goto=Central'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Akamai Inc. All rights reserved
+    - Akamai CloudTest
+  - type: status
+    status:
+    - 200

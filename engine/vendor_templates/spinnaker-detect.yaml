@@ -1,0 +1,23 @@
+id: spinnaker-detect
+info:
+  name: Spinnaker Detect
+  severity: info
+  tags:
+  - tech
+  - spinnaker
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <spinnaker ng-if="!authenticating"></spinnaker>
+  - type: dsl
+    dsl:
+    - contains(tolower(header), 'x-spinnaker-priority')
+    condition: and

@@ -1,0 +1,30 @@
+id: filezilla-exposed
+info:
+  name: Filezilla
+  severity: medium
+  tags:
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/filezilla.xml'
+  - '{{BaseURL}}/sitemanager.xml'
+  - '{{BaseURL}}/FileZilla.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <FileZilla
+    - <Servers>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - xml
+  - type: status
+    status:
+    - 200

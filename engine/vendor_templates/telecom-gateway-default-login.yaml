@@ -1,0 +1,31 @@
+id: telecom-gateway-default-login
+info:
+  name: Telecom Gateway - Default Admin Login
+  severity: high
+  tags:
+  - default-login
+  - telecom
+  - gateway
+  - vuln
+requests:
+- raw:
+  - 'POST /manager/login.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    Name={{username}}&Pass={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - "<title>\u7535\u4FE1\u7F51\u5173\u670D\u52A1\u5668\u7BA1\u7406\u540E\u53F0</title>"
+    - index-shang.php
+    - di.php
+  - type: status
+    status:
+    - 200

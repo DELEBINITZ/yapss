@@ -1,0 +1,30 @@
+id: timekeeper-default-login
+info:
+  name: TimeKeeper - Default Login
+  severity: high
+  tags:
+  - timekeeper
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /login?arg1={{url_encode(base64(username))}}&arg2={{url_encode(base64(password))}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '%7B%20%22username%22%20%3A%20%22admin%22%2C%20%22result%22%3A%20%22OK%22'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

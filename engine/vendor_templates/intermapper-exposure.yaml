@@ -1,0 +1,20 @@
+id: intermapper-exposure
+info:
+  name: InterMapper - Exposure
+  severity: high
+  tags:
+  - exposure
+  - intermapper
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, 'Device List','Outages','Full','Statistics','InterMapper Server')
+    condition: and

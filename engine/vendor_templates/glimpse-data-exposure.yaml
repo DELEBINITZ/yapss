@@ -1,0 +1,23 @@
+id: glimpse-data-exposure
+info:
+  name: Glimpse Diagnostics - Sensitive Data Exposure
+  severity: high
+  tags:
+  - exposure
+  - misconfig
+  - dotnet
+  - glimpse
+  - debug
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/glimpse.axd'
+  - '{{BaseURL}}/Glimpse.axd'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Glimpse - Configuration Page", "Turn Glimpse On", "getglimpse.com")
+    condition: and

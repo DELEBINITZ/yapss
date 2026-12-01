@@ -1,0 +1,37 @@
+id: polycom-default-login
+info:
+  name: Polycom Web Configuration Utility - Default Login
+  severity: high
+  tags:
+  - default-login
+  - polycom
+  - voip
+requests:
+- raw:
+  - 'POST /form-submit/auth.htm HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - lockparams|SUCCESS|0
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/plain
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Polycom
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: prometheus-unauth
+info:
+  name: Prometheus Monitoring System - Unauthenticated
+  severity: high
+  tags:
+  - unauth
+  - prometheus
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config'
+  - '{{BaseURL}}/api/v1/status/config'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'global:'
+    - 'scrape_configs:'
+    - scrape_interval
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - prometheus

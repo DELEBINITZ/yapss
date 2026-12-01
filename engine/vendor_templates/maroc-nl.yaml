@@ -1,0 +1,23 @@
+id: maroc-nl
+info:
+  name: Maroc nl User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - maroc-nl
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.maroc.nl/forums/members/{{user}}.html
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Bekijk Profiel:'

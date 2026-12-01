@@ -1,0 +1,26 @@
+id: misconfigured-docker
+info:
+  name: Docker Container - Misconfiguration Exposure
+  severity: critical
+  tags:
+  - misconfig
+  - docker
+  - unauth
+  - devops
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/images/json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"ParentId":'
+    - '"Containers":'
+    - '"Labels":'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: kong-detect
+info:
+  name: Detect Kong
+  severity: info
+  tags:
+  - tech
+  - kong
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'server: kong'
+    - x-kong-response-latency
+    - x-kong-upstream-latency
+    - x-kong-proxy-latency
+    - x-kong-admin-request-id

@@ -1,0 +1,23 @@
+id: tanukipl
+info:
+  name: Tanuki.pl User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - tanukipl
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://tanuki.pl/profil/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Do\u0142\u105Czy\u0142"

@@ -1,0 +1,22 @@
+id: nextcloudpi-dashboard
+info:
+  name: NextcloudPi Dashboard - Exposed
+  severity: high
+  tags:
+  - nextcloud
+  - nextcloudpi
+  - dashboard
+  - misconfig
+  - exposed
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?app=config'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, 'Power Off', 'Nextcloud configuration')
+    - status_code==200
+    condition: and

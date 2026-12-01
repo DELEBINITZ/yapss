@@ -1,0 +1,26 @@
+id: wp-wpstatistics-log
+info:
+  name: WordPress Plugin WP Statistics Error Log Disclosure
+  severity: medium
+  tags:
+  - wordpress
+  - wp
+  - wp-plugin
+  - wp-statistics
+  - log
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/uploads/wp-statistics/debug.log'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "WordPress database error","address")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

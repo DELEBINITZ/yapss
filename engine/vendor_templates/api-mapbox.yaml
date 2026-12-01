@@ -1,0 +1,20 @@
+id: api-mapbox
+info:
+  name: Mapbox API Test
+  severity: info
+  tags:
+  - token-spray
+  - mapbox
+requests:
+- method: GET
+  path:
+  - https://api.mapbox.com/geocoding/v5/mapbox.places/Los%20Angeles.json?access_token={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - type
+    - query
+    - features

@@ -1,0 +1,23 @@
+id: kubernetes-dashboard
+info:
+  name: Kubernetes Dashboard Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kubernetes
+  - devops
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Kubernetes Dashboard</title>
+fingerprint:
+  technologies:
+  - kubernetes

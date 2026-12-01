@@ -1,0 +1,23 @@
+id: telegram
+info:
+  name: Telegram User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - telegram
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://t.me/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - tgme_page_title

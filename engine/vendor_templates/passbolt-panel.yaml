@@ -1,0 +1,20 @@
+id: passbolt-panel
+info:
+  name: Passbolt Login Panel
+  severity: info
+  tags:
+  - panel
+  - passbolt
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Passbolt") && contains(body, "Open source password manager for teams")
+    condition: and

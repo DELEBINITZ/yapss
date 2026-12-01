@@ -1,0 +1,27 @@
+id: api-supportivekoala
+info:
+  name: Supportivekoala API Test
+  severity: info
+  tags:
+  - token-spray
+  - supportivekoala
+requests:
+- raw:
+  - 'GET https://api.supportivekoala.com/v1/images HTTP/1.1
+
+    Host: api.supportivekoala.com
+
+    Content-Type: application/json
+
+    Authorization: Bearer {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"_id"'
+    - '"template"'
+    - '"imageUrl"'

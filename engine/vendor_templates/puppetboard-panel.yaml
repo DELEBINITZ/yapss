@@ -1,0 +1,24 @@
+id: puppetboard-panel
+info:
+  name: Puppetboard Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - puppet
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <a href="https://github.com/voxpupuli/puppetboard" target="_blank">
+    - puppetboard.css" rel="stylesheet"
+  - type: status
+    status:
+    - 200

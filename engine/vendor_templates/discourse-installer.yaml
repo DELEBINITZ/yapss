@@ -1,0 +1,29 @@
+id: discourse-installer
+info:
+  name: Discourse Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - discourse
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/finish-installation/register'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Discourse Setup
+    - Register Admin Account
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

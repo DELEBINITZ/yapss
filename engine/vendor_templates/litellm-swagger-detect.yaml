@@ -1,0 +1,25 @@
+id: litellm-swagger-detect
+info:
+  name: LiteLLM API - Swagger UI Detection
+  severity: info
+  tags:
+  - tech
+  - litellm
+  - swagger
+  - api
+  - ai
+  - llm
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>LiteLLM API - Swagger UI
+  - type: status
+    status:
+    - 200

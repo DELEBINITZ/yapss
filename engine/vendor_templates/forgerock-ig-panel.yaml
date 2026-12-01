@@ -1,0 +1,23 @@
+id: forgerock-ig-panel
+info:
+  name: ForgeRock IG Login/Welcome Page - Detect
+  severity: info
+  tags:
+  - forgerock
+  - ig
+  - login
+  - identity-gateway
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(tolower(body), "forgerock")
+    - contains_any(tolower(body), "<title>ig", "identity gateway", "forgerock identity platform", "welcome to identity gateway")
+    condition: and

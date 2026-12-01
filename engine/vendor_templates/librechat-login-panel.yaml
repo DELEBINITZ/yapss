@@ -1,0 +1,22 @@
+id: librechat-login-panel
+info:
+  name: LibreChat Login Panel - Detection
+  severity: info
+  tags:
+  - panel
+  - librechat
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>LibreChat</title>
+  - type: status
+    status:
+    - 200

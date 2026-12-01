@@ -1,0 +1,20 @@
+id: firstpromoter-detect
+info:
+  name: FirstPromoter - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - affiliate
+  - firstpromoter
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "cdn.firstpromoter.com/fpr.js", "cdn.firstpromoter.com/fprom.js", "//cdn.firstpromoter.com")
+    - status_code == 200
+    condition: and

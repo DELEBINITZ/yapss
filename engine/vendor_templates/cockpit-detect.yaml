@@ -1,0 +1,19 @@
+id: cockpit-detect
+info:
+  name: Detect Agentejo Cockpit
+  severity: info
+  tags:
+  - tech
+  - cockpit
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Authenticate Please!</title>

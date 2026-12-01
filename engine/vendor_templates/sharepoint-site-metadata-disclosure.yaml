@@ -1,0 +1,25 @@
+id: sharepoint-site-metadata-disclosure
+info:
+  name: Microsoft SharePoint - Site Metadata Disclosure
+  severity: low
+  tags:
+  - sharepoint
+  - microsoft
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_api/site'
+  - '{{BaseURL}}/_api/web'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "__metadata","WelcomePage") || contains_all(body, "ServerRelativeUrl","Upgrading")
+    condition: and
+fingerprint:
+  technologies:
+  - sharepoint

@@ -1,0 +1,26 @@
+id: anonymous-distribution-point-sccm
+info:
+  name: Microsoft SCCM - Anonymous Distribution Point Access
+  severity: medium
+  tags:
+  - misconfig
+  - microsoft
+  - sccm
+  - anonymous
+  - distribution-point
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/SMS_DP_SMSPKG$/Datalib'
+  - '{{BaseURL}}:80/SMS_DP_SMSPKG$/Datalib'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - /SMS_DP_SMSPKG\$\/Datalib/([0-9a-z-]+)\.INI
+  - type: status
+    status:
+    - 200

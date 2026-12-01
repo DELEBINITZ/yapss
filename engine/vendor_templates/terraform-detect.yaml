@@ -1,0 +1,23 @@
+id: terraform-detect
+info:
+  name: Detect Terraform Provider
+  severity: info
+  tags:
+  - tech
+  - terraform
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/provider.tf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - access_key
+    - terraform
+  - type: status
+    status:
+    - 200

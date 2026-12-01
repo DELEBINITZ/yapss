@@ -1,0 +1,22 @@
+id: privx-panel
+info:
+  name: SSH PrivX Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - privx
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>PrivX</title>
+  - type: status
+    status:
+    - 200

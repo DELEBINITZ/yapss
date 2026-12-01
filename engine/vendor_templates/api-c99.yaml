@@ -1,0 +1,19 @@
+id: api-c99
+info:
+  name: C99 API Test
+  severity: info
+  tags:
+  - c99
+  - api
+  - token-spray
+requests:
+- method: GET
+  path:
+  - https://api.c99.nl/ping?key={{token}}&host=1.1.1.1
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - PING 1.1.1.1

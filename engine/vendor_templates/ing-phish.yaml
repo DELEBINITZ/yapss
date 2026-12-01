@@ -1,0 +1,29 @@
+id: ing-phish
+info:
+  name: ING phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - ing
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Corporate site of ING, a global financial institution of Dutch origin, providing news, investor relations and general
+      information
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"ing.com")'
+    condition: and

@@ -1,0 +1,22 @@
+id: akuiteo-panel
+info:
+  name: Akuiteo Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - akuiteo
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/akuiteo.collabs/login/login.html'
+  - '{{BaseURL}}/akuiteo/login.html/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(to_lower(body), "akuiteo collabs</title>", "akuiteo mobile</title>", "akuiteo</title>", "<title>[akuiteo]")
+    condition: and

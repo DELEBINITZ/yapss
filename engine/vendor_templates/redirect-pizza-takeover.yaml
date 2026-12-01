@@ -1,0 +1,20 @@
+id: redirect-pizza-takeover
+info:
+  name: Redirect.pizza Subdomain Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - redirect-pizza
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    - contains_all(body, "Unable to redirect","redirect.pizza")
+    - contains(content_type, "text/html")
+    condition: and

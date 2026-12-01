@@ -1,0 +1,27 @@
+id: php-debugbar-exposure
+info:
+  name: Php Debug Bar - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - php
+  - phpdebug
+  - exposure
+  - debug
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/_debugbar/open'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "phpdebugbar", "widget") && status_code == 200
+    - contains(header, "phpdebugbar-id")
+    - contains_all(body, "\"utime\"","\"datetime\"","{\"id") && contains(content_type, "application/json")
+    condition: or
+fingerprint:
+  technologies:
+  - php

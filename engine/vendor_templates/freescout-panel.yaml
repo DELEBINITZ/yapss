@@ -1,0 +1,21 @@
+id: freescout-panel
+info:
+  name: FreeScout Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - freescout
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>FreeScout</title>")
+    - status_code == 200
+    condition: and

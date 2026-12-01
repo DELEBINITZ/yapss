@@ -1,0 +1,26 @@
+id: filerise-detect
+info:
+  name: FileRise - Detect
+  severity: info
+  tags:
+  - tech
+  - filerise
+  - file-sharing
+  - storage
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>FileRise</title>
+    - assets/logo.svg
+    - js/main.js
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: dynamic-container-host
+info:
+  name: Dynamics Container Host - Detect
+  severity: low
+  tags:
+  - exposure
+  - dynamic
+  - container
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Dynamics Container Host</title>
+  - type: status
+    status:
+    - 200

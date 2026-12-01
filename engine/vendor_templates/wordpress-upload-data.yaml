@@ -1,0 +1,30 @@
+id: wordpress-upload-data
+info:
+  name: wordpress-upload-data
+  severity: medium
+  tags:
+  - wordpress
+  - listing
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/uploads/data.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'admin:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

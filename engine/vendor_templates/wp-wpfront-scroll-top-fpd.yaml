@@ -1,0 +1,27 @@
+id: wp-wpfront-scroll-top-fpd
+info:
+  name: WordPress WPFront Scroll Top - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - wpfront-scroll-top
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wpfront-scroll-top/wpfront-scroll-top.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:","failed to open stream")
+    - contains(body, "wpfront-scroll-top")
+    - status_code == 200 || status_code == 500
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

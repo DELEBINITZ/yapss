@@ -1,0 +1,25 @@
+id: oracle-dbcs
+info:
+  name: Oracle Database as a Service
+  severity: info
+  tags:
+  - oracle
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Oracle Database as a Service</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

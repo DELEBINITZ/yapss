@@ -1,0 +1,33 @@
+id: springboot-mappings
+info:
+  name: Detect Springboot Mappings Actuator
+  severity: low
+  tags:
+  - springboot
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mappings'
+  - '{{BaseURL}}/actuator/mappings'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - mappings
+    - method
+    - produces
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - application/vnd.spring-boot.actuator
+    - application/vnd.spring-boot.actuator.v1+json
+  - type: status
+    status:
+    - 200

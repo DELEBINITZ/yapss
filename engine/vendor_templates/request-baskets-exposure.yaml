@@ -1,0 +1,28 @@
+id: request-baskets-exposure
+info:
+  name: Request Baskets - Exposure
+  severity: low
+  tags:
+  - misconfig
+  - requests-baskets
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Request Baskets</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

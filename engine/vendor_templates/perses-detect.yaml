@@ -1,0 +1,27 @@
+id: perses-detect
+info:
+  name: Perses - Detect
+  severity: info
+  tags:
+  - tech
+  - perses
+  - observability
+  - monitoring
+  - dashboard
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <meta name="description" content="Perses">
+    - <title>Perses</title>
+    - perses-dark-theme-enabled
+  - type: status
+    status:
+    - 200

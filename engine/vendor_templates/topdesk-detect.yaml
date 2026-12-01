@@ -1,0 +1,24 @@
+id: topdesk-detect
+info:
+  name: TOPdesk - Detect
+  severity: info
+  tags:
+  - topdesk
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - href="/tas/
+    - topdeskidploginforwardurl
+  - type: status
+    status:
+    - 200

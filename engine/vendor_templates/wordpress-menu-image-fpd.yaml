@@ -1,0 +1,27 @@
+id: wordpress-menu-image-fpd
+info:
+  name: WordPress Menu Image - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - menu-image
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/menu-image/freemius/templates/checkout.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 || status_code == 500
+    - contains(body, "menu-image")
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:","failed to open stream")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

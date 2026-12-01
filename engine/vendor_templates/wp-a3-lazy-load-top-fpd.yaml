@@ -1,0 +1,28 @@
+id: wp-a3-lazy-load-top-fpd
+info:
+  name: WordPress a3 Lazy Load - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - a3-lazy-load
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/a3-lazy-load/a3-lazy-load.php'
+  - '{{BaseURL}}/wp-content/plugins/a3-lazy-load/admin/a3-lazy-load-admin.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:","failed to open stream")
+    - contains(body, "a3-lazy-load")
+    - status_code == 200 || status_code == 500
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

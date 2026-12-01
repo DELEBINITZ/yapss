@@ -1,0 +1,25 @@
+id: jetty-showcontexts-enable
+info:
+  name: Jetty showContexts Enable in DefaultHandler
+  severity: low
+  tags:
+  - jetty
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Contexts known to this server are:'
+  - type: status
+    status:
+    - 404
+fingerprint:
+  technologies:
+  - jetty

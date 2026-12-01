@@ -1,0 +1,23 @@
+id: plurk
+info:
+  name: Plurk User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - plurk
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.plurk.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Profile views

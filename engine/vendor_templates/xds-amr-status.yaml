@@ -1,0 +1,24 @@
+id: xds-amr-status
+info:
+  name: XDS-AMR Status Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - tech
+  - xamr
+  - xds
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>XDS-AMR - Status</title>
+  - type: status
+    status:
+    - 200

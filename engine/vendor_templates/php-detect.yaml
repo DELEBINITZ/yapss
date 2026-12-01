@@ -1,0 +1,24 @@
+id: php-detect
+info:
+  name: PHP Detect
+  severity: info
+  tags:
+  - tech
+  - php
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(header, "PHP/") || contains(header, "PHPSESSID") || contains(header, ".php")
+    condition: and
+fingerprint:
+  technologies:
+  - php

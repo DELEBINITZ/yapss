@@ -1,0 +1,25 @@
+id: sunshine-game-streaming-detect
+info:
+  name: Sunshine Game Streaming - Detect
+  severity: info
+  tags:
+  - sunshine
+  - tech
+  - detect
+  - gaming
+  - streaming
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Sunshine</title>
+    - images/sunshine.ico
+  - type: status
+    status:
+    - 200

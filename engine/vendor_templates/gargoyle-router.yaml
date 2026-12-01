@@ -1,0 +1,30 @@
+id: gargoyle-router
+info:
+  name: Gargoyle Router Management Utility Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - iot
+  - gargoyle
+  - router
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.sh'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Gargoyle Router Management Utility</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

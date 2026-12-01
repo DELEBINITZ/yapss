@@ -1,0 +1,24 @@
+id: bagisto-installer
+info:
+  name: Bagisto Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - bagisto
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/installer'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Bagisto Installer
+  - type: status
+    status:
+    - 200

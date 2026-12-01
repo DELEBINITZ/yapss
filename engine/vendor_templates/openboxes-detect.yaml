@@ -1,0 +1,26 @@
+id: openboxes-detect
+info:
+  name: OpenBoxes - Detect
+  severity: info
+  tags:
+  - tech
+  - openboxes
+  - scm
+  - healthcare
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/openboxes/auth/login'
+  - '{{BaseURL}}/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - openboxes.css
+    - id="loginContainer"
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: oracle-access-manager-detect
+info:
+  name: Oracle Access Manager Detect
+  severity: info
+  tags:
+  - tech
+  - oracle
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/oamfed/idp/soap'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - processing the SOAP Request
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/xml
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

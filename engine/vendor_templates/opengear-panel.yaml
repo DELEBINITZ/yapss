@@ -1,0 +1,23 @@
+id: opengear-panel
+info:
+  name: Opengear Management Console Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - opengear
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <a href="http://www.Opengear.com" build="_new">&copy; Opengear
+    - Opengear Management Console</title>
+  - type: status
+    status:
+    - 200

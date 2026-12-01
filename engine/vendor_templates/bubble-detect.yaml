@@ -1,0 +1,19 @@
+id: bubble-detect
+info:
+  name: Bubble - Detect
+  severity: info
+  tags:
+  - tech
+  - bubble
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(header), "x-bubble-", "__bubble") || contains_any(body, "bubble.io", "bubbleapps.io")
+    condition: and

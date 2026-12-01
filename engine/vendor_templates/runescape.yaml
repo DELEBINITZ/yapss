@@ -1,0 +1,23 @@
+id: runescape
+info:
+  name: RuneScape User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - runescape
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://apps.runescape.com/runemetrics/app/overview/player/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - RuneMetrics - RuneScape player profiles and stat tracking

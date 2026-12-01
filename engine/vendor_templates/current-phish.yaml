@@ -1,0 +1,30 @@
+id: current-phish
+info:
+  name: Current phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - current
+  - fintech
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Current
+    - Mobile banking done better. Build credit while you bank. No overdraft fees/hidden fees. Current is a fintech not a bank.
+      Banking services provided by Choice Financial Group, Member FDIC, and Cross River Bank, Member FDIC.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"current.com")'
+    condition: and

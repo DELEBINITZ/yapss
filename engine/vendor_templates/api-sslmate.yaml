@@ -1,0 +1,21 @@
+id: api-sslmate
+info:
+  name: SSLMate API Test
+  severity: info
+  tags:
+  - recon
+  - sslmate
+  - token-spray
+requests:
+- method: GET
+  path:
+  - https://sslmate.com/api/v2/certs/interact.sh?expand=current.crt
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"exists"'
+    - '"wildcard"'
+    - '"auto_renew"'

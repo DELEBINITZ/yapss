@@ -1,0 +1,21 @@
+id: quest-panel
+info:
+  name: Quest Modem Configuration Login - Panel
+  severity: info
+  tags:
+  - panel
+  - quest
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/webcm?getpage=../html/login.html'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Advanced Setup - Security - Admin User Name &amp; Password</title>")
+    - status_code == 200
+    condition: and

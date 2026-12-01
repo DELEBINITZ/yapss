@@ -1,0 +1,27 @@
+id: oracle-access-management
+info:
+  name: Oracle Access Management Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - oracle
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/oam/pages/login.jsp'
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login - Oracle Access Management
+    - /oam/pages/images
+    - /oam/server/
+fingerprint:
+  technologies:
+  - oracle

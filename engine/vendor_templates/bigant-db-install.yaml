@@ -1,0 +1,29 @@
+id: bigant-db-install
+info:
+  name: Bigant DataBase - Exposed Installation
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - bigant
+  - database
+  - vuln
+requests:
+- raw:
+  - 'GET /install/update.html  HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - BigAnt Database Upgrade Wizard1
+    - //DB-MS
+    - <title>BigAntSetup
+  - type: status
+    status:
+    - 200

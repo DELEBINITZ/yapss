@@ -1,0 +1,25 @@
+id: pupyc2
+info:
+  name: PupyC2 - Detect
+  severity: info
+  tags:
+  - c2
+  - ir
+  - osint
+  - pupyc2
+  - panel
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Etag: "aa3939fc357723135870d5036b12a67097b03309"'
+  - type: status
+    status:
+    - 200

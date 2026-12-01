@@ -1,0 +1,29 @@
+id: roam-research-phish
+info:
+  name: Roam Research phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - roam-research
+  - notes
+  - productivity
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "<title>Roam Research \u2013 A note taking tool for networked thought."
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"roamresearch.com")'
+    condition: and

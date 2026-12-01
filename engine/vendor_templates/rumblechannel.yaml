@@ -1,0 +1,23 @@
+id: rumblechannel
+info:
+  name: RumbleChannel User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-political
+  - rumblechannel
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://rumble.com/c/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - href=https://rumble.com/c/

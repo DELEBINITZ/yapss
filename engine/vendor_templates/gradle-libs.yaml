@@ -1,0 +1,26 @@
+id: gradle-libs
+info:
+  name: Gradle Library Version Disclosure
+  severity: info
+  tags:
+  - file
+  - gradle
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/gradle/libs.versions.toml'
+  - '{{BaseURL}}/libs.versions.toml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[versions]'
+    - '[libraries]'
+    - '[bundles]'
+  - type: status
+    status:
+    - 200

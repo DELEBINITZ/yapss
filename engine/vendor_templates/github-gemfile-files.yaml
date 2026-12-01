@@ -1,0 +1,30 @@
+id: github-gemfile-files
+info:
+  name: Github Gemfiles
+  severity: info
+  tags:
+  - github
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Gemfile'
+  - '{{BaseURL}}/Gemfile.lock'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "https://rubygems.org")
+    - contains(body, "source")
+    - contains(body, "gem")
+    - status_code == 200
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(body, "https://rubygems.org")
+    - contains(body, "remote")
+    - contains(body, "specs")
+    - status_code == 200
+    condition: and

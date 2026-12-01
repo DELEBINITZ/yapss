@@ -1,0 +1,27 @@
+id: jboss-jbpm-admin
+info:
+  name: JBoss jBPM Administration Console Login Panel - Detect
+  severity: info
+  tags:
+  - jboss
+  - panel
+  - login
+  - redhat
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jbpm-console/app/tasks.jsf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - JBoss jBPM Administration Console
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jboss

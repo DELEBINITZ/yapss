@@ -1,0 +1,30 @@
+id: photoprism-unauth-exposure
+info:
+  name: PhotoPrism - Unauthenticated Exposure
+  severity: high
+  tags:
+  - photoprism
+  - exposure
+  - unauth
+  - misconfig
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/config'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PhotoPrism
+    - '"public":true'
+    - '"authMode":"public"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

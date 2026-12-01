@@ -1,0 +1,30 @@
+id: vscode-launch
+info:
+  name: Visual Studio Code launch.json Exposure
+  severity: low
+  tags:
+  - vscode
+  - files
+  - debug
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.vscode/launch.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"version":'
+    - '"configurations":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: smugmug
+info:
+  name: SmugMug User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - smugmug
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{valid_username}}.smugmug.com
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - schema.org/Person

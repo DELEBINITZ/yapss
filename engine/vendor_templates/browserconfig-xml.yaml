@@ -1,0 +1,29 @@
+id: browserconfig-xml
+info:
+  name: Browser Configuration "browserconfig.xml" Exposure
+  severity: info
+  tags:
+  - browserconfig
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/browserconfig.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <browserconfig>
+    - </msapplication>
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/xml
+    - application/xml
+  - type: status
+    status:
+    - 200

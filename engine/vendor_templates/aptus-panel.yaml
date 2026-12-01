@@ -1,0 +1,22 @@
+id: aptus-panel
+info:
+  name: Aptus Login - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - aptus
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Aptus Login</title>
+  - type: status
+    status:
+    - 200

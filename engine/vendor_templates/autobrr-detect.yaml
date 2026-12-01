@@ -1,0 +1,23 @@
+id: autobrr-detect
+info:
+  name: autobrr - Detect
+  severity: info
+  tags:
+  - autobrr
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>autobrr</title>
+    - <meta name="description" content="autobrr"
+  - type: status
+    status:
+    - 200

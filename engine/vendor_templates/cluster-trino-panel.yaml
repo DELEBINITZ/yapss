@@ -1,0 +1,20 @@
+id: cluster-trino-panel
+info:
+  name: Cluster Overview Trino - Panel
+  severity: info
+  tags:
+  - cluster
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/login.html'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Cluster Overview - Trino", "Log in")
+    - status_code == 200
+    condition: and

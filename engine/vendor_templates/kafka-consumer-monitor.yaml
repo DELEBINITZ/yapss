@@ -1,0 +1,23 @@
+id: kafka-consumer-monitor
+info:
+  name: Apache Kafka Consumer Offset Monitor Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kafka
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Kafka Consumer Offset Monitor</title>
+fingerprint:
+  technologies:
+  - apache

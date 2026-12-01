@@ -1,0 +1,30 @@
+id: netsparker-enterprise-installer
+info:
+  name: Netsparker Enterprise Installer
+  severity: info
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - netsparker
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wizard/database/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Netsparker Enterprise - Installation Wizard
+    - Netsparker Ltd
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

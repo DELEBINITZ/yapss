@@ -1,0 +1,26 @@
+id: microsoft-iis-8
+info:
+  name: Microsoft Internet Information Services 8
+  severity: info
+  tags:
+  - tech
+  - iis
+  - microsoft
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Microsoft Internet Information Services 8</title>
+fingerprint:
+  technologies:
+  - iis

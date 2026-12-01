@@ -1,0 +1,41 @@
+id: adminer-default-login
+info:
+  name: Adminer Default Login - Detect
+  severity: high
+  tags:
+  - default-login
+  - adminer
+  - vuln
+requests:
+- raw:
+  - 'POST /index.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    auth[driver]=server&auth[server]=&auth[username]={{username}}&auth[password]={{password}}&auth[db]=
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Create database
+    - Privileges
+    - Process list
+    - Adminer
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - adminer

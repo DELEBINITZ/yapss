@@ -1,0 +1,31 @@
+id: jupyter-notebook
+info:
+  name: Jupyter Notebook Login Panel - Detect
+  severity: info
+  tags:
+  - edb
+  - panel
+  - jupyter
+  - notebook
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jupyter/login'
+  - '{{BaseURL}}/jupyter/lab'
+  - '{{BaseURL}}/jupyter/hub/lti/launch'
+  - '{{BaseURL}}/hub/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /jupyter/static/base/images/logo.png
+    - /jupyter/hub/logo
+    - Select items to perform actions on them.
+    - JupyterHub
+  - type: status
+    status:
+    - 200

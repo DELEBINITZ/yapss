@@ -1,0 +1,38 @@
+id: CNVD-2020-67113
+info:
+  name: H5S CONSOLE - Unauthorized Access
+  severity: medium
+  tags:
+  - cnvd
+  - cnvd2020
+  - h5s
+  - unauth
+  - h5sconsole
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/GetSrc'
+  - '{{BaseURL}}/api/v1/GetDevice'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - strUser
+    - strPasswd
+  - type: word
+    part: body
+    condition: or
+    words:
+    - H5_AUTO
+    - H5_DEV
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

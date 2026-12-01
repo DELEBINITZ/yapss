@@ -1,0 +1,26 @@
+id: shell-box
+info:
+  name: Shell In A Box - Detect
+  severity: info
+  tags:
+  - shell
+  - emulator
+  - detect
+  - panel
+  - login
+  - shellinabox_project
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Shell In A Box</title>
+  - type: status
+    status:
+    - 200

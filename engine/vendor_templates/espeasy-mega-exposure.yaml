@@ -1,0 +1,25 @@
+id: espeasy-mega-exposure
+info:
+  name: ESPEasy Mega Panel Exposure
+  severity: high
+  tags:
+  - misconfig
+  - espeasy
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'ESP Easy Mega:'
+    - Config
+    - Tools
+  - type: status
+    status:
+    - 200

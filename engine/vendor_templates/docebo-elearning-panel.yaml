@@ -1,0 +1,22 @@
+id: docebo-elearning-panel
+info:
+  name: Docebo eLearning Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - docebo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Docebo E-learning
+  - type: status
+    status:
+    - 200

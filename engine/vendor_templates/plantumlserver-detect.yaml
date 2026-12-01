@@ -1,0 +1,20 @@
+id: plantumlserver-detect
+info:
+  name: PlantUMLServer - Detect
+  severity: info
+  tags:
+  - tech
+  - uml
+  - plantuml
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>PlantUMLServer")
+    condition: and

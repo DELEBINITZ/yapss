@@ -1,0 +1,19 @@
+id: casaos-detection
+info:
+  name: CasaOS Detection
+  severity: info
+  tags:
+  - casaos
+  - tech
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/v1/sys/debug'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(to_lower(body), 'casaos version')
+    condition: and

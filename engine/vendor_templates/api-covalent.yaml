@@ -1,0 +1,20 @@
+id: api-covalent
+info:
+  name: Covalent API Test
+  severity: info
+  tags:
+  - token-spray
+  - covalent
+requests:
+- method: GET
+  path:
+  - https://api.covalenthq.com/v1/3/address/balances_v2/?&key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"address":'
+    - '"updated_at":'
+    - '"next_update_at":'

@@ -1,0 +1,23 @@
+id: clusterdafrica
+info:
+  name: Clusterdafrica User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - clusterdafrica
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://clusterdafrica.com/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Membre depuis -

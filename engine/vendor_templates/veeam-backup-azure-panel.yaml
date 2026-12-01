@@ -1,0 +1,25 @@
+id: veeam-backup-azure-panel
+info:
+  name: Veeam Backup for Microsoft Azure Panel - Detect
+  severity: info
+  tags:
+  - azure
+  - panel
+  - backup
+  - veeam
+  - microsoft
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Veeam Backup for Microsoft Azure</title>

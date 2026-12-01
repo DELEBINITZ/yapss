@@ -1,0 +1,25 @@
+id: fanruanoa-detect
+info:
+  name: FanRuanOA-detect
+  severity: info
+  tags:
+  - oa
+  - tech
+  - dotnet
+  - fanruan
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/WebReport/ReportServer'
+  - '{{BaseURL}}/ReportServer'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - DeploySuccess._init

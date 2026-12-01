@@ -1,0 +1,24 @@
+id: metatag-cms
+info:
+  name: Metatag CMS Detection
+  severity: info
+  tags:
+  - tech
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<meta\s+?name="?generator"?\s+?content="[^"]+?"

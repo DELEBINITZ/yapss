@@ -1,0 +1,21 @@
+id: unauth-hawkeye-dashboard
+info:
+  name: Unauth Hawkeye Dashboard - Detect
+  severity: high
+  tags:
+  - hawkeye
+  - misconfig
+  - unauth
+  - dashboard
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Data Collector</title>")
+    - status_code == 200
+    condition: and

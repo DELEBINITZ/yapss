@@ -1,0 +1,29 @@
+id: n26-phish
+info:
+  name: N26 phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - n26
+  - fintech
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - It is with sincere gratitude and appreciation of everything we built together, that we made the tough decision to sharpen
+      our focus on our European business.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"n26.com")'
+    condition: and

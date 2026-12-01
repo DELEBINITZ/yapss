@@ -1,0 +1,39 @@
+id: magento-2-exposed-api
+info:
+  name: Exposed Magento 2 API
+  severity: info
+  tags:
+  - magento
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/rest/V1/products'
+  - '{{BaseURL}}/rest/V1/store/storeConfigs'
+  - '{{BaseURL}}/rest/V1/store/storeViews'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "searchCriteria")
+    - contains(body, "parameters")
+    - contains(body, "message")
+    - contains(tolower(header), "application/json")
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(body, "secure_base_link_url")
+    - contains(body, "timezone")
+    - contains(tolower(header), "application/json")
+    - status_code == 200
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(body, "name")
+    - contains(body, "website_id")
+    - contains(tolower(header), "application/json")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - magento

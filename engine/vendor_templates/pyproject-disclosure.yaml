@@ -1,0 +1,23 @@
+id: pyproject-disclosure
+info:
+  name: Pyproject Disclosure
+  severity: info
+  tags:
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pyproject.toml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[build-system]'
+    - '[tool.poetry]'
+  - type: status
+    status:
+    - 200

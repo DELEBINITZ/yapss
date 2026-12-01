@@ -1,0 +1,23 @@
+id: cracked-io
+info:
+  name: Cracked io User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - cracked-io
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://cracked.io/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Cracked.io - Profile of

@@ -1,0 +1,27 @@
+id: apache-guacamole
+info:
+  name: Apache Guacamole Login Page and version detection
+  severity: info
+  tags:
+  - apache
+  - guacamole
+  - tech
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/translations/en.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Apache Guacamole
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

@@ -1,0 +1,22 @@
+id: form-detection
+info:
+  name: Form Detection
+  severity: info
+  tags:
+  - form
+  - misc
+  - miscellaneous
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <form
+    - </form>
+    - <button

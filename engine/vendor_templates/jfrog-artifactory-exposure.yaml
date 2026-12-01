@@ -1,0 +1,33 @@
+id: jfrog-artifactory-exposure
+info:
+  name: JFrog Artifactory Artifacts Exposure
+  severity: low
+  tags:
+  - artifactory
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/artifactory/api/repositories'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"key" :'
+    - '"type" :'
+    - '"url" :'
+    - '"packageType" :'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/vnd.org.jfrog.artifactory
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - artifactory

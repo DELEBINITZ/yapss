@@ -1,0 +1,31 @@
+id: drupal-source-code-disclosure
+info:
+  name: Drupal - Source Code Disclosure
+  severity: medium
+  tags:
+  - drupal
+  - exposure
+  - disclosure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sites/default/settings.php'
+  - '{{BaseURL}}/sites/default/settings.php~'
+  - '{{BaseURL}}/sites/default/settings.php.bak'
+  - '{{BaseURL}}/sites/default/settings.php.old'
+  - '{{BaseURL}}/sites/default/settings.php.orig'
+  - '{{BaseURL}}/sites/default/settings.php.save'
+  - '{{BaseURL}}/sites/default/settings.php.swp'
+  - '{{BaseURL}}/sites/default/settings.local.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, 'Drupal database driver', 'drupal_initialize_variables()', 'allow_authorize_operations')
+    condition: and
+fingerprint:
+  technologies:
+  - drupal

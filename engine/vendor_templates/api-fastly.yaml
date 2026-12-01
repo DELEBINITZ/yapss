@@ -1,0 +1,19 @@
+id: api-fastly
+info:
+  name: Fastly API Test
+  severity: info
+  tags:
+  - token-spray
+  - fastly
+requests:
+- method: GET
+  path:
+  - https://api.fastly.com/current_user
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"created_at":'
+    - '"customer_id":'

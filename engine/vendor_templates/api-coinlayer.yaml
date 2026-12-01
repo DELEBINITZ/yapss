@@ -1,0 +1,20 @@
+id: api-coinlayer
+info:
+  name: Coinlayer API Test
+  severity: info
+  tags:
+  - token-spray
+  - coinlayer
+requests:
+- method: GET
+  path:
+  - https://api.coinlayer.com/live?access_key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"success"'
+    - '"terms"'
+    - '"privacy"'

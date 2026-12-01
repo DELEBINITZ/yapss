@@ -1,0 +1,25 @@
+id: rasa-detect
+info:
+  name: Rasa Open Source - Detect
+  severity: info
+  tags:
+  - tech
+  - rasa
+  - ai
+  - chatbot
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/version'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"minimum_compatible_version"'
+  - type: status
+    status:
+    - 200

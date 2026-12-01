@@ -1,0 +1,38 @@
+id: rainloop-default-login
+info:
+  name: Rainloop WebMail - Default Admin Login
+  severity: high
+  tags:
+  - default-login
+  - rainloop
+  - webmail
+  - foss
+  - vuln
+requests:
+- raw:
+  - 'GET /?/AdminAppData@no-mobile-0/0/15503332983847185/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /?/Ajax/&q[]=/0/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+
+
+    Login={{user}}&Password={{pass}}&Action=AdminLogin&XToken={{token}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"Action":"AdminLogin"'
+    - '"Result":true'
+  - type: status
+    status:
+    - 200

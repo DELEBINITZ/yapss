@@ -1,0 +1,25 @@
+id: csp-script-src-wildcard
+info:
+  name: Content-Security-Policy "script-src" Wildcard Detected
+  severity: info
+  tags:
+  - csp
+  - misconfig
+  - headers
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Content-Security-Policy
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)script-src[^;]*\*[^;]*(?:;|$)

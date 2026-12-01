@@ -1,0 +1,23 @@
+id: ivanti-epm-detect
+info:
+  name: Ivanti Endpoint Manager (EPM) - Detect
+  severity: info
+  tags:
+  - detect
+  - ivanti
+  - emm
+  - tech
+  - mobileiron
+  - epm
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/favicon.ico'
+  - '{{BaseURL}}/images/favicon.ico'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==200 && ("362091310" == mmh3(base64_py(body)))
+    condition: and

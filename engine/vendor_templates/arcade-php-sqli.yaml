@@ -1,0 +1,27 @@
+id: arcade-php-sqli
+info:
+  name: Arcade.php - SQL Injection
+  severity: high
+  tags:
+  - arcade
+  - php
+  - vbulletin
+  - sqli
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/arcade.php?act=Arcade&do=stats&comment=a&s_id=1'''
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - mySQL query error
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - php

@@ -1,0 +1,29 @@
+id: seafile-api
+info:
+  name: Seafile API - Detect
+  severity: info
+  tags:
+  - exposure
+  - api
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api2/server-info/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - seafile-basic
+    - seafile-pro
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

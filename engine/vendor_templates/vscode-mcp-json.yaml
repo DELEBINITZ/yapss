@@ -1,0 +1,33 @@
+id: vscode-mcp-json
+info:
+  name: Visual Studio Code MCP Configuration ("mcp.json") Exposure
+  severity: low
+  tags:
+  - exposure
+  - vscode
+  - config
+  - mcp
+  - ai
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.vscode/mcp.json'
+  - '{{BaseURL}}/mcp.json'
+  - '{{BaseURL}}/.mcp.json'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '"(?:mcpServers|servers)"\s*:\s*\{'
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '"(?:command|args)"\s*:'
+    - '"type"\s*:\s*"(?:stdio|http|sse)"'
+  - type: status
+    status:
+    - 200

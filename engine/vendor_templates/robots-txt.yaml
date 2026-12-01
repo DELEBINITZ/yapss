@@ -1,0 +1,31 @@
+id: robots-txt
+info:
+  name: robots.txt file
+  severity: info
+  tags:
+  - miscellaneous
+  - misc
+  - generic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/robots.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Allow:'
+    - 'Disallow:'
+    - 'Sitemap:'
+    - 'User-agent:'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

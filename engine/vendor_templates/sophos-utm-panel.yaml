@@ -1,0 +1,24 @@
+id: sophos-utm-panel
+info:
+  name: Sophos UTM User Portal - Login Panel
+  severity: info
+  tags:
+  - panel
+  - vpn
+  - sophos
+  - ssl-vpn
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>User Portal</title>
+    - /themes/lite1/
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: zenml-dashboard-panel
+info:
+  name: ZenML Dashboard Panel - Detect
+  severity: info
+  tags:
+  - zenml
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login?route=%2Fworkspaces%2Fdefault%3F'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ZenML - Dashboard
+  - type: status
+    status:
+    - 200

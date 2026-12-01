@@ -1,0 +1,28 @@
+id: couchbase-server-console
+info:
+  name: Couchbase Server Console - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - couchbase
+  - console
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/index.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Couchbase Console</title>
+    - /opt/couchbase/lib/
+    - content="Couchbase Server
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Couchbase Server

@@ -1,0 +1,21 @@
+id: hue-wireless-lighting
+info:
+  name: Hue Personal Wireless Lighting - Detect
+  severity: info
+  tags:
+  - tech
+  - hue
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - hue personal wireless lighting
+    - Welcome to hue

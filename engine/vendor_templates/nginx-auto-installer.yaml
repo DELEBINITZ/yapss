@@ -1,0 +1,27 @@
+id: nginx-auto-installer
+info:
+  name: NginX Auto Installer Exposure
+  severity: low
+  tags:
+  - misconfig
+  - nginx
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - NginX Auto Installer
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - nginx

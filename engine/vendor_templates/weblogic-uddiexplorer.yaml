@@ -1,0 +1,28 @@
+id: weblogic-uddiexplorer
+info:
+  name: Oracle WebLogic UDDI Explorer Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - oracle
+  - weblogic
+  - tenable
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/uddiexplorer/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - WebLogic UDDI Explorer
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle
+  - weblogic

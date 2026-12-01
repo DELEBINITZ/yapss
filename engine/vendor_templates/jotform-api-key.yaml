@@ -1,0 +1,26 @@
+id: jotform-api-key
+info:
+  name: Jotform API Key
+  severity: info
+  tags:
+  - token
+  - exposure
+  - jotform
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - jotform
+    - api
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '[0-9a-fA-F]{32}'

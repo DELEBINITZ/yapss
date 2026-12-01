@@ -1,0 +1,23 @@
+id: hcommonssocial-mastodon-instance
+info:
+  name: Hcommons.social (Mastodon Instance) User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - hcommonssocial-mastodon-instance
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://hcommons.social/api/v1/accounts/lookup?acct={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - display_name

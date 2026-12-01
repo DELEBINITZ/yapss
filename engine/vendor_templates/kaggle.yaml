@@ -1,0 +1,23 @@
+id: kaggle
+info:
+  name: Kaggle User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - kaggle
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.kaggle.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '| Kaggle'

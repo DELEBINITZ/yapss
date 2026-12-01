@@ -1,0 +1,21 @@
+id: actifio-panel
+info:
+  name: Actifio Resource Center - Panel
+  severity: info
+  tags:
+  - panel
+  - actifio
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Actifio Resource Center")
+    - status_code == 200
+    condition: and

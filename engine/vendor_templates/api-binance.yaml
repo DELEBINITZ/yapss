@@ -1,0 +1,20 @@
+id: api-binance
+info:
+  name: Binance REST API
+  severity: info
+  tags:
+  - token-spray
+  - binance
+requests:
+- method: GET
+  path:
+  - https://api.binance.com/api/v3/historicalTrades
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"price":'
+    - '"quoteQty":'

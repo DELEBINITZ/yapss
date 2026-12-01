@@ -1,0 +1,20 @@
+id: redis-commander-exposure
+info:
+  name: Redis Commander Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - redis
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Redis Commander
+    - redisCommanderBearerToken

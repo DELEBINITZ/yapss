@@ -1,0 +1,25 @@
+id: postal-detect
+info:
+  name: Postal - Detect
+  severity: info
+  tags:
+  - tech
+  - postal
+  - mail
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Login - Postal</title>
+    - Welcome to Postal
+    - class="loginForm" action="/login"
+  - type: status
+    status:
+    - 200

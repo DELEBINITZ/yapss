@@ -1,0 +1,27 @@
+id: costa-phish
+info:
+  name: costa phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - costa
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - The Nation&#x27;s Favourite Coffee Shop | Costa Coffee
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"costa.co.uk")'
+    condition: and

@@ -1,0 +1,21 @@
+id: grandstream-device-configuration
+info:
+  name: Grandstream Device Configuration
+  severity: info
+  tags:
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Grandstream Device Configuration</title>
+  - type: status
+    status:
+    - 200

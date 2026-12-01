@@ -1,0 +1,30 @@
+id: rcdevs-webadm-panel
+info:
+  name: RCDevs WebADM Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - rcdevs
+  - webadm
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/webapps/index.php'
+  - '{{BaseURL}}/websrvs/index.php'
+  - '{{BaseURL}}/admin/login_uid.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - WebADM
+    - RCDevs Security
+    - www.rcdevs.com
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: varo-phish
+info:
+  name: Varo phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - varo
+  - fintech
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Home - Varo
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"varo.com")'
+    condition: and

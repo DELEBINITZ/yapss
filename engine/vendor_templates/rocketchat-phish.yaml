@@ -1,0 +1,28 @@
+id: rocketchat-phish
+info:
+  name: Rocket.Chat phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - rocketchat
+  - communication
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "<title>Rocket.Chat | Secure CommsOS\u2122 for Mission-Critical Operations"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"rocket.chat")'
+    condition: and

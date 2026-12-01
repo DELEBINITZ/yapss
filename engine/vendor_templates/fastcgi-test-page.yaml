@@ -1,0 +1,23 @@
+id: fastcgi-test-page
+info:
+  name: FastCGI Test Page
+  severity: info
+  tags:
+  - tech
+  - fastcgi
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/test/fcgi/test.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - FastCGI test page
+    - FastCGI possibilities test page
+  - type: status
+    status:
+    - 200

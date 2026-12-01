@@ -1,0 +1,29 @@
+id: visa-phish
+info:
+  name: Visa phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - visa
+  - credit-card
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Discover Visa personal payment solutions, secure transactions, travel support, cards and rewards designed to bring more
+      value to your everyday experiences.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"visa.com")'
+    condition: and

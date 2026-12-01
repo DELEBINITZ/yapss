@@ -1,0 +1,26 @@
+id: coldfusion-administrator-login
+info:
+  name: ColdFusion Administrator Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - coldfusion
+  - adobe
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ColdFusion Administrator Login
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - coldfusion

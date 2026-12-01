@@ -1,0 +1,26 @@
+id: openmetadata-detect
+info:
+  name: OpenMetadata - Detect
+  severity: info
+  tags:
+  - tech
+  - openmetadata
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OpenMetadata
+    - content="OpenMetadata
+    - /openmetadata.bundle
+  - type: status
+    status:
+    - 200
+    - 404

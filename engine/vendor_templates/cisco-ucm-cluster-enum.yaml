@@ -1,0 +1,33 @@
+id: cisco-ucm-cluster-enum
+info:
+  name: Cisco Unified Communications Manager - Cluster Enumeration
+  severity: low
+  tags:
+  - cisco
+  - ucm
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cucm-uds/servers'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/xml
+    - application/xml
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <servers uri
+    - <server>
+fingerprint:
+  technologies:
+  - cisco

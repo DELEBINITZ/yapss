@@ -1,0 +1,34 @@
+id: awstats-script
+info:
+  name: AWStats Script Config - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - awstats
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/awstats.pl'
+  - '{{BaseURL}}/cgi-bin/awstats.pl'
+  - '{{BaseURL}}/logs/awstats.pl'
+  - '{{BaseURL}}/webstats/awstats.pl'
+  - '{{BaseURL}}/awstats/awstats.pl'
+  - '{{BaseURL}}/cgi-bin/awstats/awstats.pl'
+  - '{{BaseURL}}/awstats/awstats.pl?config='
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Do not remove this line
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/x-perl
+  - type: status
+    status:
+    - 200

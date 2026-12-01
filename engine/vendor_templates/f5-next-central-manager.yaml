@@ -1,0 +1,24 @@
+id: f5-next-central-manager
+info:
+  name: F5 Next Central Manager Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fortinet
+  - login
+  - f5
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/gui/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>BIG-IP Next | Central Manager
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: ally-bank-phish
+info:
+  name: Ally Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - ally-bank
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Ally
+    - 'anage your money with Ally: online banking, auto financing, and investments. Financial products designed to help you
+      pursue your goals.'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"ally.com")'
+    condition: and

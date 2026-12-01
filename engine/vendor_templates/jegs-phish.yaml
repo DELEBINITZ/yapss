@@ -1,0 +1,29 @@
+id: jegs-phish
+info:
+  name: JEGS phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - jegs
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - JEGS
+    - JEGS Aftermarket Auto Parts &amp; High Performance Racing &amp; Replacement Accessories Online
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"jegs.com")'
+    condition: and

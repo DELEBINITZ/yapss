@@ -1,0 +1,33 @@
+id: zabbix-installer
+info:
+  name: Zabbix Installation Exposure
+  severity: high
+  tags:
+  - misconfig
+  - zabbix
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Installation</title>
+    - zabbix
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - zabbix

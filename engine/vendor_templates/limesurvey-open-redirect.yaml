@@ -1,0 +1,27 @@
+id: limesurvey-open-redirect
+info:
+  name: LimeSurvey - Open Redirect via editorLink
+  severity: medium
+  tags:
+  - limesurvey
+  - redirect
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?r=editorLink&url=http://interact.sh/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?m)^(?:Location\s*?:\s*?)(?:https?://|//)(?:[a-zA-Z0-9\-_\.@]*)interact\.sh.*$
+  - type: word
+    part: header
+    condition: or
+    words:
+    - LS_AUTH_INIT
+  - type: status
+    status:
+    - 302

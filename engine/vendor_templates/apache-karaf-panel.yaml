@@ -1,0 +1,23 @@
+id: apache-karaf-panel
+info:
+  name: Apache Karaf Detect
+  severity: info
+  tags:
+  - tech
+  - apache
+  - karaf
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/system/console'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - realm="karaf
+fingerprint:
+  technologies:
+  - apache

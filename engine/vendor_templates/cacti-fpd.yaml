@@ -1,0 +1,34 @@
+id: cacti-fpd
+info:
+  name: Cacti - Full Path Disclosure
+  severity: low
+  tags:
+  - cacti
+  - fpd
+  - exposure
+  - path
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/cacti/'
+  - '{{BaseURL}}/index.php'
+  - '{{BaseURL}}/cacti/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - System log file is not available for writing
+    - please enable write access
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - Log:\s+([a-zA-Z0-9/\\_.-]+cacti\.log)
+  - type: status
+    status:
+    - 200

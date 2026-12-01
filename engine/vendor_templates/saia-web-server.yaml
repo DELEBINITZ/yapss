@@ -1,0 +1,23 @@
+id: saia-web-server
+info:
+  name: Saia PCD Web-Server Configuration Page - Detect
+  severity: info
+  tags:
+  - edb
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/loadtextfile.htm#programinfo'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Saia PCD Web Server</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: lago-detect
+info:
+  name: Lago - Detect
+  severity: info
+  tags:
+  - tech
+  - lago
+  - billing
+  - subscription
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Lago
+    - <script src="env-config.js"></script>
+  - type: status
+    status:
+    - 200

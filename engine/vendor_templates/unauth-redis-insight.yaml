@@ -1,0 +1,24 @@
+id: unauth-redis-insight
+info:
+  name: RedisInsight - Unauthenticated Access
+  severity: high
+  tags:
+  - redis
+  - redisinsight
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>RedisInsight</title>
+  - type: status
+    status:
+    - 200

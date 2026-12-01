@@ -1,0 +1,24 @@
+id: openarchives-detect
+info:
+  name: openarchives - Detection
+  severity: info
+  tags:
+  - tech
+  - openarchive
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - OAI-PMH
+    - www.openarchives.org
+    - </OAI-PMH
+  - type: status
+    status:
+    - 200

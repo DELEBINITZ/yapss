@@ -1,0 +1,23 @@
+id: ansible-awx-detect
+info:
+  name: Ansible AWX Detection
+  severity: info
+  tags:
+  - tech
+  - ansible
+  - awx
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"description":"AWX REST API"'
+  - type: status
+    status:
+    - 200

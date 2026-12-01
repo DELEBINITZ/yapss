@@ -1,0 +1,24 @@
+id: maestro-login-panel
+info:
+  name: Maestro LuCI Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - maestro
+  - luci
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/luci'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Maestro - LuCI</title>
+    - Please enter your username and password.
+  - type: status
+    status:
+    - 200

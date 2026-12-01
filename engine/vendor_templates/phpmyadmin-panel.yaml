@@ -1,0 +1,25 @@
+id: phpmyadmin-panel
+info:
+  name: phpMyAdmin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - phpmyadmin
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - alt="phpMyAdmin
+    - name="pma_username
+    - /pmahomme/
+fingerprint:
+  technologies:
+  - phpmyadmin

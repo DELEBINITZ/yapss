@@ -1,0 +1,25 @@
+id: samba-config
+info:
+  name: Samba Config - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - smb
+  - samba
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/smb.conf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - configuration file
+    - samba
+  - type: status
+    status:
+    - 200

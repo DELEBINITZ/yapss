@@ -1,0 +1,23 @@
+id: aircube-login
+info:
+  name: airCube Login - Detect
+  severity: info
+  tags:
+  - panel
+  - aircube
+  - ubiquiti
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>airCube</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: episerver-panel
+info:
+  name: Episerver Login Panel
+  severity: info
+  tags:
+  - panel
+  - optimizely
+  - episerver
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/episerver/cms'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - Util.*%2(f|F)episerver%2(f|F)cms
+  - type: status
+    status:
+    - 302

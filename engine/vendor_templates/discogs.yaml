@@ -1,0 +1,23 @@
+id: discogs
+info:
+  name: Discogs User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-music
+  - discogs
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.discogs.com/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Joined on

@@ -1,0 +1,19 @@
+id: api-abstract-website-scraping
+info:
+  name: Abstract Api Web Scraping Test
+  severity: info
+  tags:
+  - token-spray
+  - abstractapi
+requests:
+- method: GET
+  path:
+  - https://scrape.abstractapi.com/v1/?api_key={{token}}&url=https://test.test
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"code":"validation_error"'
+    - Reached error page

@@ -1,0 +1,23 @@
+id: grandprof
+info:
+  name: Grandprof User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - grandprof
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://grandprof.org/communaute/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s Profile

@@ -1,0 +1,20 @@
+id: api-bible
+info:
+  name: API.Bible API Test
+  severity: info
+  tags:
+  - token-spray
+  - bible
+requests:
+- method: GET
+  path:
+  - https://api.scripture.api.bible/v1/bibles/a6aee10bb058511c-02/verses/JHN.3.16?fums-version=3
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - orgId
+    - bookId
+    - bibleId

@@ -1,0 +1,23 @@
+id: ocs-inventory-login
+info:
+  name: OCS Inventory Login Panel - Detect
+  severity: info
+  tags:
+  - ocs-inventory
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/ocsreports'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OCS Inventory
+  - type: status
+    status:
+    - 200

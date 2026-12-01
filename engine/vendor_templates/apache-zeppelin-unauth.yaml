@@ -1,0 +1,33 @@
+id: apache-zeppelin-unauth
+info:
+  name: Apache Zeppelin - Unauthenticated Access
+  severity: high
+  tags:
+  - misconfig
+  - apache
+  - zeppelin
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/security/ticket'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - status":"OK
+    - '"ticket":"anonymous"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

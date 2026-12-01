@@ -1,0 +1,27 @@
+id: fortra-filecatalyst-anonymous-access
+info:
+  name: Fortra FileCatalyst - Anonymous Access
+  severity: low
+  tags:
+  - filecatalyst
+  - fortra
+  - anonymous
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/workflow/jsp/downloadFiles.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - </i>Guest
+    - Logout</a>
+    - FileCatalyst
+  - type: status
+    status:
+    - 200

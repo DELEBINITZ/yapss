@@ -1,0 +1,25 @@
+id: mrtg-detect
+info:
+  name: Detect MRTG
+  severity: info
+  tags:
+  - tech
+  - mrtg
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/mrtg/'
+  - '{{BaseURL}}/MRTG/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - MRTG Index Page
+    - Multi Router Traffic Grapher

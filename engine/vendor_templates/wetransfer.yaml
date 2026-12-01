@@ -1,0 +1,23 @@
+id: wetransfer
+info:
+  name: WeTransfer User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - wetransfer
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.wetransfer.com
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - default_recipient_email

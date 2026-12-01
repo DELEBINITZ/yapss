@@ -1,0 +1,22 @@
+id: nginx-opencloudos-test-page
+info:
+  name: Nginx Test Page for OpenCloudOS
+  severity: info
+  tags:
+  - tech
+  - nginx
+  - opencloudos
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "<title>Nginx test page for OpenCloudOS</title>")
+    condition: and
+fingerprint:
+  technologies:
+  - nginx

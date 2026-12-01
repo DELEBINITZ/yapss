@@ -1,0 +1,37 @@
+id: nocobase-config
+info:
+  name: Nocobase - Config
+  severity: medium
+  tags:
+  - nocobase
+  - config
+  - exposed
+  - vuln
+requests:
+- raw:
+  - 'GET /api/v1/db/meta/nocodb/info HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"authType":'
+    - '"env":'
+    - '"version":'
+    - '"ncSiteUrl":'
+    - '"mainSubDomain":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

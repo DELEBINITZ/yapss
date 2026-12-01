@@ -1,0 +1,25 @@
+id: ektron-cms-panel
+info:
+  name: Ektron CMS Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ektron
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - EktronClientManager
+    - ektronTheme
+    - Ektron.ready
+  - type: status
+    status:
+    - 200

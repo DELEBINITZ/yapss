@@ -1,0 +1,30 @@
+id: portainer-init-deploy
+info:
+  name: Portainer - Init Deploy Discovery
+  severity: medium
+  tags:
+  - portainer
+  - exposure
+  - docker
+  - devops
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/users/admin/check'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - No administrator account found inside the database
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 404

@@ -1,0 +1,26 @@
+id: somansa-dlp-detect
+info:
+  name: Somansa DLP Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - somansa
+  - dlp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/DLPCenter/loginform.sms'
+  - '{{BaseURL}}/DLPCenter/images/favicon.ico'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /DLPCenter/js/
+    - SOMANSA
+  - type: dsl
+    dsl:
+    - status_code==200 && ("-1217239281" == mmh3(base64_py(body)))
+    condition: and

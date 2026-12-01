@@ -1,0 +1,23 @@
+id: teamtreehouse
+info:
+  name: Teamtreehouse User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - teamtreehouse
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://teamtreehouse.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Member Since

@@ -1,0 +1,26 @@
+id: saleor-api-detect
+info:
+  name: Saleor API - Detect
+  severity: info
+  tags:
+  - tech
+  - saleor
+  - commerce
+  - api
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Saleor e-commerce</title>
+    - Your Saleor instance is ready to work
+    - GraphQL Playground
+  - type: status
+    status:
+    - 200

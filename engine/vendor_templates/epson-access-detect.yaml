@@ -1,0 +1,27 @@
+id: epson-access-detect
+info:
+  name: Epson Device Unauthorized Access Detect
+  severity: info
+  tags:
+  - iot
+  - printer
+  - panel
+  - unauth
+  - epson
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/PRESENTATION/EPSONCONNECT'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Epson Connect
+    - /IMAGE/EPSONLOGO.PNG
+  - type: status
+    status:
+    - 200

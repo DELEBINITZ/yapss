@@ -1,0 +1,29 @@
+id: swagger-api
+info:
+  name: Public Swagger API - Detect
+  severity: info
+  tags:
+  - exposure
+  - api
+  - swagger
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'swagger:'
+    - Swagger 2.0
+    - '"swagger":'
+    - Swagger UI
+    - loadSwaggerUI
+    - '**token**:'
+    - id="swagger-ui
+  - type: status
+    status:
+    - 200

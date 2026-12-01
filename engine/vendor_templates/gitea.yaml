@@ -1,0 +1,26 @@
+id: gitea
+info:
+  name: Gitea User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - gitea
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://gitea.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - (Git with a cup of tea)
+fingerprint:
+  technologies:
+  - gitea

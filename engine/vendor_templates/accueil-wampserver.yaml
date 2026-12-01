@@ -1,0 +1,25 @@
+id: accueil-wampserver
+info:
+  name: Accueil WAMPSERVER Configuration Page - Detect
+  severity: medium
+  tags:
+  - exposure
+  - accueil
+  - wampserver
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Accueil WAMPSERVER
+    - Configuration Serveur
+  - type: status
+    status:
+    - 200

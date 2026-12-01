@@ -1,0 +1,24 @@
+id: ovpn-config-exposed
+info:
+  name: OVPN Configuration Download Page - Detect
+  severity: low
+  tags:
+  - config
+  - ovpn
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - OVPN Config Download
+    - Config List
+  - type: status
+    status:
+    - 200

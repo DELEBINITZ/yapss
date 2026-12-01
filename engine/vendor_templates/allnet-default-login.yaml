@@ -1,0 +1,41 @@
+id: allnet-default-login
+info:
+  name: Allnet - Default Login
+  severity: high
+  tags:
+  - default-login
+  - allnet
+  - vuln
+requests:
+- raw:
+  - 'POST /cgi-bin/dispatcher.cgi?cmd=1 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{username}}&password={{password}}&login=1
+
+    '
+  - 'POST /cgi-bin/dispatcher.cgi?cmd=3 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{username}}&password={{password}}&login=1
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '>LOGOUT</a>'
+    - REBOOT</a>
+  - type: status
+    status:
+    - 200

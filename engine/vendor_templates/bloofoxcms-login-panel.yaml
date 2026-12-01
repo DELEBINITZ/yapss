@@ -1,0 +1,30 @@
+id: bloofoxcms-login-panel
+info:
+  name: bloofoxCMS Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bloofox
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/admin/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - bloofoxCMS - Home
+    - E-Mail / Username
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,32 @@
+id: zmanda-default-login
+info:
+  name: Zmanda Default Login
+  severity: high
+  tags:
+  - zmanda
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /ZMC_Admin_Login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Cookie: zmc_cookies_enabled=true
+
+
+    login=AEE&last_page=&username={{username}}&password={{password}}&submit=Login&JS_SWITCH=JS_ON
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ZMC - Backup Set Management
+  - type: status
+    status:
+    - 200

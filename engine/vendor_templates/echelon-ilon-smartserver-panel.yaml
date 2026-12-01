@@ -1,0 +1,30 @@
+id: echelon-ilon-smartserver-panel
+info:
+  name: Echelon i.LON SmartServer - Login Panel
+  severity: info
+  tags:
+  - panel
+  - echelon
+  - ilon
+  - lonworks
+  - scada
+  - ics
+  - ot
+  - building-automation
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - i.LON SmartServer
+    - Echelon
+    - SmartServer
+  - type: status
+    status:
+    - 200

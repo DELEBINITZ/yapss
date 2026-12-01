@@ -1,0 +1,25 @@
+id: unauthenticated-nginx-dashboard
+info:
+  name: Nginx Dashboard
+  severity: low
+  tags:
+  - misconfig
+  - nginx
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Nginx+ Dashboard
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - nginx

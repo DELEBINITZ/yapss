@@ -1,0 +1,24 @@
+id: helprace-takeover
+info:
+  name: Helprace Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - helprace
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Alias not configured!
+    - Admin of this Helprace account needs to set up domain alias

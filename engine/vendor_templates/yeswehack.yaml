@@ -1,0 +1,25 @@
+id: yeswehack
+info:
+  name: Yeswehack User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - yeswehack
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://api.yeswehack.com/hacktivity/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"username":"{{user}}"'
+    - '"kyc_status":'
+    - hunter_profile
+  - type: status
+    status:
+    - 200

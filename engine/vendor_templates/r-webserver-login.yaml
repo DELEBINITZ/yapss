@@ -1,0 +1,23 @@
+id: r-webserver-login
+info:
+  name: R WebServer Login Panel - Detect
+  severity: info
+  tags:
+  - edb
+  - panel
+  - rwebserver
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>R WebServer</title>
+  - type: status
+    status:
+    - 200

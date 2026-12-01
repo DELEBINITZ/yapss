@@ -1,0 +1,34 @@
+id: drupal-user-enum-ajax
+info:
+  name: Drupal User Enumration [Ajax]
+  severity: info
+  tags:
+  - drupal
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/views/ajax/autocomplete/user/a'
+  - '{{BaseURL}}/views/ajax/autocomplete/user/a'
+  - '{{BaseURL}}/?q=admin/views/ajax/autocomplete/user/a'
+  - '{{BaseURL}}/?q=views/ajax/autocomplete/user/a'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '":"a.'
+    - '":"A.'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - drupal

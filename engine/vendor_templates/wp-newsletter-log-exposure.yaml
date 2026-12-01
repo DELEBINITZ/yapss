@@ -1,0 +1,26 @@
+id: wp-newsletter-log-exposure
+info:
+  name: WordPress Newsletter - Log File Exposure
+  severity: medium
+  tags:
+  - wordpress
+  - wp-plugin
+  - newsletter
+  - logs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/newsletter/error_log'
+  - '{{BaseURL}}/wp-content/plugins/newsletter/classes/Newsletter/Logs.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - regex("\\[\\d{2}-[A-Za-z]{3}-\\d{4} \\d{2}:\\d{2}:\\d{2}", body)
+    - contains_any(body, "PHP Fatal error:", "PHP Warning:", "PHP Notice:", "PHP Parse error:")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,25 @@
+id: busybox-repository-browser
+info:
+  name: Busybox Repository Browser - Detect
+  severity: info
+  tags:
+  - detect
+  - busybox
+  - oss
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Busybox Repository Browser
+    - index</a>
+  - type: status
+    status:
+    - 200

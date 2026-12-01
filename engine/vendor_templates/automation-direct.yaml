@@ -1,0 +1,23 @@
+id: automation-direct
+info:
+  name: AutomationDirect Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - iot
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>C-more -- the best HMI presented by AutomationDirect</TITLE>
+  - type: status
+    status:
+    - 200

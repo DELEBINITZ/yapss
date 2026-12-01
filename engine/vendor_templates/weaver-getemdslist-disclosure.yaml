@@ -1,0 +1,26 @@
+id: weaver-getemdslist-disclosure
+info:
+  name: Weaver E-cology getEmDsList Sensitive Information Disclosure
+  severity: high
+  tags:
+  - weaver
+  - ecology
+  - ecology10
+  - disclosure
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/papi/em/transform/getEmDsList'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"dsKey":'
+    - '"deleteType":'
+    - '"dsValue":'
+  - type: status
+    status:
+    - 200

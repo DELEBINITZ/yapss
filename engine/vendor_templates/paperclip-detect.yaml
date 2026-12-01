@@ -1,0 +1,26 @@
+id: paperclip-detect
+info:
+  name: Paperclip - Detect
+  severity: info
+  tags:
+  - paperclip
+  - tech
+  - detect
+  - discovery
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Paperclip</title>
+    - PAPERCLIP_RUNTIME_BRANDING_START
+    - paperclip.theme
+  - type: status
+    status:
+    - 200

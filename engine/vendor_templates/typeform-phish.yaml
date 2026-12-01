@@ -1,0 +1,28 @@
+id: typeform-phish
+info:
+  name: Typeform phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - typeform
+  - forms
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Typeform: People-Friendly Forms and Surveys'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"typeform.com")'
+    condition: and

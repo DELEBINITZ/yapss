@@ -1,0 +1,23 @@
+id: tixeo-panel
+info:
+  name: Tixeo Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - tixeo
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/meet/services/json/v1/settings'
+  - '{{BaseURL}}/meet/login.html'
+  - '{{BaseURL}}/meet/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(header, "Tixeo")
+    - contains_any(to_lower(body), "tixeo-button", "tixeoclient")
+    condition: or

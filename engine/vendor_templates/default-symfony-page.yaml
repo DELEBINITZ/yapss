@@ -1,0 +1,24 @@
+id: default-symfony-page
+info:
+  name: Symfony Default Page
+  severity: info
+  tags:
+  - tech
+  - symfony
+  - default-page
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Welcome to Symfony!
+    - Documentation
+  - type: status
+    status:
+    - 404

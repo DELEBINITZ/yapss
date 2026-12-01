@@ -1,0 +1,28 @@
+id: onlyoffice-login-panel
+info:
+  name: ONLYOFFICE Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - onlyoffice
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/auth.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ONLYOFFICE
+    - title="ONLYOFFICE
+    - content="ONLYOFFICE
+    - /images/onlyoffice_logo/
+    - alt="ONLYOFFICE
+  - type: status
+    status:
+    - 200

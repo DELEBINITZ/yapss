@@ -1,0 +1,28 @@
+id: apache-livy-logs
+info:
+  name: Apache Livy - Logs Exposed
+  severity: medium
+  tags:
+  - apache
+  - livy
+  - logs
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/metrics/healthcheck'
+  - '{{BaseURL}}/metrics/metrics'
+  - '{{BaseURL}}/metrics/threads'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - livy.sessions
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

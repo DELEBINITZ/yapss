@@ -1,0 +1,27 @@
+id: glpi-status-domain-disclosure
+info:
+  name: GLPI Status Domain Disclosure
+  severity: info
+  tags:
+  - glpi
+  - exposure
+  - status
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/status.php'
+  - '{{BaseURL}}/glpi/status.php'
+  - '{{BaseURL}}/glpi2/status.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - GLPI_
+    - LDAP server
+  - type: status
+    status:
+    - 200

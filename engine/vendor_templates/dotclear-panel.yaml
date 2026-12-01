@@ -1,0 +1,24 @@
+id: dotclear-panel
+info:
+  name: Dotclear Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - dotclear
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dc2/admin/auth.php'
+  - '{{BaseURL}}/auth.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <body id="dotclear-admin" class="auth">
+    - <title>Dotclear</title>
+  - type: status
+    status:
+    - 200

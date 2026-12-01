@@ -1,0 +1,23 @@
+id: yii-error-page
+info:
+  name: Yii Error Page - Detct
+  severity: unknown
+  tags:
+  - exposure
+  - yii
+  - logs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>yii\base\ErrorException</title>
+  - type: status
+    status:
+    - 500

@@ -1,0 +1,16 @@
+id: api-dribbble
+info:
+  name: Dribbble API Test
+  severity: info
+  tags:
+  - token-spray
+  - dribbble
+requests:
+- method: GET
+  path:
+  - https://api.dribbble.com/v2/user?access_token={{token}}
+  matchers-condition: or
+  matchers:
+  - type: status
+    status:
+    - 200

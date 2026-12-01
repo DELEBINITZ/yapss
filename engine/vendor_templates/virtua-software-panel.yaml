@@ -1,0 +1,23 @@
+id: virtua-software-panel
+info:
+  name: Virtua Software Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - virtua
+  - virtuasoftware
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title id="tituloPagina">Virtua Software</title>
+  - type: status
+    status:
+    - 200

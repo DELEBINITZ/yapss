@@ -1,0 +1,28 @@
+id: wp-123contactform-plugin-listing
+info:
+  name: WordPress 123ContactForm Plugin Directory Listing
+  severity: info
+  tags:
+  - wordpress
+  - listing
+  - plugin
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/123contactform-for-wordpress/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - /123contactform-for-wordpress
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

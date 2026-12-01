@@ -1,0 +1,23 @@
+id: freshrss-installer
+info:
+  name: FreshRSS - Installation
+  severity: high
+  tags:
+  - freshrss
+  - misconfig
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/i/?rid'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Installation \xB7 FreshRSS"
+  - type: status
+    status:
+    - 200

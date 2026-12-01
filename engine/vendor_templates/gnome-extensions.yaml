@@ -1,0 +1,23 @@
+id: gnome-extensions
+info:
+  name: Gnome extensions User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - gnome-extensions
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://extensions.gnome.org/accounts/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s Profile - GNOME Shell Extensions

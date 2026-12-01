@@ -1,0 +1,28 @@
+id: lyft-phish
+info:
+  name: Lyft phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - lyft
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Ride or drive with Lyft
+    - Lyft
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"lyft.com")'
+    condition: and

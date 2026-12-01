@@ -1,0 +1,23 @@
+id: muck-rack
+info:
+  name: Muck Rack User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-news
+  - muck-rack
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://muckrack.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - on Muck Rack

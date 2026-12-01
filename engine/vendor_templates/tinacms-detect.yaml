@@ -1,0 +1,20 @@
+id: tinacms-detect
+info:
+  name: TinaCMS - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - tinacms
+  - cms
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, '<title>TinaCMS</title>', 'body class="tina-tailwind"', '/admin/assets/')
+    - status_code == 200
+    condition: and

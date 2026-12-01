@@ -1,0 +1,23 @@
+id: ollama-improper-authorization
+info:
+  name: Ollama - Improper Authorization
+  severity: medium
+  tags:
+  - ollama
+  - exposure
+  - misconfig
+  - ai
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/tags'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains_all(body, "models", "modified_at", "digest", "size")
+    condition: and

@@ -1,0 +1,28 @@
+id: vercel-phish
+info:
+  name: Vercel phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - vercel
+  - hosting
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Vercel: Build and deploy the best web experiences with the AI Cloud'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"vercel.com")'
+    condition: and

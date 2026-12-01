@@ -1,0 +1,29 @@
+id: liferay-portal
+info:
+  name: Liferay Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - liferay
+  - portal
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/api/jsonws'
+  - '{{BaseURL}}/api/jsonws/invoke'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Liferay-Portal
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>json-web-services-api</title>
+    - There are no services matching that phrase.
+    - Unable to deserialize object

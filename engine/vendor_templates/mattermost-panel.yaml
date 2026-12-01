@@ -1,0 +1,23 @@
+id: mattermost-panel
+info:
+  name: Mattermost Login - Panel
+  severity: info
+  tags:
+  - login
+  - mattermost
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="Mattermost"
+  - type: status
+    status:
+    - 200

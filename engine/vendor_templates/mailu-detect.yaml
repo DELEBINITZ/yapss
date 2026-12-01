@@ -1,0 +1,29 @@
+id: mailu-detect
+info:
+  name: Mailu - Detect
+  severity: info
+  tags:
+  - tech
+  - mailu
+  - mail
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>Mailu-Admin\s*\|[^<]+</title>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - data-static="/static/"
+    - href="/static/vendor.css"
+  - type: status
+    status:
+    - 200

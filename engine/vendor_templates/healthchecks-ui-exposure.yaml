@@ -1,0 +1,23 @@
+id: healthchecks-ui-exposure
+info:
+  name: Healthchecks UI Exposure
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Health Checks UI
+    - var webhookEndpoint
+  - type: status
+    status:
+    - 200

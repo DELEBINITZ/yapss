@@ -1,0 +1,24 @@
+id: unauth-axyom-network-manager
+info:
+  name: Unauthenticated Axyom Network Manager
+  severity: high
+  tags:
+  - misconfig
+  - axyom
+  - exposure
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/home'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Axyom Network Manager
+  - type: status
+    status:
+    - 200

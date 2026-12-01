@@ -1,0 +1,26 @@
+id: wp-admin-menu-editor-fpd
+info:
+  name: Admin Menu Editor - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - wp
+  - wp-plugin
+  - admin-menu-editor
+  - fpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/admin-menu-editor/menu-editor.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Fatal error", "undefined function", "wp-content/plugins/admin-menu-editor/menu-editor.php")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

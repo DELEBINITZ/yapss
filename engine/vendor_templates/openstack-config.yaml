@@ -1,0 +1,30 @@
+id: openstack-config
+info:
+  name: Openstack - Infomation Disclosure
+  severity: low
+  tags:
+  - exposure
+  - misconfig
+  - openstack
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/info'
+  - '{{BaseURL}}/v1/info'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{"formpost"'
+    - '"bulk_'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: webpack-sourcemap-disclosure
+info:
+  name: Webpack Sourcemap Disclosure
+  severity: info
+  tags:
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{RootURL}}/{{Path}}/{{map}}.js.map'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"version":'
+    - '"file":'
+    - '"sources":'
+  - type: status
+    status:
+    - 200

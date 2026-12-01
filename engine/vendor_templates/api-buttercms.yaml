@@ -1,0 +1,20 @@
+id: api-buttercms
+info:
+  name: ButterCMS API Test
+  severity: info
+  tags:
+  - token-spray
+  - buttercms
+requests:
+- method: GET
+  path:
+  - https://api.buttercms.com/v2/posts/?auth_token={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"meta":'
+    - '"data":'
+    - '"url":'

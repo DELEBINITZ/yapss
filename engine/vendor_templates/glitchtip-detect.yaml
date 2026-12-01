@@ -1,0 +1,29 @@
+id: glitchtip-detect
+info:
+  name: GlitchTip - Detect
+  severity: info
+  tags:
+  - tech
+  - glitchtip
+  - detect
+  - monitoring
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>GlitchTip</title>
+    - <base href="/"
+  - type: word
+    part: header
+    condition: or
+    words:
+    - glitchtip.com
+  - type: status
+    status:
+    - 200

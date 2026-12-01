@@ -1,0 +1,28 @@
+id: kinguin-phish
+info:
+  name: Kinguin phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - kinguin
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Kinguin
+    - Steam CD Keys and PC Game Keys - Compare &amp; Buy | Kinguin.net
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"kinguin.net")'
+    condition: and

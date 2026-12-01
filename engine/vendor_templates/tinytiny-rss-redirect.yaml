@@ -1,0 +1,24 @@
+id: tinytiny-rss-redirect
+info:
+  name: TinyTiny RSS Open Redirect
+  severity: low
+  tags:
+  - redirect
+  - tiny-tiny
+  - rss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/public.php?return=http%3a%2f%2finteract.sh%2f&op=login&login=password=&profile=0'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?m)^(?:Location\s*?:\s*?)(?:https?://|//)?(?:[a-zA-Z0-9\-_\.@]*)interact\.sh.*$
+  - type: status
+    status:
+    - 302
+    - 301

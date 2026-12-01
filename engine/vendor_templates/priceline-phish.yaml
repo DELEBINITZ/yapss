@@ -1,0 +1,29 @@
+id: priceline-phish
+info:
+  name: Priceline phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - priceline
+  - travel
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Priceline
+    - Deep Discounts on Hotels, Flights and Rental Cars.  Get Exclusive Savings with Priceline.com
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"priceline.com")'
+    condition: and

@@ -1,0 +1,28 @@
+id: qvidium-management-system-exposed
+info:
+  name: QVidium Management System Exposed
+  severity: medium
+  tags:
+  - misconfig
+  - qvidium
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - QVidium Management
+    - src="/cgi-bin/banner.cgi
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

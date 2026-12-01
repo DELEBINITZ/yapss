@@ -1,0 +1,24 @@
+id: platzi
+info:
+  name: Platzi service User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - platzi
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://platzi.com/p/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"username":'
+    - 'profile_url:'
+  - type: status
+    status:
+    - 200

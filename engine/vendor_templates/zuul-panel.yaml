@@ -1,0 +1,29 @@
+id: zuul-panel
+info:
+  name: Zuul Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zuul
+  - cicd
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/tenants'
+  - '{{BaseURL}}/api/status'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"name":'
+    - '"projects":'
+    - '"queue":'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - zuul_version

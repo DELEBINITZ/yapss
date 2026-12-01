@@ -1,0 +1,39 @@
+id: barco-clickshare-default-login
+info:
+  name: Barco ClickShare - Default Login
+  severity: high
+  tags:
+  - default-login
+  - barco
+  - clickshare
+  - vuln
+requests:
+- raw:
+  - 'GET /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /login/log_me_in HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    csrf_protection_token={{token}}&username={{username}}&password={{password}}&eula_accepted=true
+
+    '
+  - 'GET /configuration_wizard HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code_2 == 303 || status_code_2 == 302
+    - contains(body_3, "ClickShare Configuration Wizard")
+    - contains(location_2, "/dashboard")
+    condition: and

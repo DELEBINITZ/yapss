@@ -1,0 +1,25 @@
+id: ojs-installer
+info:
+  name: Open Journal Systems Installer - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - ojs
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index/install'
+  - '{{BaseURL}}/index.php/index/install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - OJS Installation
+  - type: status
+    status:
+    - 200

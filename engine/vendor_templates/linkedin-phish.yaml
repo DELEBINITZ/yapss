@@ -1,0 +1,27 @@
+id: linkedin-phish
+info:
+  name: linkedin phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - linkedin
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'LinkedIn: Log In or Sign Up'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"linkedin.com")'
+    condition: and

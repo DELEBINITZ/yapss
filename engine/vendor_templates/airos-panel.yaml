@@ -1,0 +1,22 @@
+id: airos-panel
+info:
+  name: AirOS Panel - Detect
+  severity: info
+  tags:
+  - airos
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.cgi?uri=/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - airos_logo.png
+  - type: status
+    status:
+    - 200

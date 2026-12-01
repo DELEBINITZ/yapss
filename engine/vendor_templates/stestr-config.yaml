@@ -1,0 +1,25 @@
+id: stestr-config
+info:
+  name: Stestr Configuration File - Detect
+  severity: info
+  tags:
+  - exposure
+  - stestr
+  - config
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.stestr.conf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[DEFAULT]'
+    - test_path=
+  - type: status
+    status:
+    - 200

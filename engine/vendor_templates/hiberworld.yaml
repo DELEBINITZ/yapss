@@ -1,0 +1,23 @@
+id: hiberworld
+info:
+  name: Hiberworld User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - hiberworld
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://hiberworld.com/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Creations by '

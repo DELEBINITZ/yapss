@@ -1,0 +1,32 @@
+id: aruba-via-vpn-panel
+info:
+  name: Aruba VIA VPN - Login Panel
+  severity: info
+  tags:
+  - panel
+  - aruba
+  - via-vpn
+  - vpn
+  - hpe
+  - network
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/screens/wms/wms.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <aruba>
+    - ArubaOS
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /screens/wms/
+  - type: status
+    status:
+    - 200

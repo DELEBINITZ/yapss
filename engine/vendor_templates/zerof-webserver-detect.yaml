@@ -1,0 +1,22 @@
+id: zerof-webserver-detect
+info:
+  name: ZEROF Web Server Detect
+  severity: info
+  tags:
+  - tech
+  - zerof
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ZEROF Web Server</title>
+  - type: status
+    status:
+    - 200

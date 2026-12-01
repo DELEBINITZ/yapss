@@ -1,0 +1,23 @@
+id: zatrybipl
+info:
+  name: Zatrybi.pl User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - zatrybipl
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://zatrybi.pl/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Zarejestrowany od:'

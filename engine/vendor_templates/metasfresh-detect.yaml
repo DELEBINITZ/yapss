@@ -1,0 +1,29 @@
+id: metasfresh-detect
+info:
+  name: metasfresh - Detect
+  severity: info
+  tags:
+  - tech
+  - metasfresh
+  - erp
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - (?i)<title>metasfresh</title>
+    - /bundle-[a-z0-9-]+\.js
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <script src="/config.js"></script>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: wp-beaver-builder-lite-version-fpd
+info:
+  name: Beaver Builder Page Builder - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - wp
+  - wp-plugin
+  - beaver-builder-lite-version
+  - fpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/beaver-builder-lite-version/fl-builder.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Fatal error", "Uncaught Error", "beaver-builder-lite-version")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

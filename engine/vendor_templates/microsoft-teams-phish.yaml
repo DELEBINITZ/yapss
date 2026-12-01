@@ -1,0 +1,27 @@
+id: microsoft-teams-phish
+info:
+  name: microsoft teams phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - microsoft-teams
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Download Microsoft Teams Desktop and Mobile Apps | Microsoft Teams
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"microsoft.com")'
+    condition: and

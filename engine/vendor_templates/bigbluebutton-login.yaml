@@ -1,0 +1,19 @@
+id: bigbluebutton-login
+info:
+  name: BigBlueButton Login Panel
+  severity: info
+  tags:
+  - panel
+  - bigbluebutton
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="BigBlueButton

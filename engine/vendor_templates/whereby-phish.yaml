@@ -1,0 +1,29 @@
+id: whereby-phish
+info:
+  name: Whereby phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - whereby
+  - video
+  - communication
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Secure, customizable &amp; reliable WebRTC Video Calls| Whereby
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"whereby.com")'
+    condition: and

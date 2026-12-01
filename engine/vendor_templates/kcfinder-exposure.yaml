@@ -1,0 +1,29 @@
+id: kcfinder-exposure
+info:
+  name: KCFinder - Exposure
+  severity: high
+  tags:
+  - exposure
+  - kcfinder
+  - file-upload
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/kcfinder/browse.php'
+  - '{{BaseURL}}/assets/kcfinder/browse.php'
+  - '{{BaseURL}}/lib/kcfinder/browse.php'
+  - '{{BaseURL}}/admin/kcfinder/browse.php'
+  - '{{BaseURL}}/includes/kcfinder/browse.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '<title>KCFinder:'
+    - id="files"
+  - type: status
+    status:
+    - 200

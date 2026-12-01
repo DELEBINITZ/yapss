@@ -1,0 +1,31 @@
+id: kafka-topics-ui
+info:
+  name: Apache Kafka Topics Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kafka
+  - apache
+  - detect
+  - provectus
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/info'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Kafka Topics UI - Browse Kafka Data</title>
+    - <title>UI for Apache Kafka</title>
+    - github.com/provectus/kafka-ui
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

@@ -1,0 +1,27 @@
+id: froxlor-management-panel
+info:
+  name: Froxlor Server Management Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - froxlor
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Froxlor Server Management Panel</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

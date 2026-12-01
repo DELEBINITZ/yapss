@@ -1,0 +1,22 @@
+id: splunk-enterprise-panel
+info:
+  name: Splunk Enterprise Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - splunk
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/en-US/account/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Splunk Inc.
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: docker-registry
+info:
+  name: Docker Registry Listing
+  severity: medium
+  tags:
+  - misconfig
+  - docker
+  - devops
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/v2/_catalog'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"repositories":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

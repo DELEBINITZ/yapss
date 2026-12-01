@@ -1,0 +1,20 @@
+id: api-iucn
+info:
+  name: IUCN API Test
+  severity: info
+  tags:
+  - token-spray
+  - iucn
+requests:
+- method: GET
+  path:
+  - http://apiv3.iucnredlist.org/api/v3/country/list?token={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - taxonid
+    - scientific_name
+    - subspecies

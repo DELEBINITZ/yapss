@@ -1,0 +1,29 @@
+id: unicredit-phish
+info:
+  name: UniCredit phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - unicredit
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - UniCredit
+    - Sign On
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"unicredit.com")'
+    condition: and

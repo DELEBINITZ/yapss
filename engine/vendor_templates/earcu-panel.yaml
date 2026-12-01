@@ -1,0 +1,23 @@
+id: earcu-panel
+info:
+  name: eArcu Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - earcu
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="eArcu
+  - type: status
+    status:
+    - 200

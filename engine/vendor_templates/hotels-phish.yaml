@@ -1,0 +1,29 @@
+id: hotels-phish
+info:
+  name: Hotels.com phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - hotels
+  - travel
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Hotels.com
+    - <title>Hotels.com - Deals &amp; Discounts for Hotel Reservations from Luxury Hotels to Budget Accommodations
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"hotels.com")'
+    condition: and

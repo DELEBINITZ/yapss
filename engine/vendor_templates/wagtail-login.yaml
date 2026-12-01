@@ -1,0 +1,24 @@
+id: wagtail-login
+info:
+  name: Wagtail Login - Detect
+  severity: info
+  tags:
+  - panel
+  - wagtail
+  - torchbox
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login/?next=/'
+  - '{{BaseURL}}/admin/login/?next=/admin/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Wagtail - Sign in
+  - type: status
+    status:
+    - 200

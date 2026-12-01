@@ -1,0 +1,24 @@
+id: threads
+info:
+  name: Threads User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - threads
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.threads.com/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - user?username=
+    - Threads
+  - type: status
+    status:
+    - 200

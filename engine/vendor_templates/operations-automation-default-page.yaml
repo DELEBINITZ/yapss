@@ -1,0 +1,22 @@
+id: operations-automation-default-page
+info:
+  name: Operations Automation Default Page
+  severity: info
+  tags:
+  - tech
+  - default
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Operations Automation Default Page</title>
+  - type: status
+    status:
+    - 200

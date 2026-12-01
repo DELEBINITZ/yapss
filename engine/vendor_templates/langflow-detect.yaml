@@ -1,0 +1,28 @@
+id: langflow-detect
+info:
+  name: Langflow - Detect
+  severity: info
+  tags:
+  - tech
+  - langflow
+  - llm
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/version'
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"package":"Langflow"'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Langflow</title>

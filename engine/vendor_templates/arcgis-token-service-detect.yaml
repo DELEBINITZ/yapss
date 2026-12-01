@@ -1,0 +1,25 @@
+id: arcgis-token-service-detect
+info:
+  name: ArcGIS Token Service - Detect
+  severity: info
+  tags:
+  - tech
+  - arcgis
+  - tokens
+  - detect
+  - esri
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/arcgis/tokens/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - alt="ArcGIS Token Service
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: searxng-detect
+info:
+  name: SearXNG - Detect
+  severity: info
+  tags:
+  - searxng
+  - search-engine
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SearXNG</title>
+  - type: status
+    status:
+    - 200

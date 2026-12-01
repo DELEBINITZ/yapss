@@ -1,0 +1,20 @@
+id: easyjob-panel
+info:
+  name: EasyJOB Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - easyjob
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/easy/app/Account/Login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "easyJOB") && contains(body, "/easy/app/") && contains(body, "because-software.com")
+    condition: and

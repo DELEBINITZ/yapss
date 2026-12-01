@@ -1,0 +1,33 @@
+id: codemeter-detect
+info:
+  name: Wibu-Systems CodeMeter WebAdmin - Version Detection
+  severity: info
+  tags:
+  - tech
+  - detect
+  - wibu
+  - codemeter
+  - webadmin
+  - version
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard.html'
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - CodeMeter
+    - WebAdmin
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - Version [0-9]+\.[0-9]+[a-z]?\b
+  - type: status
+    status:
+    - 200

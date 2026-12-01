@@ -1,0 +1,28 @@
+id: graphql-juniper-detect
+info:
+  name: Graphql Juniper Detect
+  severity: info
+  tags:
+  - tech
+  - graphql
+  - juniper
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/graphql'
+  - '{{BaseURL}}/api/graphql'
+  - '{{BaseURL}}/query'
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 400
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Unexpected "queryy"
+  body: '{"query":"queryy { __typename }"}'

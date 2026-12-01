@@ -1,0 +1,25 @@
+id: devexpress-detect
+info:
+  name: DevExpress - Detect
+  severity: info
+  tags:
+  - devexpress
+  - iis
+  - microsoft
+  - asp
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - DXR.axd
+fingerprint:
+  technologies:
+  - iis

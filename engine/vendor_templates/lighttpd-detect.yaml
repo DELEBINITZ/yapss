@@ -1,0 +1,19 @@
+id: lighttpd-detect
+info:
+  name: Lighttpd Web Server - Detect
+  severity: info
+  tags:
+  - tech
+  - lighttpd
+  - server
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(header, "lighttpd")
+    condition: and

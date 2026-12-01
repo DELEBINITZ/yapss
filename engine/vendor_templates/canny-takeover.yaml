@@ -1,0 +1,23 @@
+id: canny-takeover
+info:
+  name: Canny Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Company Not Found
+    - There is no such company. Did you enter the right URL?

@@ -1,0 +1,38 @@
+id: nodered-default-login
+info:
+  name: Node-Red - Default Login
+  severity: critical
+  tags:
+  - default-login
+  - node-red
+  - dashboard
+  - vuln
+requests:
+- raw:
+  - 'POST /auth/token HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+
+
+    client_id=node-red-editor&grant_type=password&scope=&username={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'access_token":'
+    - 'expires_in":'
+    - 'token_type":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

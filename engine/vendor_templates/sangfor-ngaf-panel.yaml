@@ -1,0 +1,22 @@
+id: sangfor-ngaf-panel
+info:
+  name: Sangfor Next-Generation Application Firewall (NGAF) - Login Panel
+  severity: info
+  tags:
+  - panel
+  - sangfor
+  - ngaf
+  - firewall
+  - vpn
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SANGFOR | NGAF

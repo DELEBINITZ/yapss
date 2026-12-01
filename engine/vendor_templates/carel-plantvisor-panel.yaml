@@ -1,0 +1,25 @@
+id: carel-plantvisor-panel
+info:
+  name: CAREL Pl@ntVisor Panel
+  severity: info
+  tags:
+  - panels
+  - scada
+  - iot
+  - carel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CAREL Pl@ntVisor
+    - alt="CAREL
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,33 @@
+id: wp-wp-mail-smtp-fpd
+info:
+  name: WordPress WP Mail SMTP - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - wp-mail-smtp
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wp-mail-smtp/src/WPMailSMTP.php'
+  - '{{BaseURL}}/wp-content/plugins/wp-mail-smtp/vendor/autoload.php'
+  - '{{BaseURL}}/wp-content/plugins/wp-mail-smtp/src/Core.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Fatal error
+    - wp-mail-smtp
+    - 'Uncaught Error:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

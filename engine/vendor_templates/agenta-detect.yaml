@@ -1,0 +1,27 @@
+id: agenta-detect
+info:
+  name: Agenta - Detect
+  severity: info
+  tags:
+  - tech
+  - agenta
+  - ai
+  - llm
+  - llmops
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '<title data-next-head="">Agenta: The LLMOps platform.</title>'
+    - src="/__env.js"
+  - type: status
+    status:
+    - 200

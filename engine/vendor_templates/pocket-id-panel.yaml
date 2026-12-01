@@ -1,0 +1,26 @@
+id: pocket-id-panel
+info:
+  name: Pocket ID Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - pocket-id
+  - oidc
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - href="/api/application-images/favicon"
+    - mode-watcher-mode
+  - type: status
+    status:
+    - 200

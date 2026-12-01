@@ -1,0 +1,20 @@
+id: woodpecker-ci-panel
+info:
+  name: Woodpecker CI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - woodpecker
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "<title>Woodpecker</title>", "/web-config.js")
+    - status_code == 200
+    condition: and

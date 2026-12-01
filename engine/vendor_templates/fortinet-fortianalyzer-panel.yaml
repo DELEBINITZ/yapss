@@ -1,0 +1,25 @@
+id: fortinet-fortianalyzer-panel
+info:
+  name: Fortinet FortiAnalyzer - Login Panel
+  severity: info
+  tags:
+  - panel
+  - fortinet
+  - fortianalyzer
+  - network
+  - vpn
+  - ics
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - FortiAnalyzer
+  - type: status
+    status:
+    - 200

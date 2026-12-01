@@ -1,0 +1,25 @@
+id: memos-panel
+info:
+  name: Memos Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - memos
+  - detect
+  - usememos
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/explore'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Memos
+  - type: status
+    status:
+    - 200

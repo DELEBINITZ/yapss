@@ -1,0 +1,25 @@
+id: librechat-config-exposure
+info:
+  name: librechat - Config Exposure
+  severity: low
+  tags:
+  - librechat
+  - config
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/config'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - LibreChat
+    - serverDomain
+    - registrationEnabled
+    - passwordResetEnabled
+  - type: status
+    status:
+    - 200

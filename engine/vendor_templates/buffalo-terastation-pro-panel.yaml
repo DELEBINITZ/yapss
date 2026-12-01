@@ -1,0 +1,26 @@
+id: buffalo-terastation-pro-panel
+info:
+  name: Buffalo TeraStation Pro - Login Panel
+  severity: info
+  tags:
+  - panel
+  - buffalo
+  - terastation
+  - nas
+  - storage
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/top.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>TeraStation PRO - TS-
+  - type: status
+    status:
+    - 200

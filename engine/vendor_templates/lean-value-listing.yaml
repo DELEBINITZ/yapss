@@ -1,0 +1,24 @@
+id: lean-value-listing
+info:
+  name: LVS Lean Value Management System Business - Directory Listing
+  severity: low
+  tags:
+  - lean-value
+  - misconfig
+  - listing
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Business/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /Business/
+    - AgencytaskList.aspx
+  - type: status
+    status:
+    - 200

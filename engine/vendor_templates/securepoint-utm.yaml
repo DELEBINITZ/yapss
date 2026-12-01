@@ -1,0 +1,22 @@
+id: securepoint-utm
+info:
+  name: Securepoint UTM Admin Panel - Detect
+  severity: info
+  tags:
+  - securepoint
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>Securepoint UTM v11 - (.*)</title>

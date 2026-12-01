@@ -1,0 +1,29 @@
+id: api-onyphe
+info:
+  name: Onyphe API Test
+  severity: info
+  tags:
+  - token-spray
+  - onyphe
+requests:
+- method: GET
+  path:
+  - https://www.onyphe.io/api/v2/user
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"apikey":"'
+    - '"apis":'
+    - '"@timestamp":'
+    - '"@category":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

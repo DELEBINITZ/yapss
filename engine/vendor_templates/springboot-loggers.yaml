@@ -1,0 +1,29 @@
+id: springboot-loggers
+info:
+  name: Springboot Loggers - Exposure
+  severity: low
+  tags:
+  - springboot
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/loggers'
+  - '{{BaseURL}}/actuator/loggers'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "\"loggers\"")
+    - contains_any(tolower(content_type), "application/json", "application/vnd.spring-boot")
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"levels"'
+    - '"configuredLevel"'
+    - '"effectiveLevel"'

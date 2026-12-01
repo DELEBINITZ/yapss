@@ -1,0 +1,27 @@
+id: evernote-phish
+info:
+  name: evernote phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - evernote
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Best Note Taking App - Organize Your Notes with Evernote
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"evernote.com")'
+    condition: and

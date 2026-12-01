@@ -1,0 +1,24 @@
+id: bareos-webui-detect
+info:
+  name: Bareos WebUI - Detect
+  severity: info
+  tags:
+  - tech
+  - bareos
+  - backup
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Bareos - Login</title>
+    - img/bareos.png
+  - type: status
+    status:
+    - 200

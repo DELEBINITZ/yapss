@@ -1,0 +1,25 @@
+id: imprivata-installer
+info:
+  name: Imprivata Appliance Installation Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - imprivata
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wizard/base.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Appliance Setup Wizard
+    - Imprivata
+  - type: status
+    status:
+    - 200

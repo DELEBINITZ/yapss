@@ -1,0 +1,23 @@
+id: keystonejs-detect
+info:
+  name: KeystoneJS - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - keystonejs
+  - cms
+  - nodejs
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/admin'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, '<title>KeystoneJS</title>')
+    - contains_any(body, 'Welcome to KeystoneJS', '/admin/js/main.')
+    - status_code == 200
+    condition: and

@@ -1,0 +1,21 @@
+id: alternc-panel
+info:
+  name: AlternC Desktop Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - alternc
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>AlternC Desktop")
+    - status_code == 200
+    condition: and

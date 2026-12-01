@@ -1,0 +1,24 @@
+id: redis-enterprise-panel
+info:
+  name: Redis Enterprise - Detect
+  severity: info
+  tags:
+  - panel
+  - redis
+  - enterprise
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Enterprise-Class Redis for Developers
+    - cm/config/environment
+  - type: status
+    status:
+    - 200

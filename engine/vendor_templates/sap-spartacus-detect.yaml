@@ -1,0 +1,25 @@
+id: sap-spartacus-detect
+info:
+  name: SAP Spartacus detect
+  severity: info
+  tags:
+  - tech
+  - sap
+  - hybris
+  - angular
+  - spartacus
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <cx-storefront
+fingerprint:
+  technologies:
+  - angular

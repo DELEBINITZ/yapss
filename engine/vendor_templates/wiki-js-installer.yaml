@@ -1,0 +1,24 @@
+id: wiki-js-installer
+info:
+  name: Wiki.js Setup - Exposure
+  severity: high
+  tags:
+  - install
+  - wiki-js
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Wiki.js Setup</title>
+  - type: status
+    status:
+    - 200

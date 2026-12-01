@@ -1,0 +1,24 @@
+id: oauth2-detect
+info:
+  name: OAuth 2.0 Authorization Server Detection Template
+  severity: info
+  tags:
+  - tech
+  - oauth
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/oauth/token'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 401
+    - 400
+  - type: word
+    part: body
+    condition: or
+    words:
+    - error":"invalid_client"
+  body: grant_type=authorization_code&client_id=xxx&redirect_uri=https%3A%2F%2Fprojectdiscovery.io&code=xxx&client_secret=xxx

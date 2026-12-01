@@ -1,0 +1,19 @@
+id: intelbras-panel
+info:
+  name: Intelbras Router Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - intelbras
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Intelbras

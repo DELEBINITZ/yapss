@@ -1,0 +1,52 @@
+id: csrf-guard-detect
+info:
+  name: OWASP CSRFGuard 3.x/4.x - Detect
+  severity: info
+  tags:
+  - tech
+  - csrfguard
+  - owasp
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'GET /JavaScriptServlet HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Referer: {{BaseURL}}
+
+    '
+  - 'POST /JavaScriptServlet HTTP/1.1
+
+    Host: {{Hostname}}
+
+    OWASP-CSRFTOKEN: {{masterToken}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - FETCH-CSRF-TOKEN
+  - type: word
+    part: body
+    condition: or
+    words:
+    - masterTokenValue
+  - type: dsl
+    dsl:
+    - status_code_3==400
+    - contains(body, "Token-Per-Page functionality is disabled")
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code_3==200
+    - contains(body, "{\"pageTokens")
+    condition: and

@@ -1,0 +1,27 @@
+id: chartbrew-detect
+info:
+  name: Chartbrew - Detect
+  severity: info
+  tags:
+  - chartbrew
+  - analytics
+  - visualization
+  - data
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <meta property="og:site_name" content="Chartbrew"
+    - Chartbrew allows you to connect all your databases and APIs
+    - <title>Chartbrew - Visuali
+  - type: status
+    status:
+    - 200

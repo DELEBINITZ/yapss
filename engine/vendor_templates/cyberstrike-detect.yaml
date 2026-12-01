@@ -1,0 +1,24 @@
+id: cyberstrike-detect
+info:
+  name: CyberStrike - Detect
+  severity: info
+  tags:
+  - tech
+  - cyberstrike
+  - detect
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - CyberStrike
+    - favicon-v3.svg
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: xnat-login
+info:
+  name: XNAT Login Panel - Detect
+  severity: info
+  tags:
+  - xnat
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/app/template/Login.vm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>XNAT</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

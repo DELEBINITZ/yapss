@@ -1,0 +1,27 @@
+id: hashicorp-consul-agent
+info:
+  name: Hashicorp Consul Agent - Detect
+  severity: info
+  tags:
+  - tech
+  - consul
+  - api
+  - panel
+  - hashicorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/v1/agent/self'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"Datacenter":'
+    - '"Revision":'
+    - '"PrimaryDatacenter"'
+fingerprint:
+  technologies:
+  - consul

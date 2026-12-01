@@ -1,0 +1,27 @@
+id: notion-phish
+info:
+  name: notion phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - notion
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Your connected workspace for wiki, docs &amp; projects | Notion
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"notion.so")'
+    condition: and

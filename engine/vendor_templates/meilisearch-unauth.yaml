@@ -1,0 +1,32 @@
+id: meilisearch-unauth
+info:
+  name: Meilisearch - Unauthenticated Index Exposure
+  severity: medium
+  tags:
+  - meilisearch
+  - exposure
+  - misconfig
+  - unauth
+  - search
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/indexes'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"results":'
+    - '"offset":'
+    - '"limit":'
+    - '"total":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

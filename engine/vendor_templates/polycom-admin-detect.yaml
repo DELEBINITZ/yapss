@@ -1,0 +1,27 @@
+id: polycom-admin-detect
+info:
+  name: Polycom Admin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - polycom
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/systemstatus.xml'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SYSTEMSTATUS
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: lighttpd'

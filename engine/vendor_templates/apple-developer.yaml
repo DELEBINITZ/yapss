@@ -1,0 +1,24 @@
+id: apple-developer
+info:
+  name: Apple Developer User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - apple
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://developer.apple.com/forums/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Apple Developer Forums
+    - developer.apple.com

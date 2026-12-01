@@ -1,0 +1,31 @@
+id: aem-disk-usage
+info:
+  name: Adobe AEM Disk Usage Information Disclosure
+  severity: low
+  tags:
+  - misconfig
+  - aem
+  - adobe
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/etc/reports/diskusage.html'
+  - '{{BaseURL}}/etc/reports/diskusage.html?path=/content/dam'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Disk Usage /
+    - <th>nodes</th>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: sophos-web-appliance
+info:
+  name: Sophos Web Appliance
+  severity: info
+  tags:
+  - panel
+  - login
+  - sophos
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Sophos Web Appliance</title>
+  - type: status
+    status:
+    - 200

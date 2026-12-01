@@ -1,0 +1,25 @@
+id: phpgedview-installer
+info:
+  name: PhpGedView Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - phpgedview
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Installation Wizard
+    - phpgedview
+  - type: status
+    status:
+    - 200

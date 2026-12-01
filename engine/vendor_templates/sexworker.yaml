@@ -1,0 +1,23 @@
+id: sexworker
+info:
+  name: Sexworker User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - sexworker
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://sexworker.com/api/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - profilePictureUrl

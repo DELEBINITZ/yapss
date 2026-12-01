@@ -1,0 +1,36 @@
+id: dolphinscheduler-default-login
+info:
+  name: Apache DolphinScheduler Default Login
+  severity: high
+  tags:
+  - apache
+  - dolphinscheduler
+  - default-login
+  - oss
+  - vuln
+requests:
+- raw:
+  - 'POST /dolphinscheduler/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    userName={{user}}&userPassword={{pass}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"msg":"login success"'
+    - '"sessionId":'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

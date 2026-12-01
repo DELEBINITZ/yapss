@@ -1,0 +1,24 @@
+id: trilium-notes-installer
+info:
+  name: Trilium Notes Installer - Exposure
+  severity: high
+  tags:
+  - trilium
+  - setup
+  - misconfig
+  - installer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Trilium Notes setup
+  - type: status
+    status:
+    - 200

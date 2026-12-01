@@ -1,0 +1,25 @@
+id: karma-config-js
+info:
+  name: Karma Configuration File - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - devops
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.config/karma.conf.js'
+  - '{{BaseURL}}/karma.conf.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - // Karma configuration
+    - module.exports
+  - type: status
+    status:
+    - 200

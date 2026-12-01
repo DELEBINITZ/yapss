@@ -1,0 +1,20 @@
+id: centos-eol
+info:
+  name: CentOS EOL - Detect
+  severity: info
+  tags:
+  - centos
+  - eol
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - Apache/(\d+\.\d+\.\d+) \((centos|CentOS)\)

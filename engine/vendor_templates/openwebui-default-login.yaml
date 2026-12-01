@@ -1,0 +1,37 @@
+id: openwebui-default-login
+info:
+  name: Open WebUI - Default Login
+  severity: critical
+  tags:
+  - default-login
+  - vuln
+  - openwebui
+requests:
+- raw:
+  - 'POST /api/v1/auths/signin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"email": "{{username}}", "password": "{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'token":'
+    - 'role":'
+    - 'token_type":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

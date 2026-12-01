@@ -1,0 +1,20 @@
+id: api-bhagavadgita
+info:
+  name: Bhagavad Gita API Test
+  severity: info
+  tags:
+  - token-spray
+  - bhagavadgita
+requests:
+- method: GET
+  path:
+  - https://bhagavadgitaapi.in/slok?api_key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"chapter"'
+    - '"verse"'
+    - '"slok"'

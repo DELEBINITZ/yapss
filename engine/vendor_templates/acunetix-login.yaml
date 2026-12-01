@@ -1,0 +1,28 @@
+id: acunetix-login
+info:
+  name: Acunetix Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - acunetix
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Acunetix</title>
+    - assets/images/invicti-acunetix-logo.svg
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

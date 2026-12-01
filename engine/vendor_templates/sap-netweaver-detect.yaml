@@ -1,0 +1,29 @@
+id: sap-netweaver-detect
+info:
+  name: SAP NetWeaver ICM - Detect
+  severity: info
+  tags:
+  - sap
+  - webserver
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'sap-server:'
+    - SAP NetWeaver Application Server
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SAP NetWeaver Application Server
+    - SAP NetWeaver Developer Studio
+    - SAP Management Console

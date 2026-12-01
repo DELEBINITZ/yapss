@@ -1,0 +1,28 @@
+id: apache-apisix-panel
+info:
+  name: Apache APISIX Login Panel - Detect
+  severity: info
+  tags:
+  - apache
+  - apisix
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/user/login?redirect=%2F'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Apache APISIX Dashboard</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

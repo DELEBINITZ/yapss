@@ -1,0 +1,22 @@
+id: joe-deadjoe-file-exposure
+info:
+  name: Joe Editor DEADJOE File - Exposure
+  severity: low
+  tags:
+  - exposure
+  - deadjoe
+  - misconfig
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/DEADJOE'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "JOE was aborted", "modified files were found in JOE", "JOE when it aborted")
+    - contains_all(body, "***", "JOE")
+    condition: and

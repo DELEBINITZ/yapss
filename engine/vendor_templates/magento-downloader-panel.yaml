@@ -1,0 +1,32 @@
+id: magento-downloader-panel
+info:
+  name: Magento Connect Manager Installer - Detect
+  severity: info
+  tags:
+  - magento
+  - exposure
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/downloader/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Magento Downloader
+    - Log In
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - magento

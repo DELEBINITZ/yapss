@@ -1,0 +1,19 @@
+id: secui-waf-detect
+info:
+  name: SECUI WAF Panel - Detect
+  severity: info
+  tags:
+  - tech
+  - panel
+  - secui
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/static/login/favicon.ico'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==200 && ("-1101206929" == mmh3(base64_py(body)))
+    condition: and

@@ -1,0 +1,33 @@
+id: wp-pretty-links-fpd
+info:
+  name: WordPress Pretty Links - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - pretty-links
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/pretty-link/app/models/PrliLink.php'
+  - '{{BaseURL}}/wp-content/plugins/pretty-link/app/controllers/PrliLinksController.php'
+  - '{{BaseURL}}/wp-content/plugins/pretty-link/app/helpers/PrliUtils.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Fatal error
+    - pretty-link
+    - 'Uncaught Error:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

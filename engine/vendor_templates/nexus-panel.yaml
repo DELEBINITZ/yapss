@@ -1,0 +1,24 @@
+id: nexus-panel
+info:
+  name: Nexus Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - nexus
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title>sonatype nexus repository", "content=\"sonatype nexus repository", "nexus-coreui-bundle")
+    condition: and
+fingerprint:
+  technologies:
+  - nexus

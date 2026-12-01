@@ -1,0 +1,23 @@
+id: cockroachdb-detect
+info:
+  name: CockroachDB DB Console - Detect
+  severity: info
+  tags:
+  - tech
+  - cockroachdb
+  - database
+  - console
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Cockroach Console</title>
+  - type: status
+    status:
+    - 200

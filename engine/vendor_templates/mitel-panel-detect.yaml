@@ -1,0 +1,23 @@
+id: mitel-panel-detect
+info:
+  name: Mitel Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mitel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/server-common/cgi-bin/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Mitel Networks Corporation
+  - type: status
+    status:
+    - 200

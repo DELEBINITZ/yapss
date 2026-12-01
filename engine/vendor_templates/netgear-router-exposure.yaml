@@ -1,0 +1,33 @@
+id: netgear-router-exposure
+info:
+  name: NETGEAR Routers - Serial Number Disclosure
+  severity: medium
+  tags:
+  - edb
+  - netgear
+  - exposure
+  - iot
+  - router
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/rootDesc.xml'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 501
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <serialNumber>
+    - <deviceType>
+    - <modelNumber>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/xml

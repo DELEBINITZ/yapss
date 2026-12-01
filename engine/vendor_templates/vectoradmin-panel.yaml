@@ -1,0 +1,21 @@
+id: vectoradmin-panel
+info:
+  name: VectorAdmin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - vectoradmin
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>VectorAdmin")
+    - status_code == 200
+    condition: and

@@ -1,0 +1,27 @@
+id: aruba-instant-default-login
+info:
+  name: Aruba Instant - Default Login
+  severity: high
+  tags:
+  - aruba
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /swarm.cgi  HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    opcode=login&user={{username}}&passwd={{password}}&refresh=false&nocache=0.17699820340903838
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code_1 == 200
+    - contains(body_1,"name=\"sid") && contains(body_1,"true\">Admin")
+    condition: and

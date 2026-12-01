@@ -1,0 +1,21 @@
+id: linkerd-ssrf-detection
+info:
+  name: Linkerd SSRF detection
+  severity: high
+  tags:
+  - ssrf
+  - linkerd
+  - oast
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http

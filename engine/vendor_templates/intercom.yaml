@@ -1,0 +1,19 @@
+id: intercom
+info:
+  name: Intercom widget detection
+  severity: info
+  tags:
+  - intercom
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - intercom

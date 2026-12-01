@@ -1,0 +1,24 @@
+id: unauth-etherpad
+info:
+  name: Unauthenticated Etherpad
+  severity: low
+  tags:
+  - etherpad
+  - misconfig
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - index.createOpenPad
+    - index.newPad
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: crafty-controller-detect
+info:
+  name: Crafty Controller - Detect
+  severity: info
+  tags:
+  - crafty
+  - tech
+  - detect
+  - gaming
+  - minecraft
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Crafty Controller</title>
+    - /static/assets/crafty.webmanifest
+    - /static/assets/css/crafty.css
+  - type: status
+    status:
+    - 200

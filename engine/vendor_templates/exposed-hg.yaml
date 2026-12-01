@@ -1,0 +1,23 @@
+id: exposed-hg
+info:
+  name: HG Configuration - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.hg/hgrc'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[paths]'
+    - default
+  - type: status
+    status:
+    - 200

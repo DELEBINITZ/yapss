@@ -1,0 +1,28 @@
+id: graphql-tartiflette-detect
+info:
+  name: Graphql Tartiflette Detect
+  severity: info
+  tags:
+  - tech
+  - graphql
+  - tartiflette
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/graphql'
+  - '{{BaseURL}}/api/graphql'
+  - '{{BaseURL}}/query'
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 400
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Unknow Directive < @a >.
+  body: '{"query":"query @a { __typename }"}'

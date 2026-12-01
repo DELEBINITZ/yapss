@@ -1,0 +1,23 @@
+id: readme-takeover
+info:
+  name: Readme.io Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - readme
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Project doesnt exist... yet!

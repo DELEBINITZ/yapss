@@ -1,0 +1,24 @@
+id: checkpoint-mobile-detect
+info:
+  name: Check Point Mobile SSL VPN - Detect
+  severity: info
+  tags:
+  - panel
+  - checkpoint
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sslvpn/Login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Check Point Mobile
+    - Check Point Software Technologies
+  - type: status
+    status:
+    - 403

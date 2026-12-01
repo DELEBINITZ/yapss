@@ -1,0 +1,27 @@
+id: humhub-detect
+info:
+  name: HumHub - Detect
+  severity: info
+  tags:
+  - humhub
+  - social
+  - community
+  - collaboration
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /static/js/humhub-app.js
+    - humhub.modules.ui.view.setState(
+    - humhub.config.set(
+  - type: status
+    status:
+    - 200

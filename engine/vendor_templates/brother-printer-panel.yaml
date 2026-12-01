@@ -1,0 +1,28 @@
+id: brother-printer-panel
+info:
+  name: Brother Printer Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - brother
+  - printer
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/general/status.html'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 && contains(tolower(body), "brother industries")
+    - status_code == 200 && contains(tolower(body), "brother printer")
+    - status_code == 200 && contains(tolower(body), "brother mfc")
+    - status_code == 200 && contains(tolower(body), "brother hl")
+    - status_code == 200 && contains(tolower(body), "brother dcp")
+    condition: or
+  - type: dsl
+    dsl:
+    - status_code == 200 && contains(tolower(body), "solutions.brother.com")
+    condition: and

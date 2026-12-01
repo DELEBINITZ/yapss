@@ -1,0 +1,26 @@
+id: turnkey-openvpn
+info:
+  name: TurnKey OpenVPN Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openvpn
+  - turnkey
+  - webshell
+  - vpn
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - TurnKey OpenVPN
+    - Web Shell
+  - type: status
+    status:
+    - 200

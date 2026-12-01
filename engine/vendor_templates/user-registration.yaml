@@ -1,0 +1,32 @@
+id: user-registration
+info:
+  name: WordPress User Registration & Membership Plugin Detection
+  severity: info
+  tags:
+  - wordpress
+  - wp-plugin
+  - user-registration
+  - tech
+  - wp
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/user-registration/readme.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - User Registration
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)Stable tag:\s*[\d.]+
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,30 @@
+id: vue-pacs-panel
+info:
+  name: Vue PACS - Panel
+  severity: info
+  tags:
+  - vue
+  - pacs
+  - panel
+  - login
+  - philips
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/portal/WebLogin.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Vue PACS</title>
+    - loginUsernameHidden
+    - loginPasswordHidden
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - vue

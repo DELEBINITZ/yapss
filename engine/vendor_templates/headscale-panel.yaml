@@ -1,0 +1,24 @@
+id: headscale-panel
+info:
+  name: Headscale - Login Panel
+  severity: info
+  tags:
+  - panel
+  - headscale
+  - vpn
+  - wireguard
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Headscale
+  - type: status
+    status:
+    - 200

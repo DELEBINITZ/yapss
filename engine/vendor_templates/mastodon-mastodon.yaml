@@ -1,0 +1,23 @@
+id: mastodon-mastodon
+info:
+  name: Mastodon-mastodon User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mastodon-mastodon
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://mastodon.social/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - profile:username

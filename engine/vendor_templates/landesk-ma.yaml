@@ -1,0 +1,20 @@
+id: landesk-ma
+info:
+  name: LANDESK(R) Management Agent Detect
+  severity: info
+  tags:
+  - tech
+  - landesk
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - LANDesk(R)
+    - Management Agent

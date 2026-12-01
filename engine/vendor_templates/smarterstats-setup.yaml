@@ -1,0 +1,29 @@
+id: smarterstats-setup
+info:
+  name: SmarterStats Setup Exposure
+  severity: high
+  tags:
+  - misconfig
+  - smarterstats
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Admin/frmWelcome.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SmarterStats - SmarterStats
+    - Create System Administrator
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

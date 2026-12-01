@@ -1,0 +1,25 @@
+id: cloudflare-external-image-resize
+info:
+  name: Cloudflare External Image Resizing Misconfiguration
+  severity: info
+  tags:
+  - cloudflare
+  - misconfig
+  - oast
+  - vuln
+requests:
+- raw:
+  - 'GET /cdn-cgi/image/width/https://{{interactsh-url}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: */*
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http

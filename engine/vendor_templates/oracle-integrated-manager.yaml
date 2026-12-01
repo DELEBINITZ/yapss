@@ -1,0 +1,26 @@
+id: oracle-integrated-manager
+info:
+  name: Oracle Integrated Lights Out Manager Login Panel - Detect
+  severity: info
+  tags:
+  - oracle
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/iPages/i_login.asp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Oracle(R) Integrated Lights Out Manager - Login</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

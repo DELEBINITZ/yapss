@@ -1,0 +1,27 @@
+id: opentouch-multimediaservices-panel
+info:
+  name: OpenTouch Multimedia Services - Detect
+  severity: info
+  tags:
+  - panel
+  - opentouch
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/authenticationform/login'
+  - '{{BaseURL}}/authenticationform/jsp/logonWeb.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - OpenTouch
+    - Multimedia Services
+    - Alcatel-Lucent
+  - type: status
+    status:
+    - 200

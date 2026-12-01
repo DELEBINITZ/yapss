@@ -1,0 +1,25 @@
+id: api-open-page-rank
+info:
+  name: Open Page Rank API Test
+  severity: info
+  tags:
+  - token-spray
+  - openpagerank
+requests:
+- raw:
+  - 'GET https://openpagerank.com/api/v1.0/getPageRank?domains[]=google.com HTTP/1.1
+
+    Host: openpagerank.com
+
+    API-OPR: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"page_rank_integer"'
+    - '"page_rank_decimal"'
+    - '"rank"'

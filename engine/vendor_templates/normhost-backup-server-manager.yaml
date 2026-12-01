@@ -1,0 +1,22 @@
+id: normhost-backup-server-manager
+info:
+  name: Normhost Backup Server Manager Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - normhost
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="Normhost Backup server manager
+  - type: status
+    status:
+    - 401

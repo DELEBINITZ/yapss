@@ -1,0 +1,26 @@
+id: caldera-c2
+info:
+  name: Caldera C2 - Detect
+  severity: info
+  tags:
+  - c2
+  - ir
+  - osint
+  - caldera
+  - panel
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login | CALDERA</title>
+    - <title>Magma | Caldera</title>
+  - type: status
+    status:
+    - 200

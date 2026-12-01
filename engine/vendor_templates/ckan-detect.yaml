@@ -1,0 +1,29 @@
+id: ckan-detect
+info:
+  name: CKAN - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - ckan
+  - data
+  - portal
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<meta name="generator" content="ckan [^"<]+"\s*/?>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /base/images/ckan.ico
+  - type: status
+    status:
+    - 200

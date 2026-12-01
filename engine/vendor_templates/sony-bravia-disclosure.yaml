@@ -1,0 +1,33 @@
+id: sony-bravia-disclosure
+info:
+  name: Sony BRAVIA Digital Signage 1.7.8 System API Information Disclosure
+  severity: low
+  tags:
+  - misconfig
+  - sony
+  - unauth
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/system'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"contentsServer":'
+    - '"networkInterfaces":'
+    - '"serverTime":'
+    - '"hostIp":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+    - application/json
+  - type: status
+    status:
+    - 200

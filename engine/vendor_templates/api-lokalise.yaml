@@ -1,0 +1,20 @@
+id: api-lokalise
+info:
+  name: Lokalise API Test
+  severity: info
+  tags:
+  - token-spray
+  - lokalise
+requests:
+- method: GET
+  path:
+  - https://api.lokalise.com/api2/teams
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"teams":'
+    - '"team_id":'
+    - '"name":'

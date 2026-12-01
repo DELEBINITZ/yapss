@@ -1,0 +1,22 @@
+id: olivetti-crf-detect
+info:
+  name: Olivetti CRF Detect
+  severity: info
+  tags:
+  - tech
+  - olivetti
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>Olivetti CRF</TITLE>
+  - type: status
+    status:
+    - 200

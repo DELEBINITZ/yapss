@@ -1,0 +1,38 @@
+id: piwik-unauthenticated-access
+info:
+  name: Piwik/Matomo - Unauthenticated Access
+  severity: high
+  tags:
+  - piwik
+  - matomo
+  - unauth
+  - exposure
+  - misconfig
+  - analytics
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?module=API&method=VisitsSummary.get&idSite=1&period=day&date=today&format=json&token_auth=anonymous'
+  - '{{BaseURL}}/matomo/index.php?module=API&method=VisitsSummary.get&idSite=1&period=day&date=today&format=json&token_auth=anonymous'
+  - '{{BaseURL}}/piwik/index.php?module=API&method=VisitsSummary.get&idSite=1&period=day&date=today&format=json&token_auth=anonymous'
+  - '{{BaseURL}}/index.php?module=API&method=SitesManager.getAllSites&format=json&token_auth=anonymous'
+  - '{{BaseURL}}/matomo/index.php?module=API&method=SitesManager.getAllSites&format=json&token_auth=anonymous'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - nb_visits
+    - nb_uniq_visitors
+    - nb_actions
+    - idsite
+    - main_url
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: openai-phish
+info:
+  name: openai phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - openai
+  - osint
+  - discovery
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Log in to OpenAI to continue to OpenAI Platform.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"openai.com")'
+    condition: and

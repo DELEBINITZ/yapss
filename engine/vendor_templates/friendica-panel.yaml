@@ -1,0 +1,26 @@
+id: friendica-panel
+info:
+  name: Friendica Panel - Detect
+  severity: info
+  tags:
+  - friendica
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - title="Search in Friendica
+    - Welcome to Friendica Social Network
+    - content="Friendica
+  - type: status
+    status:
+    - 200

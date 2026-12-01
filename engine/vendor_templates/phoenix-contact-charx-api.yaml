@@ -1,0 +1,21 @@
+id: phoenix-contact-charx-api
+info:
+  name: Phoenix Contact CHARX SEC-3XXX AC Charging Controller REST API - Detect
+  severity: info
+  tags:
+  - phoenix-contact
+  - charx
+  - ics
+  - api
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1.0/web/retained-data'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "charging_controllers", "system")
+    condition: and

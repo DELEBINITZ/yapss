@@ -1,0 +1,24 @@
+id: samsung-printer-detect
+info:
+  name: Samsung Printer Panel - Detect
+  severity: info
+  tags:
+  - iot
+  - panel
+  - samsung
+  - printer
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sws/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SyncThru Web Service
+  - type: status
+    status:
+    - 200

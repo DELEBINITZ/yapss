@@ -1,0 +1,33 @@
+id: server-private-keys
+info:
+  name: SSL/SSH/TLS/JWT Keys - Detect
+  severity: high
+  tags:
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - BEGIN OPENSSH PRIVATE KEY
+    - BEGIN PRIVATE KEY
+    - BEGIN RSA PRIVATE KEY
+    - BEGIN DSA PRIVATE KEY
+    - BEGIN EC PRIVATE KEY
+    - BEGIN PGP PRIVATE KEY BLOCK
+    - BEGIN ENCRYPTED PRIVATE KEY
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(body, "<html")'
+    - '!contains(body, "<HTML")'
+    condition: and

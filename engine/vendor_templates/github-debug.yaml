@@ -1,0 +1,23 @@
+id: github-debug
+info:
+  name: GitHub Debug Page
+  severity: info
+  tags:
+  - misconfig
+  - github
+  - debug
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - GitHub Debug
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: seaweedfs-unauth
+info:
+  name: SeaweedFS Filer - Unauthenticated Access
+  severity: high
+  tags:
+  - panel
+  - seaweedfs
+  - filer
+  - storage
+  - unauth
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>\s*SeaweedFS Filer.*</title>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - </span> New Folder
+    - </span> Upload
+  - type: status
+    status:
+    - 200

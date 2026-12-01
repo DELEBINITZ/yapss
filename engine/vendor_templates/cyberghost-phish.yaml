@@ -1,0 +1,28 @@
+id: cyberghost-phish
+info:
+  name: CyberGhost phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - cyberghost
+  - vpn
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Fast, Secure, &amp; Private VPN Service | CyberGhost VPN
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"cyberghostvpn.com")'
+    condition: and

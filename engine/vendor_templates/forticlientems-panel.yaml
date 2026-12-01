@@ -1,0 +1,26 @@
+id: forticlientems-panel
+info:
+  name: FortiClient Endpoint Management Server Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fortinet
+  - forticlient
+  - ems
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/signin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - FortiClient Endpoint Management Server
+  - type: status
+    status:
+    - 200

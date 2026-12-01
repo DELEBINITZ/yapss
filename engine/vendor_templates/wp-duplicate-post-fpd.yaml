@@ -1,0 +1,26 @@
+id: wp-duplicate-post-fpd
+info:
+  name: Duplicate Post - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - wp
+  - wp-plugin
+  - duplicate-post
+  - fpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/duplicate-post/duplicate-post.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Fatal error", "undefined function", "wp-content/plugins/duplicate-post/duplicate-post.php")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

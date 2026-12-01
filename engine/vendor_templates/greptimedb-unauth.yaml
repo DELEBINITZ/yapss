@@ -1,0 +1,30 @@
+id: greptimedb-unauth
+info:
+  name: GreptimeDB - Unauthenticated SQL API Exposure
+  severity: high
+  tags:
+  - misconfig
+  - unauth
+  - greptimedb
+  - database
+requests:
+- raw:
+  - 'POST /v1/sql HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    sql=SHOW TABLES
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "\"output\":", "\"records\":", "\"schema\":", "\"column_schemas\":", "\"execution_time_ms\":")
+    - 'contains(tolower(header), "x-greptime-format: greptimedb_v1") || contains(body, "\"Tables_in_public\"")'
+    - contains(content_type, "json")
+    - status_code == 200
+    condition: and

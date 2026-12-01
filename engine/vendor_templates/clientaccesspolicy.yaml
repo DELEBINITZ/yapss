@@ -1,0 +1,24 @@
+id: clientaccesspolicy
+info:
+  name: Silverlight cross-domain policy
+  severity: info
+  tags:
+  - miscellaneous
+  - misc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/clientaccesspolicy.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <access-policy>
+    - <cross-domain-access>
+    - domain uri=
+  - type: status
+    status:
+    - 200

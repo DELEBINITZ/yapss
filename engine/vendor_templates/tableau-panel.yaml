@@ -1,0 +1,23 @@
+id: tableau-panel
+info:
+  name: Tableau Python Server Panel - Detect
+  severity: info
+  tags:
+  - tableau
+  - panel
+  - python
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Tableau Python Server</title>
+  - type: status
+    status:
+    - 200

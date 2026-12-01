@@ -1,0 +1,24 @@
+id: cvent-panel-detect
+info:
+  name: Cvent Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cvent
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/Login.aspx'
+  - '{{BaseURL}}/manager/login.aspx'
+  - '{{BaseURL}}/GDSHost/Default.aspx'
+  - '{{BaseURL}}/events/EventRsvp.aspx'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Cvent Inc
+    - Cvent, Inc.

@@ -1,0 +1,23 @@
+id: zomato
+info:
+  name: Zomato User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - zomato
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.zomato.com/{{user}}/foodjourney
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '| Zomato'

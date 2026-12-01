@@ -1,0 +1,29 @@
+id: php-user-ini-disclosure
+info:
+  name: Php User.ini Disclosure
+  severity: medium
+  tags:
+  - exposure
+  - config
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/user.ini'
+  - '{{BaseURL}}/.user.ini'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - assert
+    - highlight
+    - opcache
+    - mssql
+    - oci8
+    - agent
+  - type: status
+    status:
+    - 200

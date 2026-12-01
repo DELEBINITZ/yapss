@@ -1,0 +1,27 @@
+id: craftcms-log-disclosure
+info:
+  name: Craft CMS - Log File Disclosure
+  severity: medium
+  tags:
+  - craftcms
+  - cms
+  - exposure
+  - logs
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/storage/logs/web.log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - craft_cms
+    - UrlManager
+    - schemaVersion
+  - type: status
+    status:
+    - 200

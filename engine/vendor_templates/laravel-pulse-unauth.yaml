@@ -1,0 +1,28 @@
+id: laravel-pulse-unauth
+info:
+  name: Laravel Pulse - Unauthenticated Dashboard Access
+  severity: medium
+  tags:
+  - laravel
+  - pulse
+  - monitoring
+  - misconfig
+  - unauth
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pulse'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Laravel Pulse
+    - livewire
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - laravel

@@ -1,0 +1,29 @@
+id: opensearch-dashboard-unauth
+info:
+  name: OpenSearch Dashboard - Unauth Access
+  severity: high
+  tags:
+  - opensearch
+  - dashboard
+  - misconfig
+  - unauth
+  - vuln
+requests:
+- raw:
+  - 'GET /app/home#/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /ui/fonts/source_sans_3/SourceSans3
+    - 'font-family: ''Source Code Pro'
+    - OpenSearch
+  - type: status
+    status:
+    - 200

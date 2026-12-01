@@ -1,0 +1,23 @@
+id: untappd
+info:
+  name: Untappd User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - untappd
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://untappd.com/user/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - on Untappd</title>

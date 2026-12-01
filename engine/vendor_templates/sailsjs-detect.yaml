@@ -1,0 +1,24 @@
+id: sailsjs-detect
+info:
+  name: Sails.js Framework - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - sailsjs
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'X-Powered-By: Sails'
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)set-cookie:\s*sails\.sid=

@@ -1,0 +1,28 @@
+id: wp-smushit-fpd
+info:
+  name: WP Smushit - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - wp
+  - wp-plugin
+  - wp-smushit
+  - fpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wp-smushit/core/cdn/class-cdn-controller.php'
+  - '{{BaseURL}}/wp-content/plugins/wp-smushit/wp-smush.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "wp-smushit")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

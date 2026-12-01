@@ -1,0 +1,27 @@
+id: graphql-playground
+info:
+  name: GraphQL Playground
+  severity: unknown
+  tags:
+  - misconfig
+  - graphql
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>GraphQL playground</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

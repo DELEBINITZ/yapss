@@ -1,0 +1,29 @@
+id: activemq-default-login
+info:
+  name: Apache ActiveMQ Default Login
+  severity: high
+  tags:
+  - apache
+  - activemq
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /admin/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Welcome to the Apache ActiveMQ Console of <b>
+    - <h2>Broker</h2>
+fingerprint:
+  technologies:
+  - apache

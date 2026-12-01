@@ -1,0 +1,23 @@
+id: avid-community
+info:
+  name: Avid Community User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-music
+  - avid-community
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://community.avid.com/members/{{user}}/default.aspx
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - My Activity

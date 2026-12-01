@@ -1,0 +1,22 @@
+id: adminset-panel
+info:
+  name: Adminset Login Panel
+  severity: info
+  tags:
+  - adminset
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AdminSet Login</title>
+  - type: status
+    status:
+    - 200

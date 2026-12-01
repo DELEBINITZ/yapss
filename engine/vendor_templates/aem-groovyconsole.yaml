@@ -1,0 +1,27 @@
+id: aem-groovyconsole
+info:
+  name: AEM Groovy Console Discovery
+  severity: critical
+  tags:
+  - aem
+  - adobe
+  - hackerone
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/groovyconsole'
+  - '{{BaseURL}}/etc/groovyconsole.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Groovy Console</title>
+    - Run Script
+    - Groovy Web Console
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: php-prober-exposure
+info:
+  name: PHP Prober - Exposure
+  severity: medium
+  tags:
+  - exposure
+  - php
+  - prober
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/prober.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Server Parameters
+    - PHP Prober
+    - Real-time Data
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - php

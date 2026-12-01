@@ -1,0 +1,24 @@
+id: weglot-api-key-exposure
+info:
+  name: Weglot API Key - Exposed
+  severity: medium
+  tags:
+  - exposure
+  - weglot
+  - api-key
+  - secret
+  - js
+  - misconfig
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/scripts/weglot.js'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "javascript")
+    - regex("wg_[a-f0-9]{32,40}", body)
+    - contains(body, "Weglot.initialize")
+    condition: and

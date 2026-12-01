@@ -1,0 +1,25 @@
+id: ruckus-smartzone-install
+info:
+  name: Ruckus SmartZone Exposed Installation
+  severity: high
+  tags:
+  - misconfig
+  - ruckus
+  - smartzone
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/adminweb/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Welcome to the Ruckus
+    - Setup Wizard
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,18 @@
+id: osu
+info:
+  name: Osu! User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - osu
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://osu.ppy.sh/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 302

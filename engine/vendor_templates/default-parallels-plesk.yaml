@@ -1,0 +1,21 @@
+id: default-parallels-plesk
+info:
+  name: Default Parallels Plesk Panel Page
+  severity: info
+  tags:
+  - tech
+  - default-page
+  - parallels
+  - plesk
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title>default parallels plesk panel page</title>", "welcome to parallels")
+    condition: and

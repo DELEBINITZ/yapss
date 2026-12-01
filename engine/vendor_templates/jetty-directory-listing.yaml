@@ -1,0 +1,30 @@
+id: jetty-directory-listing
+info:
+  name: Eclipse Jetty - Directory Listing Enabled
+  severity: low
+  tags:
+  - jetty
+  - misconfig
+  - exposure
+  - listing
+  - eclipse
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  - '{{BaseURL}}/static/'
+  - '{{BaseURL}}/resources/'
+  - '{{BaseURL}}/assets/'
+  - '{{BaseURL}}/files/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains_any(body, "Directory listing for", "Index of /", "[To Parent Directory]", "Directory: /")'
+    - contains_all(response, "Jetty", "jetty-dir.css")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - jetty

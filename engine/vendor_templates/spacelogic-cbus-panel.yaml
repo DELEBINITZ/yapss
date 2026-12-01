@@ -1,0 +1,25 @@
+id: spacelogic-cbus-panel
+info:
+  name: SpaceLogic C-Bus Home Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - spacelogic
+  - login
+  - schneider-electric
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SpaceLogic C-Bus Home</title>
+    - content="SpaceLogic C-Bus Home
+  - type: status
+    status:
+    - 200

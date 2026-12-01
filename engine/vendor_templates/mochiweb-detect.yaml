@@ -1,0 +1,19 @@
+id: mochiweb-detect
+info:
+  name: MochiWeb - Detect
+  severity: info
+  tags:
+  - tech
+  - mochiweb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - MochiWeb

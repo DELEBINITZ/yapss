@@ -1,0 +1,25 @@
+id: komga-panel
+info:
+  name: Komga Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - komga
+  - media
+  - manga
+  - comics
+  - selfhosted
+  - detect
+  - discovery
+  - login
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>komga</title>")
+    condition: and

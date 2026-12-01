@@ -1,0 +1,29 @@
+id: apache-tomcat-exposed
+info:
+  name: Tomcat Exposed - Detect
+  severity: info
+  tags:
+  - panel
+  - tomcat
+  - apache
+  - discovery
+  - login
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/host-manager/html'
+  - '{{BaseURL}}/manager/status'
+  - '{{BaseURL}}/manager/html'
+  - '{{BaseURL}}/docs/'
+  - '{{BaseURL}}/examples/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 || status_code == 401
+    - contains_any(to_lower(body), "apache tomcat", "tomcat-users.xml")
+    condition: and
+fingerprint:
+  technologies:
+  - tomcat
+  - apache

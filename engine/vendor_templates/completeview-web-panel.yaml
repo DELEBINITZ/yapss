@@ -1,0 +1,22 @@
+id: completeview-web-panel
+info:
+  name: CompleteView Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - completeview
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/en-US/login?return=/live-view'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CompleteView Web Client
+  - type: status
+    status:
+    - 200

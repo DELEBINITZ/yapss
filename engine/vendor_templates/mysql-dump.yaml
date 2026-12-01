@@ -1,0 +1,24 @@
+id: mysql-dump
+info:
+  name: MySQL - Dump Files
+  severity: medium
+  tags:
+  - exposure
+  - backup
+  - mysql
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?m)(?:DROP|CREATE|(?:UN)?LOCK) TABLE|INSERT INTO
+  - type: status
+    status:
+    - 200
+    - 206

@@ -1,0 +1,19 @@
+id: openvz-web-login
+info:
+  name: OpenVZ Web Panel Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openvz
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Login - OpenVZ Web Panel")
+    condition: and

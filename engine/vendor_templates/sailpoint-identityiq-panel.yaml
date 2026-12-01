@@ -1,0 +1,24 @@
+id: sailpoint-identityiq-panel
+info:
+  name: SailPoint IdentityIQ - Login Panel
+  severity: info
+  tags:
+  - panel
+  - sailpoint
+  - identityiq
+  - iga
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <TITLE>SailPoint IdentityIQ</TITLE>
+    - Copyright 2008 SailPoint Technologies
+  - type: status
+    status:
+    - 200

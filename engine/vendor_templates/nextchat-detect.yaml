@@ -1,0 +1,26 @@
+id: nextchat-detect
+info:
+  name: NextChat - Detect
+  severity: info
+  tags:
+  - tech
+  - chatgpt
+  - nextchat
+  - detect
+  - discovery
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>NextChat
+    - content="NextChat"
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: wanhuoa-smartupload-file-upload
+info:
+  name: Wanhu OA smartUpload.jsp - Arbitrary File Upload
+  severity: critical
+  tags:
+  - wanhu
+  - oa
+  - smartupload
+  - file-upload
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/defaultroot/extension/smartUpload.jsp?path=information&fileName=infoPicName&saveName=infoPicSaveName&tableName=infoPicTable&fileMaxSize=0&fileMaxNum=0&fileType=gif,jpg,bmp,jsp,png&fileMinWidth=0&fileMinHeight=0&fileMaxWidth=0&fileMaxHeight=0'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - "\u8BF7\u9009\u62E9\u8981\u4E0A\u4F20\u7684\u6587\u4EF6"
+    - "<TITLE>\u4E0A\u4F20\u9644\u4EF6</TITLE>"
+  - type: status
+    status:
+    - 200

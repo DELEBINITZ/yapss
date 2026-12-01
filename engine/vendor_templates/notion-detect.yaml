@@ -1,0 +1,23 @@
+id: notion-detect
+info:
+  name: Notion Detect
+  severity: info
+  tags:
+  - notion
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Notion \u2013 One workspace. Every team."
+    - Notion Labs, Inc.
+  - type: status
+    status:
+    - 200

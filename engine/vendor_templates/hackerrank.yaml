@@ -1,0 +1,23 @@
+id: hackerrank
+info:
+  name: HackerRank User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - hackerrank
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.hackerrank.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' | HackerRank</title>'

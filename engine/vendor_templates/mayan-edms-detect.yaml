@@ -1,0 +1,25 @@
+id: mayan-edms-detect
+info:
+  name: Mayan EDMS - Detect
+  severity: info
+  tags:
+  - tech
+  - mayan-edms
+  - edms
+  - dms
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - content="Mayan EDMS" name="title"
+    - mayan-edms-logo
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,20 @@
+id: unauthenticated-lansweeper
+info:
+  name: Unauthenticated Lansweeper Instance
+  severity: high
+  tags:
+  - lansweeper
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Default.aspx'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Main page - Lansweeper

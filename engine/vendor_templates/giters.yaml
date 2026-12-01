@@ -1,0 +1,23 @@
+id: giters
+info:
+  name: Giters User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - giters
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://giters.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' - Giters</title>'

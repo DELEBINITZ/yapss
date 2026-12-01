@@ -1,0 +1,26 @@
+id: apache-roller-detect
+info:
+  name: Apache Roller - Version Detection
+  severity: info
+  tags:
+  - tech
+  - apache
+  - roller
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/roller-ui/oauthKeys.rol'
+  - '{{BaseURL}}/roller/roller-ui/oauthKeys.rol'
+  - '{{BaseURL}}/roller-ui/login.rol'
+  - '{{BaseURL}}/roller/roller-ui/login.rol'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - Apache Roller Weblogger</a>\s*Version\s+[0-9]
+fingerprint:
+  technologies:
+  - apache

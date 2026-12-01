@@ -1,0 +1,23 @@
+id: bonita-portal-panel
+info:
+  name: Bonita Portal Login - Detect
+  severity: info
+  tags:
+  - bonita
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/bonita/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Bonita Portal
+  - type: status
+    status:
+    - 200

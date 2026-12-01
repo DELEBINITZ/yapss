@@ -1,0 +1,21 @@
+id: webtools-home
+info:
+  name: Webtools Home
+  severity: info
+  tags:
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wt2parser.cgi?home_en'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>WebTools | Home</title>
+  - type: status
+    status:
+    - 200

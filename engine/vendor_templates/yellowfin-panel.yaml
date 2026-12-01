@@ -1,0 +1,24 @@
+id: yellowfin-panel
+info:
+  name: Yellowfin Information Collaboration - Detect
+  severity: info
+  tags:
+  - yellowfin
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Yellowfin Information Collaboration</title>
+    - alt="Yellowfin"
+  - type: status
+    status:
+    - 200

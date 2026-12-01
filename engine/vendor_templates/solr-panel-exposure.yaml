@@ -1,0 +1,25 @@
+id: solr-panel-exposure
+info:
+  name: Apache Solr Admin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - solr
+  - apache
+  - admin
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/solr/'
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Solr Admin</title>
+fingerprint:
+  technologies:
+  - apache

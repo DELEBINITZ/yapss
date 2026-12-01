@@ -1,0 +1,23 @@
+id: federatedpress-mastodon-instance
+info:
+  name: Federated.press (Mastodon Instance) User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - federatedpress-mastodon-instance
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://federated.press/api/v1/accounts/lookup?acct={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - display_name

@@ -1,0 +1,28 @@
+id: nagios-xi-panel
+info:
+  name: Nagios XI Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - nagios
+  - nagios-xi
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/nagiosxi/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - alt="Nagios XI
+    - /nagiosxi/includes
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - nagios

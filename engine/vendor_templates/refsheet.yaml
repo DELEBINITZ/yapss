@@ -1,0 +1,23 @@
+id: refsheet
+info:
+  name: Refsheet User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - refsheet
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://refsheet.net/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - og:title

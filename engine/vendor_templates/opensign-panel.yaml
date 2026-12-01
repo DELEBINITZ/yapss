@@ -1,0 +1,22 @@
+id: opensign-panel
+info:
+  name: OpenSign Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - opensign
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/locales/en/translation.json'
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "OpenSign")
+    condition: and

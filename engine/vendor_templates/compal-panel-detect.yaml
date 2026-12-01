@@ -1,0 +1,19 @@
+id: compal-panel-detect
+info:
+  name: Compal CH7465LG Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - compal
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/common_page/login.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <!--for router status S-->

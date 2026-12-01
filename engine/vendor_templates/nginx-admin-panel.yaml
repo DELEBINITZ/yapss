@@ -1,0 +1,27 @@
+id: nginx-admin-panel
+info:
+  name: Nginx Admin Manager Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - nginx
+  - admin
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>(.*)Nginx Admin Manager(.*)</title>
+  - type: status
+    status:
+    - 401
+    - 200
+fingerprint:
+  technologies:
+  - nginx

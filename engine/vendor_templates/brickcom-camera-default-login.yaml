@@ -1,0 +1,31 @@
+id: brickcom-camera-default-login
+info:
+  name: Brickcom Camera - Default Login
+  severity: high
+  tags:
+  - iot
+  - camera
+  - default-login
+requests:
+- raw:
+  - 'GET /index_mjpg.html HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic YWRtaW46YWRtaW4=
+
+    Connection: close
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - var viewer='admin'
+    - Brickcom Corporation
+    - wledctl.cgi

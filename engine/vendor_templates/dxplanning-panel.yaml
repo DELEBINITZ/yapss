@@ -1,0 +1,22 @@
+id: dxplanning-panel
+info:
+  name: DXPlanning Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - dxplanning
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/DxPlanning/WebBooking/Version'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(body), 'dxplanning/webbooking/')
+    - contains(body, 'Webbooking</title>')
+    - status_code==200
+    condition: and

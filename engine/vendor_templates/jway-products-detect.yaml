@@ -1,0 +1,20 @@
+id: jway-products-detect
+info:
+  name: JWay Products - Detect
+  severity: info
+  tags:
+  - panel
+  - jway
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/generatedHomepage.html'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "jway.footer.url.help", "jway.footer.url.contact", "jway.footer.url.legal")
+    condition: and

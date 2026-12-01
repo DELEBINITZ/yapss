@@ -1,0 +1,22 @@
+id: anima-takeover
+info:
+  name: Anima Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - If this is your website and you've just created it, try refreshing in a minute

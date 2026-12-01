@@ -1,0 +1,25 @@
+id: drupal-install
+info:
+  name: Drupal Install
+  severity: high
+  tags:
+  - misconfig
+  - drupal
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php?profile=default'
+  - '{{BaseURL}}/core/install.php'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Choose language | Drupal</title>
+fingerprint:
+  technologies:
+  - drupal

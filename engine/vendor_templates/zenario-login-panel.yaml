@@ -1,0 +1,23 @@
+id: zenario-login-panel
+info:
+  name: Zenario Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zenario
+  - tribalsystems
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/zenario/admin/welcome.php'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to Zenario

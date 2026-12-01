@@ -1,0 +1,22 @@
+id: apollo-sandbox-ui-exposed
+info:
+  name: Apollo Sandbox UI - Exposed
+  severity: low
+  tags:
+  - apollo
+  - misconfig
+  - exposure
+  - graphql
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "<title>Apollo Server", "<title>Apollo Router")
+    - contains_any(body, "Apollo Sandbox", "apollo.dev")
+    condition: and

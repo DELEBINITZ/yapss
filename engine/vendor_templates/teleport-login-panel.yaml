@@ -1,0 +1,22 @@
+id: teleport-login-panel
+info:
+  name: Teleport Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - teleport
+  - login
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webapi/ping'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - '"server_version"\s*:\s*"\d+\.\d+\.\d+"'
+    - teleport

@@ -1,0 +1,23 @@
+id: nmon-login-panel
+info:
+  name: nMon Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - nmon
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?route=signin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>nMon</title>
+  - type: status
+    status:
+    - 200

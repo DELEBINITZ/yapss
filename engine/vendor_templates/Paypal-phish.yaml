@@ -1,0 +1,28 @@
+id: Paypal-phish
+info:
+  name: Paypal phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - paypal
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Log in to PayPal automatically for faster checkout without entering your password wherever you're logged in with your
+      Google account.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"paypal.com")'
+    condition: and

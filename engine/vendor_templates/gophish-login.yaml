@@ -1,0 +1,22 @@
+id: gophish-login
+info:
+  name: Gophish Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - gophish
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Gophish - Login</title>
+  - type: status
+    status:
+    - 200

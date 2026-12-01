@@ -1,0 +1,19 @@
+id: default-plesk-page
+info:
+  name: Plesk Default Test Page
+  severity: info
+  tags:
+  - tech
+  - plesk
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Web Server's Default Page</title>

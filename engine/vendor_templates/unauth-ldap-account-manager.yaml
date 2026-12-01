@@ -1,0 +1,30 @@
+id: unauth-ldap-account-manager
+info:
+  name: Unauthenticated LDAP Account Manager
+  severity: medium
+  tags:
+  - ldap
+  - misconfig
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/templates/config/profmanage.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - LDAP Account Manager
+    - Profile management
+    - Add profile
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,31 @@
+id: omeka-s-detect
+info:
+  name: Omeka S - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - omeka
+  - omeka-s
+  - library
+  - research
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*Omeka S[^<]*</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /application/asset/
+    - '&#x2F;application&#x2F;asset&#x2F;'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: maven-settings-xml-exposure
+info:
+  name: Apache Maven settings.xml Credentials - Exposure
+  severity: high
+  tags:
+  - exposure
+  - config
+  - maven
+  - java
+  - credentials
+  - files
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/settings.xml'
+  - '{{BaseURL}}/.m2/settings.xml'
+  - '{{BaseURL}}/conf/settings.xml'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "maven.apache.org/SETTINGS", "<server>", "<password>")
+    - '!contains_any(tolower(body), "<html", "<!doctype", "<script", "<meta", "application/json", "application/javascript",
+      "image/", "mongodb over http")'
+    condition: and

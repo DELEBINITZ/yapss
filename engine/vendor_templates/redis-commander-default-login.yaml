@@ -1,0 +1,32 @@
+id: redis-commander-default-login
+info:
+  name: Redis Commander - Default Login
+  severity: high
+  tags:
+  - default-login
+  - redis
+  - vuln
+requests:
+- raw:
+  - 'POST /signin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"bearerToken":'
+    - '"queryToken":'
+    - '"ok":true'
+  - type: status
+    status:
+    - 200

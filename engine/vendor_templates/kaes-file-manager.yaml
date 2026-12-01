@@ -1,0 +1,24 @@
+id: kaes-file-manager
+info:
+  name: Kae's File Manager Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kaes
+  - filemanager
+  - kfm
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/kfm/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - File Manager - Kae's File Manager
+  - type: status
+    status:
+    - 200

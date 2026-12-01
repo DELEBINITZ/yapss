@@ -1,0 +1,28 @@
+id: apache-kyuubi-config
+info:
+  name: Apache Kyuubi - Configuration Exposure
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - kyuubi
+  - apache
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/engine-ui/0.0.0.0:4040/environment/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Environment</title>
+    - kyuubi
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

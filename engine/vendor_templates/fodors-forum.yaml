@@ -1,0 +1,23 @@
+id: fodors-forum
+info:
+  name: Fodors Forum User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - fodors-forum
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.fodors.com/community/profile/{{user}}/forum-activity
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Member since

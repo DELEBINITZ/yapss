@@ -1,0 +1,20 @@
+id: kentico-login
+info:
+  name: Kentico Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - kentico
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/CMSPages/logon.aspx'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==200
+    - contains(tolower(body), 'cmspages/getresource.ashx')
+    condition: and

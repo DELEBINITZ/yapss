@@ -1,0 +1,21 @@
+id: dockwatch-panel
+info:
+  name: Dockwatch Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - dockwatch
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "dockwatch-maintenance", "Restart Dockwatch")
+    - status_code == 200
+    condition: and

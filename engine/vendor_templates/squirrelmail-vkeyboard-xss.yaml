@@ -1,0 +1,29 @@
+id: squirrelmail-vkeyboard-xss
+info:
+  name: SquirrelMail Virtual Keyboard <=0.9.1 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - squirrelmail
+  - plugin
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/plugins/vkeyboard/vkeyboard.php?passformname={{url_encode(payload)}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - onclick="window.opener.document.forms[0].{{payload}}
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

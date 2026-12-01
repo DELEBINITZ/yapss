@@ -1,0 +1,26 @@
+id: wp-better-wp-security-login-disclosure
+info:
+  name: WordPress Solid Security < 9.0.1 - Unauthenticated Login Page Disclosure
+  severity: medium
+  tags:
+  - wordpress
+  - wp-plugin
+  - wp
+  - exposure
+  - ithemes
+  - solid-security
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "itsec-hb-token=")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

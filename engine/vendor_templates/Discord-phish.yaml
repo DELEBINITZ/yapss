@@ -1,0 +1,27 @@
+id: Discord-phish
+info:
+  name: Discord phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - discord
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Discord | Your Place to Talk and Hang Out
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"discord.com")'
+    condition: and

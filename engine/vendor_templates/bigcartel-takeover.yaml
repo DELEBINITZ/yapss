@@ -1,0 +1,26 @@
+id: bigcartel-takeover
+info:
+  name: Bigcartel Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <h1>Oops! We couldn&#8217;t find that page.</h1>
+  - type: dsl
+    dsl:
+    - '!contains(host,"bigcartel.com")'
+    condition: and

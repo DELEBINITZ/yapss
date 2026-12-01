@@ -1,0 +1,32 @@
+id: apple-app-site-association
+info:
+  name: Apple app site association for harvesting end points
+  severity: info
+  tags:
+  - miscellaneous
+  - misc
+  - apple
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.well-known/apple-app-site-association'
+  - '{{BaseURL}}/well-known/apple-app-site-association'
+  - '{{BaseURL}}/apple-app-site-association'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - applinks
+    - appID
+    - paths
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

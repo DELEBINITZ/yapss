@@ -1,0 +1,24 @@
+id: vscode-slnx-sqlite-disclosure
+info:
+  name: Visual Studio Code - Slnx.SQLite File Disclosure
+  severity: high
+  tags:
+  - vscode
+  - visual-studio
+  - sqlite
+  - disclosure
+  - exposure
+  - file
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/slnx.sqlite'
+  - '{{BaseURL}}/.vs/slnx.sqlite'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "SQLite format", "TABLE", "UPDATE")
+    - status_code == 200
+    condition: and

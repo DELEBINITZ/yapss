@@ -1,0 +1,37 @@
+id: powerdns-monitor-exposure
+info:
+  name: PowerDNS Authoritative Server Monitor - Unauthenticated Exposure
+  severity: medium
+  tags:
+  - exposure
+  - misconfig
+  - powerdns
+  - dns
+  - monitor
+  - unauth
+  - panel
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  - '{{BaseURL}}/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - PowerDNS Authoritative Server Monitor
+    - PowerDNS
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Queries/second
+    - Remote server IP addresses
+    - Log Messages
+    - Variables
+    - Cache hitrate
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: incapptic-connect-panel
+info:
+  name: Ivanti Incapptic Connect Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ivanti
+  - incapptic-connect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/static/img/custom_icons/favicon.ico'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==200
+    - contains(tolower(body), 'incapptic')
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code==200
+    - ('-1067582922' == mmh3(base64_py(body)))
+    condition: and

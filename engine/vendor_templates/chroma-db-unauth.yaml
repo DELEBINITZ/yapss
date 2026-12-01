@@ -1,0 +1,31 @@
+id: chroma-db-unauth
+info:
+  name: Chroma DB - Information Disclosure
+  severity: high
+  tags:
+  - misconfig
+  - api
+  - info-leak
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/collections?tenant=default_tenant&database=default_database'
+  - '{{BaseURL}}/api/v2/tenants/default_tenant/databases/default_database/collections'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"sync_threshold":'
+    - '"log_position"'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

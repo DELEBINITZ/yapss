@@ -1,0 +1,21 @@
+id: uipath-orchestrator-panel
+info:
+  name: UiPath Orchestrator Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - uipath
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Account/Login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>uipath orchestrator")
+    condition: and

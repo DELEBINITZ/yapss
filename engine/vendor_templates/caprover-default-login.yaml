@@ -1,0 +1,31 @@
+id: caprover-default-login
+info:
+  name: Caprover - Default Login
+  severity: high
+  tags:
+  - caprover
+  - default-login
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'POST /api/v2/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+    x-namespace: captain
+
+
+    {"password":"{{password}}"}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "status\":100", "Login succeeded", "token\":")
+    - contains(header, "application/json")
+    - status_code == 200
+    condition: and

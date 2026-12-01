@@ -1,0 +1,28 @@
+id: wp-arforms-listing
+info:
+  name: WordPress Plugin Arforms Listing
+  severity: info
+  tags:
+  - listing
+  - plugin
+  - edb
+  - wordpress
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/arforms/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - wp-content/plugins/arforms/
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

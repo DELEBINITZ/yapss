@@ -1,0 +1,24 @@
+id: wp-license-file
+info:
+  name: WordPress license file disclosure
+  severity: info
+  tags:
+  - wordpress
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/license.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - WordPress - Web publishing software
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

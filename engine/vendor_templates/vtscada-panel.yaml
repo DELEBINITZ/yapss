@@ -1,0 +1,30 @@
+id: vtscada-panel
+info:
+  name: VTScada - Internet Client Panel
+  severity: info
+  tags:
+  - panel
+  - scada
+  - ics
+  - vtscada
+  - trihedral
+  - utilities
+  - water
+  - oil-gas
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - VTScada Anywhere
+    - VTScada
+    - trihedral.com
+  - type: status
+    status:
+    - 200

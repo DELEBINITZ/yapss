@@ -1,0 +1,22 @@
+id: openai-plugin
+info:
+  name: OpenAI Plugin Detection
+  severity: info
+  tags:
+  - tech
+  - openai
+  - plugin
+  - discovery
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.well-known/ai-plugin.json'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"schema_version":'
+    - '"name_for_model":'

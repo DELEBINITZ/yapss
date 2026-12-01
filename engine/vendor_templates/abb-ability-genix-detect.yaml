@@ -1,0 +1,25 @@
+id: abb-ability-genix-detect
+info:
+  name: ABB Ability Genix Industrial Analytics and AI Suite - Detect
+  severity: info
+  tags:
+  - tech
+  - abb
+  - genix
+  - iiot
+  - ics
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>ABB Ability&trade; Genix Industrial Analytics and AI Suite</title>
+    - assets/abb_favicon.ico
+  - type: status
+    status:
+    - 200

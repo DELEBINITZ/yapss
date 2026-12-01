@@ -1,0 +1,30 @@
+id: miniflux-panel
+info:
+  name: Miniflux - Login Panel
+  severity: info
+  tags:
+  - panel
+  - miniflux
+  - rss
+  - login
+  - signin
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Sign In - Miniflux</title>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - data-add-subscription-url="/subscribe"
+    - data-refresh-all-feeds-url="/feeds/refresh"
+  - type: status
+    status:
+    - 200

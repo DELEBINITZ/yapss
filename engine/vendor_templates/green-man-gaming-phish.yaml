@@ -1,0 +1,28 @@
+id: green-man-gaming-phish
+info:
+  name: Green Man Gaming phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - green-man-gaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Buy games & game keys with Green Man Gaming - get the best prices, awesome bundles & exclusive game deals daily! Visit
+      to explore Green Man Gaming now!
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"greenmangaming.com")'
+    condition: and

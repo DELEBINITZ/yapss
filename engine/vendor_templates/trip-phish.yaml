@@ -1,0 +1,27 @@
+id: trip-phish
+info:
+  name: trip phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - trip
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Trip.com: Book cheap flights, hotels, car rentals, trains and more'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"trip.com")'
+    condition: and

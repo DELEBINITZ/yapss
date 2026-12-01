@@ -1,0 +1,24 @@
+id: connectwise-panel
+info:
+  name: ConnectWise Control Remote Support Software Panel - Detect
+  severity: info
+  tags:
+  - screenconnect
+  - panel
+  - connectwise
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Login'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(header, "ScreenConnect")
+    - contains(body, "ConnectWise Control Remote Support")
+    condition: or
+  - type: status
+    status:
+    - 200

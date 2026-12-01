@@ -1,0 +1,20 @@
+id: api-orbintelligence
+info:
+  name: ORB Intelligence API Test
+  severity: info
+  tags:
+  - token-spray
+  - orbintelligence
+requests:
+- method: GET
+  path:
+  - https://api.orb-intelligence.com/3/fetch/1/?api_key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"entity_type":'
+    - '"company_status":'
+    - '"orb_num":'

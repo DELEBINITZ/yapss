@@ -1,0 +1,36 @@
+id: nagios-default-login
+info:
+  name: Nagios Default Login
+  severity: high
+  tags:
+  - nagios
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /nagios/side.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Current Status
+    - Reports
+fingerprint:
+  technologies:
+  - nagios

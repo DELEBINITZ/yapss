@@ -1,0 +1,35 @@
+id: sensitive-storage-data-expose
+info:
+  name: Sensitive Storage Data - Detect
+  severity: medium
+  tags:
+  - expose
+  - listing
+  - config
+  - logs
+  - storage
+  - edb
+  - files
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/storage/'
+  - '{{BaseURL}}/api_smartapp/storage/'
+  - '{{BaseURL}}/equipbid/storage/'
+  - '{{BaseURL}}/server/storage/'
+  - '{{BaseURL}}/intikal/storage/'
+  - '{{BaseURL}}/elocker_old/storage/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - oauth-private.key
+    - oauth-private.key
+  - type: status
+    status:
+    - 200

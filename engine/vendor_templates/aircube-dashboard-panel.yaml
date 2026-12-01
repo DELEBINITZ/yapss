@@ -1,0 +1,22 @@
+id: aircube-dashboard-panel
+info:
+  name: airCube Dashboard Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - aircube
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - AirCube Dashboard
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: hikvision-info-leak
+info:
+  name: Hikvision Configuration File - Detect
+  severity: medium
+  tags:
+  - exposure
+  - config
+  - hikvision
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config/user.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <user name=
+    - password=
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/xml

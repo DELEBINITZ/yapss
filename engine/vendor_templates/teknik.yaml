@@ -1,0 +1,23 @@
+id: teknik
+info:
+  name: Teknik User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - teknik
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://user.teknik.io/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Public Key

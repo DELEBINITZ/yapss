@@ -1,0 +1,23 @@
+id: public
+info:
+  name: Public User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-finance
+  - public
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://public.com/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ) Investment Portfolio on Public

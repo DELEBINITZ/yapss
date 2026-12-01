@@ -1,0 +1,28 @@
+id: expressvpn-phish
+info:
+  name: ExpressVPN phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - expressvpn
+  - vpn
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>ExpressVPN: Best VPN Service for Speed & Privacy in 2025'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"expressvpn.com")'
+    condition: and

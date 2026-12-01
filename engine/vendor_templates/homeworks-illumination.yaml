@@ -1,0 +1,24 @@
+id: homeworks-illumination
+info:
+  name: HomeWorks Illumination Web Keypad
+  severity: low
+  tags:
+  - misconfig
+  - iot
+  - homeworks
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - HomeWorks Illumination Web Keypad
+    - Lutron HomeWorks
+  - type: status
+    status:
+    - 200

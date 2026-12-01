@@ -1,0 +1,22 @@
+id: dify-panel
+info:
+  name: Dify Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - dify
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/signin'
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Dify")
+    - status_code == 200
+    condition: and

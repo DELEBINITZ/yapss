@@ -1,0 +1,29 @@
+id: metadata-service-hetzner
+info:
+  name: Hetzner Cloud Metadata Service Check
+  severity: critical
+  tags:
+  - exposure
+  - config
+  - hetzner
+  - proxy
+  - misconfig
+  - metadata
+  - vuln
+requests:
+- raw:
+  - 'GET http://{{hostval}}/v1/metadata/private-networks HTTP/1.1
+
+    Host: {{hostval}}
+
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'alias_ips:'
+    - 'local-ipv4:'
+    - 'instance-id:'

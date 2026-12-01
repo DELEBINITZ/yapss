@@ -1,0 +1,27 @@
+id: spotify-phish
+info:
+  name: spotify phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - spotify
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Spotify - Web Player: Music for everyone'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"spotify.com")'
+    condition: and

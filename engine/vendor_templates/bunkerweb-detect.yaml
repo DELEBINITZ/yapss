@@ -1,0 +1,24 @@
+id: bunkerweb-detect
+info:
+  name: BunkerWeb - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - bunkerweb
+  - waf
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>BunkerWeb</title>
+    - https://www.bunkerweb.io/?utm_campaign=self&utm_source=bwdefault
+  - type: status
+    status:
+    - 200

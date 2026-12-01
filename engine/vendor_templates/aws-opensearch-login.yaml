@@ -1,0 +1,24 @@
+id: aws-opensearch-login
+info:
+  name: AWS OpenSearch Login - Detect
+  severity: info
+  tags:
+  - panel
+  - opensearch
+  - aws
+  - amazon
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_dashboards/app/login'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Please login to OpenSearch Dashboards

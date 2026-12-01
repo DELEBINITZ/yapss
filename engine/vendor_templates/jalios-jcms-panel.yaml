@@ -1,0 +1,24 @@
+id: jalios-jcms-panel
+info:
+  name: Jalios JCMS Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - jalios
+  - jcms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/front/privateLogin.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="Jalios JCMS
+    - jalios-login
+    - JCMS_login
+    - /jcms/

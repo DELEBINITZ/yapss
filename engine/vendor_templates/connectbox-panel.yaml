@@ -1,0 +1,29 @@
+id: connectbox-panel
+info:
+  name: Connect Box Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - connectbox
+  - iot
+  - upc
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - NET-DK/1.0
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - ../common_page/(.*).html
+  - type: status
+    status:
+    - 302

@@ -1,0 +1,25 @@
+id: admidio-detect
+info:
+  name: Admidio - Detect
+  severity: info
+  tags:
+  - tech
+  - admidio
+  - membership
+  - management
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /adm_program/
+    - /adm_themes/
+  - type: status
+    status:
+    - 200

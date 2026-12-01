@@ -1,0 +1,21 @@
+id: launchdarkly-detect
+info:
+  name: LaunchDarkly - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - launchdarkly
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - LDClient.initialize
+    - ldclient.min.js
+    - launchdarkly-js-client-sdk

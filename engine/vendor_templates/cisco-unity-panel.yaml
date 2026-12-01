@@ -1,0 +1,30 @@
+id: cisco-unity-panel
+info:
+  name: Cisco Unity Connection Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cisco
+  - unity
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cuadmin/home.do'
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Cisco Unity Connection Administration
+    - '>Cisco Unity Connection</a>'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - cisco

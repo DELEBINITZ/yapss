@@ -1,0 +1,24 @@
+id: m-bus-panel
+info:
+  name: M-Bus Converter Web Interface - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - m-bus
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>JC-e converter webinterface</title>
+  - type: status
+    status:
+    - 200

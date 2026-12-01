@@ -1,0 +1,24 @@
+id: submitty-login
+info:
+  name: Submitty Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - submitty
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/authentication/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - submitty-banner
+    - https://submitty.org
+  - type: status
+    status:
+    - 200

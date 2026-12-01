@@ -1,0 +1,21 @@
+id: neo4j-neodash-detect
+info:
+  name: Neo4j Neodash - Detect
+  severity: info
+  tags:
+  - tech
+  - neodash
+  - neo4j
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>NeoDash - Neo4j Dashboard Builder")
+    - status_code == 200
+    condition: and

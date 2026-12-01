@@ -1,0 +1,20 @@
+id: api-thedogapi
+info:
+  name: TheDogApi API Test
+  severity: info
+  tags:
+  - token-spray
+  - thedogapi
+requests:
+- method: GET
+  path:
+  - https://api.thedogapi.com/v1/votes
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'id":'
+    - 'image_id":'
+    - 'sub_id":'

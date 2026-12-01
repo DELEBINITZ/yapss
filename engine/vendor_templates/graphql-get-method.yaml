@@ -1,0 +1,27 @@
+id: graphql-get-method
+info:
+  name: GraphQL CSRF / GET method
+  severity: info
+  tags:
+  - graphql
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/graphql?query={__typename}'
+  - '{{BaseURL}}/api/graphql?query={__typename}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"query"'
+    - '"data"'
+    - '"__typename"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

@@ -1,0 +1,28 @@
+id: writefreely-detect
+info:
+  name: WriteFreely - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - writefreely
+  - cms
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?mi)^set-cookie:\s*wfu=
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)href=["']/?css/write(?:3)?\.css
+  - type: status
+    status:
+    - 200

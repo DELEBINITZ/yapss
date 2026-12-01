@@ -1,0 +1,20 @@
+id: tongda-meeting-unauth
+info:
+  name: Tongda OA Meeting - Unauthorized Access
+  severity: medium
+  tags:
+  - tongda
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/general/calendar/arrange/get_cal_list.php?starttime=1548058874&endtime=33165447106&view=agendaDay'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 && contains(header, 'application/json')
+    - contains_all(body, 'creator\":', 'originalTitle\":', 'view\":', 'type\":')
+    condition: and

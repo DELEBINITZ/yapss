@@ -1,0 +1,31 @@
+id: gitlab-phish
+info:
+  name: GitLab phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - gitlab
+  - developer
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>The most-comprehensive AI-powered DevSecOps platform
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"gitlab.com")'
+    condition: and
+fingerprint:
+  technologies:
+  - gitlab

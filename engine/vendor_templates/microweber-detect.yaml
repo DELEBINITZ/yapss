@@ -1,0 +1,23 @@
+id: microweber-detect
+info:
+  name: Microweber Detect
+  severity: info
+  tags:
+  - tech
+  - microweber
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"generator" content="Microweber" />'
+  - type: status
+    status:
+    - 200

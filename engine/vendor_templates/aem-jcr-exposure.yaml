@@ -1,0 +1,24 @@
+id: aem-jcr-exposure
+info:
+  name: Adobe AEM JCR Compare Exposure
+  severity: medium
+  tags:
+  - aem
+  - adobe
+  - exposure
+  - misconfiguration
+  - jcr
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jcr:content.json'
+  - '{{BaseURL}}/etc/replication/agents.author/publish/jcr:content.json'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains_all(body, "jcr:createdBy", "cq:template")
+    condition: and

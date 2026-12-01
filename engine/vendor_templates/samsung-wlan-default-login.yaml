@@ -1,0 +1,29 @@
+id: samsung-wlan-default-login
+info:
+  name: Samsung Wlan AP (WEA453e) Default Login
+  severity: high
+  tags:
+  - samsung
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /main.ehp HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    httpd;General;lang=en&login_id={{username}}&login_pw={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - document.formParent2.changepasswd1.value
+    - passwd_change.ehp
+  - type: status
+    status:
+    - 200

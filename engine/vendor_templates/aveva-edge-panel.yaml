@@ -1,0 +1,22 @@
+id: aveva-edge-panel
+info:
+  name: AVEVA Edge SCADA - Login Panel
+  severity: info
+  tags:
+  - panel
+  - aveva
+  - edge
+  - scada
+  - ics
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "ISSymbol1.ProductName = \"AVEVA Edge\"", "GENERATOR\" content=\"AVEVA Edge")
+    condition: and

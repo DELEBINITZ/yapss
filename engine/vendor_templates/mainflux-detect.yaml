@@ -1,0 +1,26 @@
+id: mainflux-detect
+info:
+  name: Mainflux - Detect
+  severity: info
+  tags:
+  - mainflux
+  - magistrala
+  - tech
+  - iot
+  - device-management
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Mainflux</title>
+    - src="assets/env.js"
+  - type: status
+    status:
+    - 200

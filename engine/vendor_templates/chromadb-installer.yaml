@@ -1,0 +1,20 @@
+id: chromadb-installer
+info:
+  name: ChromaDB Installer - Detected
+  severity: info
+  tags:
+  - admin
+  - chromadb
+  - ai
+  - ml
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "<title>Chromadb Admin","Chroma connection string</label>","Authentication Type</div>")
+    condition: and

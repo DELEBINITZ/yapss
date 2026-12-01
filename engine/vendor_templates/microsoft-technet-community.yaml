@@ -1,0 +1,23 @@
+id: microsoft-technet-community
+info:
+  name: Microsoft Technet Community User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - microsoft-technet-community
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://social.technet.microsoft.com/profile/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s Profile</title>

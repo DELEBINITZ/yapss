@@ -1,0 +1,19 @@
+id: jitsi-meet-detect
+info:
+  name: Jitsi Meet Page Detect
+  severity: info
+  tags:
+  - tech
+  - jitsi
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title>jitsi meet</title>", "jitsimeetjs.app")
+    condition: and

@@ -1,0 +1,22 @@
+id: materialize-css-detect
+info:
+  name: Materialize CSS - Detect
+  severity: info
+  tags:
+  - tech
+  - materialize
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)href=["'][^"']*materialize(?:[\.-]min)?\.css
+    - (?i)src=["'][^"']*materialize(?:[\.-]min)?\.js
+    - (?i)class=["'][^"']*waves-effect
+    - (?i)class=["'][^"']*materialize-textarea

@@ -1,0 +1,26 @@
+id: easydiffusion-panel
+info:
+  name: Easy Diffusion Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - easydiffusion
+  - stable-diffusion
+  - ai
+  - image-generation
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Easy Diffusion</title>
+  - type: status
+    status:
+    - 200

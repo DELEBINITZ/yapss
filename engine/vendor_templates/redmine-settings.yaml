@@ -1,0 +1,29 @@
+id: redmine-settings
+info:
+  name: Redmine settings.yml File Disclosure
+  severity: info
+  tags:
+  - misconfig
+  - redmine
+  - devops
+  - files
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/settings.yml'
+  - '{{BaseURL}}/config/settings.yml'
+  - '{{BaseURL}}/redmine/config/settings.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'format:'
+    - 'default:'
+    - Redmine
+  - type: status
+    status:
+    - 200

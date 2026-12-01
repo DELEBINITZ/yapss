@@ -1,0 +1,31 @@
+id: azure-phish
+info:
+  name: Microsoft Azure phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - azure
+  - microsoft
+  - cloud
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Invent with purpose, realize cost savings, and make your organization more efficient with Microsoft Azure\u2019s open\
+      \ and flexible cloud computing platform."
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"azure.com")'
+    - '!contains(host,"microsoft.com")'
+    condition: and

@@ -1,0 +1,28 @@
+id: anz-phish
+info:
+  name: ANZ phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - anz
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "<title>ANZ Personal \u2013 Bank accounts, home loans, credit cards &amp; more | ANZ"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"anz.com")'
+    condition: and

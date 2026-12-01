@@ -1,0 +1,22 @@
+id: fastly-backend-info-disclosure
+info:
+  name: Fastly Backend Server Information Disclosure
+  severity: low
+  tags:
+  - exposure
+  - fastly
+  - cdn
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(tolower(header), "x-served-by", "x-cache-hits", "fastly")
+    - contains(tolower(header), "x-backend-server")
+    - '!regex("(?i)x-backend-server:\\s*(nginx|apache|httpd|iis|tomcat)\\s*$", header)'
+    condition: and

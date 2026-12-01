@@ -1,0 +1,23 @@
+id: shopizer-detect
+info:
+  name: Shopizer Detection
+  severity: info
+  tags:
+  - tech
+  - shopizer
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/shop/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Powered by <a href="http://www.shopizer.com"

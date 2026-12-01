@@ -1,0 +1,23 @@
+id: subrion-cms-detect
+info:
+  name: Subrion CMS Detect
+  severity: info
+  tags:
+  - subrion
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - subrion.org" title="Open Source CMS">Subrion CMS
+    - Subrion CMS - Open Source Content Management System
+  - type: status
+    status:
+    - 200

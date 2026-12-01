@@ -1,0 +1,23 @@
+id: policja2009
+info:
+  name: Policja2009 User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - policja2009
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://www.policja2009.fora.pl/search.php?search_author={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Znaleziono

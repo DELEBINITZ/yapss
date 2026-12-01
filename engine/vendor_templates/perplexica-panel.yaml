@@ -1,0 +1,26 @@
+id: perplexica-panel
+info:
+  name: Perplexica Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - perplexica
+  - ai
+  - search
+  - llm
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Perplexica
+  - type: status
+    status:
+    - 200

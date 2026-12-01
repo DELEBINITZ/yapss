@@ -1,0 +1,21 @@
+id: leantime-install-page-exposed
+info:
+  name: Leantime - Unfinished Installation
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - leantime
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "leantime-version", "create an administrator account")
+    - contains(content_type, "text/html")
+    - status_code == 200
+    condition: and

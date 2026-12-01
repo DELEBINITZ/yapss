@@ -1,0 +1,24 @@
+id: ctrlpanel-installer
+info:
+  name: CtrlPanel Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - ctrlpanel
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/installer/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - CtrlPanel | installer
+    - <title>CtrlPanel.gg installer Script
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: apprise-api-detect
+info:
+  name: Apprise API - Detect
+  severity: info
+  tags:
+  - tech
+  - apprise
+  - api
+  - notification
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>\s*Apprise API\s*</title>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /s/favicon.ico
+    - Apprise Logo
+  - type: status
+    status:
+    - 200

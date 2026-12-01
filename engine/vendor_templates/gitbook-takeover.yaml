@@ -1,0 +1,25 @@
+id: gitbook-takeover
+info:
+  name: gitbook takeover detection
+  severity: high
+  tags:
+  - takeover
+  - gitbook
+  - hackerone
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: and
+    words:
+    - If you need specifics, here's the error
+    - Domain not found

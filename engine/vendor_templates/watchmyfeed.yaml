@@ -1,0 +1,23 @@
+id: watchmyfeed
+info:
+  name: Watchmyfeed User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - watchmyfeed
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://watchmyfeed.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SEND ME A TIP

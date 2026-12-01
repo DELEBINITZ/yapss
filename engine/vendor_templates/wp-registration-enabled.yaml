@@ -1,0 +1,31 @@
+id: wp-registration-enabled
+info:
+  name: WordPress User Registration Panel - Detect
+  severity: info
+  tags:
+  - wordpress
+  - wp
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ?action=register"
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

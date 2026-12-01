@@ -1,0 +1,25 @@
+id: mylittlebackup-panel
+info:
+  name: myLittleBackup Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mylittlebackup
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/mlb/'
+  - '{{BaseURL}}/mylittlebackup/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - content=".*(myLittleBackup).*
+    - <title>myLittleBackup for SQL Server
+  - type: status
+    status:
+    - 200

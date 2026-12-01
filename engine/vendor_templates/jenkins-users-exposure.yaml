@@ -1,0 +1,24 @@
+id: jenkins-users-exposure
+info:
+  name: Jenkins Users - Exposure
+  severity: info
+  tags:
+  - exposure
+  - jenkins
+  - vuln
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/asynchPeople/api/json'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains_all(body, "users", "fullName", "absoluteUrl")
+    condition: and
+fingerprint:
+  technologies:
+  - jenkins

@@ -1,0 +1,33 @@
+id: wp-safe-svg-fpd
+info:
+  name: WordPress Plugin Safe SVG - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - safe-svg
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/safe-svg/includes/class-safe-svg.php'
+  - '{{BaseURL}}/wp-content/plugins/safe-svg/lib/vendor/enshrined/svg-sanitize/src/Sanitizer.php'
+  - '{{BaseURL}}/wp-content/plugins/safe-svg/lib/safe-svg-tags.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Fatal error
+    - safe-svg
+    - 'Uncaught Error:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

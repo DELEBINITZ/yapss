@@ -1,0 +1,29 @@
+id: broadleaf-commerce-detect
+info:
+  name: Broadleaf Commerce - Detect
+  severity: info
+  tags:
+  - tech
+  - broadleaf
+  - commerce
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Broadleaf Commerce
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Broadleaf admin application
+    - /img/broadleaf-seal.png
+  - type: status
+    status:
+    - 200

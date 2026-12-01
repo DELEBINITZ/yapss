@@ -1,0 +1,29 @@
+id: bethesda-phish
+info:
+  name: Bethesda phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - bethesda
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - The official site for Bethesda, publisher of Fallout, DOOM, Dishonored, Skyrim, Wolfenstein, The Elder Scrolls, more.
+      Your source for news, features &amp; community
+    - Bethesda
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"bethesda.net")'
+    condition: and

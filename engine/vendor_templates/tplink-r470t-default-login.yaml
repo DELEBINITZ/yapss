@@ -1,0 +1,33 @@
+id: tplink-r470t-default-login
+info:
+  name: TP-LINK Router R470T - Default-Login
+  severity: high
+  tags:
+  - tp-link
+  - r470t
+  - default-login
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - '@timeout: 20s
+
+    GET /userRpm/MenuRpm.htm HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: and
+    words:
+    - SystemStatisticRpm
+    - DiagnosticRpm
+    - R470T
+  - type: status
+    status:
+    - 200

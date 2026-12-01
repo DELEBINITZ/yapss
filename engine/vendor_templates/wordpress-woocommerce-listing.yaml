@@ -1,0 +1,29 @@
+id: wordpress-woocommerce-listing
+info:
+  name: WordPress WooCommerce - Directory Search
+  severity: info
+  tags:
+  - edb
+  - wordpress
+  - listing
+  - plugin
+  - woocommerce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/woocommerce/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - /wp-content/plugins/woocommerce/
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

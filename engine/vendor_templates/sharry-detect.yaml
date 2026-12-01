@@ -1,0 +1,24 @@
+id: sharry-detect
+info:
+  name: Sharry - Detect
+  severity: info
+  tags:
+  - tech
+  - sharry
+  - file-sharing
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Sharry</title>
+    - assets/sharry-webapp/
+  - type: status
+    status:
+    - 200

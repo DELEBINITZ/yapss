@@ -1,0 +1,25 @@
+id: ant-media-server-detect
+info:
+  name: Ant Media Server - Detect
+  severity: info
+  tags:
+  - antmedia
+  - tech
+  - detect
+  - streaming
+  - webrtc
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Management of Ant Media Server</title>
+    - assets/css/ant-media.css
+  - type: status
+    status:
+    - 200

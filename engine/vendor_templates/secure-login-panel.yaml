@@ -1,0 +1,24 @@
+id: secure-login-panel
+info:
+  name: Secure Login Service Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sls
+  - login
+  - service
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login/sls/auth'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Secure Login Service</title>

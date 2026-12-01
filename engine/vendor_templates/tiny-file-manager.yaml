@@ -1,0 +1,24 @@
+id: tiny-file-manager
+info:
+  name: Tiny File Manager Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - filemanager
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Tiny File Manager
+  - type: status
+    status:
+    - 200

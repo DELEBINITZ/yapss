@@ -1,0 +1,24 @@
+id: hangfire-dashboard
+info:
+  name: Hangfire Dashboard Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - hangfire
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/hangfire'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Hangfire Dashboard
+    - Realtime Graph
+  - type: status
+    status:
+    - 200

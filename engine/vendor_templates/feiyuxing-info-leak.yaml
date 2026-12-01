@@ -1,0 +1,22 @@
+id: feiyuxing-info-leak
+info:
+  name: Feiyuxing Information - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - iot
+  - wpa
+  - wpa2
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/request_para.cgi?parameter=wifi_get_5g_host'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body,"WPA2-PSK") || contains(body,"WPA-PSK")
+    condition: and

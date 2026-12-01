@@ -1,0 +1,29 @@
+id: advance-auto-phish
+info:
+  name: Advance Auto Parts phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - advance-auto
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Advance Auto Parts: Car, Engine, Batteries, Brakes, Replacement, Performance &amp; Accessories'
+    - 'Advance Auto '
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"advanceautoparts.com")'
+    condition: and

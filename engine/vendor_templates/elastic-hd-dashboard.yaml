@@ -1,0 +1,29 @@
+id: elastic-hd-dashboard
+info:
+  name: Elastic HD Dashboard Exposure
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - elastic
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Elastic HD Dashboard
+    - elasticsearch go Edition head plugin
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

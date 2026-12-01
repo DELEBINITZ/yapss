@@ -1,0 +1,21 @@
+id: mako-runtime-error
+info:
+  name: Mako Runtime Error - Page
+  severity: info
+  tags:
+  - error
+  - mako
+  - log
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Mako Runtime Error
+    - TopLevelLookupException

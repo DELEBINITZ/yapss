@@ -1,0 +1,37 @@
+id: infisical-panel
+info:
+  name: Infisical Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - infisical
+  - secrets
+  - auth
+  - login
+  - detect
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'GET /api/status HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title id=\"initial-document-title\">infisical", "<title>infisical</title>")
+    - contains(to_lower(body), "infisical.ico")
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(header), "application/json")
+    - contains_all(body, "secretScanningConfigured", "maxIdentityAccessTokenTTL")
+    condition: and

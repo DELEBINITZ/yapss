@@ -1,0 +1,20 @@
+id: core-dump
+info:
+  name: Exposed Core Dump - File Disclosure
+  severity: medium
+  tags:
+  - exposure
+  - files
+  - core-dump
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/core'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - ^\x7fELF

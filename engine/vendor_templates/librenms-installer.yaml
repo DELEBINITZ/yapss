@@ -1,0 +1,24 @@
+id: librenms-installer
+info:
+  name: LibreNMS Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - librenms
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/checks'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - LibreNMS Install
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: sessionize
+info:
+  name: Sessionize User Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - sessionize
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://sessionize.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - alt="Sessionize">
+    - profile
+    - Favorite</span>
+  - type: status
+    status:
+    - 200

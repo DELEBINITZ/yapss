@@ -1,0 +1,26 @@
+id: dzzoffice-panel
+info:
+  name: DzzOffice Login Panel - Detect
+  severity: info
+  tags:
+  - dzzoffice
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/index.php'
+  - '{{BaseURL}}/user.php?mod=login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="DzzOffice
+    - DZZSCRIPT
+    - dzzoffice.com
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: smf-installer
+info:
+  name: SMF Installer
+  severity: high
+  tags:
+  - misconfig
+  - smf
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SMF Installer
+    - Progress
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

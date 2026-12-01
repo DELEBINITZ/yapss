@@ -1,0 +1,23 @@
+id: unifi-os-panel
+info:
+  name: UniFi OS - Panel
+  severity: info
+  tags:
+  - panel
+  - router
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>UniFi OS</title>
+    - UNIFI_OS_MANIFEST
+  - type: status
+    status:
+    - 200

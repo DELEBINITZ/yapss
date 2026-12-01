@@ -1,0 +1,23 @@
+id: flightradar24
+info:
+  name: Flightradar24 User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://my.flightradar24.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>{{user}} |
+    - CONTINENTS
+  - type: status
+    status:
+    - 200

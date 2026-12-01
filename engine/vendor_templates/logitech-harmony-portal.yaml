@@ -1,0 +1,24 @@
+id: logitech-harmony-portal
+info:
+  name: Logitech Harmony Pro Installer Portal Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - logitech
+  - harmony
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/portal/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Logitech Harmony Pro Installer Portal
+  - type: status
+    status:
+    - 200

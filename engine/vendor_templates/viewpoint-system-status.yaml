@@ -1,0 +1,24 @@
+id: viewpoint-system-status
+info:
+  name: ViewPoint System Status
+  severity: low
+  tags:
+  - status
+  - exposure
+  - viewpoint
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ViewPoint System Status</title>
+  - type: status
+    status:
+    - 200

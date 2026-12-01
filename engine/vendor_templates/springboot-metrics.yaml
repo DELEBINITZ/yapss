@@ -1,0 +1,33 @@
+id: springboot-metrics
+info:
+  name: Springboot Actuator Metrics - Exposure
+  severity: low
+  tags:
+  - springboot
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/metrics'
+  - '{{BaseURL}}/actuator/metrics'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(tolower(content_type), 'application/json', 'application/vnd.spring-boot')
+    - status_code == 200
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{"mem":'
+    - '{"heap":'
+    - '{"nonheap":'
+    - '{"threads":'
+    - '{"gc":'
+    - '{"names":['
+    - '"jvm.memory'
+    - '"process.cpu'

@@ -1,0 +1,27 @@
+id: pcloud-phish
+info:
+  name: pcloud phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - pcloud
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - pCloud - Europe's Most Secure Cloud Storage
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"pcloud.com")'
+    condition: and

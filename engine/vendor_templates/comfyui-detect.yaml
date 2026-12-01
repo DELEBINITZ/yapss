@@ -1,0 +1,22 @@
+id: comfyui-detect
+info:
+  name: ComfyUI - Detect
+  severity: info
+  tags:
+  - tech
+  - comfyui
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ComfyUI
+  - type: status
+    status:
+    - 200

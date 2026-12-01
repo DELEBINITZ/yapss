@@ -1,0 +1,24 @@
+id: exposed-webalizer
+info:
+  name: Webalizer Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - webalizer
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webalizer/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Webalizer Version
+    - Usage statistics for
+  - type: status
+    status:
+    - 200

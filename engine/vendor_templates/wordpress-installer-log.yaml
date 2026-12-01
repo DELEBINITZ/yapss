@@ -1,0 +1,25 @@
+id: wordpress-installer-log
+info:
+  name: WordPress Installer Log
+  severity: info
+  tags:
+  - wordpress
+  - log
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/installer-log.txt'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?mi)DUPLICATOR(-|\s)?(PRO|LITE)?:? INSTALL-LOG
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

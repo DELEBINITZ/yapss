@@ -1,0 +1,36 @@
+id: ibm-mfp-default-login
+info:
+  name: IBM MobileFirst Foundation - Default Credentials
+  severity: critical
+  tags:
+  - ibm
+  - mobilefirst
+  - default-login
+requests:
+- raw:
+  - 'GET /mfpadmin/management-apis/2.0/runtimes HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    Accept: application/json
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - productVersion
+    - synchronizationStatus
+    - management-apis
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

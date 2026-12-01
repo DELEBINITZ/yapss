@@ -1,0 +1,21 @@
+id: zentral-panel
+info:
+  name: Zentral Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zentral
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Zentral</title>
+    - <div class="panel-footer btn-group btn-group-justified"

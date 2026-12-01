@@ -1,0 +1,34 @@
+id: perforce-repository
+info:
+  name: Perforce Repository Disclosure
+  severity: low
+  tags:
+  - exposure
+  - perforce
+  - repo
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.p4ignore'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '*.log'
+    - yarn-error.log
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/octet-stream
+  - type: dsl
+    dsl:
+    - '!contains_any(tolower(body), ''<html'',''<body'',''<!doctype'')'
+    condition: and
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: postcrossing
+info:
+  name: Postcrossing User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - postcrossing
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.postcrossing.com/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ', from'

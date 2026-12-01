@@ -1,0 +1,23 @@
+id: contao-login-panel
+info:
+  name: Contao Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - contao
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/contao/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Contao Open Source CMS
+    - <h1>Login</h1>
+  - type: status
+    status:
+    - 200

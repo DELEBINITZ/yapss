@@ -1,0 +1,30 @@
+id: aem-security-users
+info:
+  name: Adobe AEM Security Users Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - aem
+  - adobe
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/libs/granite/security/content/useradmin.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - AEM Security | Users
+    - trackingelement="create user"
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: admire-me
+info:
+  name: Admire me User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - admire-me
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://admireme.vip/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <div id=

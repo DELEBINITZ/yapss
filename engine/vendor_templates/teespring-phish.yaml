@@ -1,0 +1,29 @@
+id: teespring-phish
+info:
+  name: Teespring phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - teespring
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Teespring
+    - Teespring is the free and easy way to bring your ideas to life. Design your product, set a price, and start selling.
+      Teespring handles the rest - production, shipping, and customer service - and you keep the profit!
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"teespring.com")'
+    condition: and

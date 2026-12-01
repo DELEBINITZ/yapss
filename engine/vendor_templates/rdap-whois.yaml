@@ -1,0 +1,20 @@
+id: rdap-whois
+info:
+  name: RDAP WHOIS
+  severity: info
+  tags:
+  - miscellaneous
+  - whois
+  - rdap
+  - osint
+  - misc
+  - vuln
+requests:
+- method: GET
+  path:
+  - https://www.rdap.net/domain/{{Host}}
+  matchers-condition: or
+  matchers:
+  - type: status
+    status:
+    - 200

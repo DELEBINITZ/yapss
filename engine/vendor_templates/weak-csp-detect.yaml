@@ -1,0 +1,37 @@
+id: weak-csp-detect
+info:
+  name: Weak Content Security Policy - Detect
+  severity: info
+  tags:
+  - csp
+  - misconfig
+  - headers
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(to_lower(header), 'content-security-policy:')
+    - '!contains(to_lower(header), ''script-src'')'
+    - '!contains(to_lower(header), ''default-src'')'
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(to_lower(header), 'content-security-policy:')
+    - '!contains(to_lower(header), ''object-src'')'
+    - '!contains(to_lower(header), ''default-src'')'
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(to_lower(header), 'content-security-policy:')
+    - regex('(?i)script-src[^;]*(unsafe-inline|unsafe-eval|unsafe-hashes|\\*|data:|blob:)', header)
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(to_lower(header), 'content-security-policy:')
+    - regex('(?i)default-src[^;]*(unsafe-inline|unsafe-eval|unsafe-hashes|\\*|data:|blob:)', header)
+    condition: and

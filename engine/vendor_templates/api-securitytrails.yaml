@@ -1,0 +1,19 @@
+id: api-securitytrails
+info:
+  name: SecurityTrails API Test
+  severity: info
+  tags:
+  - recon
+  - securitytrails
+  - token-spray
+requests:
+- method: GET
+  path:
+  - https://api.securitytrails.com/v1/ping
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - success

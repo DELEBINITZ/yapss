@@ -1,0 +1,23 @@
+id: star-network-utility
+info:
+  name: Star Micronics Network Utility Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - utility
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Star Micronics
+    - Network Utility
+  - type: status
+    status:
+    - 200

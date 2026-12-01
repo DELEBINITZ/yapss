@@ -1,0 +1,21 @@
+id: opentext-filr-guest-access
+info:
+  name: OpenText Filr - Guest Access Enabled
+  severity: medium
+  tags:
+  - misconfig
+  - opentext
+  - filr
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ssf/a/do?p_name=ss_forum&p_action=1&action=__login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, 'GuestUser','true')
+    - contains_any(body, 'Filr', 'filr', 'Vibe')
+    - status_code == 200
+    condition: and

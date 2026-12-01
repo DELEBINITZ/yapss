@@ -1,0 +1,25 @@
+id: appsuite-panel
+info:
+  name: Appsuite Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - appsuite
+  - detect
+  - open-xchange
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/appsuite/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /appsuite
+    - io-ox-login
+  - type: status
+    status:
+    - 200

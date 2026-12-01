@@ -1,0 +1,27 @@
+id: cakephp-config
+info:
+  name: CakePHP Configuration File - Detect
+  severity: medium
+  tags:
+  - files
+  - exposure
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/phinx.yml'
+  - '{{BaseURL}}/phinx.yaml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'host:'
+    - 'name:'
+    - 'pass:'
+    - 'adapter:'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: cvsweb-detect
+info:
+  name: CVSweb - Detect
+  severity: info
+  tags:
+  - tech
+  - cvsweb
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - content=".*CVSweb.*"
+  - type: status
+    status:
+    - 200

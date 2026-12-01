@@ -1,0 +1,30 @@
+id: aws-config
+info:
+  name: AWS Configuration - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - aws
+  - credential
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.aws/config'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - aws_access_key_id\s*=\s*
+    - region\s*=\s*
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '[default]'
+  - type: status
+    status:
+    - 200

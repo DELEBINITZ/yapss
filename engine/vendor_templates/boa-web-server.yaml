@@ -1,0 +1,19 @@
+id: boa-web-server
+info:
+  name: Boa Web Server - Detect
+  severity: info
+  tags:
+  - boa
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - 'Server: Boa/'

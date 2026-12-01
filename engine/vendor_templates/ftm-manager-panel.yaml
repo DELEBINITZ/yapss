@@ -1,0 +1,24 @@
+id: ftm-manager-panel
+info:
+  name: Financial Transaction Manager Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ftm
+  - ibm
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - FTM Manager
+    - login-panel
+  - type: status
+    status:
+    - 200

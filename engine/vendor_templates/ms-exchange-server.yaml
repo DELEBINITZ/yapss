@@ -1,0 +1,34 @@
+id: ms-exchange-server
+info:
+  name: Microsoft Exchange Server Detect
+  severity: info
+  tags:
+  - microsoft
+  - exchange
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/owa/auth/logon.aspx'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)(X-Owa-Version:)
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - /owa/auth/[0-9.]+/
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Exchange Log In</title>
+    - <title>Microsoft Exchange - Outlook Web Access</title>
+fingerprint:
+  technologies:
+  - exchange

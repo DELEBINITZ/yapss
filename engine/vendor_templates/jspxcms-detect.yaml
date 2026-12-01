@@ -1,0 +1,22 @@
+id: jspxcms-detect
+info:
+  name: Jspxcms Detect
+  severity: info
+  tags:
+  - tech
+  - jspxcms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Jspxcms
+  - type: status
+    status:
+    - 200

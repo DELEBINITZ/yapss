@@ -1,0 +1,22 @@
+id: craftcms-install-exposure
+info:
+  name: Craft CMS Installation Wizard Exposure
+  severity: high
+  tags:
+  - craftcms
+  - install
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/install'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Install Craft", "Create your account", "/cpresources/")
+    - contains(header, "CRAFT_CSRF_TOKEN")
+    condition: and

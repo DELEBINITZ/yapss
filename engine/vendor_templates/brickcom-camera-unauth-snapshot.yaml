@@ -1,0 +1,25 @@
+id: brickcom-camera-unauth-snapshot
+info:
+  name: Brickcom Camera - Unauthenticated Snapshot Access
+  severity: high
+  tags:
+  - iot
+  - camera
+  - default-login
+  - exposure
+  - unauth
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ONVIF/media.cgi?action=getSnapshot'
+  - '{{BaseURL}}/ONVIF/media.cgi?action=getSnapshot&channel=1'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - image/jpeg

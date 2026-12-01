@@ -1,0 +1,23 @@
+id: blogspot
+info:
+  name: Blogspot User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-blog
+  - blogspot
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://{{user}}.blogspot.com
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Blogger Template Style

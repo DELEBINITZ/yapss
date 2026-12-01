@@ -1,0 +1,23 @@
+id: honeywell-xl-web-controller
+info:
+  name: Honeywell Excel Web Control Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - honeywell
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/standard/default.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Honeywell XL Web Controller</title>
+  - type: status
+    status:
+    - 200

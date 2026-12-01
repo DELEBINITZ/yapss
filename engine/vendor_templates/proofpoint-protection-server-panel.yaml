@@ -1,0 +1,29 @@
+id: proofpoint-protection-server-panel
+info:
+  name: Proofpoint Protection Server Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - proofpoint
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/euweb/login'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>Proofpoint Protection Server
+    - Proofpoint End User Application.
+    - Powered by Proofpoint
+  - type: word
+    part: header
+    condition: or
+    words:
+    - PPSAUTH=

@@ -1,0 +1,28 @@
+id: hashicorp-consul-webgui
+info:
+  name: HashiCorp Consul Web UI Login Panel - Detect
+  severity: info
+  tags:
+  - consul
+  - webserver
+  - panel
+  - hashicorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Consul by HashiCorp</title>
+    - '%22%2C%22CONSUL_COPYRIGHT_URL%22%3A%22https%3A%2F%2Fwww.hashicorp.com%22'
+fingerprint:
+  technologies:
+  - consul

@@ -1,0 +1,35 @@
+id: openproject-detect
+info:
+  name: OpenProject - Detect
+  severity: info
+  tags:
+  - tech
+  - openproject
+  - api
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/api/v3'
+  - '{{BaseURL}}/activity.atom'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - .*OpenProject.Foundation.\(OPF\)
+    - <generator uri=.*openproject.org.*>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - OpenProject
+    - instanceName
+  - type: word
+    part: header
+    condition: or
+    words:
+    - _open_project_session

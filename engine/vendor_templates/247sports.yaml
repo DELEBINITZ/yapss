@@ -1,0 +1,23 @@
+id: 247sports
+info:
+  name: 247sports User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - 247sports
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://247sports.com/User/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta property=

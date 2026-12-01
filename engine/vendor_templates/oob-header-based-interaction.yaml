@@ -1,0 +1,25 @@
+id: oob-header-based-interaction
+info:
+  name: Header Based Generic OOB Interaction
+  severity: info
+  tags:
+  - oast
+  - ssrf
+  - generic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns

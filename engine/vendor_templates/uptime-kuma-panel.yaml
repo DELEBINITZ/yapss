@@ -1,0 +1,25 @@
+id: uptime-kuma-panel
+info:
+  name: Uptime Kuma - Panel
+  severity: info
+  tags:
+  - uptime
+  - kuma
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Uptime Kuma</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: theia-ide-panel
+info:
+  name: Eclipse Theia IDE Panel - Detect
+  severity: info
+  tags:
+  - theia
+  - ide
+  - panel
+  - detect
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "<title>Theia IDE</title>", "<title>Eclipse Theia</title>")
+    - contains(body, "theia-preload")
+    condition: and

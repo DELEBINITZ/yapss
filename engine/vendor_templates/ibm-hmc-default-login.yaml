@@ -1,0 +1,29 @@
+id: ibm-hmc-default-login
+info:
+  name: IBM Power HMC - Default Login
+  severity: high
+  tags:
+  - default-login
+  - ibm
+  - hmc
+  - vuln
+requests:
+- raw:
+  - 'POST /hmc/j_security_check HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    j_username={{username}}&j_password={{password}}&j_newConsole=Dashboard&j_security_check=Log+in
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - len(body) == 0
+    - status_code == 303
+    - 'contains(header, ''Location: /hmc/connect;jsessionid='')'
+    condition: and

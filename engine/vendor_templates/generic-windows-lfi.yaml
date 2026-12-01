@@ -1,0 +1,23 @@
+id: generic-windows-lfi
+info:
+  name: Windows - Local File Inclusion
+  severity: high
+  tags:
+  - azure
+  - windows
+  - lfi
+  - generic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - bit app support
+    - fonts
+    - extensions

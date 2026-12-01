@@ -1,0 +1,29 @@
+id: prtg-detect
+info:
+  name: Detect PRTG
+  severity: info
+  tags:
+  - tech
+  - prtg
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.htm'
+  - '{{BaseURL}}/prtg/index.htm'
+  - '{{BaseURL}}/PRTG/index.htm'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - PRTG Network Monitor
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - PRTG

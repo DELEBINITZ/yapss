@@ -1,0 +1,26 @@
+id: CNVD-2020-56167
+info:
+  name: Ruijie Smartweb - Default Password
+  severity: low
+  tags:
+  - cnvd
+  - cnvd2020
+  - ruijie
+  - default-login
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/WEB_VMS/LEVEL15/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Level was: LEVEL15'
+    - /WEB_VMS/LEVEL15/
+  - type: status
+    status:
+    - 200
+  body: command=show basic-info dev&strurl=exec%04&mode=%02PRIV_EXEC&signname=Red-Giant.

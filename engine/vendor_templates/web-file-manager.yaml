@@ -1,0 +1,23 @@
+id: web-file-manager
+info:
+  name: Web File Manager Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - filemanager
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Web File Manager
+    - Login
+  - type: status
+    status:
+    - 200

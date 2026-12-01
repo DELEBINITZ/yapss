@@ -1,0 +1,25 @@
+id: securityspy-detect
+info:
+  name: SecuritySpy Camera Panel - Detect
+  severity: info
+  tags:
+  - unauth
+  - iot
+  - securityspy
+  - panel
+  - camera
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SecuritySpy</title>
+  - type: status
+    status:
+    - 200

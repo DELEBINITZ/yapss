@@ -1,0 +1,27 @@
+id: atlassian-bamboo-panel
+info:
+  name: Atlassian Bamboo Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bamboo
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/userlogin!doDefault.action?os_destination=%2Fstart.action'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Log in as a Bamboo user
+    - content="Bamboo
+    - atlassian.bamboo.plugins
+    - Atlassian Bamboo</a>
+  - type: status
+    status:
+    - 200

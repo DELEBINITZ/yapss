@@ -1,0 +1,30 @@
+id: barclays-phish
+info:
+  name: Barclays phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - barclays
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Barclays
+    - <title>Barclays Group corporate website | Barclays
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"barclays.com")'
+    - '!contains(host,"home.barclays")'
+    condition: and

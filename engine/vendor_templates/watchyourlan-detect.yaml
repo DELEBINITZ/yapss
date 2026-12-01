@@ -1,0 +1,25 @@
+id: watchyourlan-detect
+info:
+  name: WatchYourLAN - Detect
+  severity: info
+  tags:
+  - tech
+  - watchyourlan
+  - network-monitoring
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>WatchYourLAN</title>
+    - /fs/public/
+  - type: status
+    status:
+    - 200

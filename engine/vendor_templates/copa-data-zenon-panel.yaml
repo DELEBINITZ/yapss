@@ -1,0 +1,27 @@
+id: copa-data-zenon-panel
+info:
+  name: Copa-Data zenon - Login Panel
+  severity: info
+  tags:
+  - panel
+  - scada
+  - hmi
+  - ics
+  - copa-data
+  - zenon
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - COPA-DATA
+    - zenon
+  - type: status
+    status:
+    - 200

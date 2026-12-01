@@ -1,0 +1,23 @@
+id: fatpipe-ipvpn-panel
+info:
+  name: "FatPipe IPVPN\xAE Panel - Detect"
+  severity: info
+  tags:
+  - panel
+  - ipvpn
+  - fatpipe
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/fpui/jsp/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FatPipe IPVPN&nbsp;| Log in</title>
+  - type: status
+    status:
+    - 200

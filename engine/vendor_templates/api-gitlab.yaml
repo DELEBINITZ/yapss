@@ -1,0 +1,22 @@
+id: api-gitlab
+info:
+  name: Gitlab API Test
+  severity: info
+  tags:
+  - token-spray
+  - gitlab
+requests:
+- method: GET
+  path:
+  - https://gitlab.com/api/v4/personal_access_tokens
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"created_at":'
+fingerprint:
+  technologies:
+  - gitlab

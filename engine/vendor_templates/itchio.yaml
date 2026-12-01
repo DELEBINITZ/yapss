@@ -1,0 +1,23 @@
+id: itchio
+info:
+  name: Itch.io User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - itchio
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://itch.io/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - A member registered

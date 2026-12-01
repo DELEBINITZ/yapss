@@ -1,0 +1,29 @@
+id: summit-racing-phish
+info:
+  name: Summit Racing phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - summit-racing
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Summit Racing
+    - <title>Summit Racing | Aftermarket Parts &amp; Accessories, Performance Parts, OEM Auto Parts
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"summitracing.com")'
+    condition: and

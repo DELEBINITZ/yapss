@@ -1,0 +1,34 @@
+id: qualys-cloud-platform-login
+info:
+  name: Qualys Cloud Platform Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - qualys
+  - cloud
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/fo/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Qualys - Login</title>
+    - <title>Qualys&reg;</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - top.location='fo/user_login.php'
+    - /fo/user_login.php
+    - id="myform_UserLogin"
+    - /images/qualys/product.png
+  - type: status
+    status:
+    - 200

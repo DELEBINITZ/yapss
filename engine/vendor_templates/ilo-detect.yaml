@@ -1,0 +1,28 @@
+id: ilo-detect
+info:
+  name: HP iLO
+  severity: info
+  tags:
+  - tech
+  - ilo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/xmldata?item=all'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/xml
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <RIMP>
+    - <HSI>

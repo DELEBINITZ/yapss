@@ -1,0 +1,27 @@
+id: sonicwall-sslvpn-config-exposure
+info:
+  name: SonicWall SSL VPN Public Configuration
+  severity: info
+  tags:
+  - sonicwall
+  - sonicos
+  - sslvpn
+  - discovery
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/sonicos/is-sslvpn-enabled'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(tolower(content_type), "application/json")
+    - 'contains(tolower(all_headers), "server: sonicwall")'
+    - regex("\\\"enabled\\\"\\s*:\\s*true", body) && regex("\\\"domains\\\"\\s*:\\s*\\[", body) && regex("\\\"port\\\"\\s*:\\s*[0-9]+",
+      body) && regex("\\\"management_port\\\"\\s*:\\s*[0-9]+", body)
+    condition: and
+fingerprint:
+  technologies:
+  - sonicwall

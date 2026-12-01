@@ -1,0 +1,30 @@
+id: turbo-website-installer
+info:
+  name: Turbo Website Reviewer Installer Panel
+  severity: high
+  tags:
+  - turbo
+  - misconfig
+  - exposure
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/install/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Turbo Website Reviewer | Installer panel
+    - '>Admin!</a> </p>'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

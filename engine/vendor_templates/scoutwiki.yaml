@@ -1,0 +1,23 @@
+id: scoutwiki
+info:
+  name: ScoutWiki User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - scoutwiki
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://en.scoutwiki.org/User:{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - NewPP limit report

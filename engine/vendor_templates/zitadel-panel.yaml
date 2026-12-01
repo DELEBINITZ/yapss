@@ -1,0 +1,21 @@
+id: zitadel-panel
+info:
+  name: ZITADEL Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zitadel
+  - iam
+  - oidc
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/console/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "ZITADEL", "<cnsl-root>")
+    - status_code == 200
+    condition: and

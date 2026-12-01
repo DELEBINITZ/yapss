@@ -1,0 +1,23 @@
+id: pixelfedsocial
+info:
+  name: Pixelfed.social User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - pixelfedsocial
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://pixelfed.social/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - on pixelfed</title>

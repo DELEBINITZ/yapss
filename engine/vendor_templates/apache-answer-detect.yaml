@@ -1,0 +1,31 @@
+id: apache-answer-detect
+info:
+  name: Apache Answer - Detection
+  severity: info
+  tags:
+  - detect
+  - tech
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/answer/api/v1/siteinfo'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"code":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

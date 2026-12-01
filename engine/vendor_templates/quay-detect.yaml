@@ -1,0 +1,26 @@
+id: quay-detect
+info:
+  name: Quay - Detect
+  severity: info
+  tags:
+  - tech
+  - quay
+  - detect
+  - registry
+  - container
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <html ng-app="quay"
+    - /static/img/quay_favicon.png
+    - window.__endpoints
+  - type: status
+    status:
+    - 200

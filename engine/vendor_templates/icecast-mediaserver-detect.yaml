@@ -1,0 +1,24 @@
+id: icecast-mediaserver-detect
+info:
+  name: Icecast Streaming Media Server Information Panel - Detect
+  severity: info
+  tags:
+  - tech
+  - icecast
+  - media-server
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/server_version.xsl'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Icecast Streaming Media Server
+  - type: status
+    status:
+    - 200

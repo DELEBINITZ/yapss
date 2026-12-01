@@ -1,0 +1,23 @@
+id: vero
+info:
+  name: Vero User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-art
+  - vero
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://vero.co/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "on VERO\u2122</title>"

@@ -1,0 +1,24 @@
+id: koel-panel
+info:
+  name: Koel Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - koel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Koel</title>
+    - Personal audio streaming service that works.
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,36 @@
+id: jenkins-openuser-register
+info:
+  name: Jenkins Open User registration
+  severity: medium
+  tags:
+  - misconfig
+  - jenkins
+  - apache
+  - tomcat
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/signup'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Create an account! [Jenkins]
+    - Register [Jenkins]
+    - Register - Jenkins
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jenkins
+  - apache
+  - tomcat

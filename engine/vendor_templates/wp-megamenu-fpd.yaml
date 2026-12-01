@@ -1,0 +1,25 @@
+id: wp-megamenu-fpd
+info:
+  name: WordPress Plugin Max Mega Menu (megamenu) - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - fpd
+  - megamenu
+  - wp-plugin
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/megamenu/integration/zerif/functions.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Fatal error", "Uncaught Error:", "/plugins/megamenu/")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

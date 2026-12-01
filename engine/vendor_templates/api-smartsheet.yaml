@@ -1,0 +1,22 @@
+id: api-smartsheet
+info:
+  name: Smartsheet API Test
+  severity: info
+  tags:
+  - token-spray
+  - smartsheet
+requests:
+- method: GET
+  path:
+  - https://api.smartsheet.com/2.0/home?include=source
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"sheets":'
+    - '"folders":'

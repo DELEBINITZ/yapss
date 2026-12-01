@@ -1,0 +1,23 @@
+id: npmjs
+info:
+  name: NPMjs User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - npmjs
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.npmjs.com/~{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Your profile picture
+  - type: status
+    status:
+    - 200

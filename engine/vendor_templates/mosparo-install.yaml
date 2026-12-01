@@ -1,0 +1,23 @@
+id: mosparo-install
+info:
+  name: mosparo Exposed Installation
+  severity: high
+  tags:
+  - misconfig
+  - mosparo
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Setup - mosparo
+  - type: status
+    status:
+    - 200

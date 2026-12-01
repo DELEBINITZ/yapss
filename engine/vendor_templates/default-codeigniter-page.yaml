@@ -1,0 +1,22 @@
+id: default-codeigniter-page
+info:
+  name: Default CodeIgniter Page
+  severity: info
+  tags:
+  - tech
+  - codeigniter
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - ^<title>Welcome to CodeIgniter\s?(?:[0-9]!)?</title>$
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: tileserver-gl
+info:
+  name: TileServer GL Page - Detect
+  severity: info
+  tags:
+  - tech
+  - tileserver
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>TileServer GL - Server for vector and raster maps with GL styles</title>
+  - type: status
+    status:
+    - 200

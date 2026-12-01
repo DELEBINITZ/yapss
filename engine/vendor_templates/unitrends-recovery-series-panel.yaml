@@ -1,0 +1,26 @@
+id: unitrends-recovery-series-panel
+info:
+  name: Unitrends Recovery Series - Login Panel
+  severity: info
+  tags:
+  - panel
+  - unitrends
+  - backup
+  - recovery
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title ng-bind="Unitrends + Page.title()">Unitrends</title>
+    - ng-include="'app/login/login.html'"
+  - type: status
+    status:
+    - 200

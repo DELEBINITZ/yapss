@@ -1,0 +1,27 @@
+id: wordpress-popup-listing
+info:
+  name: WordPress Popup Plugin Directory Listing
+  severity: info
+  tags:
+  - wordpress
+  - listing
+  - plugin
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wordpress-popup/views/admin/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - /wp-content/plugins/wordpress-popup/views/admin
+fingerprint:
+  technologies:
+  - wordpress

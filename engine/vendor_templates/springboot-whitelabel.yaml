@@ -1,0 +1,29 @@
+id: springboot-whitelabel
+info:
+  name: SpringBoot WhiteLabel Error Page - Detect
+  severity: info
+  tags:
+  - tech
+  - spring
+  - springboot
+  - errorpage
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <h1>Whitelabel Error Page</h1>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+fingerprint:
+  technologies:
+  - spring

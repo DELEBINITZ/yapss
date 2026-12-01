@@ -1,0 +1,24 @@
+id: locklizard-webviewer-panel
+info:
+  name: Locklizard Web Viewer Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - locklizard
+  - webviewer
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Locklizard Web Viewer
+    - Did you remember your password?
+  - type: status
+    status:
+    - 200

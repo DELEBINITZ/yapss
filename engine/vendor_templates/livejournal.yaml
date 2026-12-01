@@ -1,0 +1,23 @@
+id: livejournal
+info:
+  name: Livejournal User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-blog
+  - livejournal
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.livejournal.com
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <link rel="canonical" href="

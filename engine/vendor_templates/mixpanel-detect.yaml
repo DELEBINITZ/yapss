@@ -1,0 +1,24 @@
+id: mixpanel-detect
+info:
+  name: Mixpanel Analytics - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - mixpanel
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - cdn.mxpnl.com
+    - window.mixpanel
+    - mixpanel-2-latest.min.js
+  - type: status
+    status:
+    - 200

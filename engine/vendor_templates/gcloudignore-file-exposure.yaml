@@ -1,0 +1,32 @@
+id: gcloudignore-file-exposure
+info:
+  name: Google Cloud Ignore File Exposure
+  severity: low
+  tags:
+  - exposure
+  - gcloud
+  - google
+  - config
+  - files
+  - cloud
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.gcloudignore'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - deployment
+    - Cloud Build
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/octet-stream
+  - type: status
+    status:
+    - 200

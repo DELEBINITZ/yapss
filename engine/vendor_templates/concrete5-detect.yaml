@@ -1,0 +1,30 @@
+id: concrete5-detect
+info:
+  name: Concrete5 Detection
+  severity: info
+  tags:
+  - concrete5
+  - detect
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/robots.txt'
+  - '{{BaseURL}}/sitemap.xml'
+  - '{{BaseURL}}/favicon.ico'
+  - '{{BaseURL}}/index.php'
+  - '{{BaseURL}}/concrete/js/build/'
+  - '{{BaseURL}}/concrete/block/'
+  - '{{BaseURL}}/dashboard/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Powered by Concrete5
+    - X-Powered-By-Concrete5
+  - type: status
+    status:
+    - 200

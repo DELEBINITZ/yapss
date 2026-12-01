@@ -1,0 +1,23 @@
+id: speedrun
+info:
+  name: Speedrun User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - speedrun
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.speedrun.com/user/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Runs - '

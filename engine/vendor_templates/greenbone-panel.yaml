@@ -1,0 +1,23 @@
+id: greenbone-panel
+info:
+  name: Greenbone Security Assistant Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - greenbone
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Greenbone Security Assistant</title>
+  - type: status
+    status:
+    - 200

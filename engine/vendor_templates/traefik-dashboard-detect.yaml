@@ -1,0 +1,19 @@
+id: traefik-dashboard-detect
+info:
+  name: Traefik Dashboard Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - traefik
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name=description content="Traefik UI">

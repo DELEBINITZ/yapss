@@ -1,0 +1,20 @@
+id: privatebin-detect
+info:
+  name: PrivateBin - Detect
+  severity: info
+  tags:
+  - tech
+  - privatebin
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "privatebin.js", "privatebin</title>", "content=\"privatebin")
+    condition: and

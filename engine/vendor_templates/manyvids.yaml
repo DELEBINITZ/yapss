@@ -1,0 +1,23 @@
+id: manyvids
+info:
+  name: MANYVIDS User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - manyvids
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.manyvids.com/results.php?keywords={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' Vids</h3>'

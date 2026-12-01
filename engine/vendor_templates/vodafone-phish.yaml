@@ -1,0 +1,27 @@
+id: vodafone-phish
+info:
+  name: vodafone phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - vodafone
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Vodafone &ndash; Our Best Ever Network
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"vodafone.co.uk")'
+    condition: and

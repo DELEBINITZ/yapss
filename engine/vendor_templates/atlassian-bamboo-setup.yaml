@@ -1,0 +1,31 @@
+id: atlassian-bamboo-setup
+info:
+  name: Atlassian Bamboo Setup Wizard
+  severity: info
+  tags:
+  - misconfig
+  - atlassian
+  - bamboo
+  - setup
+  - installer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/setupLicense.action'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Bamboo setup wizard - Atlassian Bamboo
+    - Bamboo evaluation license
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

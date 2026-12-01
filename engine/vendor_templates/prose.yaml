@@ -1,0 +1,23 @@
+id: prose
+info:
+  name: Prose User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-blog
+  - prose
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://prose.astral.camp/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - blog-title

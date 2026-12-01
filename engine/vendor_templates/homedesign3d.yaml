@@ -1,0 +1,23 @@
+id: homedesign3d
+info:
+  name: HomeDesign3D User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - homedesign3d
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://en.homedesign3d.net/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - userspace

@@ -1,0 +1,25 @@
+id: smartermail-panel
+info:
+  name: SmarterMail Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - smartermail
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Login.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Login to SmarterMail
+    - SmarterTools Inc.
+  - type: status
+    status:
+    - 200

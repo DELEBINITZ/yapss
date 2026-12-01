@@ -1,0 +1,28 @@
+id: fortitester-login-panel
+info:
+  name: Fortinet FortiTester Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fortinet
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login'
+  - '{{BaseURL}}/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FortiTester</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

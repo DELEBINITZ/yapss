@@ -1,0 +1,22 @@
+id: cloudflare-access-panel
+info:
+  name: Cloudflare Access - Login Panel Detection
+  severity: info
+  tags:
+  - cloudflare
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "<title>Sign in \u30FB Cloudflare Access"
+  - type: status
+    status:
+    - 200

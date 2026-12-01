@@ -1,0 +1,25 @@
+id: wondercms-detect
+info:
+  name: WonderCMS Detect
+  severity: info
+  tags:
+  - tech
+  - wondercms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: wondercms_'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Powered by WonderCMS
+    - https://www.wondercms.com

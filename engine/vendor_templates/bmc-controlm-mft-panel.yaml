@@ -1,0 +1,22 @@
+id: bmc-controlm-mft-panel
+info:
+  name: BMC Control-M MFT Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bmc
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "file exchange</title>")
+    - contains_any(to_lower(body), "main-b2b-icon.png", "fileexchange.ico")
+    condition: and

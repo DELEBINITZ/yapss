@@ -1,0 +1,40 @@
+id: renovate-config-exposure
+info:
+  name: Renovate Configuration Exposure
+  severity: info
+  tags:
+  - exposure
+  - config
+  - renovate
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/renovate.json'
+  - '{{BaseURL}}/renovate.json5'
+  - '{{BaseURL}}/.github/renovate.json'
+  - '{{BaseURL}}/.github/renovate.json5'
+  - '{{BaseURL}}/.gitlab/renovate.json'
+  - '{{BaseURL}}/.gitlab/renovate.json5'
+  - '{{BaseURL}}/.renovaterc'
+  - '{{BaseURL}}/.renovaterc.json'
+  - '{{BaseURL}}/.renovaterc.json5'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'extends":'
+    - 'packageRules":'
+    - 'hostRules":'
+    - 'registryAliases":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - text/plain
+  - type: status
+    status:
+    - 200

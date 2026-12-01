@@ -1,0 +1,29 @@
+id: discover-phish
+info:
+  name: Discover phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - discover
+  - credit-card
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Discover
+    - <title>Discover - Personal Banking, Credit Cards &amp; Loans
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"discover.com")'
+    condition: and

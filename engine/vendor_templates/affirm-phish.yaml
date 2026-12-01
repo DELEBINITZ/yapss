@@ -1,0 +1,28 @@
+id: affirm-phish
+info:
+  name: Affirm phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - affirm
+  - payment
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Affirm | Pay over time with flexible payment plans and no fees
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"affirm.com")'
+    condition: and

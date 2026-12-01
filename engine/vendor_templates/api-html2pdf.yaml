@@ -1,0 +1,18 @@
+id: api-html2pdf
+info:
+  name: Html2PDF API Test
+  severity: info
+  tags:
+  - token-spray
+  - html2pdf
+requests:
+- method: GET
+  path:
+  - https://api.html2pdf.app/v1/generate?url=https://test.test&apiKey={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"Provided url is not accessible"'

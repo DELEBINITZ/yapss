@@ -1,0 +1,19 @@
+id: api-pagecdn
+info:
+  name: PageCDN API Test
+  severity: info
+  tags:
+  - token-spray
+  - pagecdn
+requests:
+- method: GET
+  path:
+  - https://pagecdn.com/api/v2/private/account/info?apikey={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"username"'
+    - '"email"'

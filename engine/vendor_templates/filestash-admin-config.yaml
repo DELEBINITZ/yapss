@@ -1,0 +1,24 @@
+id: filestash-admin-config
+info:
+  name: Filestash Admin Password Configuration
+  severity: high
+  tags:
+  - exposure
+  - filestash
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/setup'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Admin Console</title>
+    - component-loader
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: storybook-panel
+info:
+  name: Storybook Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - storybook
+  - workshop
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/?path=/settings/about'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Storybook</title>
+    - storybook-
+  - type: status
+    status:
+    - 200

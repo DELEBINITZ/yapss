@@ -1,0 +1,25 @@
+id: langflow-api-exposure
+info:
+  name: Langflow - Unauthenticated API Exposure
+  severity: high
+  tags:
+  - langflow
+  - exposure
+  - unauth
+  - mlops
+  - ai
+  - llm
+requests:
+- raw:
+  - 'GET /api/v1/flows/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "\"is_component\"") && contains(body, "\"data\"")
+    - status_code == 200
+    condition: and

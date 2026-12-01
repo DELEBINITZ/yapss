@@ -1,0 +1,19 @@
+id: api-malshare
+info:
+  name: MalShare API Test
+  severity: info
+  tags:
+  - token-spray
+  - malshare
+requests:
+- method: GET
+  path:
+  - https://api.malshare.com/api.php?api_key={{token}}&action=getlist
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"md5":'
+    - '"sha1":'

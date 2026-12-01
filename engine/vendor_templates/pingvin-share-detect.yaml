@@ -1,0 +1,27 @@
+id: pingvin-share-detect
+info:
+  name: Pingvin Share - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - pingvin-share
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>[^<]*Pingvin Share[^<]*</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="An open-source and self-hosted sharing platform."
+  - type: status
+    status:
+    - 200

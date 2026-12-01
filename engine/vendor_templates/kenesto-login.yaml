@@ -1,0 +1,24 @@
+id: kenesto-login
+info:
+  name: Kenesto - Login Detect
+  severity: info
+  tags:
+  - login
+  - tech
+  - kenesto
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Kenesto/Account/LogOn?ReturnUrl=%2fkenesto'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Welcome To Kenesto&reg;</title>
+  - type: status
+    status:
+    - 200

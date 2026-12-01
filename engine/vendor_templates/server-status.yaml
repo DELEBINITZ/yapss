@@ -1,0 +1,27 @@
+id: server-status
+info:
+  name: Server Status Panel - Detect
+  severity: info
+  tags:
+  - misconfig
+  - serverstatus
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ServerStatus</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

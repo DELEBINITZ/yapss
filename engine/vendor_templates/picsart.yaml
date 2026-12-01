@@ -1,0 +1,23 @@
+id: picsart
+info:
+  name: Picsart User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-art
+  - picsart
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://picsart.com/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Profiles on Picsart

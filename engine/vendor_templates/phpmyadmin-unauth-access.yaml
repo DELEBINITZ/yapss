@@ -1,0 +1,42 @@
+id: phpmyadmin-unauth-access
+info:
+  name: PhpMyAdmin - Unauthenticated Access
+  severity: high
+  tags:
+  - misconfig
+  - phpmyadmin
+  - unauth
+  - vuln
+requests:
+- raw:
+  - 'GET {{path}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - server_sql.php
+    - server_status.php
+    - server_variables.php
+    - server_databases.php
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: phpMyAdmin='
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - phpmyadmin

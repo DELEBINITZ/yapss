@@ -1,0 +1,25 @@
+id: aem-login-status
+info:
+  name: AEM Login Status
+  severity: info
+  tags:
+  - aem
+  - adobe
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/system/sling/loginstatus'
+  - '{{BaseURL}}/system/sling/loginstatus.css'
+  - '{{BaseURL}}///system///sling///loginstatus'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CREDENTIAL_CHALLENGE

@@ -1,0 +1,45 @@
+id: apisix-default-login
+info:
+  name: Apache Apisix Admin - Default Login
+  severity: high
+  tags:
+  - apisix
+  - apache
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /apisix/admin/user/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json
+
+    Authorization:
+
+    Content-Type: application/json;charset=UTF-8
+
+
+    {"username":"{{user}}","password":"{{pass}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"data":'
+    - '"token":'
+    - '{"code":0'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

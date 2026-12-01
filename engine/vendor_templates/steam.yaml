@@ -1,0 +1,23 @@
+id: steam
+info:
+  name: Steam User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - steam
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://steamcommunity.com/id/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - g_rgProfileData =

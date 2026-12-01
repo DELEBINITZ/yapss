@@ -1,0 +1,23 @@
+id: bandlab
+info:
+  name: Bandlab User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-music
+  - bandlab
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.bandlab.com/api/v1.3/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - about

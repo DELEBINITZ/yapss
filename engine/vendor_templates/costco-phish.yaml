@@ -1,0 +1,30 @@
+id: costco-phish
+info:
+  name: Costco phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - costco
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Costco
+    - Shop Costco.com for electronics, computers, furniture, outdoor living, appliances, jewelry and more. Enjoy low warehouse
+      prices on name-brands products delivered to your door
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"costco.com")'
+    condition: and

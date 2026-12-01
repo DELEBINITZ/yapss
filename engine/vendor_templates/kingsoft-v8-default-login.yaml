@@ -1,0 +1,29 @@
+id: kingsoft-v8-default-login
+info:
+  name: Kingsoft 8 - Default Login
+  severity: high
+  tags:
+  - kingsoft
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /inter/ajax.php?cmd=get_user_login_cmd HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    {"get_user_login_cmd":{"name":"{{username}}","password":"{{md5(password)}}"}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ADMIN
+    - userSession
+  - type: status
+    status:
+    - 200

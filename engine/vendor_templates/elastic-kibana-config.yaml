@@ -1,0 +1,26 @@
+id: elastic-kibana-config
+info:
+  name: Elastic Kibana Config - File Disclosure
+  severity: medium
+  tags:
+  - exposure
+  - elastic
+  - kibana
+  - files
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/kibana.yml'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/octet-stream")
+    - contains_all(body, "elasticsearch.username:","elasticsearch.password:")
+    condition: and
+fingerprint:
+  technologies:
+  - kibana

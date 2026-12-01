@@ -1,0 +1,23 @@
+id: it-tools-detect
+info:
+  name: IT-Tools - Detect
+  severity: info
+  tags:
+  - tech
+  - it-tools
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>IT Tools - Handy online tools for developers</title>
+    - <link rel="canonical" href="https://it-tools.tech"
+  - type: status
+    status:
+    - 200

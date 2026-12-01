@@ -1,0 +1,27 @@
+id: nessus-panel
+info:
+  name: Tenable Nessus Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - nessus
+  - tenable
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/server/status'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - NessusWWW
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Nessus</title>
+    - window.location = '/unsupported6.html';

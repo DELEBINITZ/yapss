@@ -1,0 +1,29 @@
+id: hetzner-phish
+info:
+  name: Hetzner phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - hetzner
+  - cloud
+  - hosting
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Affordable dedicated servers, cloud &amp; hosting from Germany
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"hetzner.com")'
+    condition: and

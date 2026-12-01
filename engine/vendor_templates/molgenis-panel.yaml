@@ -1,0 +1,26 @@
+id: molgenis-panel
+info:
+  name: Molgenis Panel - Exposure
+  severity: info
+  tags:
+  - panel
+  - molgenis
+  - login
+  - emx2
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/api'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - molgenis-
+    - Welcome to MOLGENIS EMX2 POC
+  - type: status
+    status:
+    - 200

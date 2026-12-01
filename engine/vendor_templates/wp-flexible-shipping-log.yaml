@@ -1,0 +1,26 @@
+id: wp-flexible-shipping-log
+info:
+  name: WordPress Flexible Shipping - Log File Exposure
+  severity: medium
+  tags:
+  - wordpress
+  - wp
+  - wp-plugin
+  - flexible-shipping
+  - log
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/uploads/wpdesk-logs/wpdesk_debug.log'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "wpdesk.DEBUG","Sender payload")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

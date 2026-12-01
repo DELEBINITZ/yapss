@@ -1,0 +1,24 @@
+id: 1001mem
+info:
+  name: 1001mem User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - 1001mem
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://1001mem.ru/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "| \u041D\u043E\u0432\u043E\u0441\u0442\u0438 - \u041F\u0440\u0438\u043A\u043E\u043B\u044B - \u041A\u043E\u043C\u0438\
+      \u043A\u0441\u044B - \u041C\u0435\u043C\u044B"

@@ -1,0 +1,23 @@
+id: avaya-aura-communication-manager-panel
+info:
+  name: Avaya Aura Communication Manager Login - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - avaya
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/common/login/webLogin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Avaya Aura
+    - Communication Manager (CM)
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: gitlab
+info:
+  name: GitLab User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - gitlab
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://gitlab.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Member since
+fingerprint:
+  technologies:
+  - gitlab

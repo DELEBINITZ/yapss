@@ -1,0 +1,23 @@
+id: carestream-vue-detect
+info:
+  name: CARESTREAM Vue Motion Detector
+  severity: info
+  tags:
+  - tech
+  - myvuehelp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/portal/favicon.ico'
+  - '{{BaseURL}}/portal/images/MyVue/MyVueHelp.png'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==200 && ("84054196570ecd7526894ccb6e7c5c6e" == md5(body))
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code==200 && ("1c4b2c10acccc48852d12eddadaf7944" == md5(body))
+    condition: and

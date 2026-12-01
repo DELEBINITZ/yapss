@@ -1,0 +1,23 @@
+id: roblox
+info:
+  name: Roblox User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - roblox
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://auth.roblox.com/v1/usernames/validate?username={{user}}&birthday=2019-12-31T23:00:00.000Z
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Username is already in use

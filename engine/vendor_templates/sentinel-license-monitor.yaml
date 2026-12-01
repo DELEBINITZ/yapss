@@ -1,0 +1,25 @@
+id: sentinel-license-monitor
+info:
+  name: Sentinel License Monitor - Detect
+  severity: unknown
+  tags:
+  - misconfig
+  - sentinel
+  - license
+  - monitor
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/keyinfo.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Sentinel License Monitor
+    - Licenses-in-use
+  - type: status
+    status:
+    - 200

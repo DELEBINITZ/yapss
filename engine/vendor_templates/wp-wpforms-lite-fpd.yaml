@@ -1,0 +1,27 @@
+id: wp-wpforms-lite-fpd
+info:
+  name: WordPress WPForms - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - wpforms-lite
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wpforms-lite/src/Frontend/Modern.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "wpforms-lite")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,18 @@
+id: api-abstract-user-avatars
+info:
+  name: Abstract Api User Avatars Test
+  severity: info
+  tags:
+  - token-spray
+  - abstractapi
+requests:
+- method: GET
+  path:
+  - https://avatars.abstractapi.com/v1/?api_key={{token}}&name=example
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - image/png

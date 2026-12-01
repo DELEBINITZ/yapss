@@ -1,0 +1,34 @@
+id: magento-unprotected-dev-files
+info:
+  name: Magento Unprotected development files
+  severity: high
+  tags:
+  - magento
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dev/tests/functional/credentials.xml.dist'
+  - '{{BaseURL}}/dev/tests/functional/etc/config.xml.dist'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "Magento")
+    - contains(body, "replace xmlns:xsi=")
+    - contains(body, "<field path=")
+    - contains(tolower(header), "application/xml") || contains(tolower(header), "application/octet-stream")
+    - status_code == 200
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(body, "Magento")
+    - contains(body, "config xmlns:xsi")
+    - contains(body, "<application>")
+    - contains(body, "<install>")
+    - contains(tolower(header), "application/xml") || contains(tolower(header), "application/octet-stream")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - magento

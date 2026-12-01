@@ -1,0 +1,26 @@
+id: signet-explorer-dashboard
+info:
+  name: Signet Explorer Dashboard - Detect
+  severity: info
+  tags:
+  - panel
+  - signet
+  - bitcoin
+  - dashboard
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Signet Explorer</
+    - mempool-summary
+    - mempool-space
+  - type: status
+    status:
+    - 200

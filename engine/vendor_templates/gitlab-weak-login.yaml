@@ -1,0 +1,44 @@
+id: gitlab-weak-login
+info:
+  name: Gitlab Default Login
+  severity: high
+  tags:
+  - gitlab
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /oauth/token HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json, text/plain, */*
+
+    Referer: {{BaseURL}}
+
+    content-type: application/json
+
+
+    {"grant_type":"password","username":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"access_token":'
+    - '"token_type":'
+    - '"refresh_token":'
+fingerprint:
+  technologies:
+  - gitlab

@@ -1,0 +1,34 @@
+id: vscode-sftp
+info:
+  name: VSCode SFTP File Exposure
+  severity: high
+  tags:
+  - exposure
+  - vscode
+  - sftp
+  - ssh
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sftp.json'
+  - '{{BaseURL}}/.config/sftp.json'
+  - '{{BaseURL}}/.vscode/sftp.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"name":'
+    - '"host":'
+    - '"protocol":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,19 @@
+id: miniupnpd-detect
+info:
+  name: MiniUPnPd - Detect
+  severity: info
+  tags:
+  - tech
+  - miniupnpd
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - MiniUPnPd

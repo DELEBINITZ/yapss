@@ -1,0 +1,34 @@
+id: etcd-version
+info:
+  name: Etcd Version - Detect
+  severity: info
+  tags:
+  - tech
+  - k8s
+  - kubernetes
+  - devops
+  - etcd
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/version'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"etcdserver"'
+    - '"etcdcluster"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - kubernetes

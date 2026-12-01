@@ -1,0 +1,25 @@
+id: cae-monitor-panel
+info:
+  name: CAE Monitoring - Login Panel
+  severity: info
+  tags:
+  - cae
+  - login
+  - panel
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - title="CAE Home Page"
+    - alt="CAE"
+  - type: status
+    status:
+    - 200

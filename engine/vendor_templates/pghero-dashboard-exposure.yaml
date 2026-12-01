@@ -1,0 +1,24 @@
+id: pghero-dashboard-exposure
+info:
+  name: PgHero Dashboard Exposure Panel - Detect
+  severity: medium
+  tags:
+  - exposure
+  - panel
+  - pghero
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/connections'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>PgHero / Connections</title>
+  - type: status
+    status:
+    - 200

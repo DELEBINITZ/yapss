@@ -1,0 +1,27 @@
+id: wekan-signup-page
+info:
+  name: Wekan Sign Up Page - Exposure
+  severity: medium
+  tags:
+  - wekan
+  - sign-up
+  - register
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sign-up'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - __meteor_runtime_config__
+    - Wekan
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <link rel="stylesheet".*meteor_css_resource=true

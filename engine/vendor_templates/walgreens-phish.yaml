@@ -1,0 +1,29 @@
+id: walgreens-phish
+info:
+  name: Walgreens phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - walgreens
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Your go-to for Pharmacy, Health & Wellness and Photo products. Refill prescriptions online, order items for delivery
+      or store pickup, and create Photo Gifts.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"walgreens.com")'
+    condition: and

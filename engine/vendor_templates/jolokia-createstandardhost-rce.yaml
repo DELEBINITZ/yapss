@@ -1,0 +1,24 @@
+id: jolokia-createstandardhost-rce
+info:
+  name: Jolokia file write to RCE jfr
+  severity: critical
+  tags:
+  - jolokia
+  - rce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jolokia/list'
+  - '{{BaseURL}}/actuator/jolokia/list'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"desc":"Create a new StandardHost"'
+    - '"desc":"Array of Diagnostic Commands Arguments and Options"'
+  - type: status
+    status:
+    - 200

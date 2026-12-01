@@ -1,0 +1,25 @@
+id: truenas-panel
+info:
+  name: TrueNAS Panel - Detect
+  severity: info
+  tags:
+  - login
+  - panel
+  - truenas
+  - ixsystems
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/sessions/signin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '''TrueNAS'''
+    - assets/images/TrueNAS
+  - type: status
+    status:
+    - 200

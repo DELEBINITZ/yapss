@@ -1,0 +1,25 @@
+id: kaco-new-energy-detect
+info:
+  name: KACO New Energy Solar Inverter - Detect
+  severity: info
+  tags:
+  - tech
+  - panel
+  - kaco
+  - ics
+  - solar
+  - energy
+  - inverter
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "KACO inverter web page")
+    - contains(body, "<title>KACO new energy</title>")
+    condition: and

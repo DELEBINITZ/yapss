@@ -1,0 +1,24 @@
+id: vespa-detect
+info:
+  name: Vespa - Detect
+  severity: info
+  tags:
+  - tech
+  - vespa
+  - ai
+  - vector-db
+  - search
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ApplicationStatus'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"vespa"'
+    - '"version"'

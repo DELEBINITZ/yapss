@@ -1,0 +1,24 @@
+id: buddy-panel
+info:
+  name: Buddy Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - buddy
+  - cicd
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="application-name" content="Buddy">
+    - Buddy App
+  - type: status
+    status:
+    - 200

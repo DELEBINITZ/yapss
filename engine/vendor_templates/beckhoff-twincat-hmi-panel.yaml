@@ -1,0 +1,29 @@
+id: beckhoff-twincat-hmi-panel
+info:
+  name: Beckhoff TwinCAT HMI Server - Login Panel
+  severity: info
+  tags:
+  - panel
+  - scada
+  - ics
+  - beckhoff
+  - twincat
+  - hmi
+  - plc
+  - automation
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - TwinCAT
+    - Beckhoff
+  - type: status
+    status:
+    - 200

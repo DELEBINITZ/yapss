@@ -1,0 +1,27 @@
+id: fooocus-panel
+info:
+  name: Fooocus Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fooocus
+  - ai
+  - image-generation
+  - gradio
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - og:title" content="Fooocus
+    - window.gradio_config
+  - type: status
+    status:
+    - 200

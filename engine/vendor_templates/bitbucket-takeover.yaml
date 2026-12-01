@@ -1,0 +1,27 @@
+id: bitbucket-takeover
+info:
+  name: Bitbucket Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Repository not found
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain

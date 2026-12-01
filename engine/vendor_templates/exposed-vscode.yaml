@@ -1,0 +1,19 @@
+id: exposed-vscode
+info:
+  name: Visual Studio Code Directories - Detect
+  severity: medium
+  tags:
+  - vscode
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.vscode/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Index of /.vscode

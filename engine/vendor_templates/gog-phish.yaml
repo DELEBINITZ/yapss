@@ -1,0 +1,28 @@
+id: gog-phish
+info:
+  name: GOG phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - gog
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Welcome to GOG.com | best PC games DRM-free
+    - GOG
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"gog.com")'
+    condition: and

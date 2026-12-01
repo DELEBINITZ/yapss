@@ -1,0 +1,30 @@
+id: novus-ip-camera
+info:
+  name: NoVus IP Login Panel - Detect
+  severity: info
+  tags:
+  - camera
+  - novus
+  - edb
+  - iot
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Pages/login.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>NoVus IP camera</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

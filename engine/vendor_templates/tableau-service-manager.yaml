@@ -1,0 +1,23 @@
+id: tableau-service-manager
+info:
+  name: Tableau Services Manager Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - tableau
+  - tableausoftware
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login - Tableau Services Manager</title>
+  - type: status
+    status:
+    - 200

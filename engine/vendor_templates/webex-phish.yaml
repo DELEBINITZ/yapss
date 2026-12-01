@@ -1,0 +1,33 @@
+id: webex-phish
+info:
+  name: Webex phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - webex
+  - cisco
+  - video
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Webex: Video Conferencing, Online Meetings, Screen Share | Cisco Webex'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"webex.com")'
+    - '!contains(host,"cisco.com")'
+    condition: and
+fingerprint:
+  technologies:
+  - cisco

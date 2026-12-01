@@ -1,0 +1,25 @@
+id: ollama-llm-panel
+info:
+  name: Ollama LLM Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ollama
+  - llm
+  - detect
+  - discovery
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Ollama is running
+  - type: status
+    status:
+    - 200

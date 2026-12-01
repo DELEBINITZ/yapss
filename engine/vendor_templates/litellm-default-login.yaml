@@ -1,0 +1,36 @@
+id: litellm-default-login
+info:
+  name: LiteLLM - Default Login
+  severity: high
+  tags:
+  - litellm
+  - default-login
+  - misconfig
+requests:
+- raw:
+  - 'POST /v2/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"username":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"redirect_url":'
+    - '"token":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

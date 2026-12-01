@@ -1,0 +1,21 @@
+id: mylittleadmin-panel
+info:
+  name: myLittleAdmin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mylittleadmin
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/mylittleadmin/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, '<title>myLittleAdmin for SQL Server')
+    condition: and

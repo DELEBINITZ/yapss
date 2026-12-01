@@ -1,0 +1,29 @@
+id: wp-superstorefinder-misconfig
+info:
+  name: Superstorefinder WP-plugin - Security Misconfigurations
+  severity: medium
+  tags:
+  - wordpress
+  - wp-plugin
+  - superstorefinder-wp
+  - wp
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'GET /wp-content/plugins/superstorefinder-wp/ssf-wp-admin/pages/exportAjax.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Name") && contains(body, "CategoriesTags") && contains(body, "email")
+    - contains(content_type, "text/html")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

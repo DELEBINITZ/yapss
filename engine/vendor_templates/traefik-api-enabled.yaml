@@ -1,0 +1,28 @@
+id: traefik-api-enabled
+info:
+  name: Traefik API - enabled
+  severity: low
+  tags:
+  - traefik
+  - exposure
+  - apis
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/rawdata'
+  - '{{BaseURL}}/api/http/routers'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code_1 == 200
+    - contains(content_type_1, 'application/json')
+    - contains_all(body_1, '\"routers\":', '\"service\":')
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code_2 == 200
+    - contains(content_type_2, 'application/json')
+    - contains_all(body_2, '\"entryPoints\":', '\"service\":')
+    condition: and

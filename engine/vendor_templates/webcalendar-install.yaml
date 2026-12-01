@@ -1,0 +1,24 @@
+id: webcalendar-install
+info:
+  name: WebCalendar Exposed Installation
+  severity: high
+  tags:
+  - misconfig
+  - webcalendar
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>WebCalendar Setup Wizard
+    - '>WebCalendar Installation Wizard'
+  - type: status
+    status:
+    - 200

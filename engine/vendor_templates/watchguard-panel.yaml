@@ -1,0 +1,24 @@
+id: watchguard-panel
+info:
+  name: Watchguard Login Panel - Detect
+  severity: info
+  tags:
+  - watchguard
+  - edb
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sslvpn_logon.shtml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>User Authentication
+    - WatchGuard Technologies
+  - type: status
+    status:
+    - 200

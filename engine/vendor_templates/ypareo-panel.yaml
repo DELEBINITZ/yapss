@@ -1,0 +1,24 @@
+id: ypareo-panel
+info:
+  name: YPAREO Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ymag
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php'
+  - '{{BaseURL}}/net-ypareo/index.php'
+  - '{{BaseURL}}/netypareo/index.php'
+  - '{{BaseURL}}/index.html'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - "contains_any(to_lower(body), \"<title>ypareo\", \"<title>NetYPar\xE9o\")"
+    condition: and

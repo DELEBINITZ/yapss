@@ -1,0 +1,26 @@
+id: infoblox-nios-panel
+info:
+  name: Infoblox NIOS Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - infoblox
+  - nios
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Infoblox Grid
+    - <title>Infoblox System
+  - type: status
+    status:
+    - 200

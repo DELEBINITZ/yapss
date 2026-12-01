@@ -1,0 +1,24 @@
+id: peplink-incontrol-panel
+info:
+  name: Peplink InControl - Login Panel
+  severity: info
+  tags:
+  - panel
+  - peplink
+  - incontrol
+  - sd-wan
+  - vpn
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Peplink InControl
+  - type: status
+    status:
+    - 200

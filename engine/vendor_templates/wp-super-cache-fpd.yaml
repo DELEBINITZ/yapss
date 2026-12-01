@@ -1,0 +1,27 @@
+id: wp-super-cache-fpd
+info:
+  name: WordPress WP Super Cache - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - fpd
+  - vuln
+  - wp-super-cache
+  - wp-plugin
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wp-super-cache/ossdl-cdn.php'
+  - '{{BaseURL}}/wp-content/plugins/wp-super-cache/rest/load.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 || status_code == 500
+    - contains(body, "plugins/wp-super-cache")
+    - contains_all(body, "Fatal error", "Uncaught Error:") || contains_all(body, "Warning:","failed to open stream")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

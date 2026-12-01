@@ -1,0 +1,26 @@
+id: highlight-io-detect
+info:
+  name: Highlight.io - Detect
+  severity: info
+  tags:
+  - tech
+  - highlight
+  - detect
+  - monitoring
+  - observability
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>highlight.io</title>
+    - highlight.io | The Open Source, Fullstack Monitoring Platform
+    - '@highlight-run/rrweb'
+  - type: status
+    status:
+    - 200

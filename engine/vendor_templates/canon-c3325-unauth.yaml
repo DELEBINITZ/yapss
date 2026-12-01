@@ -1,0 +1,25 @@
+id: canon-c3325-unauth
+info:
+  name: Canon R-ADV C3325 - Unauth
+  severity: high
+  tags:
+  - canon
+  - c3325
+  - unauth
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - writeln('Log Out
+    - 'Remote UI : Portal'
+  - type: status
+    status:
+    - 200

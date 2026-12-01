@@ -1,0 +1,26 @@
+id: apache-zeppelin-detect
+info:
+  name: Apache Zeppelin detect
+  severity: info
+  tags:
+  - apache
+  - zeppelin
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title ng-bind="$root.pageTitle">Zeppelin</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

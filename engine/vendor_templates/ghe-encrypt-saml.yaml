@@ -1,0 +1,22 @@
+id: ghe-encrypt-saml
+info:
+  name: GitHub Enterprise - Encrypted SAML
+  severity: info
+  tags:
+  - github
+  - ghe
+  - saml
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/saml/metadata'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - EntityDescriptor
+    - KeyDescriptor
+    - use="encryption"

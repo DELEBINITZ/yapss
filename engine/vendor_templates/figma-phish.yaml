@@ -1,0 +1,27 @@
+id: figma-phish
+info:
+  name: figma phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - figma
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Figma: The Collaborative Interface Design Tool'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"figma.com")'
+    condition: and

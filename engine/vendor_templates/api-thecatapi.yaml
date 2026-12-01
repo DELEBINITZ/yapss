@@ -1,0 +1,19 @@
+id: api-thecatapi
+info:
+  name: TheCatApi API Test
+  severity: info
+  tags:
+  - token-spray
+  - thecatapi
+requests:
+- method: GET
+  path:
+  - https://api.thecatapi.com/v1/votes
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"country_code":'
+    - '"created_at":'

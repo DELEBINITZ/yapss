@@ -1,0 +1,29 @@
+id: piwik-installer
+info:
+  name: Piwik Installer Exposure
+  severity: low
+  tags:
+  - misconfig
+  - piwik
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Piwik
+    - Installation status
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

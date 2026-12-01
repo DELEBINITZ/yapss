@@ -1,0 +1,30 @@
+id: softether-vpn-default-login
+info:
+  name: SoftEther VPN Admin Console - Default Login
+  severity: high
+  tags:
+  - misconfig
+  - vpn
+  - softether
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /admin/default/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Create new Virtual Hub
+    - Toggle navigation
+  - type: status
+    status:
+    - 200

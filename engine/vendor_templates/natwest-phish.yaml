@@ -1,0 +1,29 @@
+id: natwest-phish
+info:
+  name: NatWest phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - natwest
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to NatWest. Our extensive personal banking products include bank accounts, mortgages, credit cards, loans and
+      more. Visit today to see how we can serve you.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"natwest.com")'
+    condition: and

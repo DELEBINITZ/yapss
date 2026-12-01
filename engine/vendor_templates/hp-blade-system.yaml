@@ -1,0 +1,23 @@
+id: hp-blade-system
+info:
+  name: HP BladeSystem Onboard Administrator Panel - Detector
+  severity: info
+  tags:
+  - panel
+  - hp
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>HP BladeSystem Onboard Administrator</title>
+  - type: status
+    status:
+    - 200

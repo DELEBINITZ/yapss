@@ -1,0 +1,26 @@
+id: writebook-detect
+info:
+  name: Writebook - Detect
+  severity: info
+  tags:
+  - writebook
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/session/new'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: _writebook_session'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Made with Writebook
+    - Writebook</h1>

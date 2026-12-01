@@ -1,0 +1,24 @@
+id: kaseya-vsa-login-panel
+info:
+  name: Kaseya VSA - Login Panel
+  severity: info
+  tags:
+  - panel
+  - kaseya
+  - vsa
+  - login
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /vsapres/web20/core/login.aspx
+  - type: status
+    status:
+    - 200

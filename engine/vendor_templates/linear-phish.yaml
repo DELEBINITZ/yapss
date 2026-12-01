@@ -1,0 +1,28 @@
+id: linear-phish
+info:
+  name: Linear phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - linear
+  - productivity
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "<title>Linear \u2013 Plan and build products"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"linear.app")'
+    condition: and

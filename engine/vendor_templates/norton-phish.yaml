@@ -1,0 +1,27 @@
+id: norton-phish
+info:
+  name: norton phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - norton
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Official Site | Norton\u2122 - Antivirus &amp; Anti-Malware Software"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"norton.com")'
+    condition: and

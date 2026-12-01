@@ -1,0 +1,30 @@
+id: alphaweb-default-login
+info:
+  name: AlphaWeb XE Default Login
+  severity: medium
+  tags:
+  - default-login
+  - AlphaWeb
+  - vuln
+requests:
+- raw:
+  - 'GET /php/node_info.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    Referer: {{BaseURL}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - HW Configuration
+    - SW Configuration
+  - type: status
+    status:
+    - 200

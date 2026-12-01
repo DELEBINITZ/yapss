@@ -1,0 +1,28 @@
+id: motive-eim-panel
+info:
+  name: Motive eSIM Secure Connect Panel - Exposure Detection
+  severity: high
+  tags:
+  - panel
+  - motive
+  - eim
+  - esim
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/eIMConfiguration'
+  - '{{BaseURL}}/eid-management'
+  - '{{BaseURL}}/eid-management-new'
+  - '{{BaseURL}}/bulk-profile-operation'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>EIM</title>
+  - type: status
+    status:
+    - 200

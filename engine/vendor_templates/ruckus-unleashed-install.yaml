@@ -1,0 +1,25 @@
+id: ruckus-unleashed-install
+info:
+  name: Ruckus Unleashed Exposed Installation
+  severity: high
+  tags:
+  - misconfig
+  - ruckus
+  - unleashed
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/wizard.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Setup Wizard
+    - /ruckus
+  - type: status
+    status:
+    - 200

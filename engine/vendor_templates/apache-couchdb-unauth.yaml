@@ -1,0 +1,24 @@
+id: apache-couchdb-unauth
+info:
+  name: Apache CouchDB - Unauthenticated Access
+  severity: high
+  tags:
+  - apache
+  - couchdb
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_config'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body,"httpd_design_handlers") && contains(body,"external_manager")
+    condition: and
+fingerprint:
+  technologies:
+  - apache

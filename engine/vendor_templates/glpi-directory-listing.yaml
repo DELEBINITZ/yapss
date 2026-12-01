@@ -1,0 +1,25 @@
+id: glpi-directory-listing
+info:
+  name: GLPI - Directory Listing and Session Exposure
+  severity: medium
+  tags:
+  - glpi
+  - misconfig
+  - exposure
+  - session
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/glpi/files/'
+  - '{{BaseURL}}/glpi/files/_sessions/'
+  - '{{BaseURL}}/files/_sessions/'
+  - '{{BaseURL}}/glpi/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Index of", "Parent Directory")
+    - contains_any(body, "glpi", "sess_", "_sessions", "_cron", "_dumps")
+    condition: and

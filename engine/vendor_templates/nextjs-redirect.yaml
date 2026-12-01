@@ -1,0 +1,26 @@
+id: nextjs-redirect
+info:
+  name: Next.js <1.2.3 - Open Redirect
+  severity: medium
+  tags:
+  - redirect
+  - nextjs
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_next/image?url=/\/\interact.sh/&q=100&w=128&h=128'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Location: /\/\/interact.sh'
+  - type: status
+    status:
+    - 308
+fingerprint:
+  technologies:
+  - nextjs

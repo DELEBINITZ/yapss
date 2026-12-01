@@ -1,0 +1,23 @@
+id: connectwise-backup-manager
+info:
+  name: ConnectWise Server Backup Manager SE Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - connectwise
+  - backup
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.zul'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Server Backup Manager SE
+  - type: status
+    status:
+    - 200

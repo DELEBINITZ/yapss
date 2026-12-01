@@ -1,0 +1,26 @@
+id: ibm-decision-server-console
+info:
+  name: IBM Decision Server Console Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ibm
+  - login
+  - detect
+  - decision-server
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/res/login.jsf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Rule Execution Server</title>
+    - Rule Execution Server console
+  - type: status
+    status:
+    - 200

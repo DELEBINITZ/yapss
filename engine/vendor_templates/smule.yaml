@@ -1,0 +1,23 @@
+id: smule
+info:
+  name: Smule User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-music
+  - smule
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.smule.com/api/profile/?handle={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - account_id

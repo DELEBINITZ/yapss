@@ -1,0 +1,26 @@
+id: firebase-debug-log
+info:
+  name: Firebase Debug Log File Exposure
+  severity: low
+  tags:
+  - exposure
+  - firebase
+  - logs
+  - debug
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/firebase-debug.log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[debug]'
+    - firebase
+    - googleapis.com
+  - type: status
+    status:
+    - 200

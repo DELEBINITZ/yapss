@@ -1,0 +1,26 @@
+id: taskingai-panel
+info:
+  name: TaskingAI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - taskingai
+  - llm
+  - ai
+  - agents
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - TaskingAI
+  - type: status
+    status:
+    - 200

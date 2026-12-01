@@ -1,0 +1,22 @@
+id: synapse-mobility-panel
+info:
+  name: Synapse Mobility Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - synapse
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pureweb/server/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Synapse Mobility Login</title>
+  - type: status
+    status:
+    - 200

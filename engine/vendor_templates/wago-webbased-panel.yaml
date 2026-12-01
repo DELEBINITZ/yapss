@@ -1,0 +1,25 @@
+id: wago-webbased-panel
+info:
+  name: WAGO WebBased Management - Panel
+  severity: info
+  tags:
+  - panel
+  - login
+  - wago
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wbm/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Web-based Management
+    - login
+  - type: status
+    status:
+    - 200

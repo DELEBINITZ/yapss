@@ -1,0 +1,23 @@
+id: wufoo-takeover
+info:
+  name: wufoo takeover detection
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Profile not found
+    - Hmmm....something is not right.

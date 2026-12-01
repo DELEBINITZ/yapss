@@ -1,0 +1,26 @@
+id: saleor-dashboard-detect
+info:
+  name: Saleor Dashboard - Detect
+  severity: info
+  tags:
+  - tech
+  - saleor
+  - commerce
+  - dashboard
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Sign in to the Saleor Dashboard</title>
+    - window.__SALEOR_CONFIG__
+    - id="dashboard-app"
+  - type: status
+    status:
+    - 200

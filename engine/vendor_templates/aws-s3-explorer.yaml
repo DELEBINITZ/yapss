@@ -1,0 +1,30 @@
+id: aws-s3-explorer
+info:
+  name: Amazon Web Services S3 Explorer - Detect
+  severity: medium
+  tags:
+  - s3
+  - edb
+  - misconfig
+  - aws
+  - amazon
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AWS S3 Explorer</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

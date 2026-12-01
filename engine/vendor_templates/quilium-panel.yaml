@@ -1,0 +1,26 @@
+id: quilium-panel
+info:
+  name: Quilium Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - quilium
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/en/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="CMS Quilium
+    - Quilium</a>
+  - type: status
+    status:
+    - 200

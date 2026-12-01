@@ -1,0 +1,21 @@
+id: assetlinks-detect
+info:
+  name: Android Asset Links Configuration - Detect
+  severity: info
+  tags:
+  - misc
+  - assetlinks
+  - compliance
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.well-known/assetlinks.json'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, 'android_app')
+    - contains(content_type, 'application/json')
+    condition: and

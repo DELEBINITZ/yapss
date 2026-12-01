@@ -1,0 +1,21 @@
+id: pahtool-panel
+info:
+  name: PAHTool Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - pahtool
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, ">PAHTool")
+    condition: and

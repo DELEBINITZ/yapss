@@ -1,0 +1,25 @@
+id: blazor-webassembly-detect
+info:
+  name: Blazor WebAssembly - Detect
+  severity: info
+  tags:
+  - blazor
+  - webassembly
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_framework/blazor.boot.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - dotnet.wasm
+    - '"entryAssembly"'
+    - '"Microsoft.JSInterop.WebAssembly.dll"'
+  - type: status
+    status:
+    - 200

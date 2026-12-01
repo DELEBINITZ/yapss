@@ -1,0 +1,30 @@
+id: api-monday
+info:
+  name: Monday API Test
+  severity: info
+  tags:
+  - token-spray
+  - monday
+requests:
+- raw:
+  - 'POST https://api.monday.com/v2 HTTP/1.1
+
+    Host: api.monday.com
+
+    Authorization: {{token}}
+
+    Content-Type: application/json
+
+
+    {"query": "query { me { is_guest created_at name id}}"}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"me"'
+    - '"name"'
+    - '"account_id"'

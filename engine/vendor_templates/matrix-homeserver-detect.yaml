@@ -1,0 +1,27 @@
+id: matrix-homeserver-detect
+info:
+  name: Matrix Homeserver - Version Detection
+  severity: info
+  tags:
+  - tech
+  - matrix
+  - synapse
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_matrix/federation/v1/version'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"server":'
+    - '"name":'
+    - '"version":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json

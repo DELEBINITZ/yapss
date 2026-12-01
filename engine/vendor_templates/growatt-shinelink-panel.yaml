@@ -1,0 +1,27 @@
+id: growatt-shinelink-panel
+info:
+  name: Growatt Shinelink - Login Panel
+  severity: info
+  tags:
+  - panel
+  - growatt
+  - ics
+  - scada
+  - solar
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Growatt Shinelink
+    - datalogsta
+    - treeapp.htm
+  - type: status
+    status:
+    - 200

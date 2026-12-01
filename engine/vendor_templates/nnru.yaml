@@ -1,0 +1,23 @@
+id: nnru
+info:
+  name: Nnru User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - nnru
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.www.nn.ru
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title> '

@@ -1,0 +1,23 @@
+id: mag-dashboard-panel
+info:
+  name: MAG Dashboard Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mag
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - MAG Dashboard Login
+    - Check for Renewal License
+  - type: status
+    status:
+    - 200

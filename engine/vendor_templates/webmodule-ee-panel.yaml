@@ -1,0 +1,24 @@
+id: webmodule-ee-panel
+info:
+  name: Webmodule Login Panel - Detect
+  severity: info
+  tags:
+  - edb
+  - panel
+  - webmodule-ee
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webmodule-ee/login.seam'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Webmodule</title>
+  - type: status
+    status:
+    - 200

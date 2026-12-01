@@ -1,0 +1,30 @@
+id: homebox-detect
+info:
+  name: Homebox - Detect
+  severity: info
+  tags:
+  - tech
+  - homebox
+  - inventory
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/status'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"title":"Homebox"'
+    - '"build":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

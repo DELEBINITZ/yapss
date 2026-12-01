@@ -1,0 +1,25 @@
+id: node-ecstatic-internal-path
+info:
+  name: Node ecstatic Internal Path - Exposure
+  severity: low
+  tags:
+  - node
+  - js
+  - exposure
+  - ecstatic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/{{payload}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ENAMETOOLONG
+    - stat
+  - type: status
+    status:
+    - 500

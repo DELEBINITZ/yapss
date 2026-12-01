@@ -1,0 +1,22 @@
+id: workresources-rdp
+info:
+  name: RDWeb RemoteApp and Desktop Connections - Web Access
+  severity: info
+  tags:
+  - panel
+  - workresources
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/RDWeb/Pages/en-US/login.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Error: Unable to display RD Web Access</title>'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,20 @@
+id: misconfigured-concrete5
+info:
+  name: Misconfigured Concrete5
+  severity: low
+  tags:
+  - misconfig
+  - concrete
+  - cms
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - concrete5 has encountered an issue

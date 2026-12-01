@@ -1,0 +1,29 @@
+id: airbnb-phish
+info:
+  name: Airbnb phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - airbnb
+  - travel
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - https://a0.muscache.com/airbnb/static/
+    - Airbnb
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"airbnb.com")'
+    condition: and

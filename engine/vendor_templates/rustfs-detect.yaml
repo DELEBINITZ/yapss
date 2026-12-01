@@ -1,0 +1,24 @@
+id: rustfs-detect
+info:
+  name: Rustfs - Detect
+  severity: info
+  tags:
+  - tech
+  - rustfs
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/rustfs/console/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>RustFS</title>
+    - title":"RustFS
+    - /rustfs/console/_nuxt
+  - type: status
+    status:
+    - 200

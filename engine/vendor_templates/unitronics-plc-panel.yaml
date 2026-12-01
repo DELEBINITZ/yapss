@@ -1,0 +1,26 @@
+id: unitronics-plc-panel
+info:
+  name: Unitronics PLC - Login Panel
+  severity: info
+  tags:
+  - panel
+  - unitronics
+  - plc
+  - ics
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Unitronics</title>
+    - Logo-Unitronics.svg
+    - unitronics.com
+  - type: status
+    status:
+    - 200

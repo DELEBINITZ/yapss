@@ -1,0 +1,49 @@
+id: info-cgi-env-leak
+info:
+  name: info.cgi  Environment Variable - Disclosure
+  severity: medium
+  tags:
+  - cgi
+  - exposure
+  - info
+  - env
+  - disclosure
+  - generic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/info.cgi'
+  - '{{BaseURL}}/cgi-bin/info.cgi'
+  - '{{BaseURL}}/cgi-sys/info.cgi'
+  - '{{BaseURL}}/scripts/info.cgi'
+  - '{{BaseURL}}/lite-scripts/info.cgi'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SERVER_SOFTWARE
+    - SERVER_NAME
+    - GATEWAY_INTERFACE
+    - SERVER_PROTOCOL
+    - REQUEST_METHOD
+    - QUERY_STRING
+    - REMOTE_ADDR
+    - HTTP_USER_AGENT
+  - type: word
+    part: body
+    condition: or
+    words:
+    - PATH=
+    - '/bin:'
+    - '/usr/bin:'
+    - LD_LIBRARY_PATH
+    - MYSQL_HOME
+    - OPENSSL_CONF
+    - DOCUMENT_ROOT
+    - SCRIPT_FILENAME

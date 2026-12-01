@@ -1,0 +1,24 @@
+id: accellion-detect
+info:
+  name: Accellion - Detect
+  severity: info
+  tags:
+  - accellion
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cfadmin/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /cfadmin/img/accellion-logo.png
+    - secured by accellion
+  - type: status
+    status:
+    - 200

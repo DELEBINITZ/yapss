@@ -1,0 +1,23 @@
+id: supabase-studio-panel
+info:
+  name: Supabase Studio Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - supabase
+  - studio
+  - detect
+  - discovery
+  - login
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/_login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>supabase studio")
+    condition: and

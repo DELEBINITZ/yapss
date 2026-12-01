@@ -1,0 +1,23 @@
+id: ubisoft
+info:
+  name: Ubisoft User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - ubisoft
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://discussions.ubisoft.com/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '| Ubisoft Discussion Forums'

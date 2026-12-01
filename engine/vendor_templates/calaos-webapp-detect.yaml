@@ -1,0 +1,25 @@
+id: calaos-webapp-detect
+info:
+  name: Calaos Web App - Detect
+  severity: info
+  tags:
+  - calaos
+  - tech
+  - iot
+  - home-automation
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Calaos Web App</title>
+    - ng-app=calaosApp
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,32 @@
+id: teampass-ldap
+info:
+  name: Teampass LDAP Debug Config - Detect
+  severity: medium
+  tags:
+  - exposure
+  - teampass
+  - ldap
+  - logs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/files/ldap.debug.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - base_dn
+    - search_base
+    - bind_dn
+    - bind_passwd
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

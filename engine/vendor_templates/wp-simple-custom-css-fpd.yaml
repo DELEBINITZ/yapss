@@ -1,0 +1,29 @@
+id: wp-simple-custom-css-fpd
+info:
+  name: WordPress Simple Custom CSS Plugin - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - fpd
+  - vuln
+  - simple-custom-css
+  - wp-plugin
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/simple-custom-css/simple-custom-css.php'
+  - '{{BaseURL}}/wp-content/plugins/simple-custom-css/includes/admin.php'
+  - '{{BaseURL}}/wp-content/plugins/simple-custom-css/includes/public.php'
+  - '{{BaseURL}}/wp-content/plugins/simple-custom-css/includes/customizer.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 || status_code == 500
+    - contains(body, "plugins/simple-custom-css/")
+    - contains_all(body, "Fatal error", "Uncaught Error:") || contains_all(body, "Warning:","failed to open stream")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

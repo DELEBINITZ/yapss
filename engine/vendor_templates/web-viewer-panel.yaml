@@ -1,0 +1,24 @@
+id: web-viewer-panel
+info:
+  name: Web Viewer for Samsung DVR - Detect
+  severity: info
+  tags:
+  - panel
+  - web-viewer
+  - detect
+  - samsung
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Web Viewer for Samsung DVR</title>
+  - type: status
+    status:
+    - 200

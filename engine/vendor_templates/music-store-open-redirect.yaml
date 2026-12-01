@@ -1,0 +1,32 @@
+id: music-store-open-redirect
+info:
+  name: WordPress eCommerce Music Store <=1.0.14 - Open Redirect
+  severity: medium
+  tags:
+  - musicstore
+  - wp
+  - wpscan
+  - seclists
+  - wordpress
+  - redirect
+  - wp-plugin
+  - vuln
+requests:
+- raw:
+  - 'GET /wp-content/plugins/music-store/ms-core/ms-submit.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Referer: https://interact.sh
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?m)^(?:Location\s*?:\s*?)(?:https?:\/\/|\/\/|\/\\\\|\/\\)(?:[a-zA-Z0-9\-_\.@]*)interact\.sh\/?(\/|[^.].*)?$
+fingerprint:
+  technologies:
+  - wordpress

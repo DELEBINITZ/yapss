@@ -1,0 +1,22 @@
+id: red-lion-panel
+info:
+  name: Red Lion Control Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - redlion
+  - detect
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Red Lion</a>
+    - Red Lion Controls</a>

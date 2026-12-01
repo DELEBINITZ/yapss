@@ -1,0 +1,23 @@
+id: pingaccess-detect
+info:
+  name: PingAccess - Detect
+  severity: info
+  tags:
+  - tech
+  - pingaccess
+  - identity
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /pingaccess/assets/css/main.css
+    - /pingaccess/assets/images/favicon.ico
+  - type: status
+    status:
+    - 403

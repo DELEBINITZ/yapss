@@ -1,0 +1,26 @@
+id: misskey-detect
+info:
+  name: Misskey - Detect
+  severity: info
+  tags:
+  - misskey
+  - fediverse
+  - social
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Thank you for using Misskey!
+    - github.com/misskey-dev/misskey
+    - name="application-name" content="Misskey"
+  - type: status
+    status:
+    - 200

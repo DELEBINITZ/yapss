@@ -1,0 +1,30 @@
+id: readme-md
+info:
+  name: README.md file disclosure
+  severity: info
+  tags:
+  - exposure
+  - markdown
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/README.md'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '#'
+    - '##'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/markdown
+    - text/plain
+  - type: status
+    status:
+    - 200

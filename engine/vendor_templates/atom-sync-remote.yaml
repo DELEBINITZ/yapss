@@ -1,0 +1,36 @@
+id: atom-sync-remote
+info:
+  name: Atom Synchronization Exposure
+  severity: high
+  tags:
+  - atom
+  - exposure
+  - config
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.remote-sync.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"hostname":'
+    - '"username":'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - passphrase
+    - password
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,37 @@
+id: seeyon-a8-default-login
+info:
+  name: Seeyon OA A8 - Default Login
+  severity: high
+  tags:
+  - seeyon
+  - oa
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /seeyon/rest/authentication/ucpcLogin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    UserAgentFrom=iphone&login_username={{username}}&login_password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"LoginOK":"ok"'
+    - audit-admin
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

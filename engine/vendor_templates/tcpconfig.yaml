@@ -1,0 +1,24 @@
+id: tcpconfig
+info:
+  name: Rockwell Automation TCP/IP Configuration Information - Detect
+  severity: medium
+  tags:
+  - config
+  - edb
+  - logs
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/tcpconfig.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - TCP/IP Configuration
+  - type: status
+    status:
+    - 200

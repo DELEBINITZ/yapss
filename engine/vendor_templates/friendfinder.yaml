@@ -1,0 +1,23 @@
+id: friendfinder
+info:
+  name: FriendFinder User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-dating
+  - friendfinder
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://friendfinder.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Last Visit:'

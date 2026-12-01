@@ -1,0 +1,23 @@
+id: rtm-web-panel
+info:
+  name: RTM WEB - Panel
+  severity: info
+  tags:
+  - panel
+  - login
+  - rtm-web
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>RTM WEB</title>
+  - type: status
+    status:
+    - 200

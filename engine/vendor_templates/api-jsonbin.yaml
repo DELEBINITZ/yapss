@@ -1,0 +1,25 @@
+id: api-jsonbin
+info:
+  name: JSONBin API Test
+  severity: info
+  tags:
+  - token-spray
+  - jsonbin
+requests:
+- raw:
+  - 'GET https://api.jsonbin.io/v3/c HTTP/1.1
+
+    Host: api.jsonbin.io
+
+    X-Master-key: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"record"'
+    - '"collectionMeta"'
+    - '"schemaDocId"'

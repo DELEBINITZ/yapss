@@ -1,0 +1,24 @@
+id: stackposts-installer
+info:
+  name: StackPosts Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - stackposts
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Install - StackPosts - Social Marketing Tools
+  - type: status
+    status:
+    - 200

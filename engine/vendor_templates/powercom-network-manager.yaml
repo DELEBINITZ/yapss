@@ -1,0 +1,23 @@
+id: powercom-network-manager
+info:
+  name: PowerCom Network Manager
+  severity: info
+  tags:
+  - powercommanager
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - PowerCom Network Manager
+  - type: status
+    status:
+    - 200

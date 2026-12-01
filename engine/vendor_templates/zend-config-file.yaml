@@ -1,0 +1,33 @@
+id: zend-config-file
+info:
+  name: Zend Configuration File
+  severity: high
+  tags:
+  - config
+  - exposure
+  - zend
+  - php
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - db.*(.password).*=
+    - db.*(.username).*=
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - php

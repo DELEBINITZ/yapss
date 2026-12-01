@@ -1,0 +1,32 @@
+id: springboot-caches
+info:
+  name: Springboot Actuator Caches
+  severity: low
+  tags:
+  - misconfig
+  - springboot
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/caches'
+  - '{{BaseURL}}/actuator/caches'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - cacheManagers
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - application/vnd.spring-boot.actuator
+    - application/vnd.spring-boot.actuator.v1+json
+    - application/vnd.spring-boot.actuator.v2+json
+  - type: status
+    status:
+    - 200

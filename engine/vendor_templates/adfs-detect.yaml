@@ -1,0 +1,19 @@
+id: adfs-detect
+info:
+  name: ADFS Detect
+  severity: info
+  tags:
+  - tech
+  - adfs
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/adfs/ls/idpinitiatedsignon.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /adfs/portal/css/style.css

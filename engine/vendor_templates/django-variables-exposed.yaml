@@ -1,0 +1,44 @@
+id: django-variables-exposed
+info:
+  name: Django Config - Detect
+  severity: info
+  tags:
+  - exposure
+  - config
+  - django
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - seeing this error because you have <code>DEBUG = True</code>
+    - SuspiciousOperation
+    - DisallowedHost
+    - DisallowedModelAdminLookup
+    - DisallowedModelAdminToField
+    - DisallowedRedirect
+    - InvalidSessionKey
+    - RequestDataTooBig
+    - SuspiciousFileOperation
+    - SuspiciousMultipartForm
+    - SuspiciousSession
+    - TooManyFieldsSent
+    - PermissionDenied
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 400
+    - 500
+fingerprint:
+  technologies:
+  - django

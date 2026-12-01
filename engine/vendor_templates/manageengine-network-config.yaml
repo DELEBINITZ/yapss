@@ -1,0 +1,28 @@
+id: manageengine-network-config
+info:
+  name: Zoho ManageEngine Network Configuration Manager Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zoho
+  - manageengine
+  - zohocorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/apiclient/ember/Login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Network Configuration Manager
+    - https://www.manageengine.com
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - manageengine

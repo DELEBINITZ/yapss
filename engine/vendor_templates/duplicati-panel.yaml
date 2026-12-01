@@ -1,0 +1,22 @@
+id: duplicati-panel
+info:
+  name: Duplicati - Panel
+  severity: info
+  tags:
+  - panel
+  - duplicati
+  - backup
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Duplicati web UI relies on JavaScript")
+    - contains(body, "oem/root/index/oem.js")
+    condition: and

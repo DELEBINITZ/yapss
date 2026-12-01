@@ -1,0 +1,23 @@
+id: gravatar
+info:
+  name: Gravatar User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - gravatar
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://en.gravatar.com/profiles/{{user}}.json
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - entry

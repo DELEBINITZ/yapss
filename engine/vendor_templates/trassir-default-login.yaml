@@ -1,0 +1,35 @@
+id: trassir-default-login
+info:
+  name: Trassir WebView Default Login - Detect
+  severity: high
+  tags:
+  - default-login
+  - trassir
+  - webview
+  - vuln
+requests:
+- raw:
+  - 'POST /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    username={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"success" :'
+    - '"sid" :'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

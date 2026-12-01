@@ -1,0 +1,34 @@
+id: digitalrebar-default-login
+info:
+  name: RackN Digital Rebar Default Login
+  severity: high
+  tags:
+  - rackn
+  - digitalrebar
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /api/v3/users HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)(X-Drp-)
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Name
+    - Secret

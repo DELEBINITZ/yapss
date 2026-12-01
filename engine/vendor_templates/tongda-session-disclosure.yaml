@@ -1,0 +1,28 @@
+id: tongda-session-disclosure
+info:
+  name: Tongda User Session Disclosure
+  severity: medium
+  tags:
+  - tongda
+  - disclosure
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/general/userinfo.php?UID=1'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"dept_name":"'
+    - '"online_flag":'
+  - type: word
+    part: header
+    condition: and
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

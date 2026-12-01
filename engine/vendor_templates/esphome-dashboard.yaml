@@ -1,0 +1,24 @@
+id: esphome-dashboard
+info:
+  name: ESPHome Dashboard Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - esphome
+  - exposure
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Dashboard - ESPHome
+  - type: status
+    status:
+    - 200

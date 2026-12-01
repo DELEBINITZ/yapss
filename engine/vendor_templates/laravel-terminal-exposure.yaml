@@ -1,0 +1,29 @@
+id: laravel-terminal-exposure
+info:
+  name: Laravel Terminal - Exposed
+  severity: high
+  tags:
+  - laravel
+  - terminal
+  - exposure
+  - misconfig
+  - rce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/asf/terminal'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Laravel Terminal
+    - terminal.endpoint
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - laravel

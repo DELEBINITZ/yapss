@@ -1,0 +1,29 @@
+id: tolgee-api
+info:
+  name: Tolgee API - Detect
+  severity: info
+  tags:
+  - exposure
+  - api
+  - tolgee
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/public/configuration'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Tolgee
+    - version
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

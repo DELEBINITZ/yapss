@@ -1,0 +1,28 @@
+id: flask-redis-docker
+info:
+  name: Flask Redis Queue Docker - Exposure
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - flask
+  - redis
+  - docker
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Flask + Redis Queue + Docker</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - flask

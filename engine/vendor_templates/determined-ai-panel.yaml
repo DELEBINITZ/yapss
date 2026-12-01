@@ -1,0 +1,27 @@
+id: determined-ai-panel
+info:
+  name: Determined AI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - determined-ai
+  - ml
+  - ai
+  - mlops
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Determined Deep Learning Training Platform
+    - <title>Determined</title>
+  - type: status
+    status:
+    - 200

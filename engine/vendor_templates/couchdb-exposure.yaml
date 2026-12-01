@@ -1,0 +1,27 @@
+id: couchdb-exposure
+info:
+  name: Apache CouchDB Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - couchdb
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_all_dbs'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - CouchDB/
+    - Erlang OTP/
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

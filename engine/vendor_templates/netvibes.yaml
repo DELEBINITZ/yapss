@@ -1,0 +1,23 @@
+id: netvibes
+info:
+  name: Netvibes User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - netvibes
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.netvibes.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - userId

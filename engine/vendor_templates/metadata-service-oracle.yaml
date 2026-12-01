@@ -1,0 +1,32 @@
+id: metadata-service-oracle
+info:
+  name: Oracle Cloud Metadata Service Check
+  severity: critical
+  tags:
+  - exposure
+  - config
+  - oracle
+  - proxy
+  - misconfig
+  - metadata
+  - vuln
+requests:
+- raw:
+  - 'GET http://{{hostval}}/opc/v1/instance HTTP/1.1
+
+    Host: {{hostval}}
+
+    Metadata: true
+
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - availabilityDomain
+fingerprint:
+  technologies:
+  - oracle

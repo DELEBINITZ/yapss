@@ -1,0 +1,24 @@
+id: routeros-login
+info:
+  name: RouterOS Router Login - Detect
+  severity: info
+  tags:
+  - panel
+  - router
+  - routeros
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>RouterOS router configuration page</title>
+  - type: status
+    status:
+    - 200

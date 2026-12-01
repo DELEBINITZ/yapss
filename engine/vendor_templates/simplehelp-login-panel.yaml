@@ -1,0 +1,23 @@
+id: simplehelp-login-panel
+info:
+  name: SimpleHelp - Login Panel
+  severity: info
+  tags:
+  - panel
+  - simplehelp
+  - login
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/welcome'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Welcome to SimpleHelp</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: outback-power-detect
+info:
+  name: OutBack Power Mate3s Gateway - Detect
+  severity: info
+  tags:
+  - tech
+  - panel
+  - outback
+  - ics
+  - solar
+  - energy
+  - scada
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "status_tab", "meters_tab")
+    - contains_any(body, "<title>Outback Power</title>", "outbackpower.com")
+    condition: and

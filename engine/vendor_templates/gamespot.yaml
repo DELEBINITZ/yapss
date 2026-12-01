@@ -1,0 +1,23 @@
+id: gamespot
+info:
+  name: Gamespot User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - gamespot
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.gamespot.com/profile/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '''s Profile - GameSpot</title>'

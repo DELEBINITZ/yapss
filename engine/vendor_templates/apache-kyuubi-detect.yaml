@@ -1,0 +1,27 @@
+id: apache-kyuubi-detect
+info:
+  name: Apache Kyuubi - Detect
+  severity: info
+  tags:
+  - tech
+  - kyuubi
+  - apache
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Apache Kyuubi Dashboard
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

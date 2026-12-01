@@ -1,0 +1,25 @@
+id: api-airtable
+info:
+  name: Airtable API Test
+  severity: info
+  tags:
+  - token-spray
+  - airtable
+requests:
+- raw:
+  - 'GET https://api.airtable.com/v0/meta/bases HTTP/1.1
+
+    Host: api.airtable.com
+
+    Authorization: Bearer {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"bases"'
+    - '"id"'
+    - '"name"'

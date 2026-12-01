@@ -1,0 +1,23 @@
+id: sourceforge
+info:
+  name: Sourceforge User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - sourceforge
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://sourceforge.net/u/{{user}}/profile
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' / Profile</title>'

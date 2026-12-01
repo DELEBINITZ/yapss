@@ -1,0 +1,30 @@
+id: viminfo-disclosure
+info:
+  name: Viminfo - File Disclosure
+  severity: low
+  tags:
+  - devops
+  - exposure
+  - viminfo
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.viminfo'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Viminfo version
+    - Command Line History
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/octet-stream
+  - type: status
+    status:
+    - 200

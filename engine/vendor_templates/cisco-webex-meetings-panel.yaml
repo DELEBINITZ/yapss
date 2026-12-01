@@ -1,0 +1,31 @@
+id: cisco-webex-meetings-panel
+info:
+  name: Cisco Webex Meetings - Panel
+  severity: info
+  tags:
+  - panel
+  - cisco
+  - webex
+  - detect
+  - discovery
+  - login
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Cisco Webex Meetings
+    - content="Cisco Webex Site
+    - 'webexTimezoneId":'
+    - 'webexClientId":'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - cisco

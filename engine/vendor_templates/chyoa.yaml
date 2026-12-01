@@ -1,0 +1,23 @@
+id: chyoa
+info:
+  name: Chyoa User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - chyoa
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://chyoa.com/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - When I'm not reading erotica I like to read

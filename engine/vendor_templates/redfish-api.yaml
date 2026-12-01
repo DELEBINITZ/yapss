@@ -1,0 +1,22 @@
+id: redfish-api
+info:
+  name: Redfish API - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - redfish
+  - api
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/redfish/v1/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "\"@odata.type\":", "/redfish/v1/$metadata#Message")
+    - contains(header, "application/json")
+    - status_code == 200 || status_code == 502
+    condition: and

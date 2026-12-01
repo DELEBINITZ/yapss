@@ -1,0 +1,28 @@
+id: wordpress-bbpress-plugin-listing
+info:
+  name: WordPress bbPress Plugin Directory Listing
+  severity: info
+  tags:
+  - wordpress
+  - listing
+  - plugin
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/bbpress/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - /wp-content/plugins/bbpress/
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

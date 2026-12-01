@@ -1,0 +1,30 @@
+id: node-red-unauth
+info:
+  name: Node-RED - Unauthenticated Access
+  severity: high
+  tags:
+  - misconfig
+  - nodered
+  - unauth
+  - rce
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/flows'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id"'
+    - '"type"'
+    - '"wires"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

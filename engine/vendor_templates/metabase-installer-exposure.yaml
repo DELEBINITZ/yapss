@@ -1,0 +1,22 @@
+id: metabase-installer-exposure
+info:
+  name: Metabase Installer - Exposure
+  severity: high
+  tags:
+  - exposure
+  - metabase
+  - installer
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>metabase</title>")
+    - contains_all(body, "\"has-user-setup\":false", "_metabaseBootstrap")
+    condition: and

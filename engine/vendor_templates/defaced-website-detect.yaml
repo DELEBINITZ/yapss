@@ -1,0 +1,20 @@
+id: defaced-website-detect
+info:
+  name: Defaced Website - Detection
+  severity: info
+  tags:
+  - miscellaneous
+  - defacement
+  - misc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>.*Hacked( By .+)?<\/title>

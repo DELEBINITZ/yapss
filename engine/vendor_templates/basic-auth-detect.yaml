@@ -1,0 +1,23 @@
+id: basic-auth-detect
+info:
+  name: Basic Auth Detection
+  severity: info
+  tags:
+  - tech
+  - basic
+  - auth
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - '(?i)www-authenticate: basic'
+  - type: status
+    status:
+    - 401

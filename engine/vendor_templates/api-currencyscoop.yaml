@@ -1,0 +1,20 @@
+id: api-currencyscoop
+info:
+  name: CurrencyScoop API Test
+  severity: info
+  tags:
+  - token-spray
+  - currencyscoop
+requests:
+- method: GET
+  path:
+  - https://api.currencyscoop.com/v1/historical?api_key={{token}}&date=2022-01-01
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"date"'
+    - '"base"'
+    - '"rates"'

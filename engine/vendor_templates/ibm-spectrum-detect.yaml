@@ -1,0 +1,22 @@
+id: ibm-spectrum-detect
+info:
+  name: IBM Spectrum - Detect
+  severity: info
+  tags:
+  - tech
+  - ibm
+  - spectrum
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  - '{{BaseURL}}/BACLIENT'
+  - '{{BaseURL}}/JNLP'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(to_lower(body), "ibm spectrum", "com.ibm.")
+    condition: and

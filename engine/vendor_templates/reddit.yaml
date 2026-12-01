@@ -1,0 +1,23 @@
+id: reddit
+info:
+  name: Reddit User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - reddit
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.reddit.com/user/{{user}}/about/.json
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - total_karma

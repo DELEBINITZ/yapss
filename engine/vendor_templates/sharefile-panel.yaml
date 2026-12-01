@@ -1,0 +1,26 @@
+id: sharefile-panel
+info:
+  name: Sharefile Login - Panel
+  severity: info
+  tags:
+  - sharefile
+  - login
+  - panel
+  - detect
+  - citrix
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Authentication/Login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ShareFile Login
+    - password
+  - type: status
+    status:
+    - 200

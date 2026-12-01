@@ -1,0 +1,23 @@
+id: xvideos-profiles
+info:
+  name: XVIDEOS-profiles User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - xvideos-profiles
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.xvideos.com/profiles/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - page - XVIDEOS.COM

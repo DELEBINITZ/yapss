@@ -1,0 +1,22 @@
+id: synnefo-admin-panel
+info:
+  name: Synnefo Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - synnefo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/synnefoclient/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Synnefo Admin</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: verba-panel
+info:
+  name: Verba (The Golden RAGtriever) Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - verba
+  - weaviate
+  - llm
+  - ai
+  - rag
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - bg-bg-verba
+  - type: status
+    status:
+    - 200

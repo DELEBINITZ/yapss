@@ -1,0 +1,23 @@
+id: directum-login
+info:
+  name: Directum Login Panel - Detect
+  severity: info
+  tags:
+  - directum
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Login.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - DIRECTUM Login
+    - Directum Login
+  - type: status
+    status:
+    - 200

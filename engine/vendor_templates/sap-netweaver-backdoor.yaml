@@ -1,0 +1,25 @@
+id: sap-netweaver-backdoor
+info:
+  name: SAP NetWeaver - Backdoor Detection
+  severity: critical
+  tags:
+  - sap
+  - netweaver
+  - backdoor
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/irj/helper.jsp?cmd=ls'
+  - '{{BaseURL}}/irj/cache.jsp?cmd=ls'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Command: ls<BR>'
+    - sap
+  - type: status
+    status:
+    - 200

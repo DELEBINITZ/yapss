@@ -1,0 +1,23 @@
+id: nginx-eol
+info:
+  name: Nginx End-of-Life - Detect
+  severity: info
+  tags:
+  - tech
+  - nginx
+  - eol
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(version, '<1.28.0')
+    - contains(server, 'nginx')
+    condition: and
+fingerprint:
+  technologies:
+  - nginx

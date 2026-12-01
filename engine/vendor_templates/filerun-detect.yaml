@@ -1,0 +1,29 @@
+id: filerun-detect
+info:
+  name: FileRun - Detect
+  severity: info
+  tags:
+  - tech
+  - filerun
+  - file-sharing
+  - storage
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="application-name" content="FileRun">
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*FileRun[^<]*</title>
+  - type: status
+    status:
+    - 200

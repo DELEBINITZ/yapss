@@ -1,0 +1,25 @@
+id: arcgis-detect
+info:
+  name: ArcGIS - Detect
+  severity: info
+  tags:
+  - tech
+  - arcgis
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/portal/sharing/rest'
+  - '{{BaseURL}}/portal/portalhelp/en/rest/'
+  - '{{BaseURL}}/arcgis/rest/services'
+  - '{{BaseURL}}/server/rest/services'
+  - '{{BaseURL}}/arcgis/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title>arcgis portal directory", "search arcgis enterprise help", "<title>arcgis</title>",
+      "arcgis rest services directory", "<title>arcgis hub</title>")
+    condition: and

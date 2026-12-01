@@ -1,0 +1,28 @@
+id: gitlab-public-repos
+info:
+  name: GitLab public repositories
+  severity: info
+  tags:
+  - gitlab
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v4/projects'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: _gitlab_session='
+  - type: word
+    part: body
+    condition: or
+    words:
+    - name_with_namespace
+fingerprint:
+  technologies:
+  - gitlab

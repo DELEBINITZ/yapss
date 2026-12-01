@@ -1,0 +1,25 @@
+id: mediacms-detect
+info:
+  name: MediaCMS - Detect
+  severity: info
+  tags:
+  - mediacms
+  - tech
+  - detect
+  - media
+  - cms
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - var MediaCMS =
+    - MediaCMS.api =
+  - type: status
+    status:
+    - 200

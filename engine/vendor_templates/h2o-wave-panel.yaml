@@ -1,0 +1,27 @@
+id: h2o-wave-panel
+info:
+  name: H2O Wave ML Application Server - Detect
+  severity: info
+  tags:
+  - panel
+  - h2o-wave
+  - h2o
+  - ml
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - h2o-wave
+    - H2O Wave
+  - type: status
+    status:
+    - 200

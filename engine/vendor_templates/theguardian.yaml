@@ -1,0 +1,23 @@
+id: theguardian
+info:
+  name: Theguardian User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-news
+  - theguardian
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.theguardian.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - https://www.theguardian.com/profile/

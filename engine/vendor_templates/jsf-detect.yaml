@@ -1,0 +1,30 @@
+id: jsf-detect
+info:
+  name: JavaServer Faces Detection
+  severity: info
+  tags:
+  - jsf
+  - tech
+  - primefaces
+  - richfaces
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - (contains(body, 'javax.faces.resource') || contains(body, 'javax.faces.ViewState'))
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(body, 'primefaces')
+    - contains(body, 'javax.faces.resource') || contains(body, 'javax.faces.ViewState')
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(body, 'richfaces')
+    - contains(body, 'javax.faces.resource') || contains(body, 'javax.faces.ViewState')
+    condition: and

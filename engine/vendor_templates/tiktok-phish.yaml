@@ -1,0 +1,27 @@
+id: tiktok-phish
+info:
+  name: tiktok phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - tiktok
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - TikTok - Make Your Day
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"tiktok.com")'
+    condition: and

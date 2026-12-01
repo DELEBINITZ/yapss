@@ -1,0 +1,22 @@
+id: appsmith-web-login
+info:
+  name: Appsmith User Login - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - appsmith
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/user/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Appsmith</title>
+  - type: status
+    status:
+    - 200

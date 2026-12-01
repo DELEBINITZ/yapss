@@ -1,0 +1,23 @@
+id: wuzhicms-detect
+info:
+  name: Wuzhicms Detected
+  severity: info
+  tags:
+  - tech
+  - wuzhicms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Powered by wuzhicms
+    - "\u4E94\u6307CMS"
+  - type: status
+    status:
+    - 200

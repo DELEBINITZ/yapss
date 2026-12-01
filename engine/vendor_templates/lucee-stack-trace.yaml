@@ -1,0 +1,23 @@
+id: lucee-stack-trace
+info:
+  name: Lucee Stack Trace Error
+  severity: low
+  tags:
+  - lucee
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - lucee.runtime
+  - type: status
+    status:
+    - 500
+    - 200

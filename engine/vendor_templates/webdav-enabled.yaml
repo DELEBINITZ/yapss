@@ -1,0 +1,35 @@
+id: webdav-enabled
+info:
+  name: WebDAV Protocol - Detect
+  severity: info
+  tags:
+  - webdav
+  - misconfig
+  - exposure
+  - vuln
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'OPTIONS / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'OPTIONS / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic YW5vbnltb3VzOmFub255bW91cw==
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Ms-Author-Via: DAV'

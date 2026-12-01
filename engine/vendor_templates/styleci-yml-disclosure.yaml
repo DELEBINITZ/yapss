@@ -1,0 +1,26 @@
+id: styleci-yml-disclosure
+info:
+  name: StyleCi Yaml File Disclosure
+  severity: info
+  tags:
+  - config
+  - exposure
+  - devops
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.styleci.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - php
+    - preset
+    - disabled
+  - type: status
+    status:
+    - 200

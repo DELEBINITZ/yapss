@@ -1,0 +1,28 @@
+id: hbo-max-phish
+info:
+  name: HBO Max phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - hbo-max
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Stream must-see series, hit movies, exclusive originals, family favorites, and live sports.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"hbomax.com")'
+    condition: and

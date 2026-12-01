@@ -1,0 +1,30 @@
+id: impresspages-installer
+info:
+  name: ImpressPages Installer
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - impresspages
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ImpressPages installation wizard
+    - Configuration
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

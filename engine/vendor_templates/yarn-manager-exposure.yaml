@@ -1,0 +1,26 @@
+id: yarn-manager-exposure
+info:
+  name: Apache YARN ResourceManager Panel - Detect
+  severity: low
+  tags:
+  - panel
+  - apache
+  - yarn
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cluster/cluster'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - hadoop
+    - resourcemanager
+    - 'logged in as: dr.who'
+fingerprint:
+  technologies:
+  - apache

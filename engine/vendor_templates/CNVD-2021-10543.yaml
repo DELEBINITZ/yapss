@@ -1,0 +1,25 @@
+id: CNVD-2021-10543
+info:
+  name: EEA - Information Disclosure
+  severity: high
+  tags:
+  - cnvd
+  - cnvd2021
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/authenticationserverservlet'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - <username>(.*?)</username>
+    - <password>(.*?)</password>
+  - type: status
+    status:
+    - 200

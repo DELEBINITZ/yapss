@@ -1,0 +1,23 @@
+id: github
+info:
+  name: GitHub User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - github
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://github.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - p-nickname vcard-username d-block

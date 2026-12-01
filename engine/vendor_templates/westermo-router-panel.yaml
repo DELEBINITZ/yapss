@@ -1,0 +1,26 @@
+id: westermo-router-panel
+info:
+  name: Westermo Industrial Router - Login Panel
+  severity: info
+  tags:
+  - panel
+  - westermo
+  - router
+  - ics
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>lynx - westermo</title>
+    - westermo.com
+    - lynx - westermo
+  - type: status
+    status:
+    - 200

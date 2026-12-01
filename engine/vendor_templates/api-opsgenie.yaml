@@ -1,0 +1,20 @@
+id: api-opsgenie
+info:
+  name: OpsGenie API Test
+  severity: info
+  tags:
+  - token-spray
+  - opsgenie
+requests:
+- method: GET
+  path:
+  - https://api.opsgenie.com/v2/alerts
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"data":'
+    - '"paging":'
+    - '"took":'

@@ -1,0 +1,20 @@
+id: craftercms-detect
+info:
+  name: CrafterCMS - Detect
+  severity: info
+  tags:
+  - tech
+  - craftercms
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - CrafterCMS

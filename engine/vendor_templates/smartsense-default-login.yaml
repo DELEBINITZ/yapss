@@ -1,0 +1,33 @@
+id: smartsense-default-login
+info:
+  name: HortonWorks SmartSense Default Login
+  severity: high
+  tags:
+  - hortonworks
+  - smartsense
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /apt/v1/context HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: SUPPORTSESSIONID'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - smartsenseId
+  - type: status
+    status:
+    - 200

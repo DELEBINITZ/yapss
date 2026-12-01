@@ -1,0 +1,30 @@
+id: limesurvey-installer
+info:
+  name: Limesurvey Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - limesurvey
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?r=installer/welcome'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - LimeSurvey installer
+    - Progress
+    - Your preferred language will be used through out the installation process
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

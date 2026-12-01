@@ -1,0 +1,24 @@
+id: qloapps-installer
+info:
+  name: QloApps - Installation
+  severity: high
+  tags:
+  - install
+  - qloapps
+  - misconfig
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>QloApps Installation
+  - type: status
+    status:
+    - 200

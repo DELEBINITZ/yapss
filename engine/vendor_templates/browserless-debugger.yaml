@@ -1,0 +1,25 @@
+id: browserless-debugger
+info:
+  name: Exposed Browserless debugger
+  severity: medium
+  tags:
+  - browserless
+  - unauth
+  - debug
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>browserless debugger</title>
+    - "<code>Click the \u25BA button to run your code.</code>"
+  - type: status
+    status:
+    - 200

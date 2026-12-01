@@ -1,0 +1,29 @@
+id: sap-netweaver-cet-detect
+info:
+  name: SAP NetWeaver Composition Environment Tools - Detect
+  severity: info
+  tags:
+  - sap
+  - netweaver
+  - cet
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/rep/start/index.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Composition Environment Tools
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

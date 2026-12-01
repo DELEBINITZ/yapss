@@ -1,0 +1,27 @@
+id: zoom-phish
+info:
+  name: zoom phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - zoom
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - One platform to connect | Zoom
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"zoom.us")'
+    condition: and

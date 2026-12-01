@@ -1,0 +1,25 @@
+id: spa-cart-installer
+info:
+  name: SPA Cart - Installer
+  severity: high
+  tags:
+  - spa-cart
+  - exposure
+  - installer
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>SPA Cart Installation</title>
+    - PHP Version
+  - type: status
+    status:
+    - 200

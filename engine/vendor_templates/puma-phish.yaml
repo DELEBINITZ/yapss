@@ -1,0 +1,28 @@
+id: puma-phish
+info:
+  name: Puma phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - puma
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Run The Streets. Do You. Research and shop all the latest gear from the world of Fashion, Sport, and everywhere in between.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"puma.com")'
+    condition: and

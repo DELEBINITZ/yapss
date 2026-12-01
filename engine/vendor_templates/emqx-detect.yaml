@@ -1,0 +1,18 @@
+id: emqx-detect
+info:
+  name: Emqx Detection
+  severity: info
+  tags:
+  - tech
+  - emqx
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/static/emq.ico'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==200 && ('-670975485' == mmh3(base64_py(body)))
+    condition: and

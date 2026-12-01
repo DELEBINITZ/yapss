@@ -1,0 +1,28 @@
+id: jkstatus-manager
+info:
+  name: JK Status Manager - Detect
+  severity: low
+  tags:
+  - config
+  - jk
+  - status
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/status'
+  - '{{BaseURL}}/jkstatus'
+  - '{{BaseURL}}/jkstatus-auth'
+  - '{{BaseURL}}/jk-status'
+  - '{{BaseURL}}/jkmanager'
+  - '{{BaseURL}}/jkmanager-auth'
+  - '{{BaseURL}}/jdkstatus'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - JK Status Manager

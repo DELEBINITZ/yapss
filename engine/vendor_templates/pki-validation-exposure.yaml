@@ -1,0 +1,28 @@
+id: pki-validation-exposure
+info:
+  name: Well-Known PKI Validation Directory
+  severity: info
+  tags:
+  - well-known
+  - pki
+  - certificate
+  - validation
+  - miscellaneous
+  - misc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.well-known/pki-validation/'
+  - '{{BaseURL}}/well-known/pki-validation/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - pki-validation
+    - Parent Directory
+  - type: status
+    status:
+    - 200

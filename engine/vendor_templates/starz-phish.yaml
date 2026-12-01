@@ -1,0 +1,30 @@
+id: starz-phish
+info:
+  name: Starz phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - starz
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Starz
+    - "STARZ brings diverse perspectives to life through bold storytelling. Sign-up to stream original series, movies, extras,\
+      \ and more\u2014on-demand and ad-free."
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"starz.com")'
+    condition: and

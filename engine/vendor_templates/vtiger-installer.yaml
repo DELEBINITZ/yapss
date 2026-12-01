@@ -1,0 +1,30 @@
+id: vtiger-installer
+info:
+  name: Vtiger CRM Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - vtiger
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?module=Install&view=Index'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Installation Wizard
+    - Welcome to Vtiger CRM
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

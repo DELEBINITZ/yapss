@@ -1,0 +1,23 @@
+id: pinterest
+info:
+  name: Pinterest User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - pinterest
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.pinterest.com/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' - Profile | Pinterest'

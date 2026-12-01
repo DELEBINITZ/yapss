@@ -1,0 +1,25 @@
+id: windmill-panel
+info:
+  name: Windmill Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - windmill
+  - workflow
+  - automation
+  - detect
+  - discovery
+  - login
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/api/version'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 && contains(to_lower(body), "<title>windmill</title>")
+    - status_code == 200 && contains(to_lower(body), "windmill_labs")
+    - status_code == 200 && regex("^v[0-9]+\\.[0-9]+\\.[0-9]+", body)
+    condition: or

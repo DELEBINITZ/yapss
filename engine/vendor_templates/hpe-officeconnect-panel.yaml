@@ -1,0 +1,22 @@
+id: hpe-officeconnect-panel
+info:
+  name: HPE OfficeConnect Switch - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - hp
+  - hpe
+  - officeconnect
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, '<title>HPE OfficeConnect Switch')
+    condition: and

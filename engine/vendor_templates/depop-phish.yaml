@@ -1,0 +1,29 @@
+id: depop-phish
+info:
+  name: Depop phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - depop
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Depop
+    - Designer. Preloved. Vintage. Streetwear. Sneakers. Whatever your style. Find it on Depop.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"depop.com")'
+    condition: and

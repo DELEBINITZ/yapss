@@ -1,0 +1,23 @@
+id: hugegraph-detect
+info:
+  name: HugeGraph - Detect
+  severity: info
+  tags:
+  - hugegraph
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"service":"hugegraph"'
+  - type: status
+    status:
+    - 200

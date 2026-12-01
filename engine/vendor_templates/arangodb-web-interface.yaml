@@ -1,0 +1,23 @@
+id: arangodb-web-interface
+info:
+  name: ArangoDB Web Interface - Detect
+  severity: info
+  tags:
+  - panel
+  - arangodb
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_db/_system/_admin/aardvark/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ArangoDB Web Interface</title>
+  - type: status
+    status:
+    - 200

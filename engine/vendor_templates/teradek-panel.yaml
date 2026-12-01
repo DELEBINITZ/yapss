@@ -1,0 +1,24 @@
+id: teradek-panel
+info:
+  name: Teradek Cube Administrative Console - Panel
+  severity: info
+  tags:
+  - panel
+  - login
+  - teradek
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.cs'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Teradek Cube Administrative Console
+    - 'Password:'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: manageengine-adselfservice
+info:
+  name: ZOHO ManageEngine ADSelfService Plus - Detect
+  severity: info
+  tags:
+  - panel
+  - zoho
+  - manageengine
+  - zohocorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/authorization.do'
+  - '{{BaseURL}}/servlet/GetProductVersion'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ADSelfService Plus</title>
+    - '"PRODUCT_NAME":"ManageEngine ADSelfService'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - manageengine

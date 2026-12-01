@@ -1,0 +1,27 @@
+id: manageengine-apex-helpdesk
+info:
+  name: ZOHO ManageEngine APEX IT Help-Desk Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zoho
+  - manageengine
+  - zohocorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jsp/index.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>APEX IT Help Desk</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - manageengine

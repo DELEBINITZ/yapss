@@ -1,0 +1,25 @@
+id: linktap-gateway-exposure
+info:
+  name: LinkTap Gateway Exposure
+  severity: low
+  tags:
+  - misconfig
+  - linktap
+  - iot
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Device infomation
+    - Ethernet settings
+  - type: status
+    status:
+    - 200

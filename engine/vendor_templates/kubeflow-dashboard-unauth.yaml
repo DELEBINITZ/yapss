@@ -1,0 +1,29 @@
+id: kubeflow-dashboard-unauth
+info:
+  name: Kubeflow Unauth
+  severity: high
+  tags:
+  - kubeflow
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pipeline/apis/v1beta1/runs?page_size=5&sort_by=created_at%20desc'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{"runs":[{"id":'
+    - resource_references
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

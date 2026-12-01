@@ -1,0 +1,25 @@
+id: endian-firewall-panel
+info:
+  name: Endian Firewall - Login Panel
+  severity: info
+  tags:
+  - panel
+  - endian
+  - firewall
+  - utm
+  - vpn
+  - network
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Endian Firewall
+  - type: status
+    status:
+    - 200

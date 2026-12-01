@@ -1,0 +1,22 @@
+id: safenet-authentication-panel
+info:
+  name: SafeNet Authentication Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - safenet
+  - thales
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/selfenrollment/Enrollment.aspx'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "self enrollment") && contains_any(to_lower(body), "safenet", "thales")
+    condition: and

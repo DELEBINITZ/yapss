@@ -1,0 +1,30 @@
+id: linkerd-panel
+info:
+  name: Linkerd Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - misconfig
+  - linkerd
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/namespaces'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Linkerd</title>
+    - data-controller-namespace="linkerd
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

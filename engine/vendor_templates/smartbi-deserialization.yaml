@@ -1,0 +1,35 @@
+id: smartbi-deserialization
+info:
+  name: Smartbi windowunloading Interface - Deserialization
+  severity: high
+  tags:
+  - smartbi
+  - deserialization
+  - vuln
+requests:
+- raw:
+  - 'POST {{path}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    className=UserService&methodName=isLogged&params=[]
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"H~CxOm~"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

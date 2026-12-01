@@ -1,0 +1,54 @@
+id: appsmith-info-disclosure
+info:
+  name: Appsmith <= v1.97 - Information Disclosure
+  severity: medium
+  tags:
+  - appsmith
+  - disclosure
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/tenants/current'
+  - '{{BaseURL}}/api/v1/consolidated-api/view'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"adminEmailDomainHash":"'
+    - '"instanceId":"'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{"responseMeta":{'
+    - status":200,"success":true
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/users/features'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{"responseMeta":{'
+    - status":200,"success":true
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

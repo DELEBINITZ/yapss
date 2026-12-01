@@ -1,0 +1,26 @@
+id: pretix-detect
+info:
+  name: pretix - Detect
+  severity: info
+  tags:
+  - tech
+  - pretix
+  - ecommerce
+  - ticketing
+  - payment
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /static/pretixbase/img/
+    - ticketing powered by pretix
+  - type: status
+    status:
+    - 200

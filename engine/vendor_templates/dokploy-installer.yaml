@@ -1,0 +1,25 @@
+id: dokploy-installer
+info:
+  name: Dokploy Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - dokploy
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/register'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Setup the server
+    - Dokploy
+  - type: status
+    status:
+    - 200

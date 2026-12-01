@@ -1,0 +1,27 @@
+id: behat-config
+info:
+  name: Behat Configuration File - Detect
+  severity: medium
+  tags:
+  - exposure
+  - behat
+  - devops
+  - cicd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/behat.yml'
+  - '{{BaseURL}}/behat.yml.dist'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'default:'
+    - 'paths:'
+    - 'suites:'
+  - type: status
+    status:
+    - 200

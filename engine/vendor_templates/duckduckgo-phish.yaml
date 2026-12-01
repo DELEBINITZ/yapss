@@ -1,0 +1,27 @@
+id: duckduckgo-phish
+info:
+  name: duckduckgo phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - duckduckgo
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "DuckDuckGo \u2014 Privacy, simplified."
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"duckduckgo.com")'
+    condition: and

@@ -1,0 +1,34 @@
+id: openmetadata-admin-userenum
+info:
+  name: OpenMetadata - Admin User Enumeration
+  severity: medium
+  tags:
+  - openmetadata
+  - open-metadata
+  - userenum
+  - discovery
+requests:
+- raw:
+  - 'GET /api/v1/system/config/authorizer HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"adminPrincipals":'
+    - '"principalDomain"'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

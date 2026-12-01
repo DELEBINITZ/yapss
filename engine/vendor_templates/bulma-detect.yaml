@@ -1,0 +1,19 @@
+id: bulma-detect
+info:
+  name: Bulma CSS Framework - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - bulma
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)(/|")bulma(\.min)?\.css

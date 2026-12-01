@@ -1,0 +1,23 @@
+id: szmerinfo
+info:
+  name: Szmer.info User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - szmerinfo
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://szmer.info/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Joined

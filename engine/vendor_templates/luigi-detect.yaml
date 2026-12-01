@@ -1,0 +1,25 @@
+id: luigi-detect
+info:
+  name: Luigi - Detect
+  severity: info
+  tags:
+  - tech
+  - luigi
+  - pipeline
+  - workflow
+  - orchestration
+  - automation
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "<title>Luigi Task Visualiser</title>")
+    - contains_all(body, "css/luigi.css", "js/luigi.js", "js/visualiserApp.js")
+    condition: and

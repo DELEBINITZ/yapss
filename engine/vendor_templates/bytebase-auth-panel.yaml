@@ -1,0 +1,20 @@
+id: bytebase-auth-panel
+info:
+  name: Bytebase Auth - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - bytebase
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>bytebase</title>")
+    condition: and

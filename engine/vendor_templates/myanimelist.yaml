@@ -1,0 +1,23 @@
+id: myanimelist
+info:
+  name: MyAnimeList User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - myanimelist
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://myanimelist.net/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Profile - MyAnimeList.net

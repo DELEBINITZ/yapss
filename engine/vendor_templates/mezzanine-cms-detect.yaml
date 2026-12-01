@@ -1,0 +1,28 @@
+id: mezzanine-cms-detect
+info:
+  name: Mezzanine CMS - Detect
+  severity: info
+  tags:
+  - detect
+  - mezzanine
+  - cms
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - powered by Mezzanine
+    - Welcome to Mezzanine
+    - Mezzanine version
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)mezzanine\s+(v[0-9.]+)
+    - (?i)<title>Mezzanine CMS

@@ -1,0 +1,28 @@
+id: wix-phish
+info:
+  name: Wix phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - wix
+  - website-builder
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Website Builder - Create a Free Website In Minutes | Wix.com
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"wix.com")'
+    condition: and

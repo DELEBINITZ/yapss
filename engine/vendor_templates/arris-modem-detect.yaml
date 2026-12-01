@@ -1,0 +1,23 @@
+id: arris-modem-detect
+info:
+  name: ARRIS Touchstone Telephony Modem - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - arris
+  - commscope
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/phy.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Touchstone Status</title>
+  - type: status
+    status:
+    - 200

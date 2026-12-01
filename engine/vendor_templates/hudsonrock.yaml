@@ -1,0 +1,24 @@
+id: hudsonrock
+info:
+  name: HudsonRock User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-security
+  - hudsonrock
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-username?username={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - This username is associated with a computer that was infected by an info-stealer
+    - hudsonrock.com

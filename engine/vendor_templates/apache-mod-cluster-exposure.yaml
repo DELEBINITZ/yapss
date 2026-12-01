@@ -1,0 +1,27 @@
+id: apache-mod-cluster-exposure
+info:
+  name: Apache `mod_proxy_cluster` Cluster Manager Interface - Exposure
+  severity: info
+  tags:
+  - apache
+  - mod_proxy
+  - cluster
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mcm'
+  - '{{BaseURL}}/cluster-manager'
+  - '{{BaseURL}}/mod_cluster_manager'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "Mod_cluster Status","Protocol supported","mod_proxy_cluster")
+    - contains(header, "text/html")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - apache

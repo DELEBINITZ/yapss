@@ -1,0 +1,26 @@
+id: squidex-panel
+info:
+  name: Squidex Headless CMS Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - squidex
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/favicon.ico'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Squidex Headless CMS</title>
+    - <div>Loading Squidex</div>
+  - type: dsl
+    dsl:
+    - status_code==200 && ("1099097618" == mmh3(base64_py(body)))
+    condition: and

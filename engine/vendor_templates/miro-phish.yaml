@@ -1,0 +1,28 @@
+id: miro-phish
+info:
+  name: Miro phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - miro
+  - collaboration
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AI Innovation Workspace | Miro
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"miro.com")'
+    condition: and

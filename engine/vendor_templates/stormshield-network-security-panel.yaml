@@ -1,0 +1,27 @@
+id: stormshield-network-security-panel
+info:
+  name: Stormshield Network Security - Login Panel
+  severity: info
+  tags:
+  - panel
+  - stormshield
+  - vpn
+  - firewall
+  - network-security
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/admin'
+  - '{{BaseURL}}/admin/admin.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Stormshield Network Security - Portal
+  - type: status
+    status:
+    - 200

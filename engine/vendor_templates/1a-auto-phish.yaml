@@ -1,0 +1,28 @@
+id: 1a-auto-phish
+info:
+  name: 1A Auto phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - 1a-auto
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>1A Auto | Aftermarket Car Parts -  Buy Quality Auto Parts Online
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"1aauto.com")'
+    condition: and

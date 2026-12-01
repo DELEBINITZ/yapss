@@ -1,0 +1,24 @@
+id: horde-webmail-login
+info:
+  name: Horde Webmail Login Panel - Detect
+  severity: info
+  tags:
+  - horde
+  - webmail
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/horde/imp/login.php'
+  - '{{BaseURL}}/imp/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to Horde
+  - type: status
+    status:
+    - 200

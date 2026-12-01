@@ -1,0 +1,26 @@
+id: splunk-mcp-server-ide-login
+info:
+  name: Splunk MCP Server IDE Login - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - splunk
+  - mcp
+  - ide
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Splunk MCP Server - IDE</title>
+    - <h1 class="main">Splunk MCP Server</h1>
+  - type: status
+    status:
+    - 200

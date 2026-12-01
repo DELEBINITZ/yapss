@@ -1,0 +1,24 @@
+id: cloud-run-default-page
+info:
+  name: Google Cloud Run Default Page
+  severity: info
+  tags:
+  - tech
+  - cloudrun
+  - google
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Congratulations | Cloud Run
+    - alt="A group celebrating
+  - type: status
+    status:
+    - 200

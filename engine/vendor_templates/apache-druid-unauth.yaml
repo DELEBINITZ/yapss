@@ -1,0 +1,27 @@
+id: apache-druid-unauth
+info:
+  name: Apache Druid Unauth
+  severity: low
+  tags:
+  - misconfig
+  - druid
+  - unauth
+  - apache
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/unified-console.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Apache Druid</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

@@ -1,0 +1,31 @@
+id: fiberhome-router-detect
+info:
+  name: Fiberhome Router - Detect
+  severity: info
+  tags:
+  - tech
+  - fiberhome
+  - router
+  - iot
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Fiberhome</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /faviconFH.ico
+    - ais_fibre

@@ -1,0 +1,23 @@
+id: servicenow-stats-page
+info:
+  name: ServiceNow Stats Page - Detection
+  severity: info
+  tags:
+  - servicenow
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/stats.do'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(tolower(body), "servlet statistics")
+    condition: and
+fingerprint:
+  technologies:
+  - servicenow

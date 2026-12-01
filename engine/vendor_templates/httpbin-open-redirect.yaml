@@ -1,0 +1,22 @@
+id: httpbin-open-redirect
+info:
+  name: HTTPBin - Open Redirect
+  severity: medium
+  tags:
+  - redirect
+  - httpbin
+  - oss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/redirect-to?url=https%3A%2F%2Finteract.sh'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - location == "https://interact.sh"
+    condition: and
+  - type: status
+    status:
+    - 302

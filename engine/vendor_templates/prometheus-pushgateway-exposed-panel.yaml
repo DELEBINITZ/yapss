@@ -1,0 +1,23 @@
+id: prometheus-pushgateway-exposed-panel
+info:
+  name: Prometheus Pushgateway Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - prometheus
+  - pushgateway
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Prometheus Pushgateway</title>
+fingerprint:
+  technologies:
+  - prometheus

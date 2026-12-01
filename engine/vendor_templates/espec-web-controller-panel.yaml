@@ -1,0 +1,24 @@
+id: espec-web-controller-panel
+info:
+  name: Espec Web Controller - Panel
+  severity: info
+  tags:
+  - panel
+  - espec
+  - ics
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/version'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Espec Web Controller
+  - type: status
+    status:
+    - 200

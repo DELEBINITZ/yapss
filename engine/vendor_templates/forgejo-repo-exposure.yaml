@@ -1,0 +1,25 @@
+id: forgejo-repo-exposure
+info:
+  name: Forgejo Repositories - Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - exposure
+  - forgejo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/explore/repos'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Powered by Forgejo
+    - Explore</a>
+    - Repositories
+  - type: status
+    status:
+    - 200

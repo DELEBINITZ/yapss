@@ -1,0 +1,27 @@
+id: starrocks-detect
+info:
+  name: StarRocks - Detect
+  severity: info
+  tags:
+  - tech
+  - starrocks
+  - database
+  - olap
+  - analytics
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>StarRocks</title>
+    - src='/starrocks.js'
+    - href='/starrocks.css'
+  - type: status
+    status:
+    - 200

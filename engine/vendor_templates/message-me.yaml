@@ -1,0 +1,23 @@
+id: message-me
+info:
+  name: Message me User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - message-me
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://mssg.me/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - _id

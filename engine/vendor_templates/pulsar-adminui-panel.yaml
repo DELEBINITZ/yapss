@@ -1,0 +1,28 @@
+id: pulsar-adminui-panel
+info:
+  name: Pulsar Admin UI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - pulsar
+  - pulsarui
+  - admin
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/login?redirect=%2F'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Pulsar Admin UI
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

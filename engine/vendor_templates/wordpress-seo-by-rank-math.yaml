@@ -1,0 +1,29 @@
+id: wordpress-seo-by-rank-math
+info:
+  name: "Rank Math SEO \u2013 AI SEO Tools to Dominate SEO Rankings Detection"
+  severity: info
+  tags:
+  - tech
+  - wordpress
+  - wp-plugin
+  - top-100
+  - top-200
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/seo-by-rank-math/readme.txt'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)Stable.tag:\s?([\w.]+)
+fingerprint:
+  technologies:
+  - wordpress

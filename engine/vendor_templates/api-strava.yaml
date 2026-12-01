@@ -1,0 +1,19 @@
+id: api-strava
+info:
+  name: Strava API Test
+  severity: info
+  tags:
+  - token-spray
+  - strava
+requests:
+- method: GET
+  path:
+  - https://www.strava.com/api/v3/athlete
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id"'
+    - '"username"'

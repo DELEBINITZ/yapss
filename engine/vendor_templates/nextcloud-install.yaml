@@ -1,0 +1,25 @@
+id: nextcloud-install
+info:
+  name: Nextcloud Exposed Installation
+  severity: high
+  tags:
+  - tech
+  - nextcloud
+  - storage
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <fieldset id="adminaccount"><legend>Create an <strong>admin account</strong></legend>
+    - <legend><a id="showAdvanced" tabindex="0" href="#">Storage &amp; database
+  - type: status
+    status:
+    - 200

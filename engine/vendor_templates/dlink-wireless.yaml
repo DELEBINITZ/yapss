@@ -1,0 +1,25 @@
+id: dlink-wireless
+info:
+  name: D-Link Wireless Router Panel - Detect
+  severity: info
+  tags:
+  - dlink
+  - router
+  - edb
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/status.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>D-LINK SYSTEMS, INC. | WIRELESS ROUTER | HOME</title>
+    - <title>D-LINK SYSTEMS, INC. | WIRELESS ACCESS POINT | HOME</title>
+  - type: status
+    status:
+    - 200

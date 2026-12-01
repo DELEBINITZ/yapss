@@ -1,0 +1,31 @@
+id: grandstream-grp-panel
+info:
+  name: Grandstream GRP Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - grandstream
+  - grp
+  - iot
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - tl.account.ucm.js
+    - tl.phoneSettings.js
+  - type: word
+    part: body
+    condition: or
+    words:
+    - tl.maintenance.js
+    - tl.sysSettings.js
+  - type: status
+    status:
+    - 200

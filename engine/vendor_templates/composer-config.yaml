@@ -1,0 +1,26 @@
+id: composer-config
+info:
+  name: Composer Config - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/composer.json'
+  - '{{BaseURL}}/composer.lock'
+  - '{{BaseURL}}/.composer/composer.json'
+  - '{{BaseURL}}/vendor/composer/installed.json'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, 'packages', 'getcomposer.org') && status_code == 200
+    - contains_any(tolower(header), 'application/octet-stream', 'application/json', 'text/plain')
+    condition: and
+  - type: dsl
+    dsl:
+    - contains_all(body, 'require', 'autoload') && contains(tolower(header), 'application/json') && status_code == 200
+    condition: and

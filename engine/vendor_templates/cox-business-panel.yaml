@@ -1,0 +1,24 @@
+id: cox-business-panel
+info:
+  name: Cox Business Dominion Gateway Login Panel - Detect
+  severity: info
+  tags:
+  - cox
+  - gateway
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Cox Business Dominion Gateway - Login
+  - type: status
+    status:
+    - 200

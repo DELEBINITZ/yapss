@@ -1,0 +1,28 @@
+id: pinterest-phish
+info:
+  name: Pinterest phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - pinterest
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Log in to Pinterest
+    - Pinterest
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"pinterest.com")'
+    condition: and

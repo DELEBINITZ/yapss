@@ -1,0 +1,25 @@
+id: wp-gtranslate-open-redirect
+info:
+  name: GTranslate < 2.8.11 - Open Redirect
+  severity: medium
+  tags:
+  - wordpress
+  - wp
+  - wp-plugin
+  - gtranslate
+  - redirect
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/gtranslate/url_addon/gtranslate.php?glang=en&gurl=/oast.me'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?m)^(?:Location\s*?:\s*?)(?:https?:\/\/|\/\/|\/\\\\|\/\\)?(?:[a-zA-Z0-9\-_\.@]*)oast\.me\/?(\/|[^.].*)?$
+fingerprint:
+  technologies:
+  - wordpress

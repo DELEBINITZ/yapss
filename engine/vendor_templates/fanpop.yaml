@@ -1,0 +1,23 @@
+id: fanpop
+info:
+  name: Fanpop User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - fanpop
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.fanpop.com/fans/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Fanpopping since

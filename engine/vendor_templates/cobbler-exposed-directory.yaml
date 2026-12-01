@@ -1,0 +1,25 @@
+id: cobbler-exposed-directory
+info:
+  name: Exposed Cobbler Directories
+  severity: medium
+  tags:
+  - cobbler
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cobbler/'
+  - '{{BaseURL}}/cblr/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Index of /cobbler
+    - Index of /cblr

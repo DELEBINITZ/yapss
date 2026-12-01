@@ -1,0 +1,23 @@
+id: ulubpl
+info:
+  name: Ulub.pl User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - ulubpl
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://ulub.pl/profil/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Muzyka (

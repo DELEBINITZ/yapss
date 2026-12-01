@@ -1,0 +1,24 @@
+id: redamon-detect
+info:
+  name: RedAmon - Detect
+  severity: info
+  tags:
+  - tech
+  - redamon
+  - detect
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - RedAmon
+    - redamon-theme
+  - type: status
+    status:
+    - 200

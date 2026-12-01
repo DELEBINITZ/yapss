@@ -1,0 +1,27 @@
+id: squid-analysis-report-generator
+info:
+  name: Squid Analysis Report Generator
+  severity: high
+  tags:
+  - sarg
+  - exposure
+  - logs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Squid User Access Report
+    - Squid User's Access Report
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <td>Daily reports
+    - FILE/PERIOD

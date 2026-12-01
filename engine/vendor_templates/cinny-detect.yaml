@@ -1,0 +1,27 @@
+id: cinny-detect
+info:
+  name: Cinny - Detect
+  severity: info
+  tags:
+  - cinny
+  - matrix
+  - chat
+  - messaging
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Cinny</title>
+    - A Matrix client where you can enjoy the conversation
+    - name="application-name" content="Cinny"
+  - type: status
+    status:
+    - 200

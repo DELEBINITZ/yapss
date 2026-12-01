@@ -1,0 +1,20 @@
+id: dd-wrt-controlpanel-exposure
+info:
+  name: DD-WRT Control Panel - Exposure
+  severity: low
+  tags:
+  - dd-wrt
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, 'DD-WRT Control Panel','WAN IPv6')
+    - status_code == 200
+    condition: and

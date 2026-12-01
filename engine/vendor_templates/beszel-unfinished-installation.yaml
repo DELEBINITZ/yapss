@@ -1,0 +1,22 @@
+id: beszel-unfinished-installation
+info:
+  name: Beszel Unfinished Installation
+  severity: high
+  tags:
+  - beszel
+  - misconfig
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/beszel/first-run'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains(body, "\"firstRun\":true")
+    condition: and

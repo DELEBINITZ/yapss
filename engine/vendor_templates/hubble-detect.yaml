@@ -1,0 +1,20 @@
+id: hubble-detect
+info:
+  name: Hubble - Detect
+  severity: info
+  tags:
+  - tech
+  - hubble
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title>hubble ui enterprise", "<title>hubble ui")
+    condition: and

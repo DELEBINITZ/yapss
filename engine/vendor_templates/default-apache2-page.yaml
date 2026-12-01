@@ -1,0 +1,22 @@
+id: default-apache2-page
+info:
+  name: Apache2 Default Test Page
+  severity: info
+  tags:
+  - tech
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Apache2 Debian Default Page: It works</title>'
+fingerprint:
+  technologies:
+  - apache

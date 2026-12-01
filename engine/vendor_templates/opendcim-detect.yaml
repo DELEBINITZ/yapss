@@ -1,0 +1,23 @@
+id: opendcim-detect
+info:
+  name: openDCIM - Detect
+  severity: info
+  tags:
+  - tech
+  - opendcim
+  - dcim
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>openDCIM Data Center Inventory
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,21 @@
+id: aethra-panel
+info:
+  name: Aethra Telecommunications Login - Panel
+  severity: info
+  tags:
+  - panel
+  - aethra
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Aethra Telecommunications Operating System")
+    - status_code == 200
+    condition: and

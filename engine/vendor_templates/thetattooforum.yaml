@@ -1,0 +1,23 @@
+id: thetattooforum
+info:
+  name: Thetattooforum User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-art
+  - thetattooforum
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.thetattooforum.com/members/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Insert This Gallery

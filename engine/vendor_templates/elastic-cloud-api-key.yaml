@@ -1,0 +1,25 @@
+id: elastic-cloud-api-key
+info:
+  name: Elastic Cloud API Key Detection
+  severity: high
+  tags:
+  - elastic
+  - exposure
+  - tokens
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - essu_
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - essu_[A-Za-z0-9+/]{80}AAAAA[A-Za-z0-9+/=]{7}

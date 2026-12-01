@@ -1,0 +1,21 @@
+id: cleanweb-panel
+info:
+  name: CleanWeb Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cleanweb
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title>cleanweb","logo cleanweb", "-cleanweb-")
+    condition: and

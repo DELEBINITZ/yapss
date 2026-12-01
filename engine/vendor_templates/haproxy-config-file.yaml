@@ -1,0 +1,26 @@
+id: haproxy-config-file
+info:
+  name: Haproxy Config - File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - files
+  - haproxy
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/haproxy.cfg'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /var/run/haproxy.pid
+    - pidfile
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/plain

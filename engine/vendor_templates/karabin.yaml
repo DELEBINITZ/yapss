@@ -1,0 +1,23 @@
+id: karabin
+info:
+  name: Karab.in User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - karabin
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://karab.in/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Do\u0142\u105Czy\u0142:"

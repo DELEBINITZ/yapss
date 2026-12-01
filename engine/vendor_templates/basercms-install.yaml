@@ -1,0 +1,26 @@
+id: basercms-install
+info:
+  name: baserCMS Installation - Exposure
+  severity: critical
+  tags:
+  - misconfig
+  - install
+  - basercms
+  - cms
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - basercms
+    - <form action="/installations/step
+  - type: status
+    status:
+    - 200

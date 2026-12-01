@@ -1,0 +1,23 @@
+id: flink-exposure
+info:
+  name: Apache Flink Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - apache
+  - flink
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Apache Flink Web Dashboard</title>
+fingerprint:
+  technologies:
+  - apache

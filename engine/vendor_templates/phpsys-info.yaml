@@ -1,0 +1,24 @@
+id: phpsys-info
+info:
+  name: phpSysInfo Exposure
+  severity: low
+  tags:
+  - config
+  - exposure
+  - phpsysinfo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/phpsysinfo/index.php?disp=bootstrap'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - phpSysInfo
+    - Hardware Information
+  - type: status
+    status:
+    - 200

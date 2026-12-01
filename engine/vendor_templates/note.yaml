@@ -1,0 +1,23 @@
+id: note
+info:
+  name: Note User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - note
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://note.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u30D5\u30A9\u30ED\u30EF\u30FC"

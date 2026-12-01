@@ -1,0 +1,25 @@
+id: perl-status
+info:
+  name: Apache Mod_perl Status Page - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - apache
+  - status
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/perl-status'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Apache2::Status
+    - Perl version
+fingerprint:
+  technologies:
+  - apache

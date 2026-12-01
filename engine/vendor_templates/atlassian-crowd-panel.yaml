@@ -1,0 +1,28 @@
+id: atlassian-crowd-panel
+info:
+  name: Atlassian Crowd Login Panel
+  severity: info
+  tags:
+  - panel
+  - atlassian
+  - crowd
+  - sso
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/crowd/console/login.action'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Atlassian Crowd - Login</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Atlassian Crowd - Log into Atlassian</title>

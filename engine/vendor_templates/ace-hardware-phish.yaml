@@ -1,0 +1,29 @@
+id: ace-hardware-phish
+info:
+  name: Ace Hardware phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - ace-hardware
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Ace Hardware
+    - Shop Ace Hardware for grills, hardware, home improvement, lawn and garden, and tools. Buy online &amp; pickup today!
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"acehardware.com")'
+    condition: and

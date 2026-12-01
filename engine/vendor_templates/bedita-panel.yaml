@@ -1,0 +1,22 @@
+id: bedita-panel
+info:
+  name: BEdita Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bedita
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - BEdita(.*)</a><br>
+  - type: status
+    status:
+    - 200

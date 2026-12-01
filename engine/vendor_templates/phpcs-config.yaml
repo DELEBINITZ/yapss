@@ -1,0 +1,34 @@
+id: phpcs-config
+info:
+  name: PHP_CodeSniffer Configuration Exposure - Detect
+  severity: info
+  tags:
+  - devops
+  - exposure
+  - php
+  - phpcs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/phpcs.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ruleset name
+    - rule ref=
+    - <file>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/xml
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - php

@@ -1,0 +1,23 @@
+id: vinchin-panel
+info:
+  name: Vinchin Backup & Recovery Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - vinchin
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Vinchin Backup & Recovery
+  - type: status
+    status:
+    - 200

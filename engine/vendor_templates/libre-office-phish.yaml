@@ -1,0 +1,27 @@
+id: libre-office-phish
+info:
+  name: libre office phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - libre-office
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Home | LibreOffice - Free Office Suite - Based on OpenOffice - Compatible with Microsoft
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"libreoffice.org")'
+    condition: and

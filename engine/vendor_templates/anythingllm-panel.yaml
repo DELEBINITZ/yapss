@@ -1,0 +1,25 @@
+id: anythingllm-panel
+info:
+  name: AnythingLLM Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - anythingllm
+  - detect
+  - discovery
+  - ai
+  - llm
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - AnythingLLM | Your personal LLM trained on anything
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: badarg-log
+info:
+  name: Badarg Log File Exposure
+  severity: low
+  tags:
+  - exposure
+  - badarg
+  - log
+  - debug
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.badarg.log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Special kernel symbols:'
+    - 'Kernel executable memory footprint:'
+    - badarg
+  - type: status
+    status:
+    - 200

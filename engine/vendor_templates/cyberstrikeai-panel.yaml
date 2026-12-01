@@ -1,0 +1,26 @@
+id: cyberstrikeai-panel
+info:
+  name: Ed1s0nZ CyberStrikeAI - Panel
+  severity: info
+  tags:
+  - ed1s0nz
+  - cyberstrikeai
+  - detect
+  - panel
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - aria-label="CyberStrikeAI
+    - alt="CyberStrikeAI Logo
+    - /Ed1s0nZ/CyberStrikeAI
+    - placeholder="CyberStrikeAI
+  - type: status
+    status:
+    - 200

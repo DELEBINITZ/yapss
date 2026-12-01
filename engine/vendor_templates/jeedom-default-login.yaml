@@ -1,0 +1,40 @@
+id: jeedom-default-login
+info:
+  name: Jeedom - Default Login
+  severity: high
+  tags:
+  - jeedom
+  - default-login
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'POST /core/ajax/user.ajax.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+
+
+    action=login&username={{username}}&password={{password}}&twoFactorCode=&storeConnection=0
+
+    '
+  - 'GET /index.php?v=d&p=dashboard HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: and
+    words:
+    - state":"ok
+    - 'result":'
+  - type: word
+    part: all
+    condition: and
+    words:
+    - logout=1
+    - Plugins</span>

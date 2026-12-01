@@ -1,0 +1,29 @@
+id: clockwork-dashboard-exposure
+info:
+  name: Clockwork Dashboard Exposure
+  severity: high
+  tags:
+  - exposure
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/__clockwork/latest'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"version":'
+    - '"method":'
+    - '"url":'
+    - '"time":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

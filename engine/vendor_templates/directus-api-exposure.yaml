@@ -1,0 +1,25 @@
+id: directus-api-exposure
+info:
+  name: Directus Server Info - Unauthenticated Fingerprint
+  severity: info
+  tags:
+  - exposure
+  - directus
+  - fingerprint
+  - unauth
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/server/info'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"display_powered_by"'
+    - '"DIRECTUS"'
+    - '"entitlements"'
+  - type: status
+    status:
+    - 200

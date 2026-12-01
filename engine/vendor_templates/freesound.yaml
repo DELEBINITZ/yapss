@@ -1,0 +1,23 @@
+id: freesound
+info:
+  name: Freesound User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-music
+  - freesound
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://freesound.org/people/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - START of Content area

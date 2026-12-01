@@ -1,0 +1,33 @@
+id: adiscon-loganalyzer
+info:
+  name: Adiscon LogAnalyzer - Information Disclosure
+  severity: high
+  tags:
+  - adiscon
+  - loganalyzer
+  - syslog
+  - exposure
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Adiscon LogAnalyzer
+    - value="SYSLOG"
+    - value="EVTRPT"
+    - value="WEBLOG"
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

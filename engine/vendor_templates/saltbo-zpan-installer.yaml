@@ -1,0 +1,28 @@
+id: saltbo-zpan-installer
+info:
+  name: Saltbo/zpan Installer - Exposure
+  severity: high
+  tags:
+  - saltbo
+  - zpan
+  - installer
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/system/options/core.email'
+  - '{{BaseURL}}/install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - <title>ZPan
+  - type: word
+    part: all
+    condition: or
+    words:
+    - system is not initialized

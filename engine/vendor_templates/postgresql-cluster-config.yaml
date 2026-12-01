@@ -1,0 +1,20 @@
+id: postgresql-cluster-config
+info:
+  name: PostgreSQL Cluster - Configuration
+  severity: high
+  tags:
+  - postgresql
+  - misconfig
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "postgresql","loop_wait")
+    - status_code == 200
+    condition: and

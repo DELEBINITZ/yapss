@@ -1,0 +1,23 @@
+id: qdrant-detect
+info:
+  name: Qdrant - Detect
+  severity: info
+  tags:
+  - tech
+  - qdrant
+  - database
+  - vector
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"title":"qdrant - vector search engine"'
+  - type: status
+    status:
+    - 200

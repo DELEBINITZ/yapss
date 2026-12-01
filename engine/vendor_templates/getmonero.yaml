@@ -1,0 +1,23 @@
+id: getmonero
+info:
+  name: Getmonero User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - getmonero
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://forum.getmonero.org/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Monero | User

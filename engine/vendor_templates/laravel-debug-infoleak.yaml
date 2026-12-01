@@ -1,0 +1,42 @@
+id: laravel-debug-infoleak
+info:
+  name: Laravel Debug Info Leak
+  severity: medium
+  tags:
+  - misconfig
+  - laravel
+  - debug
+  - infoleak
+  - vuln
+requests:
+- raw:
+  - 'POST / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - vendor/laravel/framework/src/Illuminate/
+    - MethodNotAllowedHttpException
+  - type: word
+    part: body
+    condition: or
+    words:
+    - DB_PASSWORD
+    - REDIS_PASSWORD
+    - MAIL_PASSWORD
+    - ALIYUN_ACCESSKEYSECRET
+    - ALIYUN_ACCESSKEYID
+    - SMS_AUTH_TOKEN
+    - APP_KEY
+  - type: status
+    status:
+    - 405
+fingerprint:
+  technologies:
+  - laravel

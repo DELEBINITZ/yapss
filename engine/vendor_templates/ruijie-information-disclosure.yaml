@@ -1,0 +1,23 @@
+id: ruijie-information-disclosure
+info:
+  name: Ruijie Login Panel - Detect
+  severity: high
+  tags:
+  - ruijie
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.php'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - '"role":"super_admin","name":"(.*)","password":"(.*)"'
+  - type: status
+    status:
+    - 200

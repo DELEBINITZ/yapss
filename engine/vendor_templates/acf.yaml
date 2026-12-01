@@ -1,0 +1,23 @@
+id: acf
+info:
+  name: ACF User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - acf
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://support.advancedcustomfields.com/forums/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ACF Support

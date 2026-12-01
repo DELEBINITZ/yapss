@@ -1,0 +1,25 @@
+id: flarum-installer
+info:
+  name: Flarum Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - flarum
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Install Flarum</title>
+    - Admin Password
+  - type: status
+    status:
+    - 200

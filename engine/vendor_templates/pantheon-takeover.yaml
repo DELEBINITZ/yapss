@@ -1,0 +1,26 @@
+id: pantheon-takeover
+info:
+  name: Pantheon Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - The gods are wise, but do not know of the site which you seek.
+  - type: dsl
+    dsl:
+    - '!contains(host,"apigee.io")'
+    condition: and

@@ -1,0 +1,22 @@
+id: weaviate-console-detect
+info:
+  name: Weaviate Console - Detect
+  severity: info
+  tags:
+  - tech
+  - weaviate
+  - vector-database
+  - ai
+  - ml
+  - database
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "<title>Weaviate Console", "webpackJsonpweaviate-console")
+    condition: and

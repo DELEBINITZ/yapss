@@ -1,0 +1,20 @@
+id: identity-server-v3-detect
+info:
+  name: Identity Server V3 - Detect
+  severity: info
+  tags:
+  - tech
+  - identityserver
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "IdentityServer v3") && contains(body, "identityserver.github.io")
+    condition: and

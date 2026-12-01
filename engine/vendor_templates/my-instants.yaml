@@ -1,0 +1,23 @@
+id: my-instants
+info:
+  name: My instants User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-music
+  - my-instants
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.myinstants.com/en/profile/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' | Myinstants</title>'

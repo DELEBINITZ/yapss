@@ -1,0 +1,24 @@
+id: postiz-registration-enabled
+info:
+  name: Postiz - User Registration Enabled
+  severity: info
+  tags:
+  - postiz
+  - misconfig
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Postiz Register</title>
+    - Create Account</div></button>
+    - Sign Up</h1>
+  - type: status
+    status:
+    - 200

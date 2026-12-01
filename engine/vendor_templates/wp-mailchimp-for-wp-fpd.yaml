@@ -1,0 +1,25 @@
+id: wp-mailchimp-for-wp-fpd
+info:
+  name: WordPress Mailchimp for WordPress Plugin - Full Path Disclosure
+  severity: info
+  tags:
+  - debug
+  - wordpress
+  - fpd
+  - vuln
+  - mailchimp
+  - wp-plugin
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/mailchimp-for-wp/integrations/bootstrap.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Fatal error", "Call to undefined function", "mailchimp-for-wp/integrations/bootstrap.php")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

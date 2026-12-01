@@ -1,0 +1,28 @@
+id: grammarly-phish
+info:
+  name: Grammarly phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - grammarly
+  - writing
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Grammarly: Free AI Writing Assistant'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"grammarly.com")'
+    condition: and

@@ -1,0 +1,30 @@
+id: flipt-detect
+info:
+  name: Flipt - Detect
+  severity: info
+  tags:
+  - flipt
+  - feature-flags
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Flipt</title>
+    - Javascript is required for the Flipt UI
+  - type: word
+    part: header
+    condition: and
+    words:
+    - 'content-security-policy:'
+    - frame-ancestors 'none'
+  - type: status
+    status:
+    - 200

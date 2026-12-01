@@ -1,0 +1,23 @@
+id: buzzfeed
+info:
+  name: BuzzFeed User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - buzzfeed
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.buzzfeed.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - memberSince

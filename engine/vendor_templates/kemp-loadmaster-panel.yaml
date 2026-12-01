@@ -1,0 +1,26 @@
+id: kemp-loadmaster-panel
+info:
+  name: Progress Kemp LoadMaster Panel - Detect
+  severity: info
+  tags:
+  - login
+  - progress
+  - kemp
+  - loadmaster
+  - panel
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Kemp Login Screen</title>
+  - type: status
+    status:
+    - 200

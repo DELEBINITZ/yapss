@@ -1,0 +1,27 @@
+id: awstats-listing
+info:
+  name: AWStats Listing
+  severity: low
+  tags:
+  - misconfig
+  - aws
+  - exposure
+  - amazon
+  - awstats
+  - oss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/awstats/data'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of /awstats/data/
+    - '">awstats'
+  - type: status
+    status:
+    - 200

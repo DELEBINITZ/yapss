@@ -1,0 +1,25 @@
+id: fortirecorder-panel
+info:
+  name: FortiRecorder Panel - Detect
+  severity: info
+  tags:
+  - fortinet
+  - fortirecorder
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - FortiRecorder Admin
+    - Log In
+  - type: status
+    status:
+    - 200

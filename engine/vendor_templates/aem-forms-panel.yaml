@@ -1,0 +1,24 @@
+id: aem-forms-panel
+info:
+  name: Adobe Experience Manager Forms - Panel
+  severity: info
+  tags:
+  - panel
+  - login
+  - adobe
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/lc/libs/livecycle/core/content/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Adobe Experience Manager forms</title>
+  - type: status
+    status:
+    - 200

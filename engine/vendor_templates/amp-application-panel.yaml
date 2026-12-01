@@ -1,0 +1,25 @@
+id: amp-application-panel
+info:
+  name: Application Management Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - amp
+  - cubecoders
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AMP - Application Management Panel</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

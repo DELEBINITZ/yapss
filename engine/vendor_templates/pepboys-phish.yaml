@@ -1,0 +1,28 @@
+id: pepboys-phish
+info:
+  name: Pep Boys phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - pepboys
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - px-captcha
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"pepboys.com")'
+    condition: and

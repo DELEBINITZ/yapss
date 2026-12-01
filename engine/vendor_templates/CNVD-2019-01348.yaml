@@ -1,0 +1,24 @@
+id: CNVD-2019-01348
+info:
+  name: Xiuno BBS CNVD-2019-01348
+  severity: high
+  tags:
+  - cnvd2019
+  - cnvd
+  - xiuno
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /view/js/xiuno.js
+    - "Choose Language (\u9009\u62E9\u8BED\u8A00)"

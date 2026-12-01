@@ -1,0 +1,20 @@
+id: statamic-detect
+info:
+  name: Statamic - Detect
+  severity: info
+  tags:
+  - tech
+  - statamic
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - X-Powered-By:(.*)Statamic

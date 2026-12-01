@@ -1,0 +1,23 @@
+id: symantec-epm-login
+info:
+  name: Symantec Endpoint Protection Manager Login Panel - Detect
+  severity: info
+  tags:
+  - symantec
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Symantec Endpoint Protection Manager</title>
+  - type: status
+    status:
+    - 200

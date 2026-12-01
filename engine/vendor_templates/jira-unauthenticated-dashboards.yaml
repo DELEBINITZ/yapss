@@ -1,0 +1,24 @@
+id: jira-unauthenticated-dashboards
+info:
+  name: Jira Unauthenticated Dashboards
+  severity: info
+  tags:
+  - atlassian
+  - jira
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/rest/api/2/dashboard?maxResults=100'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - dashboards
+    - startAt
+    - maxResults
+fingerprint:
+  technologies:
+  - jira

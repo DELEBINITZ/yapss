@@ -1,0 +1,26 @@
+id: api-hubspot
+info:
+  name: HubSpot API Test
+  severity: info
+  tags:
+  - token-spray
+  - hubspot
+requests:
+- method: GET
+  path:
+  - https://api.hubapi.com/owners/v2/owners?hapikey={{token}}
+  - https://api.hubapi.com/contacts/v1/lists/static?count=3&hapikey={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"portalId":'
+    - '"ownerId":'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"metaData":'
+    - '"portalId":'

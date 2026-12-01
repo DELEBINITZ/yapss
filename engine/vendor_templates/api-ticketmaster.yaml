@@ -1,0 +1,21 @@
+id: api-ticketmaster
+info:
+  name: Ticket Master API Test
+  severity: info
+  tags:
+  - token-spray
+  - ticketmaster
+requests:
+- method: GET
+  path:
+  - https://app.ticketmaster.com/discovery/v2/events.json?apikey={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id"'
+    - '"name"'
+    - '"type"'
+    - '"images"'

@@ -1,0 +1,22 @@
+id: thegreenbowvpn-panel
+info:
+  name: TheGreenBow VPN - Login Panel
+  severity: info
+  tags:
+  - panel
+  - thegreenbowvpn
+  - vpn
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - TheGreenBow
+  - type: status
+    status:
+    - 200

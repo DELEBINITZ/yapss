@@ -1,0 +1,25 @@
+id: microsoft-sharepoint-detect
+info:
+  name: Microsoft SharePoint Detect
+  severity: info
+  tags:
+  - sharepoint
+  - iis
+  - microsoft
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)(Microsoftsharepointteamservices:)
+fingerprint:
+  technologies:
+  - sharepoint
+  - iis

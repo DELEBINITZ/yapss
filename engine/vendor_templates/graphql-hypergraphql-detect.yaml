@@ -1,0 +1,28 @@
+id: graphql-hypergraphql-detect
+info:
+  name: Graphql Hypergraphql Detect
+  severity: info
+  tags:
+  - tech
+  - graphql
+  - hypergraphql
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/graphql'
+  - '{{BaseURL}}/api/graphql'
+  - '{{BaseURL}}/query'
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 400
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Validation error of type InvalidSyntax: Invalid query syntax.'
+  body: '{"query":"zzz { __typename }"}'

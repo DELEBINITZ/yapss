@@ -1,0 +1,23 @@
+id: wp-full-path-disclosure
+info:
+  name: Wordpress - Path Disclosure
+  severity: info
+  tags:
+  - debug
+  - wordpress
+  - fpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-includes/rss-functions.php'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Call to undefined function _deprecated_file()
+fingerprint:
+  technologies:
+  - wordpress

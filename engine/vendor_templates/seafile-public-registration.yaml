@@ -1,0 +1,21 @@
+id: seafile-public-registration
+info:
+  name: Seafile - Public Registration Enabled
+  severity: info
+  tags:
+  - misconfig
+  - seafile
+  - registration
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/accounts/register/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "id_email", "id_password1", "csrfmiddlewaretoken", "seafile-ui.css", "SEAFILE_GLOBAL")
+    condition: and

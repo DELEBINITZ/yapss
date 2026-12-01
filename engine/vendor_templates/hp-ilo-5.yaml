@@ -1,0 +1,31 @@
+id: hp-ilo-5
+info:
+  name: Hewlett Packard Integrated Lights Out 5 Login Panel - Detect
+  severity: info
+  tags:
+  - hp
+  - ilo
+  - panel
+  - hpe
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/html/login.html'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - titleHeading>iLO 5
+    - titleFwver>Firmware
+    - 2002-2018 Hewlett Packard Enterprise Development LP
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

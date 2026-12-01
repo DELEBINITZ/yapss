@@ -1,0 +1,26 @@
+id: magnolia-panel
+info:
+  name: Magnolia CMS Login Panel - Detect
+  severity: info
+  tags:
+  - magnolia
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/.magnolia/admincentral'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Magnolia is a registered trademark
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

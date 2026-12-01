@@ -1,0 +1,26 @@
+id: newsletter-open-redirect
+info:
+  name: WordPress Newsletter Manager < 1.5 - Unauthenticated Open Redirect
+  severity: medium
+  tags:
+  - redirect
+  - wp-plugin
+  - newsletter
+  - wp
+  - wpscan
+  - wordpress
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?wp_nlm=confirmation&appurl=aHR0cDovL2ludGVyYWN0LnNo'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?m)^(?:Location\s*?:\s*?)(?:https?:\/\/|\/\/|\/\\\\|\/\\)(?:[a-zA-Z0-9\-_\.@]*)interact\.sh\/?(\/|[^.].*)?$
+fingerprint:
+  technologies:
+  - wordpress

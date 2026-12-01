@@ -1,0 +1,36 @@
+id: aem-querybuilder-json-servlet
+info:
+  name: AEM QueryBuilder Json Servlet
+  severity: info
+  tags:
+  - aem
+  - adobe
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/bin/querybuilder.json'
+  - '{{BaseURL}}/bin/querybuilder.json.servlet'
+  - '{{BaseURL}}///bin///querybuilder.json'
+  - '{{BaseURL}}///bin///querybuilder.json.servlet'
+  - '{{BaseURL}}/bin/querybuilder.feed'
+  - '{{BaseURL}}/bin/querybuilder.feed.servlet'
+  - '{{BaseURL}}///bin///querybuilder.feed'
+  - ' {{BaseURL}}///bin///querybuilder.feed.servlet'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: word
+    part: body
+    condition: and
+    words:
+    - success
+    - results

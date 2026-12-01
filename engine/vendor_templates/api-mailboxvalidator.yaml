@@ -1,0 +1,20 @@
+id: api-mailboxvalidator
+info:
+  name: MailboxValidator API Test
+  severity: info
+  tags:
+  - token-spray
+  - mailboxvalidator
+requests:
+- method: GET
+  path:
+  - https://api.mailboxvalidator.com/v1/email/free?email=test@test.com&key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"email_address":"test@test.com"'
+    - '"error_code":""'
+    - '"error_message":""'

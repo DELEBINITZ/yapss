@@ -1,0 +1,28 @@
+id: standard-chartered-phish
+info:
+  name: Standard Chartered phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - standard-chartered
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Standard Chartered Bank
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"sc.com")'
+    condition: and

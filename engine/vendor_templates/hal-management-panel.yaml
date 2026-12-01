@@ -1,0 +1,23 @@
+id: hal-management-panel
+info:
+  name: HAL Management Console Panel
+  severity: info
+  tags:
+  - panel
+  - login
+  - hal
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/console/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>HAL Management Console</title>
+  - type: status
+    status:
+    - 200

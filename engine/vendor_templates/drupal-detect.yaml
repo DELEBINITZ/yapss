@@ -1,0 +1,37 @@
+id: drupal-detect
+info:
+  name: Drupal - Detect
+  severity: info
+  tags:
+  - tech
+  - drupal
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/CHANGELOG.txt'
+  - '{{BaseURL}}/core/install.php'
+  - '{{BaseURL}}/user/login'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Initial release
+    - Drupal 1.0.0
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="Drupal
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)x-drupal
+    - '(?i)x-generator: drupal'
+fingerprint:
+  technologies:
+  - drupal

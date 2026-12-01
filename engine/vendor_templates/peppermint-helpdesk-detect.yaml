@@ -1,0 +1,24 @@
+id: peppermint-helpdesk-detect
+info:
+  name: Peppermint Helpdesk - Detect
+  severity: info
+  tags:
+  - peppermint
+  - helpdesk
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Peppermint</title>
+    - content="Ticket management system selfhosted open source"
+  - type: status
+    status:
+    - 200

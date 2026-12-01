@@ -1,0 +1,28 @@
+id: apache-inlong-detect
+info:
+  name: Apache InLong - Detect
+  severity: info
+  tags:
+  - tech
+  - apache
+  - inlong
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - InLong</title>
+    - webpackJsonpinlong
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

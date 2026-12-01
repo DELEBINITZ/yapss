@@ -1,0 +1,21 @@
+id: apostrophecms-detect
+info:
+  name: ApostropheCMS - Detect
+  severity: info
+  tags:
+  - tech
+  - cms
+  - apostrophe
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - (?i)window\.apos\s*=
+    - (?i)/modules/apostrophe-

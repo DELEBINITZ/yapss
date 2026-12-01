@@ -1,0 +1,23 @@
+id: alloannonces
+info:
+  name: Alloannonces User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - alloannonces
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.alloannonces.ma/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Vendeurs/Agents

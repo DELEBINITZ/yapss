@@ -1,0 +1,23 @@
+id: chibisafe-detect
+info:
+  name: Chibisafe - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - chibisafe
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>chibisafe</title>
+    - content="chibisafe,file uploader,vault,react,free,open source
+  - type: status
+    status:
+    - 200

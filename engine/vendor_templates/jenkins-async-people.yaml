@@ -1,0 +1,21 @@
+id: jenkins-async-people
+info:
+  name: Jenkins panel async-people
+  severity: info
+  tags:
+  - jenkins
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/asynchPeople/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>People -  [Jenkins]</title>
+fingerprint:
+  technologies:
+  - jenkins

@@ -1,0 +1,25 @@
+id: ampps-admin-panel
+info:
+  name: AMPPS Admin Login Panel
+  severity: info
+  tags:
+  - panel
+  - ampps
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ampps-admin/index.php?act=login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <a href="http://www.ampps.com">
+    - <title>Login</title>
+    - enduser/themes/default/js/universal.js
+  - type: status
+    status:
+    - 200

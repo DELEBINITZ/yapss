@@ -1,0 +1,23 @@
+id: bookcrossing
+info:
+  name: Bookcrossing User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - bookcrossing
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.bookcrossing.com/mybookshelf/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Recent Book Activity

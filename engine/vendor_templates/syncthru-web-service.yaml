@@ -1,0 +1,30 @@
+id: syncthru-web-service
+info:
+  name: SyncThru Web Service Panel - Detect
+  severity: info
+  tags:
+  - edb
+  - panel
+  - syncthru
+  - printer
+  - samsung
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sws/index.sws'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SyncThru Web Service</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

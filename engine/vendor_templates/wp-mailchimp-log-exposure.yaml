@@ -1,0 +1,32 @@
+id: wp-mailchimp-log-exposure
+info:
+  name: WordPress MC4WP - Debug Log Exposure
+  severity: medium
+  tags:
+  - wordpress
+  - wp-plugin
+  - mailchimp
+  - mc4wp
+  - exposure
+  - logs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/uploads/mc4wp-debug.log'
+  - '{{BaseURL}}/wp-content/uploads/mc4wp-debug-log.php'
+  - '{{BaseURL}}/wp-content/uploads/mailchimp-for-wp/debug-log.php'
+  - '{{BaseURL}}/wp-content/uploads/sites/1/mc4wp-debug-log.php'
+  - '{{BaseURL}}/wp-content/uploads/sites/1/mailchimp-for-wp/debug-log.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "<?php exit; ?>")
+    - contains_any(body, "MailChimp API", "MailChimp lists", "mailchimp.com")
+    - regex("\\[(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\\] (ERROR|WARNING):", body)
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

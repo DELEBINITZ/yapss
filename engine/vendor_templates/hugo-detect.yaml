@@ -1,0 +1,22 @@
+id: hugo-detect
+info:
+  name: Hugo Detect
+  severity: info
+  tags:
+  - tech
+  - hugo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name=generator content="Hugo
+  - type: status
+    status:
+    - 200

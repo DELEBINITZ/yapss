@@ -1,0 +1,27 @@
+id: hypertest-dashboard
+info:
+  name: HyperTest Common Dashboard - Detect
+  severity: info
+  tags:
+  - panel
+  - exposure
+  - hypertest
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>HyperTest | Common Dashboard</title>
+    - HyperTest | Dashboard
+    - HyperTest doesn't work
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

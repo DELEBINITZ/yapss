@@ -1,0 +1,24 @@
+id: api-scanii
+info:
+  name: Scanii API Test
+  severity: info
+  tags:
+  - token-spray
+  - scanii
+requests:
+- raw:
+  - 'GET https://api.scanii.com/v2.1/ping HTTP/1.1
+
+    Authorization: Basic {{base64(api + '':'' + secret)}}
+
+    Host: api.scanii.com
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"key"'
+    - '"message" : "pong"'

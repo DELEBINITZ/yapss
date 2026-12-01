@@ -1,0 +1,27 @@
+id: syncserver-panel
+info:
+  name: Symmetricom SyncServer Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - syncserver
+  - symmetricom
+  - detect
+  - microchip
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Symmetricom SyncServer
+    - login
+  - type: status
+    status:
+    - 200

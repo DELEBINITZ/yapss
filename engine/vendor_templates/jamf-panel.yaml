@@ -1,0 +1,21 @@
+id: jamf-panel
+info:
+  name: Jamf MDM Login Panel - Detect
+  severity: info
+  tags:
+  - jamf
+  - panel
+  - mdm
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Jamf Pro Login
+    - Jamf Cloud Node

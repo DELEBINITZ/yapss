@@ -1,0 +1,22 @@
+id: hpe-system-management-anonymous-access
+info:
+  name: HPE System Management Anonymous Access
+  severity: low
+  tags:
+  - hp
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/chpstrt.php?chppath=Home'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - username = "hpsmh_anonymous";
+    - var host_addr = '
+    - var ip_addr   = '

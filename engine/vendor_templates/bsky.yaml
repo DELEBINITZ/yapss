@@ -1,0 +1,24 @@
+id: bsky
+info:
+  name: Bsky User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - bsky
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://bsky.app/profile/{{user}}.bsky.social
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '@{{user}}.bsky.social'
+    - bsky_profile_summary
+  - type: status
+    status:
+    - 200

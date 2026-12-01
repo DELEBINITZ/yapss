@@ -1,0 +1,25 @@
+id: atera-customer-portal
+info:
+  name: Atera Customer Portal - Login Panel
+  severity: info
+  tags:
+  - panel
+  - atera
+  - rmm
+  - login
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Atera - Customers Portal</title>
+    - window.ateraAnalyticsFirstLoad
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: idea-folder-exposure
+info:
+  name: Public .idea Folder containing files with sensitive data
+  severity: info
+  tags:
+  - phpstorm
+  - jetbrains
+  - idea
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.idea/deployment.xml'
+  - '{{BaseURL}}/.idea/workspace.xml'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <?xml version=
+    - <project version

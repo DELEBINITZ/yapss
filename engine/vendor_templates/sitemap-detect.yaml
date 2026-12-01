@@ -1,0 +1,31 @@
+id: sitemap-detect
+info:
+  name: Sitemap Detection
+  severity: info
+  tags:
+  - miscellaneous
+  - misc
+  - generic
+  - sitemap
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sitemap.xml'
+  - '{{BaseURL}}/sitemap.xsl'
+  - '{{BaseURL}}/sitemap.xsd'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - sitemap>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/xml
+  - type: status
+    status:
+    - 200

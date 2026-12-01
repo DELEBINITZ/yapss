@@ -1,0 +1,25 @@
+id: untangle-admin-setup
+info:
+  name: Untangle Exposed Admin Signup
+  severity: medium
+  tags:
+  - misconfig
+  - untangle
+  - admin
+  - setup
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/setup.do'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Setup Wizard</title>
+    - java.untangle.com
+  - type: status
+    status:
+    - 200

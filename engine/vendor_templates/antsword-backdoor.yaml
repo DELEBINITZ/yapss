@@ -1,0 +1,23 @@
+id: antsword-backdoor
+info:
+  name: AntSword Backdoor Detection
+  severity: critical
+  tags:
+  - backdoor
+  - antsword
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/.antproxy.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 951d11e51392117311602d0c25435d7f
+  - type: status
+    status:
+    - 200
+  body: ant=echo md5("antproxy.php");

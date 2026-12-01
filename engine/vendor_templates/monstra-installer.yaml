@@ -1,0 +1,23 @@
+id: monstra-installer
+info:
+  name: Monstra Installation Exposure
+  severity: high
+  tags:
+  - misconfig
+  - monstra
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Monstra :: Install'
+  - type: status
+    status:
+    - 200

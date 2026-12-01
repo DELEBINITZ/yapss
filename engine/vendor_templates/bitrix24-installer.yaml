@@ -1,0 +1,30 @@
+id: bitrix24-installer
+info:
+  name: Bitrix24 Installation Exposure
+  severity: high
+  tags:
+  - misconfig
+  - bitrix24
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Start installation
+    - Bitrix24
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

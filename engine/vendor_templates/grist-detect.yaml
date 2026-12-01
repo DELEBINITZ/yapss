@@ -1,0 +1,20 @@
+id: grist-detect
+info:
+  name: Grist - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - grist
+  - spreadsheet
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, 'window.gristConfig =', 'Grist, the evolution of spreadsheets')
+    - status_code == 200
+    condition: and

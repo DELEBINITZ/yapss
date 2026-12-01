@@ -1,0 +1,26 @@
+id: build-properties
+info:
+  name: Build Properties File Exposure
+  severity: info
+  tags:
+  - exposure
+  - config
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/build.properties'
+  - '{{BaseURL}}/build/build.properties'
+  - '{{BaseURL}}/manual/style/build.properties'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - manpages.8 = \
+    - manpages.1 = \
+  - type: status
+    status:
+    - 200

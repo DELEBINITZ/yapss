@@ -1,0 +1,25 @@
+id: open-redirect-generic
+info:
+  name: Open Redirect - Detection
+  severity: medium
+  tags:
+  - redirect
+  - generic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{RootURL}}/{{redirect}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?m)^(?:Location\s*?:\s*?)(?:https?:\/\/|\/\/|\/\\\\|\/\\)(?:[a-zA-Z0-9\-_\.@]*)oast\.me\/?(\/|[^.].*)?$
+  - type: status
+    status:
+    - 301
+    - 302
+    - 307
+    - 308

@@ -1,0 +1,30 @@
+id: metadata-service-gcp
+info:
+  name: Google GCP Metadata Service Check
+  severity: critical
+  tags:
+  - exposure
+  - config
+  - google
+  - gcp
+  - proxy
+  - misconfig
+  - metadata
+  - vuln
+requests:
+- raw:
+  - 'GET http://{{hostval}}/computeMetadata/v1/project/ HTTP/1.1
+
+    Host: {{hostval}}
+
+    Metadata-Flavor: Google
+
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - attributes/

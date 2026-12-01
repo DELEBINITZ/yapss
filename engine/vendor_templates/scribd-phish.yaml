@@ -1,0 +1,29 @@
+id: scribd-phish
+info:
+  name: Scribd phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - scribd
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Scribd
+    - "Get to the source. Specialized knowledge on any topic, and answers you won\u2019t find anywhere else. Home to the world\u2019\
+      s documents, 300M+ and counting."
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"scribd.com")'
+    condition: and

@@ -1,0 +1,27 @@
+id: wildfly-panel
+info:
+  name: WildFly Welcome Page - Tech Detect
+  severity: info
+  tags:
+  - panel
+  - jboss
+  - wildfly
+  - redhat
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to WildFly
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jboss

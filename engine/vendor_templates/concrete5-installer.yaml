@@ -1,0 +1,25 @@
+id: concrete5-installer
+info:
+  name: Concrete5 - Installer Page Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - concrete5
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php/install'
+  - '{{BaseURL}}/concrete5/index.php/install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Install concrete5</title>
+  - type: status
+    status:
+    - 200

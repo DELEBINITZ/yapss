@@ -1,0 +1,23 @@
+id: our-freedom-book
+info:
+  name: Our Freedom Book User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - our-freedom-book
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.ourfreedombook.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'meta property="og:'

@@ -1,0 +1,22 @@
+id: solarwinds-arm-panel
+info:
+  name: SolarWinds ARM (Access Rights Manager) - Detect
+  severity: info
+  tags:
+  - panel
+  - solarwinds
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Solarwinds Access Rights Manager</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: itch-io-phish
+info:
+  name: itch.io phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - itch-io
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - itch.io is a simple way to find, download and distribute indie games online. Whether you're a developer looking to upload
+      your game or just someone looking for something new to play itch.io has you covered.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"itch.io")'
+    condition: and

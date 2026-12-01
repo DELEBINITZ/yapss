@@ -1,0 +1,24 @@
+id: python-venv-exposure
+info:
+  name: Python Virtual Environment  Directory Exposure
+  severity: info
+  tags:
+  - venv
+  - exposure
+  - python-env
+  - info
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/venv/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Index of /venv
+  - type: status
+    status:
+    - 200

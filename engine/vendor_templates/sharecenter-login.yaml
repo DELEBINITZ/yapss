@@ -1,0 +1,21 @@
+id: sharecenter-login
+info:
+  name: ShareCenter Login Panel - Detect
+  severity: info
+  tags:
+  - edb
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ShareCenter
+    - Please Select Your Account

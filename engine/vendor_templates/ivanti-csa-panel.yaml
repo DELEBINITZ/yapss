@@ -1,0 +1,24 @@
+id: ivanti-csa-panel
+info:
+  name: Ivanti(R) Cloud Services Appliance - Panel
+  severity: info
+  tags:
+  - ivanti
+  - csa
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Ivanti(R) Cloud Services Appliance</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: bugtraceai-detect
+info:
+  name: BugTraceAI - Detect
+  severity: info
+  tags:
+  - tech
+  - bugtraceai
+  - detect
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/bugtraceai'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>BugTraceAI</title>
+  - type: status
+    status:
+    - 200

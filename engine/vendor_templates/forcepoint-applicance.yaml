@@ -1,0 +1,22 @@
+id: forcepoint-applicance
+info:
+  name: Forcepoint Appliance
+  severity: info
+  tags:
+  - panel
+  - forcepoint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Forcepoint Appliance</title>
+  - type: status
+    status:
+    - 200

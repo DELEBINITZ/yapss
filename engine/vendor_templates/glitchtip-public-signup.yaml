@@ -1,0 +1,23 @@
+id: glitchtip-public-signup
+info:
+  name: Gitea Public Registration Enabled
+  severity: medium
+  tags:
+  - misconfig
+  - glitchtip
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/settings/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"enableUserRegistration": true'
+    - enableSocialAppsUserRegistration
+  - type: status
+    status:
+    - 200

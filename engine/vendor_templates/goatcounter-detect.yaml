@@ -1,0 +1,26 @@
+id: goatcounter-detect
+info:
+  name: GoatCounter - Detect
+  severity: info
+  tags:
+  - goatcounter
+  - analytics
+  - privacy
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>GoatCounter</title>
+    - href="https://github.com/arp242/goatcounter"
+    - action="/user/requestlogin"
+  - type: status
+    status:
+    - 200

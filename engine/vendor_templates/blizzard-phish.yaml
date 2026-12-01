@@ -1,0 +1,29 @@
+id: blizzard-phish
+info:
+  name: Blizzard phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - blizzard
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Creators of the Warcraft, Diablo, StarCraft, and Overwatch series, Blizzard Entertainment is an industry-leading developer
+      responsible for the most epic entertainment experiences, ever.
+    - Blizzard
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"blizzard.com")'
+    condition: and

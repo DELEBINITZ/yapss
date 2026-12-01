@@ -1,0 +1,28 @@
+id: scada-lts-detect
+info:
+  name: Scada-LTS - Detect
+  severity: info
+  tags:
+  - scada-lts
+  - tech
+  - scada
+  - hmi
+  - ics
+  - industrial
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Scada-LTS
+    - content="ScadaLTS Software"
+    - resources/fuscabr/fuscabr.js
+  - type: status
+    status:
+    - 200

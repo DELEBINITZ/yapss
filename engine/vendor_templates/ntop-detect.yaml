@@ -1,0 +1,23 @@
+id: ntop-detect
+info:
+  name: Ntop Detect Panel - Detect
+  severity: info
+  tags:
+  - tech
+  - ntop
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to ntop
+  - type: status
+    status:
+    - 200

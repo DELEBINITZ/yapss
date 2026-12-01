@@ -1,0 +1,31 @@
+id: graphiql-exposure
+info:
+  name: GraphiQL - Exposure
+  severity: low
+  tags:
+  - misconfig
+  - graphql
+  - graphiql
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/graphiql'
+  - '{{BaseURL}}/graphql'
+  - '{{BaseURL}}/api/graphql'
+  - '{{BaseURL}}/v1/graphql'
+  - '{{BaseURL}}/query'
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - graphiql.createFetcher
+    - id="graphiql"
+    - id='graphiql'
+    - /graphiql.css
+  - type: status
+    status:
+    - 200

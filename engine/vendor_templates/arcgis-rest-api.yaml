@@ -1,0 +1,25 @@
+id: arcgis-rest-api
+info:
+  name: ArcGIS Exposed REST API documentation
+  severity: info
+  tags:
+  - api
+  - arcgis
+  - cms
+  - tech
+  - esri
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/server/sdk/rest/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ArcGIS REST API
+  - type: status
+    status:
+    - 200

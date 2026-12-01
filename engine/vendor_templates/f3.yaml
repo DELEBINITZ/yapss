@@ -1,0 +1,23 @@
+id: f3
+info:
+  name: F3 User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - f3
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://f3.cool/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>@

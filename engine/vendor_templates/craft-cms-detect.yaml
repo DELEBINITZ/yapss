@@ -1,0 +1,29 @@
+id: craft-cms-detect
+info:
+  name: Craft CMS Detect
+  severity: info
+  tags:
+  - tech
+  - craftcms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'X-Powered-By: Craft CMS'
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - 'Set-Cookie: (Craft|CRAFT)'
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)CRAFT_CSRF_TOKEN

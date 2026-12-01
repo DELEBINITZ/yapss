@@ -1,0 +1,30 @@
+id: comerica-phish
+info:
+  name: Comerica Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - comerica
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Comerica
+    - Your partner for personal finance, business banking, and wealth management with a legacy of excellence and industry
+      recognition.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"comerica.com")'
+    condition: and

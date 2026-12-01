@@ -1,0 +1,25 @@
+id: getsimple-installation
+info:
+  name: GetSimple CMS - Installer
+  severity: critical
+  tags:
+  - getsimple
+  - exposure
+  - installer
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>GetSimple &raquo; Installation</title>
+    - PHP Version
+  - type: status
+    status:
+    - 200

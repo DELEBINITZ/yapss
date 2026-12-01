@@ -1,0 +1,23 @@
+id: snipeit-panel
+info:
+  name: Snipe-IT Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - snipeit
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - window.snipeit
+  - type: status
+    status:
+    - 200

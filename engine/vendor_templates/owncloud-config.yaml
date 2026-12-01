@@ -1,0 +1,23 @@
+id: owncloud-config
+info:
+  name: owncloud Config - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/owncloud/config/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - owncloud/config
+  - type: status
+    status:
+    - 200

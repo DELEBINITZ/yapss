@@ -1,0 +1,21 @@
+id: sentry-panel
+info:
+  name: Sentry Login Panel
+  severity: info
+  tags:
+  - panel
+  - sentry
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "/sentry/") && contains(body, "Login")
+    - regex("(?i)<title>[^<]*sentry[^<]*</title>", body)
+    condition: and

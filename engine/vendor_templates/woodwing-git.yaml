@@ -1,0 +1,23 @@
+id: woodwing-git
+info:
+  name: Woodwing Studio Server - Git Config
+  severity: medium
+  tags:
+  - misconfig
+  - woodwing
+  - git
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Server/.git/config'
+  - '{{BaseURL}}/StudioServer/.git/config'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - '!contains_all(tolower(body), ''<html'', ''<body'')'
+    - contains_all(tolower(body), '[credentials]', '[core]')
+    - status_code == 200
+    condition: and

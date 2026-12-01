@@ -1,0 +1,22 @@
+id: aem-cached-pages
+info:
+  name: Invalidate / Flush Cached Pages on AEM
+  severity: low
+  tags:
+  - aem
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dispatcher/invalidate.cache'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <H1>OK</H1>
+  - type: status
+    status:
+    - 200

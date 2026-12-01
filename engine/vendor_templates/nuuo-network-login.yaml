@@ -1,0 +1,24 @@
+id: nuuo-network-login
+info:
+  name: NUUO Network Video Recorder Login Panel - Detect
+  severity: info
+  tags:
+  - iot
+  - panel
+  - nuuo
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>NUUO Network Video Recorder Login</title>
+  - type: status
+    status:
+    - 200

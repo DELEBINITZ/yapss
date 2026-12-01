@@ -1,0 +1,20 @@
+id: api-serpstack
+info:
+  name: serpstack API Test
+  severity: info
+  tags:
+  - token-spray
+  - serpstack
+requests:
+- method: GET
+  path:
+  - http://api.serpstack.com/search?access_key={{token}}&query=mcdonalds
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"total_time_taken"'
+    - '"processed_timestamp"'
+    - '"search_url"'

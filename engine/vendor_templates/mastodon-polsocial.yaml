@@ -1,0 +1,23 @@
+id: mastodon-polsocial
+info:
+  name: Mastodon-pol.social User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mastodon-polsocial
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://pol.social/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '@pol.social'

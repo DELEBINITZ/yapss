@@ -1,0 +1,29 @@
+id: searchreplacedb2-exposure
+info:
+  name: Safe Search Replace Exposure
+  severity: high
+  tags:
+  - misconfig
+  - searchreplacedb2
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/searchreplacedb2.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Database details
+    - Safe Search Replace
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

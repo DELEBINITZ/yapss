@@ -1,0 +1,23 @@
+id: phoronix-panel
+info:
+  name: Phoronix Test Suite Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - phoronix
+  - phoronix-media
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>Phoronix Test Suite (.*) - Phoromatic - Welcome</title>
+  - type: status
+    status:
+    - 200

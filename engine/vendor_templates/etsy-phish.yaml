@@ -1,0 +1,29 @@
+id: etsy-phish
+info:
+  name: Etsy phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - etsy
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - etsy.com
+    - Shop for handmade, vintage, custom, and unique gifts
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"etsy.com")'
+    condition: and

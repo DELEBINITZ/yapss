@@ -1,0 +1,29 @@
+id: heroku-phish
+info:
+  name: Heroku phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - heroku
+  - cloud
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Heroku is an AI platform as a service (AI PaaS) that enables developers to build, run, and scale applications entirely
+      in the cloud.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"heroku.com")'
+    condition: and

@@ -1,0 +1,23 @@
+id: pastebin
+info:
+  name: Pastebin User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - pastebin
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://pastebin.com/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '''s Pastebin'

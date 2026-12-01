@@ -1,0 +1,24 @@
+id: laragon-phpinfo
+info:
+  name: Laragon - phpinfo Disclosure
+  severity: low
+  tags:
+  - laragon
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?q=info'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PHP Extension
+    - PHP Version
+  - type: status
+    status:
+    - 200

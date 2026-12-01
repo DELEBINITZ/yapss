@@ -1,0 +1,22 @@
+id: litellm-unauth-model-exposure
+info:
+  name: LiteLLM Proxy - Model Exposure
+  severity: medium
+  tags:
+  - litellm
+  - llm
+  - ai
+  - misconfig
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/model/info'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains_all(body, "\"data\":", "\"litellm_params\":", "\"model_info\":")
+    condition: and

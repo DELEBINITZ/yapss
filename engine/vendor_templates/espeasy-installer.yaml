@@ -1,0 +1,24 @@
+id: espeasy-installer
+info:
+  name: ESPEasy Installation Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - espeasy
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ESPEasy'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Install ESPEasy
+  - type: status
+    status:
+    - 200

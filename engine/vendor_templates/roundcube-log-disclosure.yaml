@@ -1,0 +1,26 @@
+id: roundcube-log-disclosure
+info:
+  name: Roundcube Log Disclosure
+  severity: medium
+  tags:
+  - exposure
+  - logs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/{{roundcube_path}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'IMAP Error:'
+    - Message for
+    - 'DB Error:'
+    - 'PHP Error:'
+    - 'PHP Warning:'
+  - type: status
+    status:
+    - 200

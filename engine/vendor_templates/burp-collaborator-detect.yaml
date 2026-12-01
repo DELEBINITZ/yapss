@@ -1,0 +1,23 @@
+id: burp-collaborator-detect
+info:
+  name: Burp Collaborator Server - Detect
+  severity: info
+  tags:
+  - burp
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: Burp Collaborator https://burpcollaborator.net/'
+  - type: status
+    status:
+    - 200

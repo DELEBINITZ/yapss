@@ -1,0 +1,28 @@
+id: mixed-passive-content
+info:
+  name: Mixed Passive Content
+  severity: info
+  tags:
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <img[^>]*src=['"]http://[^'">]+['"]
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <audio[^>]*src=['"]http://[^'">]+['"]
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <video[^>]*src=['"]http://[^'">]+['"]

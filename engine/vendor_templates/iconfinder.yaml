@@ -1,0 +1,23 @@
+id: iconfinder
+info:
+  name: Iconfinder User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - iconfinder
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.iconfinder.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - iconsets

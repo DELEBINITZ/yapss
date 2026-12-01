@@ -1,0 +1,27 @@
+id: apache-activemq-artemis-detect
+info:
+  name: Apache ActiveMQ Artemis - Detection
+  severity: info
+  tags:
+  - tech
+  - activemq
+  - artemis
+  - apache
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/console/hawtconfig.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - img/activemq.png
+    - ActiveMQ Artemis
+    - Apache Artemis
+fingerprint:
+  technologies:
+  - apache

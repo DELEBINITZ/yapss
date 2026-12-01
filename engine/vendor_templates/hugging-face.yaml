@@ -1,0 +1,24 @@
+id: hugging-face
+info:
+  name: Hugging face User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - hugging-face
+  - discovery
+  - ai
+requests:
+- method: GET
+  path:
+  - https://huggingface.co/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - thumbnails.huggingface.co/social-thumbnails/

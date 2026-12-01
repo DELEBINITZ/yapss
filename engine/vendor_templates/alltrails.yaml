@@ -1,0 +1,23 @@
+id: alltrails
+info:
+  name: AllTrails User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-health
+  - alltrails
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.alltrails.com/members/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '''s Profile | '

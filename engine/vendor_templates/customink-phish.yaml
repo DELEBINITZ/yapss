@@ -1,0 +1,28 @@
+id: customink-phish
+info:
+  name: CustomInk phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - customink
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - CustomInk
+    - <title>Custom T-shirts - Design T-shirts, Apparel & Promo Products Online
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"customink.com")'
+    condition: and

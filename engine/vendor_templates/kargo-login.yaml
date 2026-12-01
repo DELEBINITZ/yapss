@@ -1,0 +1,23 @@
+id: kargo-login
+info:
+  name: Kargo Login Panel - Detect
+  severity: info
+  tags:
+  - kargo
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Kargo</title>
+  - type: status
+    status:
+    - 200

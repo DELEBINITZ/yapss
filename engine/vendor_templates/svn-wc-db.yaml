@@ -1,0 +1,27 @@
+id: svn-wc-db
+info:
+  name: SVN wc.db File Exposure
+  severity: medium
+  tags:
+  - msf
+  - exposure
+  - svn
+  - config
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.svn/wc.db'
+  - '{{BaseURL}}/wc.db'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SQLite format
+    - WCROOT
+  - type: status
+    status:
+    - 200

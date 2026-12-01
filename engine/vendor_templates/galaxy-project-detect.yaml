@@ -1,0 +1,30 @@
+id: galaxy-project-detect
+info:
+  name: Galaxy Project - Detect
+  severity: info
+  tags:
+  - tech
+  - galaxy
+  - bioinformatics
+  - science
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /static/dist/base.css
+    - Javascript Required for Galaxy
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?is)<title>\s*Galaxy(?:\s*\|[^<]*)?\s*</title>
+  - type: status
+    status:
+    - 200

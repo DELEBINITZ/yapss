@@ -1,0 +1,23 @@
+id: openerp-database
+info:
+  name: Odoo OpenERP Database Selector Panel - Detect
+  severity: info
+  tags:
+  - openerp
+  - panel
+  - odoo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web/database/selector/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Odoo</title>
+  - type: status
+    status:
+    - 200

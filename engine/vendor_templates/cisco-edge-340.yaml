@@ -1,0 +1,25 @@
+id: cisco-edge-340
+info:
+  name: Cisco Edge 340 Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cisco
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/?next=%2F'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Cisco Edge 340</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - cisco

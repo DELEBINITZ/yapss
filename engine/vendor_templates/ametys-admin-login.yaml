@@ -1,0 +1,24 @@
+id: ametys-admin-login
+info:
+  name: Ametys Admin Login Panel
+  severity: info
+  tags:
+  - panel
+  - ametys
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_admin/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Ametys - Log in
+    - <span class="ametys-version">
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,22 @@
+id: astro-detect
+info:
+  name: Astro Framework - Detect
+  severity: info
+  tags:
+  - tech
+  - astro
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "content=\"Astro v", "content='Astro v", "data-astro-cid", "<astro-island", "/_astro/")
+    - status_code == 200
+    condition: and

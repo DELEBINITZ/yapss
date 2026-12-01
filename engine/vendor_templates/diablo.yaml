@@ -1,0 +1,23 @@
+id: diablo
+info:
+  name: Diablo User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - diablo
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://diablo2.io/member/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Viewing profile - '

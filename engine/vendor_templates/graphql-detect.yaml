@@ -1,0 +1,30 @@
+id: graphql-detect
+info:
+  name: GraphQL API Detection
+  severity: info
+  tags:
+  - tech
+  - graphql
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - __schema
+    - (Introspection|INTROSPECTION|introspection).*?
+    - .*?operation not found.*?
+  body: '{"query":"query IntrospectionQuery{__schema {queryType { name }}}"}'

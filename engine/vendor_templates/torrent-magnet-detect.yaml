@@ -1,0 +1,25 @@
+id: torrent-magnet-detect
+info:
+  name: Torrent Magnet - Detect
+  severity: info
+  tags:
+  - torrent
+  - website
+  - detect
+  - piracy
+  - osint
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'magnet:?xt=urn:btih:'
+  - type: status
+    status:
+    - 200

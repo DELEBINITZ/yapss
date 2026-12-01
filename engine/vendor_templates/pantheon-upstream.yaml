@@ -1,0 +1,26 @@
+id: pantheon-upstream
+info:
+  name: Pantheon upstream.yml Disclosure
+  severity: low
+  tags:
+  - exposure
+  - devops
+  - patheon
+  - config
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pantheon.upstream.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'database:'
+    - 'protected_web_paths:'
+  - type: status
+    status:
+    - 200

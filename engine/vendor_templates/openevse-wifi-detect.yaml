@@ -1,0 +1,30 @@
+id: openevse-wifi-detect
+info:
+  name: OpenEVSE WiFi - Detect
+  severity: info
+  tags:
+  - openevse
+  - tech
+  - iot
+  - ev
+  - energy
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OpenEVSE WiFi</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Mongoose/
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: yaade-detect
+info:
+  name: Yaade - Detect
+  severity: info
+  tags:
+  - yaade
+  - api
+  - development
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Yaade</title>
+    - rel="modulepreload" href="./assets/vendor.
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'set-cookie: vertx-web.session='
+  - type: status
+    status:
+    - 200

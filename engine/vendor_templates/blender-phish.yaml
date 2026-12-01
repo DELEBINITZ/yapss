@@ -1,0 +1,27 @@
+id: blender-phish
+info:
+  name: blender phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - blender
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - blender.org - Home of the Blender project - Free and Open 3D Creation Software
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"blender.org")'
+    condition: and

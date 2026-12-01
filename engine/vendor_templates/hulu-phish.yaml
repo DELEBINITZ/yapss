@@ -1,0 +1,29 @@
+id: hulu-phish
+info:
+  name: Hulu phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - hulu
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Hulu
+    - Stream TV and Movies Live and Online | Hulu"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"hulu.com")'
+    condition: and

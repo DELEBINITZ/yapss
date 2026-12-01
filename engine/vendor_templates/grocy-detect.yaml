@@ -1,0 +1,21 @@
+id: grocy-detect
+info:
+  name: Grocy - Detect
+  severity: info
+  tags:
+  - tech
+  - grocy
+  - household
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "/css/grocy.css?v=", "var Grocy = { };", "Grocy.View = 'login';")
+    condition: and

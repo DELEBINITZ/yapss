@@ -1,0 +1,23 @@
+id: reblogme
+info:
+  name: ReblogMe User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - reblogme
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.reblogme.com
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - blogbody

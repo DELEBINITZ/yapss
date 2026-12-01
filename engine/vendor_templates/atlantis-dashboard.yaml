@@ -1,0 +1,26 @@
+id: atlantis-dashboard
+info:
+  name: Atlantis Dashboard - Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - atlantis
+  - runatlantis
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <span>Repository</span>
+    - <span>Project</span>
+    - <span>Workspace</span>
+  - type: status
+    status:
+    - 200

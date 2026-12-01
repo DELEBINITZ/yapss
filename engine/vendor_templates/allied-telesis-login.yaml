@@ -1,0 +1,28 @@
+id: allied-telesis-login
+info:
+  name: Allied Telesis Device GUI Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - allied
+  - allied_telesis
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/public/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Allied Telesis Device GUI</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

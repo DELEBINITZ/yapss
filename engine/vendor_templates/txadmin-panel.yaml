@@ -1,0 +1,21 @@
+id: txadmin-panel
+info:
+  name: txAdmin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - txadmin
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "<title>txAdmin Login</title>", "txAdmin Logo")
+    - status_code == 200
+    condition: and

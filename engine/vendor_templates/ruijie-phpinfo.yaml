@@ -1,0 +1,26 @@
+id: ruijie-phpinfo
+info:
+  name: Ruijie Phpinfo Configuration - Detect
+  severity: low
+  tags:
+  - phpinfo
+  - rujjie
+  - config
+  - exposure
+  - ruijie
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/tool/view/phpinfo.view.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PHP Version
+    - PHP Extension
+  - type: status
+    status:
+    - 200

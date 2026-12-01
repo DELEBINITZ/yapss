@@ -1,0 +1,23 @@
+id: toyhouse
+info:
+  name: Toyhou.se User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - toyhouse
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://toyhou.se/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - display-user

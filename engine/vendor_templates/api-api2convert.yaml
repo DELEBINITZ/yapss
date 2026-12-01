@@ -1,0 +1,21 @@
+id: api-api2convert
+info:
+  name: Api2Convert API Test
+  severity: info
+  tags:
+  - token-spray
+  - api2convert
+requests:
+- raw:
+  - "POST https://api.api2convert.com/v2/jobs HTTP/1.1\nHost: api.api2convert.com\nX-Oc-Api-Key: {{token}}\nContent-Type:\
+    \ application/json\n\n{\n    \"input\": [{\n        \"type\": \"remote\",\n        \"source\": \"https://example-files.online-convert.com/raster%20image/jpg/example_small.jpg\"\
+    \n    }],\n    \"conversion\": [{\n        \"target\": \"png\"\n    }]\n}\n"
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id"'
+    - '"token"'
+    - '"type"'

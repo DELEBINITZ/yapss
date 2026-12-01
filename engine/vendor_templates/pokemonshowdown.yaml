@@ -1,0 +1,23 @@
+id: pokemonshowdown
+info:
+  name: Pokemonshowdown User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - pokemonshowdown
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://pokemonshowdown.com/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Official ladder

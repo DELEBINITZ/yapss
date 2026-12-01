@@ -1,0 +1,25 @@
+id: celonis-login-panel
+info:
+  name: Celonis Login - Panel
+  severity: info
+  tags:
+  - panel
+  - celonis
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/welcome'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Amazing insights. Better results.
+    - draw-celonis-logo
+  - type: status
+    status:
+    - 200

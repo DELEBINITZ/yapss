@@ -1,0 +1,22 @@
+id: gstorage-detect
+info:
+  name: Google Bucket detection
+  severity: info
+  tags:
+  - tech
+  - gstorage
+  - google
+  - bucket
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - x-goog-metageneration
+    - x-goog-generation

@@ -1,0 +1,23 @@
+id: windows-admin-center-panel
+info:
+  name: Windows Admin Center Panel - Detection
+  severity: info
+  tags:
+  - detect
+  - windows
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 403
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Windows Admin Center</title>

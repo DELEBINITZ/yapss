@@ -1,0 +1,21 @@
+id: alfresco-panel
+info:
+  name: Alfresco Content App Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - alfresco
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Alfresco Content App")
+    - status_code == 200
+    condition: and

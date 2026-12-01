@@ -1,0 +1,29 @@
+id: vikunja-panel
+info:
+  name: Vikunja Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - vikunja
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: Vikunja'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Vikunja</title>
+    - The to-do app to organize your life
+  - type: status
+    status:
+    - 200

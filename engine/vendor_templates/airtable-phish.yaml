@@ -1,0 +1,28 @@
+id: airtable-phish
+info:
+  name: Airtable phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - airtable
+  - productivity
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Airtable: AI App Building for Enterprise - Airtable'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"airtable.com")'
+    condition: and

@@ -1,0 +1,22 @@
+id: ncentral-panel
+info:
+  name: N-central Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - n-central
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - class="ncentral"
+  - type: status
+    status:
+    - 200

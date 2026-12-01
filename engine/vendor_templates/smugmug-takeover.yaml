@@ -1,0 +1,23 @@
+id: smugmug-takeover
+info:
+  name: Smugmug Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - smugmug
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{"text":"Page Not Found"'

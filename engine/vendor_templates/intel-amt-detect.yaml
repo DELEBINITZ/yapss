@@ -1,0 +1,22 @@
+id: intel-amt-detect
+info:
+  name: Intel Active Management Technology Server Detection
+  severity: info
+  tags:
+  - tech
+  - intel
+  - amt
+  - detect
+  - server
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(tolower(header), "intel", "active management technology")
+    condition: and

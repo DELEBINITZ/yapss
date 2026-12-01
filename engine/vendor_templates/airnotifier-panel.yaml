@@ -1,0 +1,29 @@
+id: airnotifier-panel
+info:
+  name: AirNotifier Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - airnotifier
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - AirNotifier
+    - Stats
+    - Server Info
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

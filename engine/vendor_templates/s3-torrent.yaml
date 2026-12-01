@@ -1,0 +1,22 @@
+id: s3-torrent
+info:
+  name: Amazon S3 Torrent Download - Detect
+  severity: info
+  tags:
+  - misconfig
+  - aws
+  - s3
+  - bucket
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?torrent'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - RequestTorrentOfBucketError
+    - s3-tracker

@@ -1,0 +1,22 @@
+id: qualitor-itsm-panel
+info:
+  name: Qualitor ITSM - Detect
+  severity: info
+  tags:
+  - panel
+  - qualitor
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Qualitor Web</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,21 @@
+id: lollms-webui-detect
+info:
+  name: LoLLMS WebUI - Detect
+  severity: info
+  tags:
+  - lollms-webui
+  - tech
+  - detect
+  - discovery
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "LoLLMS WebUI - Welcome")
+    - status_code == 200
+    condition: and

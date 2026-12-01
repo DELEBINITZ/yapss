@@ -1,0 +1,30 @@
+id: autozone-phish
+info:
+  name: AutoZone phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - autozone
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - AutoZone
+    - Shop top-quality auto parts at AutoZone. Your go-to source for car and truck parts, DIY repair advice, and Free Next
+      Day Delivery. Shop at over 6300 locations nationwide
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"autozone.com")'
+    condition: and

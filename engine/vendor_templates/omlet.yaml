@@ -1,0 +1,23 @@
+id: omlet
+info:
+  name: Omlet User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - omlet
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://omlet.gg/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Omlet Arcade -

@@ -1,0 +1,25 @@
+id: htaccess-config
+info:
+  name: HTaccess config file
+  severity: info
+  tags:
+  - miscellaneous
+  - misc
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.htaccess'
+  - '{{BaseURL}}/.htaccess.bak'
+  - '{{BaseURL}}/.htaccess.txt'
+  - '{{BaseURL}}/.htaccess.old'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - RewriteRule
+    - </IfModule>
+    - <IfModule

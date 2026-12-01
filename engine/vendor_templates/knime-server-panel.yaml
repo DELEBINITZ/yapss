@@ -1,0 +1,27 @@
+id: knime-server-panel
+info:
+  name: KNIME Server / Business Hub WebPortal - Detect
+  severity: info
+  tags:
+  - panel
+  - knime
+  - ml
+  - ai
+  - data-science
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - webportal/_nuxt/theme/favicon
+    - _login/_nuxt
+  - type: status
+    status:
+    - 200

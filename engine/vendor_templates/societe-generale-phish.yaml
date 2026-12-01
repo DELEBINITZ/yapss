@@ -1,0 +1,30 @@
+id: societe-generale-phish
+info:
+  name: "Soci\xE9t\xE9 G\xE9n\xE9rale phishing Detection"
+  severity: info
+  tags:
+  - phishing
+  - societe-generale
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Un leader europ\xE9en des services financiers depuis plus de 150 ans, Soci\xE9t\xE9 G\xE9n\xE9rale s\u2019appuie sur\
+      \ trois m\xE9tiers compl\xE9mentaires, la Banque de d\xE9tail en France, la Banque de d\xE9tail et Services Financiers\
+      \ Internationaux et la Banque de Grande Client\xE8le et Solutions Investisseurs."
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"societegenerale.com")'
+    condition: and

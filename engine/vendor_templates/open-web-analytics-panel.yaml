@@ -1,0 +1,23 @@
+id: open-web-analytics-panel
+info:
+  name: Open Web Analytics Login - Detect
+  severity: info
+  tags:
+  - open-web-analytics
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?owa_do=base.loginForm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - OWA.config.main_url
+  - type: status
+    status:
+    - 200

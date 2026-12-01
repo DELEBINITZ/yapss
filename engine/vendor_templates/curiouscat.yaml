@@ -1,0 +1,23 @@
+id: curiouscat
+info:
+  name: Curiouscat User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - curiouscat
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://curiouscat.live/api/v2.1/profile?username={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - is_followed_by_me

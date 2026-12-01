@@ -1,0 +1,23 @@
+id: x-recruiting-header
+info:
+  name: X-Recruiting Header
+  severity: info
+  tags:
+  - miscellaneous
+  - misc
+  - hiring
+  - jobs
+  - employment
+  - generic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'X-Recruiting:'

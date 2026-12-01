@@ -1,0 +1,23 @@
+id: supermicro-bmc-panel
+info:
+  name: Supermicro BMC Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - supermicro
+  - bmc
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Supermicro BMC Login</title>
+  - type: status
+    status:
+    - 200

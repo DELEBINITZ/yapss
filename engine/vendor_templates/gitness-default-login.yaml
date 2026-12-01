@@ -1,0 +1,27 @@
+id: gitness-default-login
+info:
+  name: Gitness - Default Login
+  severity: high
+  tags:
+  - gitness
+  - default-login
+requests:
+- raw:
+  - 'POST /api/v1/login?include_cookie=true HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"login_identifier":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "access_token", "principal_id", "session")
+    - contains(content_type, "application/json")
+    - status_code == 200
+    condition: and

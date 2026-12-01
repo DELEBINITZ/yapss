@@ -1,0 +1,27 @@
+id: apache-ozone-detect
+info:
+  name: Apache Ozone - Detect
+  severity: info
+  tags:
+  - tech
+  - ozone
+  - apache
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/static/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Apache Ozone</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

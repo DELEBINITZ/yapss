@@ -1,0 +1,23 @@
+id: moxfield
+info:
+  name: Moxfield User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - moxfield
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.moxfield.com/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Moxfield Profile

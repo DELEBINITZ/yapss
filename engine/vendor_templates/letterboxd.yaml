@@ -1,0 +1,23 @@
+id: letterboxd
+info:
+  name: Letterboxd User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - letterboxd
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://letterboxd.com/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - profile on Letterboxd

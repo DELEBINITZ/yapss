@@ -1,0 +1,25 @@
+id: qualcomm-voip-router
+info:
+  name: Qualcomm 4G LTE WiFi VoIP Router Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - qualcomm
+  - iot
+  - router
+  - voip
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>4G LTE WiFi VoIP Router</title>
+  - type: status
+    status:
+    - 200

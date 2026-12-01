@@ -1,0 +1,22 @@
+id: mongodb-ops-manager
+info:
+  name: MongoDB Ops Manager Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mongodb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/account/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - MongoDB Ops Manager</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: isams-panel
+info:
+  name: iSAMS Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - isams
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - iSAMS Ltd
+    - iSAMS Authentication Server
+  - type: status
+    status:
+    - 200

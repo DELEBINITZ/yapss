@@ -1,0 +1,27 @@
+id: default-apache-miracle
+info:
+  name: Default Apache Miracle Linux Web Server Page
+  severity: info
+  tags:
+  - tech
+  - default-page
+  - apache
+  - miracle
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>Apache Miracle Linux Web Server</TITLE>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

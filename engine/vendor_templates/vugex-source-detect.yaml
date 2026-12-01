@@ -1,0 +1,22 @@
+id: vugex-source-detect
+info:
+  name: Vugex Framework Source Code - Detect
+  severity: medium
+  tags:
+  - vugex
+  - framework
+  - disclosure
+  - info-leak
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - '@framework\s+Vugex Framework'
+    - require_once\s+'?/var/www/scripts/help.php'?

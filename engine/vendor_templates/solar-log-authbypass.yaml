@@ -1,0 +1,29 @@
+id: solar-log-authbypass
+info:
+  name: Solar-Log 500 2.8.2 - Incorrect Access Control
+  severity: high
+  tags:
+  - solarlog
+  - auth-bypass
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/lan.html'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - IPC@CHIP
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ' Solare Datensysteme GmbH'
+    - mailto:info@solar-log.com

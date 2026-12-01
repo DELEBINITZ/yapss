@@ -1,0 +1,23 @@
+id: devrant
+info:
+  name: DevRant User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - devrant
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://devrant.com/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Joined devRant on

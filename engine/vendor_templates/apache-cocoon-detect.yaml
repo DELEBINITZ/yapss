@@ -1,0 +1,23 @@
+id: apache-cocoon-detect
+info:
+  name: Apache Cocoon detect
+  severity: info
+  tags:
+  - apache
+  - cocoon
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - X-Cocoon-Version
+fingerprint:
+  technologies:
+  - apache

@@ -1,0 +1,27 @@
+id: aim-panel
+info:
+  name: Aim Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - aim
+  - ml
+  - ai
+  - mlops
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Aim</title>
+    - Open-source, self-hosted AI experiment tracking tool
+  - type: status
+    status:
+    - 200

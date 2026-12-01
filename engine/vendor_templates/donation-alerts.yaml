@@ -1,0 +1,23 @@
+id: donation-alerts
+info:
+  name: Donation Alerts User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - donation-alerts
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.donationalerts.com/api/v1/user/{{user}}/donationpagesettings
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - background_image_url

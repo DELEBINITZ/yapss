@@ -1,0 +1,27 @@
+id: elfinder-version
+info:
+  name: elFinder Version - Detect
+  severity: info
+  tags:
+  - tech
+  - elfinder
+  - oss
+  - version
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/js/elfinder.min.js'
+  - '{{BaseURL}}/js/elFinder.version.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - elFinder - file manager for web
+    - elFinder.prototype.version =
+  - type: status
+    status:
+    - 200

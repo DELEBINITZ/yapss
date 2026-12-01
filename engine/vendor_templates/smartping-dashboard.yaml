@@ -1,0 +1,24 @@
+id: smartping-dashboard
+info:
+  name: SmartPing Dashboard Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - misconfig
+  - unauth
+  - smartping
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SmartPing Dashboard
+  - type: status
+    status:
+    - 200

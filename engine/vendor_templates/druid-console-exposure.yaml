@@ -1,0 +1,21 @@
+id: druid-console-exposure
+info:
+  name: Alibaba Druid Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - alibaba
+  - druid
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - src="/druid.js"
+    - href="/druid.css"

@@ -1,0 +1,26 @@
+id: unauth-ckfinder
+info:
+  name: CKFinder - Unauthenticated Exposure
+  severity: high
+  tags:
+  - ckfinder
+  - misconfig
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ckfinder/ckfinder.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>CKFinder</title>
+    - CKFinderFrameWindow
+    - var ckfinder = new CKFinder
+    - CKFinder.start()
+  - type: status
+    status:
+    - 200

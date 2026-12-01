@@ -1,0 +1,21 @@
+id: wordpress-xmlrpc-detect
+info:
+  name: WordPress XMLRPC
+  severity: info
+  tags:
+  - wordpress
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/xmlrpc.php'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - XML-RPC server accepts POST requests only.
+fingerprint:
+  technologies:
+  - wordpress

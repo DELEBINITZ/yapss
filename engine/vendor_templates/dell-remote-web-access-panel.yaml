@@ -1,0 +1,21 @@
+id: dell-remote-web-access-panel
+info:
+  name: Dell Remote Web Access Panel - Detect
+  severity: info
+  tags:
+  - dell
+  - remote-web
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, 'Dell Remote Web Access - Remote Web Access')
+    condition: and

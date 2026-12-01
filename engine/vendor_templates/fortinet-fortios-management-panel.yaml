@@ -1,0 +1,36 @@
+id: fortinet-fortios-management-panel
+info:
+  name: Fortinet FortiOS Management Interface Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fortinet
+  - fortios
+  - fortigate
+  - fortiproxy
+  - fortiap
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login?redir=/ng'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <html class="main-app">
+    - <f-icon class="fa-warning
+    - </f-icon>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - APSCOOKIE_
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - fortios

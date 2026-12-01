@@ -1,0 +1,30 @@
+id: bower-json
+info:
+  name: bower.json File Disclosure
+  severity: info
+  tags:
+  - exposure
+  - files
+  - bower
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/bower.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - name
+    - description
+    - main
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

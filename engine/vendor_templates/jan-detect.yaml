@@ -1,0 +1,22 @@
+id: jan-detect
+info:
+  name: Jan AI - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - jan
+  - llm
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/v1/models'
+  - '{{BaseURL}}/healthz'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "\"object\":\"list\"", "\"object\":\"model\"") || contains(tolower(body), "ok")
+    - contains(content_type, "application/json")
+    - status_code == 200
+    condition: and

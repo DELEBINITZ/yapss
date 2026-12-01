@@ -1,0 +1,30 @@
+id: apache-tika-detect
+info:
+  name: Apache Tika - Detection
+  severity: info
+  tags:
+  - tech
+  - tika
+  - apache
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  - '{{BaseURL}}/tika'
+  - '{{BaseURL}}/version'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Apache Tika
+    - apache.tika
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

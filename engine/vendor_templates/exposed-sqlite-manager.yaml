@@ -1,0 +1,26 @@
+id: exposed-sqlite-manager
+info:
+  name: SQLiteManager - Text Display
+  severity: medium
+  tags:
+  - misconfig
+  - sqlite
+  - edb
+  - sqli
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/sqlite/'
+  - '{{BaseURL}}/sqlitemanager/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SQLiteManager</title>
+  - type: status
+    status:
+    - 200

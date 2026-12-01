@@ -1,0 +1,29 @@
+id: authy-phish
+info:
+  name: Authy phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - authy
+  - security
+  - 2fa
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Authy: Two-factor Authentication (2FA) App &amp; Guides | Authy'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"authy.com")'
+    condition: and

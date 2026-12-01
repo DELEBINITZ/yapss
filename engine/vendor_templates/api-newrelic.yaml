@@ -1,0 +1,25 @@
+id: api-newrelic
+info:
+  name: New Relic Rest API
+  severity: info
+  tags:
+  - token-spray
+  - newrelic
+requests:
+- raw:
+  - 'GET https://api.newrelic.com/v2/applications.json HTTP/1.1
+
+    Host: api.newrelic.com
+
+    Api-Key: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"applications":'
+    - '"application.servers":'
+    - '"application.application_hosts":'

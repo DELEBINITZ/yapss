@@ -1,0 +1,26 @@
+id: appdynamics-rum-detect
+info:
+  name: AppDynamics (Cisco) RUM - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - rum
+  - appdynamics
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - adrum-config
+    - adrum-start-time
+    - adrumExtUrlHttp
+    - adrumExtUrlHttps
+  - type: status
+    status:
+    - 200

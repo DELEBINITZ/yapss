@@ -1,0 +1,30 @@
+id: concrete-installer
+info:
+  name: Concrete Installer
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - concrete
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php/install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - install concrete
+    - choose language
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

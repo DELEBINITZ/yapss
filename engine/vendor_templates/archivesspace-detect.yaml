@@ -1,0 +1,29 @@
+id: archivesspace-detect
+info:
+  name: ArchivesSpace - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - archivesspace
+  - archives
+  - library
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*ArchivesSpace[^<]*</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - _archivesspace-public_session=
+  - type: status
+    status:
+    - 200

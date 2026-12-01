@@ -1,0 +1,23 @@
+id: inaturalist
+info:
+  name: Inaturalist User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - inaturalist
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://inaturalist.nz/people/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s Profile

@@ -1,0 +1,27 @@
+id: keepersecurity-phish
+info:
+  name: keepersecurity phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - keepersecurity
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Password and Secrets Management - Keeper Security
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"keepersecurity.com")'
+    condition: and

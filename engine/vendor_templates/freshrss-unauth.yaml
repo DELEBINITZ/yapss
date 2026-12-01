@@ -1,0 +1,26 @@
+id: freshrss-unauth
+info:
+  name: Freshrss Admin Dashboard - Exposed
+  severity: high
+  tags:
+  - freshrss
+  - misconfig
+  - unauth
+  - exposed
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/i/?a=logs'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - a=logout
+    - FreshRSS
+    - c=user&amp;a=profile
+  - type: status
+    status:
+    - 200

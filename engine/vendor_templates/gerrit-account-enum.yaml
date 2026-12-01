@@ -1,0 +1,26 @@
+id: gerrit-account-enum
+info:
+  name: Gerrit Code Review - Account Enumeration
+  severity: medium
+  tags:
+  - gerrit
+  - enum
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/accounts/?q=a&n=10'
+  - '{{BaseURL}}/accounts/?suggest&q=a&n=10'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - _account_id
+    - username
+  - type: status
+    status:
+    - 200

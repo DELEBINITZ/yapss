@@ -1,0 +1,26 @@
+id: jolokia-config-exposure
+info:
+  name: Jolokia Configuration - Exposure
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - jolokia
+  - jmx
+  - devops
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jolokia-agent.properties'
+  - '{{BaseURL}}/jolokia-access.xml'
+  - '{{BaseURL}}/WEB-INF/classes/jolokia-agent.properties'
+  - '{{BaseURL}}/WEB-INF/classes/jolokia-access.xml'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "host=", "port=", "protocol=", "password=") || contains_all(body, "<restrict>", "<remote>", "<host>",
+      "<mbean>")
+    condition: and

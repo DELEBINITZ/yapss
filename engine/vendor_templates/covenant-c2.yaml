@@ -1,0 +1,25 @@
+id: covenant-c2
+info:
+  name: Covenant C2 - Detect
+  severity: info
+  tags:
+  - c2
+  - ir
+  - osint
+  - covenant
+  - panel
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/covenantuser/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Covenant - Login</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,20 @@
+id: api-holidayapi
+info:
+  name: Holiday API Test
+  severity: info
+  tags:
+  - token-spray
+  - holidayapi
+requests:
+- method: GET
+  path:
+  - https://holidayapi.com/v1/holidays?pretty&key={{token}}&country=US&year=2020&language=EN
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"holidays":'
+    - '"name":'
+    - '"date":'

@@ -1,0 +1,23 @@
+id: xvideos-models
+info:
+  name: XVIDEOS-models User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - xvideos-models
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.xvideos.com/models/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Total video views

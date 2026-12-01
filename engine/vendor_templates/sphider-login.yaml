@@ -1,0 +1,25 @@
+id: sphider-login
+info:
+  name: Sphider Admin Login Panel - Detect
+  severity: info
+  tags:
+  - edb
+  - panel
+  - sphider
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/spider.php'
+  - '{{BaseURL}}/sphider/admin/admin.php'
+  - '{{BaseURL}}/search/admin/admin.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Sphider Admin Login</title>
+  - type: status
+    status:
+    - 200

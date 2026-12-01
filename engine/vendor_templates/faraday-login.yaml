@@ -1,0 +1,22 @@
+id: faraday-login
+info:
+  name: Faraday Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - faraday
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ng-app="faradayApp">
+  - type: status
+    status:
+    - 200

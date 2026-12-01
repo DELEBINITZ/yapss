@@ -1,0 +1,22 @@
+id: wowza-streaming-engine
+info:
+  name: Wowza Streaming Engine Manager Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - wowza
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/enginemanager/ftu/welcome.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Wowza Streaming Engine Manager</title>
+  - type: status
+    status:
+    - 200

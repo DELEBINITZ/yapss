@@ -1,0 +1,32 @@
+id: kanboard-default-login
+info:
+  name: Kanboard - Default Login
+  severity: high
+  tags:
+  - default-login
+  - kanboard
+  - vuln
+requests:
+- raw:
+  - 'GET /?controller=AuthController&action=login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /?controller=AuthController&action=check HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{user}}&password={{pass}}&csrf_token={{csrf_token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(location, 'controller=DashboardController&action=show')
+    - status_code == 302
+    condition: and

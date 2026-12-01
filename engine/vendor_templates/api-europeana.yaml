@@ -1,0 +1,20 @@
+id: api-europeana
+info:
+  name: Europeana API Test
+  severity: info
+  tags:
+  - token-spray
+  - europeana
+requests:
+- method: GET
+  path:
+  - https://api.europeana.eu/record/v2/search.json?wskey={{token}}&query=*&rows=0&profile=facets
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - success
+    - apikey
+    - action

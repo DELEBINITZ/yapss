@@ -1,0 +1,29 @@
+id: sap-igs-detect
+info:
+  name: SAP Internet Graphics Server (IGS) Detection
+  severity: info
+  tags:
+  - sap
+  - tech
+  - igs
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SAP IGS
+    - is running
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - SAP Internet Graphics Server

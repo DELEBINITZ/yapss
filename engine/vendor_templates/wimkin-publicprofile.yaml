@@ -1,0 +1,23 @@
+id: wimkin-publicprofile
+info:
+  name: Wimkin-PublicProfile User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-political
+  - wimkin-publicprofile
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://wimkin.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - is on WIMKIN

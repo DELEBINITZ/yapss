@@ -1,0 +1,24 @@
+id: generic-j2ee-lfi
+info:
+  name: Generic J2EE LFI Scan Panel - Detect
+  severity: high
+  tags:
+  - lfi
+  - generic
+  - j2ee
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <servlet-name>
+    - </web-app>
+  - type: status
+    status:
+    - 200

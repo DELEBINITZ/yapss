@@ -1,0 +1,23 @@
+id: vigor-login
+info:
+  name: Vigor Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/weblogin.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Vigor Login Page</title>
+  - type: status
+    status:
+    - 200

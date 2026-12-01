@@ -1,0 +1,25 @@
+id: zabbix-error
+info:
+  name: Zabbix Panel - Detect
+  severity: info
+  tags:
+  - zabbix
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Warning [refreshed every 30 sec.]</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - zabbix

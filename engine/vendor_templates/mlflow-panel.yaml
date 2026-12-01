@@ -1,0 +1,26 @@
+id: mlflow-panel
+info:
+  name: MLflow Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mlflow
+  - ml
+  - ai
+  - mlops
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - MLflow
+  - type: status
+    status:
+    - 200

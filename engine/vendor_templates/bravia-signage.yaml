@@ -1,0 +1,24 @@
+id: bravia-signage
+info:
+  name: BRAVIA Signage - Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - exposure
+  - bravia
+  - sony
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/settings'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - BRAVIA Signage
+  - type: status
+    status:
+    - 200

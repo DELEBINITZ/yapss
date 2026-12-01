@@ -1,0 +1,30 @@
+id: springboot-gateway
+info:
+  name: Detect Spring Gateway Actuator
+  severity: medium
+  tags:
+  - springboot
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/gateway/routes'
+  - '{{BaseURL}}/actuator/gateway/routes'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - predicate
+    - route_id
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

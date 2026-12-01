@@ -1,0 +1,26 @@
+id: array-networks-ssl-vpn-panel
+info:
+  name: Array Networks SSL VPN - Login Panel
+  severity: info
+  tags:
+  - panel
+  - array-networks
+  - ssl-vpn
+  - vpn
+  - network
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Array Networks Pilot Login
+    - Array Networks
+    - ArrayOS
+  - type: status
+    status:
+    - 200

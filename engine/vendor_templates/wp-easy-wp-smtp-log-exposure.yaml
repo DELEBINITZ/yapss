@@ -1,0 +1,27 @@
+id: wp-easy-wp-smtp-log-exposure
+info:
+  name: WordPress Easy WP SMTP - Log Exposure
+  severity: medium
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - easy-wp-smtp
+  - exposure
+  - logs
+  - vuln
+  cve: CVE-2020-35234
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/easy-wp-smtp/logs/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Index of", "Parent Directory", "easy-wp-smtp", ".txt")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

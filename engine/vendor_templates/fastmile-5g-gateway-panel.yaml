@@ -1,0 +1,26 @@
+id: fastmile-5g-gateway-panel
+info:
+  name: FastMile 5G Gateway Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - router
+  - 5g
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web_whw/'
+  - '{{BaseURL}}/web_whw/overview'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FastMile 5G Gateway</title>
+  - type: status
+    status:
+    - 200

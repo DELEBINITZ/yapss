@@ -1,0 +1,25 @@
+id: api-todoist
+info:
+  name: Todoist API Test
+  severity: info
+  tags:
+  - token-spray
+  - todoist
+requests:
+- raw:
+  - 'GET https://api.todoist.com/rest/v1/projects HTTP/1.1
+
+    Host: api.todoist.com
+
+    Authorization: Bearer {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - id
+    - color
+    - name

@@ -1,0 +1,41 @@
+id: guacamole-default-login
+info:
+  name: Guacamole Default Login
+  severity: high
+  tags:
+  - guacamole
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /api/tokens HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Origin: {{Hostname}}
+
+    Referer: {{Hostname}}
+
+
+    username={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"username"'
+    - '"authToken"'
+    - '"guacadmin"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

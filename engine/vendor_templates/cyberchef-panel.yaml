@@ -1,0 +1,25 @@
+id: cyberchef-panel
+info:
+  name: Cyber Chef Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cyberchef
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>CyberChef</title>
+    - The Cyber Swiss Army Knife
+  - type: status
+    status:
+    - 200

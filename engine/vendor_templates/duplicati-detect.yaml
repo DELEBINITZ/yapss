@@ -1,0 +1,25 @@
+id: duplicati-detect
+info:
+  name: Duplicati - Detect
+  severity: info
+  tags:
+  - duplicati
+  - tech
+  - detect
+  - backup
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Duplicati Login</title>
+    - login/login.js
+    - <h2>Duplicati</h2>
+  - type: status
+    status:
+    - 200

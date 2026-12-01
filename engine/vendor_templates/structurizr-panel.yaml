@@ -1,0 +1,26 @@
+id: structurizr-panel
+info:
+  name: Structurizr Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - structurizr
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/signin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Structurizr
+    - alt="Structurizr
+    - structurizrBackground
+  - type: status
+    status:
+    - 200

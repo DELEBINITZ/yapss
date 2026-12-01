@@ -1,0 +1,23 @@
+id: ymhome-detect
+info:
+  name: Ymhome-detect
+  severity: info
+  tags:
+  - ymhome
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - yimioa.apk
+    - 'isSavePwd:'
+  - type: status
+    status:
+    - 200

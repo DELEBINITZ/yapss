@@ -1,0 +1,25 @@
+id: administrate-dashboard
+info:
+  name: Administrate Dashboard Exposure
+  severity: high
+  tags:
+  - exposure
+  - administrate
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Search Customers
+    - Administrate
+    - New customer</a>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: gladys-assistant-detect
+info:
+  name: Gladys Assistant - Detect
+  severity: info
+  tags:
+  - gladys
+  - tech
+  - iot
+  - home-automation
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Gladys Assistant</title>
+    - /assets/splash/apple-splash-2048-2732.jpg
+  - type: status
+    status:
+    - 200

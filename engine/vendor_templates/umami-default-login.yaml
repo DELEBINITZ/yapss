@@ -1,0 +1,36 @@
+id: umami-default-login
+info:
+  name: Umami Default Login
+  severity: high
+  tags:
+  - umami
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /api/auth/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json; charset=utf-8
+
+
+    {"username":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"token":'
+    - '"username":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

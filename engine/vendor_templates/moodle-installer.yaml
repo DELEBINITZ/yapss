@@ -1,0 +1,32 @@
+id: moodle-installer
+info:
+  name: Moodle Installation Exposure
+  severity: high
+  tags:
+  - misconfig
+  - moodle
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Installation - Moodle
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - moodle

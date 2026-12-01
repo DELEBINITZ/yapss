@@ -1,0 +1,22 @@
+id: gemweb-plus-panel
+info:
+  name: GEMweb Plus 500 Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - gemweb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>GEMweb Plus 500</title>
+  - type: status
+    status:
+    - 200

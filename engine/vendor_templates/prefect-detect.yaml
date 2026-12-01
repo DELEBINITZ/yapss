@@ -1,0 +1,22 @@
+id: prefect-detect
+info:
+  name: Prefect - Detect
+  severity: info
+  tags:
+  - tech
+  - prefect
+  - workflow
+  - orchestration
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(header), "www-authenticate")
+    - contains(header, "Prefect UI - Restricted Access")
+    condition: and

@@ -1,0 +1,31 @@
+id: kener-detect
+info:
+  name: Kener - Detect
+  severity: info
+  tags:
+  - tech
+  - kener
+  - status
+  - incident-management
+  - monitoring
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>Kener - (?:Open source )?status page system</title>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - id="kener-app-favicon"
+    - og:site_name" content="Kener"
+  - type: status
+    status:
+    - 200

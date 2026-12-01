@@ -1,0 +1,24 @@
+id: advantech-webaccess-panel
+info:
+  name: Advantech WebAccess/SCADA - Panel
+  severity: info
+  tags:
+  - panel
+  - ics
+  - scada
+  - hmi
+  - advantech
+  - webaccess
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/broadWeb/bwRoot.asp'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "broadWeb", "WebAccess")
+    - contains_any(body, "Advantech", "bw_templete1.dwt", "WebAccessClientSetup")
+    condition: and

@@ -1,0 +1,21 @@
+id: wildix-collaboration-panel
+info:
+  name: Wildix Collaboration Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - wildix
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - wildix

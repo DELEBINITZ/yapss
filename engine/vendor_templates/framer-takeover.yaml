@@ -1,0 +1,28 @@
+id: framer-takeover
+info:
+  name: Framer Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - framer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Site Not Found | Framer
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/html

@@ -1,0 +1,21 @@
+id: api-micro-user-service
+info:
+  name: Micro User Service API Test
+  severity: info
+  tags:
+  - token-spray
+  - micro-user-service
+requests:
+- raw:
+  - "POST https://api.m3o.com/v1/user/Read HTTP/1.1\nHost: api.m3o.com\nContent-Type: application/json\nAuthorization: Bearer\
+    \ {{token}}\nContent-Length: 21\n\n{\n  \"id\": \"usrid-1\"\n}\n"
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"username":'
+    - '"email":'
+    - '"created":'
+    - '"updated":'

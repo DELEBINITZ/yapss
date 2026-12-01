@@ -1,0 +1,24 @@
+id: fortisiem-panel
+info:
+  name: Fortinet FortiSIEM - Panel
+  severity: info
+  tags:
+  - panel
+  - fortinet
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/phoenix/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Login</title>
+    - loginToFlexDiv
+  - type: status
+    status:
+    - 200

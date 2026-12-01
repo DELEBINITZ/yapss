@@ -1,0 +1,23 @@
+id: myfitnesspal-community
+info:
+  name: MyFitnessPal Community User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-health
+  - myfitnesspal-community
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://community.myfitnesspal.com/en/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '>Last Active<'

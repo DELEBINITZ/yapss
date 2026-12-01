@@ -1,0 +1,25 @@
+id: proxmox-backup-server-detect
+info:
+  name: Proxmox Backup Server - Detect
+  severity: info
+  tags:
+  - tech
+  - proxmox
+  - backup
+  - virtualization
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ' - Proxmox Backup Server</title>'
+    - /js/proxmox-backup-gui.js
+  - type: status
+    status:
+    - 200

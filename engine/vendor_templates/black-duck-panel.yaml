@@ -1,0 +1,29 @@
+id: black-duck-panel
+info:
+  name: Black Duck Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - blackduck
+  - synopsys
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?m)<title>Black Duck(.*)<\/title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ProtexLoginPage
+    - CCLoginPage
+  - type: status
+    status:
+    - 200

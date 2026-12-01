@@ -1,0 +1,25 @@
+id: appveyor-configuration-file
+info:
+  name: AppVeyor Configuration Page - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - devops
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.appveyor.yml'
+  - '{{BaseURL}}/appveyor.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'install:'
+    - 'test_script:'
+  - type: status
+    status:
+    - 200

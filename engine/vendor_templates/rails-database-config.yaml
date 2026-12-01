@@ -1,0 +1,28 @@
+id: rails-database-config
+info:
+  name: Ruby on Rails Database Configuration File - Detect
+  severity: high
+  tags:
+  - config
+  - exposure
+  - rails
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config/database.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'adapter:'
+    - 'database:'
+    - 'production:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - rails

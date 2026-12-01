@@ -1,0 +1,29 @@
+id: unauthenticated-netdata
+info:
+  name: Unauthenticated Netdata
+  severity: medium
+  tags:
+  - netdata
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/data?chart=system.cpu&format=json&points=125&group=average&gtime=0&options=ms%7Cflip%7Cjsonwrap%7Cnonzero&after=-120&dimensions=iowait'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - view_update_every
+    - dimensions
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

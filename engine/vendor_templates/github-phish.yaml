@@ -1,0 +1,27 @@
+id: github-phish
+info:
+  name: github phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - github
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Sign in to GitHub \xB7 GitHub"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"github.com")'
+    condition: and

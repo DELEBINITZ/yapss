@@ -1,0 +1,27 @@
+id: next-js-config-file
+info:
+  name: Next JS Config - File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - files
+  - nextjs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/next.config.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - nextConfig
+    - module.exports =
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - nextjs

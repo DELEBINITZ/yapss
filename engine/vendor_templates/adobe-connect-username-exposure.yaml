@@ -1,0 +1,25 @@
+id: adobe-connect-username-exposure
+info:
+  name: Adobe Connect Username Exposure
+  severity: low
+  tags:
+  - adobe
+  - disclosure
+  - packetstorm
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/system/help/support'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Administrators name:'
+    - 'Support Administrators email address:'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: logto-detect
+info:
+  name: Logto - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - logto
+  - iam
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, 'window.logtoSsr') || contains(tolower(header), 'logto-core-request-id:')
+    condition: and
+  - type: status
+    status:
+    - 200
+    - 302

@@ -1,0 +1,24 @@
+id: minio-aistor-detect
+info:
+  name: MinIO AIStor Console - Detect
+  severity: info
+  tags:
+  - panel
+  - minio
+  - aistor
+  - storage
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(body), '<title>minio aistor')
+    - status_code==200
+    condition: and
+fingerprint:
+  technologies:
+  - minio

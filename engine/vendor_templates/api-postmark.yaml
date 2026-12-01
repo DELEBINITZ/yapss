@@ -1,0 +1,20 @@
+id: api-postmark
+info:
+  name: PostMark API Test
+  severity: info
+  tags:
+  - token-spray
+  - postmark
+requests:
+- method: GET
+  path:
+  - https://api.postmarkapp.com/server
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"ID":'
+    - '"Name":'
+    - '"ApiTokens":'

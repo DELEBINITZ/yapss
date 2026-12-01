@@ -1,0 +1,24 @@
+id: sentrifugo-detect
+info:
+  name: Sentrifugo - Detect
+  severity: info
+  tags:
+  - tech
+  - sentrifugo
+  - hrms
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Sentrifugo
+    - /public/media/
+  - type: status
+    status:
+    - 200

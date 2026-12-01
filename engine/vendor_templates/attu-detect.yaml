@@ -1,0 +1,22 @@
+id: attu-detect
+info:
+  name: Attu - Detect
+  severity: info
+  tags:
+  - tech
+  - vector-database
+  - attu
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Attu</title>
+    - content="Attu

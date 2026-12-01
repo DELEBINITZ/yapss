@@ -1,0 +1,26 @@
+id: serge-panel
+info:
+  name: Serge Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - serge
+  - llm
+  - ai
+  - chat
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Serge - Powered by LLaMA
+  - type: status
+    status:
+    - 200

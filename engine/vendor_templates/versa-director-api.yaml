@@ -1,0 +1,23 @@
+id: versa-director-api
+info:
+  name: Versa Director API Endpoint Detection
+  severity: info
+  tags:
+  - api
+  - versa
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}:9182'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)"more_info":"http://nms.versa.com/errors/4001"
+  - type: status
+    status:
+    - 401

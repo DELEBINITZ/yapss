@@ -1,0 +1,23 @@
+id: myspreadshop
+info:
+  name: Myspreadshop User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - myspreadshop
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://myspreadshop.de/{{user}}/shopData/list
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - siteName

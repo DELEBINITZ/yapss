@@ -1,0 +1,28 @@
+id: wordpress-admin-menu-editor
+info:
+  name: Admin Menu Editor Detection
+  severity: info
+  tags:
+  - tech
+  - wordpress
+  - wp-plugin
+  - top-200
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/admin-menu-editor/readme.txt'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)Stable.tag:\s?([\w.]+)
+fingerprint:
+  technologies:
+  - wordpress

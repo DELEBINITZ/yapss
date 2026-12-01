@@ -1,0 +1,34 @@
+id: fortios-panel
+info:
+  name: FortiOS Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fortinet
+  - fortios
+  - discovery
+requests:
+- raw:
+  - 'GET /api/v2/cmdb/system/admin/admin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /remote/login
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: xxxxxxxx-xxxxx'
+  - type: status
+    status:
+    - 403
+fingerprint:
+  technologies:
+  - fortios

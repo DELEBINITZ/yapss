@@ -1,0 +1,29 @@
+id: apache-syncope-detect
+info:
+  name: Apache Syncope - Detect
+  severity: info
+  tags:
+  - tech
+  - apache
+  - syncope
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/syncope-enduser/'
+  - '{{BaseURL}}/syncope-wa/'
+  - '{{BaseURL}}/syncope-console/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Apache Syncope
+    - org.apache.syncope
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

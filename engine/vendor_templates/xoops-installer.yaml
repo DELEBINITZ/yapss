@@ -1,0 +1,22 @@
+id: xoops-installer
+info:
+  name: XOOPS Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - xoops
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/page_start.php'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)(<title>(.*)XOOPS Installation Wizard(.*)</title>)
+    - "(?i)(<title>(.*)XOOPS \u5B89\u88DD\u7CBE\u9748(.*)</title>)"

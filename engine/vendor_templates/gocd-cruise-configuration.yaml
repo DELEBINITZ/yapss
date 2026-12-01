@@ -1,0 +1,27 @@
+id: gocd-cruise-configuration
+info:
+  name: GoCd Cruise Configuration disclosure
+  severity: high
+  tags:
+  - go
+  - gocd
+  - config
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/go/add-on/business-continuity/api/cruise_config'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - server agentAutoRegisterKey
+    - webhookSecret
+    - tokenGenerationKey

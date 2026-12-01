@@ -1,0 +1,28 @@
+id: apache-apollo-panel
+info:
+  name: Apache Apollo Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - apache
+  - apollo
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/console/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Apache Apollo - Admin Console
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

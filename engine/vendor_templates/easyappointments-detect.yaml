@@ -1,0 +1,30 @@
+id: easyappointments-detect
+info:
+  name: Easy!Appointments - Detect
+  severity: info
+  tags:
+  - tech
+  - easyappointments
+  - appointment
+  - scheduling
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]+\| Easy!Appointments</title>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - id="book-appointment-wizard"
+    - /assets/css/layouts/booking_layout
+  - type: status
+    status:
+    - 200

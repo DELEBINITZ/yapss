@@ -1,0 +1,25 @@
+id: otter-wiki-detect
+info:
+  name: Otter Wiki - Detect
+  severity: info
+  tags:
+  - tech
+  - otterwiki
+  - wiki
+  - markdown
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /static/css/otterwiki.css
+    - An Otter Wiki Logo
+  - type: status
+    status:
+    - 200

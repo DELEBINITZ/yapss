@@ -1,0 +1,23 @@
+id: dbgate-panel
+info:
+  name: DbGate Web Client Management - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - dbgate
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>DbGate</title>
+    - starting_dbgate_zero
+    - Loading DbGate App
+    - DbGate - web based opensource database administration tool for MS SQL, MySQL, Postgre SQL

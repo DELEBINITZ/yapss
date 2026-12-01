@@ -1,0 +1,24 @@
+id: sharepoint-lists-api-disclosure
+info:
+  name: Microsoft SharePoint - List API Disclosure
+  severity: low
+  tags:
+  - sharepoint
+  - microsoft
+  - exposure
+  - misconfig
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_api/web/lists'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "TemplateFeatureId","d:ParentWebUrl", "Web/Lists")
+    condition: and
+fingerprint:
+  technologies:
+  - sharepoint

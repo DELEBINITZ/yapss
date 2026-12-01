@@ -1,0 +1,23 @@
+id: archive-of-our-own-account
+info:
+  name: Archive Of Our Own Account User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - archive-of-our-own-account
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://archiveofourown.org/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '>Profile<'

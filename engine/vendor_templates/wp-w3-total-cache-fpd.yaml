@@ -1,0 +1,27 @@
+id: wp-w3-total-cache-fpd
+info:
+  name: WordPress W3 Total Cache - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - w3-total-cache
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/w3-total-cache/inc/lightbox/purchase.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:","failed to open stream")
+    - contains(body, "w3-total-cache")
+    - status_code == 200 || status_code == 500
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

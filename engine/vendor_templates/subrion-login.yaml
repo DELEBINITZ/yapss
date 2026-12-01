@@ -1,0 +1,23 @@
+id: subrion-login
+info:
+  name: Subrion Admin Panel Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - subrion
+  - intelliants
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/panel'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <h1>Welcome to<br>Subrion Admin Panel</h1>
+  - type: status
+    status:
+    - 200

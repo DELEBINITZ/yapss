@@ -1,0 +1,25 @@
+id: ovenmediaengine-detect
+info:
+  name: OvenMediaEngine - Detect
+  severity: info
+  tags:
+  - ovenmediaengine
+  - tech
+  - detect
+  - streaming
+  - webrtc
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>OvenMediaEngine Enterprise</title>
+    - content="OvenStudio"
+  - type: status
+    status:
+    - 200

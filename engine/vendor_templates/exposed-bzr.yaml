@@ -1,0 +1,28 @@
+id: exposed-bzr
+info:
+  name: Bazaar Configuration - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.bzr/branch/branch.conf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - parent_location
+    - push_location
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain

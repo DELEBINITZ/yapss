@@ -1,0 +1,28 @@
+id: bloofoxcms-default-login
+info:
+  name: bloofoxCMS - Default Login
+  severity: high
+  tags:
+  - bloofox
+  - cms
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /admin/index.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{username}}&password={{password}}&action=login
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, 'bloofoxCMS Admincenter')
+    - status_code == 200
+    condition: and

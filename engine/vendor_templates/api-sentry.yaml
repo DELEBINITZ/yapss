@@ -1,0 +1,19 @@
+id: api-sentry
+info:
+  name: Sentry API Test
+  severity: info
+  tags:
+  - sentry
+  - tracing
+  - tracking
+  - monitoring
+  - token-spray
+requests:
+- method: GET
+  path:
+  - https://sentry.io/api/0/projects/
+  matchers-condition: or
+  matchers:
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: morningstar-prostar-mppt-detect
+info:
+  name: Morningstar ProStar MPPT Solar Charge Controller - Detect
+  severity: info
+  tags:
+  - tech
+  - panel
+  - morningstar
+  - ics
+  - solar
+  - energy
+  - scada
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Prostar MPPT - Live Data</title>
+    - ProstarMPPTLive
+    - morningstarcorp.com
+  - type: status
+    status:
+    - 200

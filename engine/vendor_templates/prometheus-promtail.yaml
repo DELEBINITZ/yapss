@@ -1,0 +1,28 @@
+id: prometheus-promtail
+info:
+  name: Prometheus Promtail - Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - prometheus
+  - promtail
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/service-discovery'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '>Promtail</a>'
+    - https://github.com/grafana/loki
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - prometheus

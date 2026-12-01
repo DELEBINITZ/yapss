@@ -1,0 +1,25 @@
+id: bitnami-apache-solr
+info:
+  name: Bitnami Apache Solr Stack - Detection
+  severity: info
+  tags:
+  - detect
+  - apache
+  - solr
+  - bitnami
+  - discovery
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Bitnami Apache Solr Stack")
+    condition: and
+fingerprint:
+  technologies:
+  - apache

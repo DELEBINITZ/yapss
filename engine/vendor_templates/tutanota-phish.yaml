@@ -1,0 +1,28 @@
+id: tutanota-phish
+info:
+  name: Tutanota phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - tutanota
+  - email
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Tuta: Turn ON privacy for free with secure emails, calendars &amp; contacts | Tuta'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"tutanota.com")'
+    condition: and

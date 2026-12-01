@@ -1,0 +1,27 @@
+id: walmart-phish
+info:
+  name: walmart phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - walmart
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Walmart | Save Money. Live better.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"walmart.com")'
+    condition: and

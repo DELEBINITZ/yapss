@@ -1,0 +1,40 @@
+id: weblogic-weak-login
+info:
+  name: WebLogic Default Login
+  severity: high
+  tags:
+  - default-login
+  - weblogic
+  - vulhub
+  - vuln
+requests:
+- raw:
+  - 'GET /console/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /console/j_security_check HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    j_username={{ username }}&j_password={{ password }}&j_character_encoding=UTF-8
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - /console/index.jsp
+    - ADMINCONSOLESESSION
+  - type: status
+    status:
+    - 302
+fingerprint:
+  technologies:
+  - weblogic

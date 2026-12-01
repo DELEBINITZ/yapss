@@ -1,0 +1,27 @@
+id: flow-config-exposure
+info:
+  name: Flow Configuration - Exposure
+  severity: medium
+  tags:
+  - exposure
+  - config
+  - flow
+  - devops
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.flowconfig'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[include]'
+    - '[ignore]'
+    - build
+    - lib
+  - type: status
+    status:
+    - 200

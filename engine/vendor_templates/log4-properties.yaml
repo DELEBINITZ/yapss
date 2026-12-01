@@ -1,0 +1,28 @@
+id: log4-properties
+info:
+  name: Log4j Properties - File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - files
+  - log4j
+  - oracle
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/log4j.properties'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - log4j.rootLogger=
+    - log4j.logger
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

@@ -1,0 +1,26 @@
+id: weights-biases-detect
+info:
+  name: Weights & Biases - Detect
+  severity: info
+  tags:
+  - tech
+  - weights-biases
+  - wandb
+  - mlops
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Weights & Biases
+  - type: status
+    status:
+    - 200

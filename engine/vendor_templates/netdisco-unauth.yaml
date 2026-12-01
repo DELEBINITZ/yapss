@@ -1,0 +1,20 @@
+id: netdisco-unauth
+info:
+  name: Netdisco - Unauth Access
+  severity: critical
+  tags:
+  - netdisco
+  - misconfig
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/inventory'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "User Management", "/admin/discoverall", "Logged in as")
+    - status_code == 200
+    condition: and

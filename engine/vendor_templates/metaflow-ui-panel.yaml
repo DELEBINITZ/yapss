@@ -1,0 +1,32 @@
+id: metaflow-ui-panel
+info:
+  name: Metaflow UI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - metaflow
+  - netflix
+  - mlops
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Metaflow UI</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - webpackJsonpmetaflow-ui
+    - metaflow-ui
+  - type: status
+    status:
+    - 200

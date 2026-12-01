@@ -1,0 +1,34 @@
+id: tplink-wR940n-default-login
+info:
+  name: TP-Link Wireless N Router WR940N - Default-Login
+  severity: high
+  tags:
+  - tplink
+  - wR940n
+  - default-login
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'GET /userRpm/LoginRpm.htm?Save=Save HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cookie: JS=true; Authorization=Basic {{cookie}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - location\.href(.*)\/([A-Z]+)\/userRpm\/Index\.htm";
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

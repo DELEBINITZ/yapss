@@ -1,0 +1,24 @@
+id: sitecore-default-page
+info:
+  name: Sitecore Default Page - Detect
+  severity: info
+  tags:
+  - tech
+  - sitecore
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to Sitecore
+    - alt="Sitecore"
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: monsta-ftp-detect
+info:
+  name: Monsta FTP - Detect
+  severity: info
+  tags:
+  - tech
+  - monsta
+  - ftp
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ng-app="MonstaFTP"
+    - <title>Monsta FTP
+  - type: status
+    status:
+    - 200

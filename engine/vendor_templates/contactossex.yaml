@@ -1,0 +1,23 @@
+id: contactossex
+info:
+  name: Contactos.sex User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - contactossex
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.contactossex.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Informaci\xF3n Personal"

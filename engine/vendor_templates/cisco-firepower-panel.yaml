@@ -1,0 +1,34 @@
+id: cisco-firepower-panel
+info:
+  name: Cisco Secure Firewall Management Center - Panel
+  severity: info
+  tags:
+  - login
+  - cisco
+  - panel
+  - console
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Login
+    - /img/cisco-icon.svg
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Cisco Firepower Management Center
+    - Secure Firewall Management Center
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - cisco

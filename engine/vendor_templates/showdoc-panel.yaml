@@ -1,0 +1,23 @@
+id: showdoc-panel
+info:
+  name: ShowDoc Panel Detection
+  severity: info
+  tags:
+  - panel
+  - discovery
+  - showdoc
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web/#/user/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ShowDoc</title>
+  - type: status
+    status:
+    - 200

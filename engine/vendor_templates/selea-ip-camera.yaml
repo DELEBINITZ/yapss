@@ -1,0 +1,30 @@
+id: selea-ip-camera
+info:
+  name: Detect Selea Targa IP OCR-ANPR Camera
+  severity: info
+  tags:
+  - iot
+  - selea
+  - targa
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - SeleaCPSHttpServer
+    - selea_httpd
+    - HttpServer/0.1
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Selea CarPlateServer
+  - type: status
+    status:
+    - 200

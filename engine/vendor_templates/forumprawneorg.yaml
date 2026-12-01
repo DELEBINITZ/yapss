@@ -1,0 +1,23 @@
+id: forumprawneorg
+info:
+  name: Forumprawne.org User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - forumprawneorg
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://forumprawne.org/members/{{user}}.html
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Wiadomo\u015B\u0107"

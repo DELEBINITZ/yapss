@@ -1,0 +1,25 @@
+id: strapi-admin-installer
+info:
+  name: Strapi Admin - Installer
+  severity: critical
+  tags:
+  - misconfig
+  - exposure
+  - strapi
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Welcome to your Strapi app
+    - Click to create the first administration
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: mt-bank-phish
+info:
+  name: M&T Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - mt-bank
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - With a community bank approach, M&T Bank helps people reach their personal and business goals with banking, mortgage,
+      loan and investment services.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"mtb.com")'
+    condition: and

@@ -1,0 +1,23 @@
+id: pqube-power-analyzers
+info:
+  name: PQube 3 Power Analyzers
+  severity: low
+  tags:
+  - iot
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/status.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PQube 3 Information
+    - 'Power Configuration:'
+  - type: status
+    status:
+    - 200

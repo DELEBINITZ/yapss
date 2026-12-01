@@ -1,0 +1,20 @@
+id: dizquetv-detect
+info:
+  name: dizqueTV - Detect
+  severity: info
+  tags:
+  - dizquetv
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "<title>dizqueTV</title>", "dizquetv-logo")
+    - status_code == 200
+    condition: and

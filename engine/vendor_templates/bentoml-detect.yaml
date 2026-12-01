@@ -1,0 +1,25 @@
+id: bentoml-detect
+info:
+  name: BentoML Prediction Service - Detection
+  severity: info
+  tags:
+  - tech
+  - bentoml
+  - ai
+  - ml
+  - prediction
+  - mlops
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>BentoML Prediction Service
+  - type: status
+    status:
+    - 200

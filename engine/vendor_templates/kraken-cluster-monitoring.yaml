@@ -1,0 +1,24 @@
+id: kraken-cluster-monitoring
+info:
+  name: Kraken Cluster Monitoring Dashboard - Detect
+  severity: info
+  tags:
+  - panel
+  - kraken
+  - cluster
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Kraken dashboard
+    - Kraken cluster monitoring
+  - type: status
+    status:
+    - 200

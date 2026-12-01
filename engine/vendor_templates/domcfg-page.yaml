@@ -1,0 +1,25 @@
+id: domcfg-page
+info:
+  name: Lotus Domino Configuration Page
+  severity: low
+  tags:
+  - exposure
+  - lotus
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/domcfg.nsf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Web Server Configuration
+    - Mapping
+    - Mappings
+  - type: status
+    status:
+    - 200

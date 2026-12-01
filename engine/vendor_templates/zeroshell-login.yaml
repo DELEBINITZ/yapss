@@ -1,0 +1,22 @@
+id: zeroshell-login
+info:
+  name: ZeroShell Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zeroshell
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ZeroShell</title>
+  - type: status
+    status:
+    - 200

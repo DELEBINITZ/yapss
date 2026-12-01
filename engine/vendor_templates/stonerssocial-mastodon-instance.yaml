@@ -1,0 +1,23 @@
+id: stonerssocial-mastodon-instance
+info:
+  name: Stoners.social (Mastodon Instance) User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - stonerssocial-mastodon-instance
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://stoners.social/api/v1/accounts/lookup?acct={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - display_name

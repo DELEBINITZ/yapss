@@ -1,0 +1,23 @@
+id: friendweb
+info:
+  name: Friendweb User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - friendweb
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://friendweb.nl/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - friendweb.nl

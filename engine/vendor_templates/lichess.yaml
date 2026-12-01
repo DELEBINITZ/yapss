@@ -1,0 +1,23 @@
+id: lichess
+info:
+  name: Lichess User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - lichess
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://lichess.org/@/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Activity

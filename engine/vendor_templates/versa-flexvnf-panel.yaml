@@ -1,0 +1,23 @@
+id: versa-flexvnf-panel
+info:
+  name: Versa FlexVNF Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - versa
+  - flexvnf
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Flex VNF Web-UI
+  - type: status
+    status:
+    - 200

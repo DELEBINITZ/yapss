@@ -1,0 +1,23 @@
+id: tabletoptournament
+info:
+  name: Tabletoptournament User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - tabletoptournament
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.tabletoptournaments.net/eu/player/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "- Player Profile | T\xB3 - TableTop Tournaments"

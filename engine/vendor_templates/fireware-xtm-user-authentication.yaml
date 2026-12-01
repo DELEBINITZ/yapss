@@ -1,0 +1,22 @@
+id: fireware-xtm-user-authentication
+info:
+  name: Fireware XTM Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - watchguard
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sslvpn_logon.shtml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>User Authentication
+  - type: status
+    status:
+    - 200

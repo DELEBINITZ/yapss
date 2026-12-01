@@ -1,0 +1,23 @@
+id: tf2-backpack-examiner
+info:
+  name: TF2 Backpack Examiner User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - tf2-backpack-examiner
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://www.tf2items.com/id/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>TF2 Backpack -

@@ -1,0 +1,26 @@
+id: apache-skywalking-horizon-ui-detect
+info:
+  name: Apache SkyWalking Horizon UI - Detect
+  severity: info
+  tags:
+  - apache
+  - skywalking-horizon-ui
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SkyWalking Horizon UI
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

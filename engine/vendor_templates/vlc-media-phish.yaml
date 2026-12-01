@@ -1,0 +1,27 @@
+id: vlc-media-phish
+info:
+  name: vlc media phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - vlc-media
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'VLC: Official site - Free multimedia solutions for all OS! - VideoLAN'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"videolan.org")'
+    condition: and

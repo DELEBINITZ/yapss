@@ -1,0 +1,23 @@
+id: trend-micro-deep-security-panel
+info:
+  name: Trend Micro Deep Security Manager - Login Panel
+  severity: info
+  tags:
+  - panel
+  - trend-micro
+  - deep-security
+  - vpn
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Trend Micro Deep Security Manager
+  - type: status
+    status:
+    - 200

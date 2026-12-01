@@ -1,0 +1,31 @@
+id: yzmcms-installer
+info:
+  name: YzmCMS - Installer
+  severity: high
+  tags:
+  - misconfig
+  - yzmcms
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/application/install/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u5B89\u88C5\u7A0B\u5E8F - YzmCMS"
+    - YzmCMS
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /index.php?step=2
+    - /install.css
+  - type: status
+    status:
+    - 200

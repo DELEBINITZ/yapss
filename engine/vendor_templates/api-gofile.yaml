@@ -1,0 +1,20 @@
+id: api-gofile
+info:
+  name: GoFile API Test
+  severity: info
+  tags:
+  - token-spray
+  - gofile
+requests:
+- method: GET
+  path:
+  - https://api.gofile.io/getAccountDetails?token={{token}}&allDetails=true
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"token"'
+    - '"email"'
+    - '"rootFolder"'

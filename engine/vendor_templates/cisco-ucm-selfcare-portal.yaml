@@ -1,0 +1,28 @@
+id: cisco-ucm-selfcare-portal
+info:
+  name: Cisco Unified Communications Self-Service User Portal - Detection
+  severity: info
+  tags:
+  - detect
+  - cisco
+  - ucm
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ucmuser/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'webAppName: "ucmuser"'
+    - webAppName="ucmuser"
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - cisco

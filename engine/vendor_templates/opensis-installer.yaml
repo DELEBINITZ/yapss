@@ -1,0 +1,29 @@
+id: opensis-installer
+info:
+  name: openSIS Installation Wizard
+  severity: high
+  tags:
+  - misconfig
+  - opensis
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - openSIS Installer
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

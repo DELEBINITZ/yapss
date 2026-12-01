@@ -1,0 +1,19 @@
+id: api-appveyor
+info:
+  name: AppVeyor API Test
+  severity: info
+  tags:
+  - token-spray
+  - appveyor
+requests:
+- method: GET
+  path:
+  - https://ci.appveyor.com/api/roles
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"roleId":'
+    - '"created":'

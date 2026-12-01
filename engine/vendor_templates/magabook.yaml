@@ -1,0 +1,23 @@
+id: magabook
+info:
+  name: MAGABOOK User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - magabook
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://magabook.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Recent Updates

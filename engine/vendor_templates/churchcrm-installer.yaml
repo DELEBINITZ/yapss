@@ -1,0 +1,21 @@
+id: churchcrm-installer
+info:
+  name: ChurchCRM - Setup Exposure
+  severity: high
+  tags:
+  - misconfig
+  - setup
+  - churchcrm
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "ChurchCRM setup wizard")
+    - status_code == 200
+    condition: and

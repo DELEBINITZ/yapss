@@ -1,0 +1,19 @@
+id: pagespeed-detect
+info:
+  name: Pagespeed Detection
+  severity: info
+  tags:
+  - tech
+  - pagespeed
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'X-Mod-Pagespeed:'

@@ -1,0 +1,27 @@
+id: umbraco-installer
+info:
+  name: Umbraco Install - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - umbraco
+  - install
+  - oss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install'
+  - '{{BaseURL}}/umbraco/management/api/v1/server/status'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Install Umbraco", "umbracoInstallPageBody")
+    - contains_all(body, "serverStatus", "Install")
+    condition: or
+  - type: dsl
+    dsl:
+    - contains_any(header, "text/html", "application/json")
+    - status_code == 200 || status_code == 503
+    condition: and

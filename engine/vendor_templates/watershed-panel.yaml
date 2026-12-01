@@ -1,0 +1,27 @@
+id: watershed-panel
+info:
+  name: Watershed Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - watershed
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/app/outside.html#/signin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Watershed LRS
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

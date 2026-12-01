@@ -1,0 +1,30 @@
+id: putty-private-key-disclosure
+info:
+  name: Putty Private Key Disclosure
+  severity: medium
+  tags:
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/my.ppk'
+  - '{{BaseURL}}/putty.ppk'
+  - '{{BaseURL}}/{{Hostname}}.ppk'
+  - '{{BaseURL}}/.ssh/putty.ppk'
+  - '{{BaseURL}}/.ssh/{{Hostname}}.ppk'
+  - '{{BaseURL}}/.putty/my.ppk'
+  - '{{BaseURL}}/.putty/putty.ppk'
+  - '{{BaseURL}}/.putty/{{Hostname}}.ppk'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PuTTY-User-Key-File
+    - 'Encryption:'
+  - type: status
+    status:
+    - 200

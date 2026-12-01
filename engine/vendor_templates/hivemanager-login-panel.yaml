@@ -1,0 +1,26 @@
+id: hivemanager-login-panel
+info:
+  name: HiveManager Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - hivemanager
+  - aerohive
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/hm/login.action'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - HiveManager
+  - type: word
+    part: body
+    condition: and
+    words:
+    - HiveManager
+    - alt="Aerohive

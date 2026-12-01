@@ -1,0 +1,27 @@
+id: pega-detect
+info:
+  name: Pega Infinity Detection
+  severity: info
+  tags:
+  - tech
+  - pega
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/prweb/PRRestService/unauthenticatedAPI/v1/docs'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"description" :"The Pega API'
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

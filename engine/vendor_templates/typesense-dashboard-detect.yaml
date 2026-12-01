@@ -1,0 +1,26 @@
+id: typesense-dashboard-detect
+info:
+  name: Typesense Dashboard - Detect
+  severity: info
+  tags:
+  - tech
+  - typesense
+  - dashboard
+  - search
+  - database
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Typesense-Dashboard</title>
+    - content="A Typesense Dashboard to manage and browse collections."
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: hashicorp-consul-unauth
+info:
+  name: Hashicorp Consul API Unauthenticated
+  severity: medium
+  tags:
+  - hashicorp
+  - consul
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/v1/health/service/consul'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Node
+    - Service
+    - consul-network-segment
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - consul

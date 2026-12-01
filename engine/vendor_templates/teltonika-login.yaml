@@ -1,0 +1,23 @@
+id: teltonika-login
+info:
+  name: Teltonika Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - teltonika
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/luci'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>Teltonika(.*) - Web UI</title>
+  - type: status
+    status:
+    - 200

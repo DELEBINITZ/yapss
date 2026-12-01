@@ -1,0 +1,23 @@
+id: unauth-cyber-power-systems
+info:
+  name: Cyber Power Systems - Unauthenticated
+  severity: high
+  tags:
+  - unauth
+  - cyber-power
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/devices'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>PDNU</title>
+  - type: status
+    status:
+    - 200

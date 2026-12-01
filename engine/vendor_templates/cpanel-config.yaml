@@ -1,0 +1,20 @@
+id: cpanel-config
+info:
+  name: cPanel Configuration - File Disclosure
+  severity: medium
+  tags:
+  - cpanel
+  - config
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cpanel.config'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, 'configuration','user','access_log=')
+    - status_code == 200
+    condition: and

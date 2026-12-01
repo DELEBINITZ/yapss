@@ -1,0 +1,27 @@
+id: adobe-connect-version
+info:
+  name: Adobe Connect Central Version
+  severity: info
+  tags:
+  - adobe
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/version.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - package=
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

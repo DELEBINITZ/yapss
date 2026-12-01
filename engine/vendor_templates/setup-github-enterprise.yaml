@@ -1,0 +1,25 @@
+id: setup-github-enterprise
+info:
+  name: Setup GitHub Enterprise - Detect
+  severity: unknown
+  tags:
+  - misconfig
+  - installer
+  - github
+  - setup
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/start'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Setup GitHub Enterprise
+    - Install GitHub Enterprise
+  - type: status
+    status:
+    - 200

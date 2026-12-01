@@ -1,0 +1,20 @@
+id: campaignmonitor-takeover
+info:
+  name: CampaignMonitor Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - campaignmonitor
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Email Newsletter Software
+    - css.createsend1.com

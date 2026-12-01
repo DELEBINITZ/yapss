@@ -1,0 +1,29 @@
+id: ocbc-phish
+info:
+  name: OCBC Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - ocbc
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Discover a world of financial services with OCBC, the best trusted and established Singapore bank. Explore our range
+      of banking solutions today.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"ocbc.com")'
+    condition: and

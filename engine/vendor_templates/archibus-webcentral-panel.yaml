@@ -1,0 +1,30 @@
+id: archibus-webcentral-panel
+info:
+  name: Archibus Web Central Login - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - archibus
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/archibus/login.axvw'
+  - '{{BaseURL}}/archibus/schema/ab-core/views/sign-in/ab-sign-in.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ARCHIBUS
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Continue As a Guest
+    - login
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,22 @@
+id: apiman-panel
+info:
+  name: Apiman Login Panel
+  severity: info
+  tags:
+  - panel
+  - apiman
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/apimanui/api-manager'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - /auth/realms/apiman
+  - type: status
+    status:
+    - 302

@@ -1,0 +1,19 @@
+id: shiro-detect
+info:
+  name: Detect Shiro Framework
+  severity: info
+  tags:
+  - tech
+  - shiro
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - rememberMe=deleteMe

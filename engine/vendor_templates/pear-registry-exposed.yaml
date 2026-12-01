@@ -1,0 +1,28 @@
+id: pear-registry-exposed
+info:
+  name: PEAR Registry Files Exposed
+  severity: low
+  tags:
+  - misconfig
+  - pear
+  - php
+  - registry
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.registry/pear.reg.ber'
+  - '{{BaseURL}}/.registry/pear.reg'
+  - '{{BaseURL}}/PEAR/.registry/pear.reg.ber'
+  - '{{BaseURL}}/PEAR/.registry/pear.reg'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, 'install-pear.php','PEAR_ErrorStack','install-pear-nozlib.phar')
+    condition: and
+fingerprint:
+  technologies:
+  - php

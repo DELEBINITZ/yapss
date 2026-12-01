@@ -1,0 +1,27 @@
+id: mindsdb-detect
+info:
+  name: MindsDB - Detect
+  severity: info
+  tags:
+  - tech
+  - mindsdb
+  - ai
+  - ml
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/status'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"mindsdb_version"'
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    condition: and

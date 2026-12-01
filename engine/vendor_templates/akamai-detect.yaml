@@ -1,0 +1,20 @@
+id: akamai-detect
+info:
+  name: akamai cdn detection
+  severity: info
+  tags:
+  - akamai
+  - cdn
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - deploy.akamai

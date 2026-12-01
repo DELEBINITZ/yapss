@@ -1,0 +1,23 @@
+id: weibo
+info:
+  name: Weibo User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - weibo
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://tw.weibo.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u7C89\u7D72"

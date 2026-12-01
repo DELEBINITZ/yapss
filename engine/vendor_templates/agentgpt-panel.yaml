@@ -1,0 +1,25 @@
+id: agentgpt-panel
+info:
+  name: AgentGPT Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - agentgpt
+  - agent
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AgentGPT</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: magento-eol
+info:
+  name: Magento End-of-life Detect
+  severity: info
+  tags:
+  - magento
+  - tech
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(version, '<=2.4')
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'Magento\/([0-9.]+) '
+fingerprint:
+  technologies:
+  - magento

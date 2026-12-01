@@ -1,0 +1,22 @@
+id: blue-yonder-panel
+info:
+  name: Blue Yonder Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - blue-yonder
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/base/home'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "title=\"blue yonder\"")
+    condition: and

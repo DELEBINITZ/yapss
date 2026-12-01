@@ -1,0 +1,24 @@
+id: cyberark-pvwa-panel
+info:
+  name: CyberArk Password Vault Web Access - Login Panel
+  severity: info
+  tags:
+  - panel
+  - cyberark
+  - pvwa
+  - pam
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/PasswordVault/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Password Vault</title>
+    - /PasswordVault/v10/assets/cyb-loading-page
+  - type: status
+    status:
+    - 200

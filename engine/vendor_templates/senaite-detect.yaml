@@ -1,0 +1,29 @@
+id: senaite-detect
+info:
+  name: SENAITE - Detect
+  severity: info
+  tags:
+  - tech
+  - senaite
+  - lims
+  - science
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ++plone++senaite.core.static/
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*SENAITE[^<]*</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: dialogic-xms-console
+info:
+  name: Dialogic XMS Admin Console - Detect
+  severity: info
+  tags:
+  - panel
+  - dialogic
+  - admin
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Dialogic XMS Admin Console
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: aem-crx-browser
+info:
+  name: Adobe AEM CRX Browser Exposure
+  severity: unknown
+  tags:
+  - misconfig
+  - aem
+  - adobe
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/crx/explorer/browser/index.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Content Explorer - UserID: anonymous | Workspace: crx.default</title>'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

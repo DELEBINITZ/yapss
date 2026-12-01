@@ -1,0 +1,24 @@
+id: knowledgetree-installer
+info:
+  name: KnowledgeTree Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - knowledgetree
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/wizard/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>KnowledgeTree Installer
+  - type: status
+    status:
+    - 200

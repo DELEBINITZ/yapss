@@ -1,0 +1,23 @@
+id: slack
+info:
+  name: Slack User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - slack
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.slack.com
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Slack

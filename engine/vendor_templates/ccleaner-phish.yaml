@@ -1,0 +1,27 @@
+id: ccleaner-phish
+info:
+  name: ccleaner phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - ccleaner
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CCleaner Makes Your Computer Faster & More Secure | Official Website
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"ccleaner.com")'
+    condition: and

@@ -1,0 +1,20 @@
+id: lobechat-detect
+info:
+  name: LobeChat - Detect
+  severity: info
+  tags:
+  - lobechat
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/welcome'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "Welcome to LobeChat")
+    - status_code == 200
+    condition: and

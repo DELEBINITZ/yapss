@@ -1,0 +1,23 @@
+id: custom-xoops-installer
+info:
+  name: XOOPS Custom - Installation
+  severity: high
+  tags:
+  - misconfig
+  - xoops
+  - installer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>XOOPS Custom Installation</title>
+  - type: status
+    status:
+    - 200

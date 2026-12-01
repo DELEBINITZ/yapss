@@ -1,0 +1,19 @@
+id: webpagetest-panel
+info:
+  name: WebPageTest Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - webpagetest
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - WebPageTest - Website Performance and Optimization Test

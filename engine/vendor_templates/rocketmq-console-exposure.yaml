@@ -1,0 +1,22 @@
+id: rocketmq-console-exposure
+info:
+  name: Apache RocketMQ Console Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>RocketMq-console-ng</title>
+fingerprint:
+  technologies:
+  - apache

@@ -1,0 +1,24 @@
+id: fuelcms-panel
+info:
+  name: Fuel CMS Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fuelcms
+  - oss
+  - daylightstudio
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/fuel/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FUEL CMS</title>
+  - type: status
+    status:
+    - 200

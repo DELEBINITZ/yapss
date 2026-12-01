@@ -1,0 +1,25 @@
+id: pulsar360-admin-panel
+info:
+  name: Pulsar360 Admin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - pulsar360
+  - pulsar
+  - admin
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/config.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Pulsar Admin
+    - User Control Panel
+  - type: status
+    status:
+    - 200

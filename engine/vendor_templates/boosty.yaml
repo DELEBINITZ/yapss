@@ -1,0 +1,23 @@
+id: boosty
+info:
+  name: Boosty User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - boosty
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://boosty.to/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '- exclusive content on Boosty</title>'

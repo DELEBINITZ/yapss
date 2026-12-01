@@ -1,0 +1,29 @@
+id: us-bank-phish
+info:
+  name: US Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - us-bank
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Experience personalized banking services for your unique needs with U.S. Bank - Checking, credit cards, home loans &
+      convenient online banking. Member FDIC.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"usbank.com")'
+    condition: and

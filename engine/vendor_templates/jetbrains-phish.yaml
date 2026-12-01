@@ -1,0 +1,28 @@
+id: jetbrains-phish
+info:
+  name: JetBrains phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - jetbrains
+  - developer
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>JetBrains: Essential tools for software developers and teams'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"jetbrains.com")'
+    condition: and

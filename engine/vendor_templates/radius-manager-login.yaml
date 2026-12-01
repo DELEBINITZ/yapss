@@ -1,0 +1,26 @@
+id: radius-manager-login
+info:
+  name: Radius Manager Admininstration Control Panel Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - radius
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/admin.php'
+  - '{{BaseURL}}/radiusmanager/user.php'
+  - '{{BaseURL}}/user.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Radius Manager - User Control Panel</title>
+  - type: status
+    status:
+    - 200

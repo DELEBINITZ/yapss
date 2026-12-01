@@ -1,0 +1,25 @@
+id: springboot-status
+info:
+  name: Spring Boot Status Actuator Panel - Detect
+  severity: info
+  tags:
+  - misconfig
+  - springboot
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/status'
+  - '{{BaseURL}}/actuator/status'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"freeMemory":'
+    - '"maxMemory":'
+  - type: status
+    status:
+    - 200

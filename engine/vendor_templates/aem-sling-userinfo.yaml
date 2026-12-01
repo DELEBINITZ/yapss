@@ -1,0 +1,30 @@
+id: aem-sling-userinfo
+info:
+  name: Adobe AEM Sling User Info Servlet Exposure
+  severity: info
+  tags:
+  - misconfig
+  - aem
+  - adobe
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/system/sling/info.sessionInfo.json'
+  - '{{BaseURL}}/system/sling/info.sessionInfo.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'userID:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

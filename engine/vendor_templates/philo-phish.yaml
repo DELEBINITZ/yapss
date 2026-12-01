@@ -1,0 +1,29 @@
+id: philo-phish
+info:
+  name: Philo phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - philo
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Why pay more for TV? Philo offers live TV and on-demand content for just $33/month. Stream your favorite shows, movies,
+      and more across all your devices.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"philo.com")'
+    condition: and

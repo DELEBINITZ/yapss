@@ -1,0 +1,27 @@
+id: zimbra-detect
+info:
+  name: Zimbra Detect
+  severity: info
+  tags:
+  - tech
+  - zimbra
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/js/zimbraMail/share/model/ZmSettings.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Zimbra Collaboration Suite Web Client
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/x-javascript
+fingerprint:
+  technologies:
+  - zimbra

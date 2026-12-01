@@ -1,0 +1,19 @@
+id: gunicorn-detect
+info:
+  name: Detect Gunicorn Server
+  severity: info
+  tags:
+  - tech
+  - gunicorn
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - gunicorn+

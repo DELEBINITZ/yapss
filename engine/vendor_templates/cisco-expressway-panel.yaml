@@ -1,0 +1,24 @@
+id: cisco-expressway-panel
+info:
+  name: CISCO Expressway Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cisco
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "cisco expressway", "cisco expway")
+    condition: and
+fingerprint:
+  technologies:
+  - cisco

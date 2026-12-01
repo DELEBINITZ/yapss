@@ -1,0 +1,20 @@
+id: x-backend-server-header-detect
+info:
+  name: X-Backend-Server Header - Exposure
+  severity: low
+  tags:
+  - headers
+  - misconfig
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/en'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - X-Backend-Server

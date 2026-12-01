@@ -1,0 +1,23 @@
+id: octoprint-3dprinter
+info:
+  name: Octoprint 3D Printer Panel - Detect
+  severity: info
+  tags:
+  - iot
+  - octoprint
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - OctoPrint
+  - type: status
+    status:
+    - 200

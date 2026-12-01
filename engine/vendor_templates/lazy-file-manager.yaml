@@ -1,0 +1,21 @@
+id: lazy-file-manager
+info:
+  name: Lazy File Manager
+  severity: medium
+  tags:
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/lfm.php'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Lazy File Manager

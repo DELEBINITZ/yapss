@@ -1,0 +1,27 @@
+id: wp-mstore-plugin-listing
+info:
+  name: Wordpress Plugin MStore API
+  severity: low
+  tags:
+  - wordpress
+  - listing
+  - wp-plugin
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/mstore-api/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - /wp-content/plugins/mstore-api
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

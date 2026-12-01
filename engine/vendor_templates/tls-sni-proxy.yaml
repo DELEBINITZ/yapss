@@ -1,0 +1,28 @@
+id: tls-sni-proxy
+info:
+  name: TLS SNI Proxy Detection
+  severity: info
+  tags:
+  - misconfig
+  - ssrf
+  - oast
+  - tls
+  - sni
+  - proxy
+  - vuln
+requests:
+- raw:
+  - '@tls-sni: interactsh-url
+
+    GET HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns

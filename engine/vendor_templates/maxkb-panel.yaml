@@ -1,0 +1,26 @@
+id: maxkb-panel
+info:
+  name: MaxKB Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - maxkb
+  - ai
+  - llm
+  - rag
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>MaxKB</title>
+  - type: status
+    status:
+    - 200

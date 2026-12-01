@@ -1,0 +1,24 @@
+id: invicti-enterprise-installer
+info:
+  name: Invicti Enterprise Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - invicti
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wizard/database/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Invicti Enterprise - Installation Wizard
+  - type: status
+    status:
+    - 200

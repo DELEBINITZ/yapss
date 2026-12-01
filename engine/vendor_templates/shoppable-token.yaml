@@ -1,0 +1,23 @@
+id: shoppable-token
+info:
+  name: Shoppable Service Auth Token
+  severity: unknown
+  tags:
+  - exposure
+  - shoppable
+  - token
+  - auth
+  - service
+  - generic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - data-shoppable-auth-token

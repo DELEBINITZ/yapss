@@ -1,0 +1,25 @@
+id: unauth-selenium-grid-console
+info:
+  name: Selenium Grid Console - Detect
+  severity: info
+  tags:
+  - misconfig
+  - unauth
+  - selenium
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/grid/console'
+  - '{{BaseURL}}/console'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Grid Console
+    - view config
+  - type: status
+    status:
+    - 200

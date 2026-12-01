@@ -1,0 +1,35 @@
+id: panos-default-login
+info:
+  name: Palo Alto Networks PAN-OS Default Login
+  severity: high
+  tags:
+  - panos
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /php/login.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    user={{username}}&passwd={{password}}&challengePwd=&ok=Login
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: PHPSESSID'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Warning: Your device is still configured with the default admin'
+  - type: status
+    status:
+    - 200

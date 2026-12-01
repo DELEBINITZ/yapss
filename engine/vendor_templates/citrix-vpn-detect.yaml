@@ -1,0 +1,19 @@
+id: citrix-vpn-detect
+info:
+  name: Citrix VPN Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - citrix
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/vpn/index.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Citrix Gateway</title>

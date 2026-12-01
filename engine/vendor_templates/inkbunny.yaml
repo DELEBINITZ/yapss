@@ -1,0 +1,23 @@
+id: inkbunny
+info:
+  name: InkBunny User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - inkbunny
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://inkbunny.net/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Profile | Inkbunny, the Furry Art Community</title>

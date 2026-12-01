@@ -1,0 +1,29 @@
+id: reliable-controls-panel
+info:
+  name: Reliable Controls MACH-Pro - Login Panel
+  severity: info
+  tags:
+  - panel
+  - ics
+  - bms
+  - bacnet
+  - building-automation
+  - reliable-controls
+  - mach-pro
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Reliable Controls
+    - Reliable Controls Embedded Web Server
+    - mpw-sw
+  - type: status
+    status:
+    - 200

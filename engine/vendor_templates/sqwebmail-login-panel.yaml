@@ -1,0 +1,21 @@
+id: sqwebmail-login-panel
+info:
+  name: SqWebMail Login Panel - Detect
+  severity: info
+  tags:
+  - webmail
+  - sqwebmail
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/sqwebmail'
+  - '{{BaseURL}}/cgi-bin/webmail'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SqWebMail - Copyright

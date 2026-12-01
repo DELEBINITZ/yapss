@@ -1,0 +1,19 @@
+id: weak-hsts-detect
+info:
+  name: Weak HTTP Strict-Transport-Security - Detect
+  severity: info
+  tags:
+  - misconfig
+  - headers
+  - hsts
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)strict-transport-security:\s*max-age=([0-9]{1,7}|[12][0-9]{7}|30[0-9]{6}|31[0-4][0-9]{5}|315[0-2][0-9]{4}|3153[0-5][0-9]{3})\b

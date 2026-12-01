@@ -1,0 +1,22 @@
+id: pulse-secure-version
+info:
+  name: Pulse Secure Version
+  severity: info
+  tags:
+  - pulse
+  - panel
+  - pulsesecure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dana-na/nc/nc_gina_ver.txt'
+  - '{{BaseURL}}/dana-cached/hc/HostCheckerInstaller.osx'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - NAME="ProductVersion"
+    - <key>version</key>

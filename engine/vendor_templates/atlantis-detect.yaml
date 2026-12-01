@@ -1,0 +1,24 @@
+id: atlantis-detect
+info:
+  name: Atlantis Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - atlantis
+  - runatlantis
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - title="atlantis
+    - Lock
+  - type: status
+    status:
+    - 200

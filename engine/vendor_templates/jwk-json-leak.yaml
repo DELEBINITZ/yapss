@@ -1,0 +1,33 @@
+id: jwk-json-leak
+info:
+  name: JSON Web Key File - Exposure
+  severity: info
+  tags:
+  - exposure
+  - token
+  - generic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.well-known/jwks.json'
+  - '{{BaseURL}}/.well-known/jwks'
+  - '{{BaseURL}}/.well-known/openid-configuration/jwks.json'
+  - '{{BaseURL}}/.well-known/openid-configuration/jwks'
+  - '{{BaseURL}}/jwks.json'
+  - '{{BaseURL}}/jwks'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"kty":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

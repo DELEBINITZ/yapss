@@ -1,0 +1,20 @@
+id: csod-panel
+info:
+  name: Cornerstone OnDemand Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - csod
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - csod-custom
+    - csodcommon

@@ -1,0 +1,27 @@
+id: api-blitapp
+info:
+  name: Blitapp API Test
+  severity: info
+  tags:
+  - token-spray
+  - blitapp
+requests:
+- raw:
+  - 'GET https://blitapp.com/api/scheduledcapture HTTP/1.1
+
+    Host: blitapp.com
+
+    Accept: application/json
+
+    Api-key: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id"'
+    - '"name"'
+    - '"apps"'

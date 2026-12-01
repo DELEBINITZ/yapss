@@ -1,0 +1,27 @@
+id: shutterfly-phish
+info:
+  name: Shutterfly phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - shutterfly
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Create photo books, personalize photo cards & stationery, and share photos with family and friends at Shutterfly.com.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"shutterfly.com")'
+    condition: and

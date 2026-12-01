@@ -1,0 +1,26 @@
+id: gitlab-detect
+info:
+  name: Gitlab Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - gitlab
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/users/sign_in'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - GitLab
+    - https://about.gitlab.com
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - gitlab

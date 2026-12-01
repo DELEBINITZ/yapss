@@ -1,0 +1,22 @@
+id: openresty-detect
+info:
+  name: OpenResty detection
+  severity: info
+  tags:
+  - tech
+  - openresty
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - openresty
+fingerprint:
+  technologies:
+  - openresty

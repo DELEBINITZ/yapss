@@ -1,0 +1,25 @@
+id: tor-socks-proxy
+info:
+  name: Detect tor SOCKS proxy
+  severity: info
+  tags:
+  - tech
+  - tor
+  - proxy
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - This is a SOCKS Proxy
+    - HTTPTunnelPort
+    - SOCKSPort
+  - type: status
+    status:
+    - 501

@@ -1,0 +1,22 @@
+id: gxd5-pacs-connexion-utilisateur
+info:
+  name: GXD5 Pacs Connexion Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>GXD5 Pacs Connexion utilisateur</title>
+  - type: status
+    status:
+    - 200

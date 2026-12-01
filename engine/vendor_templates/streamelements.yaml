@@ -1,0 +1,23 @@
+id: streamelements
+info:
+  name: StreamElements User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-finance
+  - streamelements
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://api.streamelements.com/kappa/v2/channels/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"providerId"'

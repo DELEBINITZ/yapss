@@ -1,0 +1,25 @@
+id: tigase-xmpp-server
+info:
+  name: Tigase XMPP Server - Exposure
+  severity: info
+  tags:
+  - tigase
+  - xmpp
+  - server
+  - panel
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Tigase XMPP Server</title>
+  - type: status
+    status:
+    - 200

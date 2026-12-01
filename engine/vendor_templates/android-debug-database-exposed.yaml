@@ -1,0 +1,23 @@
+id: android-debug-database-exposed
+info:
+  name: Android Debug Manager
+  severity: low
+  tags:
+  - unauth
+  - android
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Android Debug Database</title>
+  - type: status
+    status:
+    - 200

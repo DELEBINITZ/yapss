@@ -1,0 +1,32 @@
+id: kube-api-nodes
+info:
+  name: Kube API Nodes
+  severity: info
+  tags:
+  - tech
+  - k8s
+  - kubernetes
+  - devops
+  - kube
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/nodes'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"NodeList":'
+    - '"items":'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"containerRuntimeVersion"'
+    - '"kubeletVersion": "v'
+fingerprint:
+  technologies:
+  - kubernetes

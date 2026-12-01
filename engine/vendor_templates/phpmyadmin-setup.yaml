@@ -1,0 +1,26 @@
+id: phpmyadmin-setup
+info:
+  name: PhpMyAdmin Setup File - Detect
+  severity: medium
+  tags:
+  - phpmyadmin
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - You want to configure phpMyAdmin using web interface
+    - <title>phpMyAdmin setup</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - phpmyadmin

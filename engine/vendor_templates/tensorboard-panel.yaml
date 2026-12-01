@@ -1,0 +1,26 @@
+id: tensorboard-panel
+info:
+  name: TensorBoard Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - tensorboard
+  - tensorflow
+  - ml
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*TensorBoard[^<]*</title>
+  - type: status
+    status:
+    - 200

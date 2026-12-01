@@ -1,0 +1,23 @@
+id: bigfix-login
+info:
+  name: HCL BigFix Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bigfix
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title> BigFix </title>
+    - <div class="bigfix-logo">
+  - type: status
+    status:
+    - 200

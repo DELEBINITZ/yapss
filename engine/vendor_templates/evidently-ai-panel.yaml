@@ -1,0 +1,27 @@
+id: evidently-ai-panel
+info:
+  name: Evidently AI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - evidently
+  - ai
+  - ml
+  - monitoring
+  - observability
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*Evidently[^<]*</title>
+  - type: status
+    status:
+    - 200

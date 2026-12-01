@@ -1,0 +1,27 @@
+id: idea-logs-exposure
+info:
+  name: Public .idea Folder containing http logs
+  severity: info
+  tags:
+  - phpstorm
+  - jetbrains
+  - idea
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.idea/httpRequests/http-requests-log.http'
+  - '{{BaseURL}}/.idea/httpRequests/http-client.cookies'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?m)^(GET|POST) https?:\/\/
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "# domain\tpath\tname\tvalue\tdate"

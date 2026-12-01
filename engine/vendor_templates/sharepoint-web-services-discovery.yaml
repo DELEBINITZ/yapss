@@ -1,0 +1,34 @@
+id: sharepoint-web-services-discovery
+info:
+  name: Microsoft SharePoint - Web Services Discovery
+  severity: info
+  tags:
+  - sharepoint
+  - iis
+  - microsoft
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_vti_bin/spdisco.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <discovery
+    - <contractRef
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/xml
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - sharepoint
+  - iis

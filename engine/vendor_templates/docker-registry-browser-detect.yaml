@@ -1,0 +1,25 @@
+id: docker-registry-browser-detect
+info:
+  name: Docker Registry Browser - Detect
+  severity: info
+  tags:
+  - docker
+  - registry
+  - browser
+  - ui
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Docker Registry Browser</title>
+  - type: status
+    status:
+    - 200

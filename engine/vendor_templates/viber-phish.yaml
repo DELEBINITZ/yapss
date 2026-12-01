@@ -1,0 +1,27 @@
+id: viber-phish
+info:
+  name: Viber phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - viber
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Home | Viber
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"viber.com")'
+    condition: and

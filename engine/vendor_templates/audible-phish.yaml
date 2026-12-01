@@ -1,0 +1,31 @@
+id: audible-phish
+info:
+  name: Audible phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - audible
+  - amazon
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Audible
+    - Try Audible free for 30 days! Start listening to best-selling audiobooks, exclusive Originals, and free podcasts with
+      the Audible app.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"audible.com")'
+    - '!contains(host,"amazon.com")'
+    condition: and

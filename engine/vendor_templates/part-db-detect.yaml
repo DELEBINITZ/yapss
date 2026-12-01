@@ -1,0 +1,25 @@
+id: part-db-detect
+info:
+  name: Part-DB - Detect
+  severity: info
+  tags:
+  - tech
+  - part-db
+  - inventory
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Part-DB</title>
+    - content="Part-DB"
+    - https://github.com/Part-DB/Part-DB-server
+  - type: status
+    status:
+    - 200

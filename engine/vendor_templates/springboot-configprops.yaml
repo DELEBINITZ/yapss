@@ -1,0 +1,33 @@
+id: springboot-configprops
+info:
+  name: Detect Springboot Configprops Actuator
+  severity: low
+  tags:
+  - springboot
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/configprops'
+  - '{{BaseURL}}/actuator/configprops'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - org.springframework.boot.actuate
+    - beans
+    - context
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - application/vnd.spring-boot.actuator
+    - application/vnd.spring-boot.actuator.v1+json

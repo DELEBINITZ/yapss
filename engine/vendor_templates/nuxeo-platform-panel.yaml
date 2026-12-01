@@ -1,0 +1,23 @@
+id: nuxeo-platform-panel
+info:
+  name: Nuxeo Platform Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - nuxeo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/nuxeo/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Nuxeo Platform
+    - alt="Nuxeo"
+  - type: status
+    status:
+    - 200

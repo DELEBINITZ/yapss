@@ -1,0 +1,29 @@
+id: ictbroadcast-installer
+info:
+  name: ICTBroadcast Installation Wizard
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - ictbroadcast
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'ICTBroadcast[ICTBroadcast :: Installation]'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

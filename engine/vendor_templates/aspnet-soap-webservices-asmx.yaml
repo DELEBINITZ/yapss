@@ -1,0 +1,26 @@
+id: aspnet-soap-webservices-asmx
+info:
+  name: SOAP-based ASP.NET web services ASMX - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - asmx
+  - soap
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - .asmx?op=
+    - .asmx?WSDL
+    - .asmx?disco
+  - type: status
+    status:
+    - 200

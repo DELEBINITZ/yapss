@@ -1,0 +1,29 @@
+id: weaviate-exposure
+info:
+  name: Weaviate - Exposure
+  severity: low
+  tags:
+  - weaviate
+  - exposure
+  - api
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/v1/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Meta information about this instance/cluster
+    - view complete schema
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '"href":"/v1/schema"'
+  - type: status
+    status:
+    - 200

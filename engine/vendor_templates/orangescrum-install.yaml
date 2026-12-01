@@ -1,0 +1,23 @@
+id: orangescrum-install
+info:
+  name: Orangescrum Exposed Installation
+  severity: high
+  tags:
+  - misconfig
+  - orangescrum
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Orangescrum Setup Wizard
+  - type: status
+    status:
+    - 200

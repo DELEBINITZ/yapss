@@ -1,0 +1,27 @@
+id: skyscanner-phish
+info:
+  name: skyscanner phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - skyscanner
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Compare Cheap Flights &amp; Book Airline Tickets to Everywhere | Skyscanner
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"skyscanner.net")'
+    condition: and

@@ -1,0 +1,26 @@
+id: bugzilla-detect
+info:
+  name: Bugzilla - Detect
+  severity: info
+  tags:
+  - tech
+  - bugzilla
+  - mozilla
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Bugzilla Main
+    - title="Bugzilla
+    - href="https://bugzilla.readthedocs.org/
+  - type: status
+    status:
+    - 200

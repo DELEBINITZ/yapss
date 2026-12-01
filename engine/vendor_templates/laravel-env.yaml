@@ -1,0 +1,31 @@
+id: laravel-env
+info:
+  name: Laravel - Sensitive Information Disclosure
+  severity: high
+  tags:
+  - config
+  - exposure
+  - laravel
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?mi)^APP_(NAME|ENV|KEY|DEBUG|URL|PASSWORD)=
+    - (?mi)^DB_(HOST|PASSWORD|DATABASE)=
+  - type: dsl
+    dsl:
+    - '!contains(tolower(content_type), ''text/html'')'
+    condition: and
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - laravel

@@ -1,0 +1,25 @@
+id: api-bitrise
+info:
+  name: Bitrise API Test
+  severity: info
+  tags:
+  - token-spray
+  - bitrise
+requests:
+- raw:
+  - 'GET https://api.bitrise.io/v0.1/me HTTP/1.1
+
+    Host: api.bitrise.io
+
+    Authorization: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"username":'
+    - '"slug":'
+    - '"email":'

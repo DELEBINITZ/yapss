@@ -1,0 +1,28 @@
+id: surfshark-phish
+info:
+  name: Surfshark phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - surfshark
+  - vpn
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Surfshark VPN &amp; all-in-one cybersecurity suites - Official Site
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"surfshark.com")'
+    condition: and

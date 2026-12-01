@@ -1,0 +1,23 @@
+id: lighttpd-placeholder-page
+info:
+  name: Lighttpd Placeholder Page
+  severity: info
+  tags:
+  - tech
+  - lighttpd
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - If you find a bug in this Lighttpd package, or in Lighttpd itself
+    - <h1> Placeholder page </h1>
+  - type: status
+    status:
+    - 200

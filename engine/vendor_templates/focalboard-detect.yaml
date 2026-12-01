@@ -1,0 +1,25 @@
+id: focalboard-detect
+info:
+  name: Focalboard - Detect
+  severity: info
+  tags:
+  - focalboard
+  - mattermost
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Focalboard</title>
+    - class="focalboard-body"
+    - id="focalboard-app"
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: openremote-detect
+info:
+  name: OpenRemote IoT Platform - Detection
+  severity: info
+  tags:
+  - openremote
+  - iot
+  - panel
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  - '{{BaseURL}}/manager/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - OpenRemote
+    - openremote
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - openremote

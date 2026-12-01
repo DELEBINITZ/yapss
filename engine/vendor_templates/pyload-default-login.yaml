@@ -1,0 +1,31 @@
+id: pyload-default-login
+info:
+  name: PyLoad Default Login
+  severity: high
+  tags:
+  - default-login
+  - pyload
+  - vuln
+requests:
+- raw:
+  - 'POST /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    do=login&username={{username}}&password={{password}}&submit=Login
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - 'Set-Cookie: pyload_session='
+    - /dashboard
+  - type: status
+    status:
+    - 302

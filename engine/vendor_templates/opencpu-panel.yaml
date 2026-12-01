@@ -1,0 +1,21 @@
+id: opencpu-panel
+info:
+  name: OpenCPU Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - opencpu
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ocpu/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - OpenCPU Test Page
+    - OpenCPU API Explorer

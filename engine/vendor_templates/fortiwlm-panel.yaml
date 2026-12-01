@@ -1,0 +1,29 @@
+id: fortiwlm-panel
+info:
+  name: Fortinet FortiWLM Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fortinet
+  - fortiwlm
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wlm/login?next=/wlm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FortiWLM Login</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

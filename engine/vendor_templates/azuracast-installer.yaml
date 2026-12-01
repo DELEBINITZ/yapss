@@ -1,0 +1,24 @@
+id: azuracast-installer
+info:
+  name: AzuraCast - Unfinished Installation
+  severity: high
+  tags:
+  - misconfig
+  - azuracast
+  - exposure
+  - unauth
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/register'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Set Up AzuraCast
+    - SetupRegister
+  - type: status
+    status:
+    - 200

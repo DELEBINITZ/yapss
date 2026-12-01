@@ -1,0 +1,23 @@
+id: flahscookie-superadmin-panel
+info:
+  name: Flahscookie Superadmin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - flahscookie
+  - superadmin
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pages/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Flahscookie Superadmin
+  - type: status
+    status:
+    - 200

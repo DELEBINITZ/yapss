@@ -1,0 +1,36 @@
+id: atlassian-login-check
+info:
+  name: Atlassian Login Check
+  severity: critical
+  tags:
+  - cloud
+  - creds-stuffing
+  - login-check
+  - atlassian
+  - vuln
+requests:
+- raw:
+  - 'POST https://auth.atlassian.com/co/authenticate HTTP/1.1
+
+    Host: auth.atlassian.com
+
+    Content-Type: application/json
+
+    Origin: https://id.atlassian.com
+
+    Referer: https://id.atlassian.com/
+
+
+    {"username":"{{username}}","password":"{{password}}","state":{"csrfToken":"{{rand_text_alpha(10, "")}}"}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"error_description":"Wrong email or password."'
+  - type: status
+    status:
+    - 403

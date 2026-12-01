@@ -1,0 +1,23 @@
+id: poshmark
+info:
+  name: Poshmark User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-shopping
+  - poshmark
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://poshmark.com/closet/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' is using Poshmark to sell items from their closet.'

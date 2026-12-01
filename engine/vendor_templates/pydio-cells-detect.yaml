@@ -1,0 +1,26 @@
+id: pydio-cells-detect
+info:
+  name: Pydio Cells - Detect
+  severity: info
+  tags:
+  - pydio
+  - cells
+  - tech
+  - detect
+  - storage
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Pydio Cells</title>
+    - pydio.boot.min.js
+    - '"ENDPOINT_S3_GATEWAY":"/io"'
+  - type: status
+    status:
+    - 200

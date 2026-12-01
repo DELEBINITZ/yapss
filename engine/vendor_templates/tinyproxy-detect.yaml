@@ -1,0 +1,20 @@
+id: tinyproxy-detect
+info:
+  name: Tinyproxy - Detect
+  severity: info
+  tags:
+  - tech
+  - proxy
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'server: tinyproxy'

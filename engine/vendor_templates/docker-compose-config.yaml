@@ -1,0 +1,28 @@
+id: docker-compose-config
+info:
+  name: Docker Compose - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - devops
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/docker-compose.yml'
+  - '{{BaseURL}}/docker-compose.prod.yml'
+  - '{{BaseURL}}/docker-compose.production.yml'
+  - '{{BaseURL}}/docker-compose.staging.yml'
+  - '{{BaseURL}}/docker-compose.dev.yml'
+  - '{{BaseURL}}/docker-compose-dev.yml'
+  - '{{BaseURL}}/docker-compose.override.yml'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'regex("^version: ", body) && contains(body, "services:")'
+    condition: and
+  - type: status
+    status:
+    - 200

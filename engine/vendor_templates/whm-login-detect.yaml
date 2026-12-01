@@ -1,0 +1,25 @@
+id: whm-login-detect
+info:
+  name: WHM Login Panel - Detect
+  severity: info
+  tags:
+  - edb
+  - whm
+  - panel
+  - login
+  - cpanel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>WHM Login</title>
+  - type: status
+    status:
+    - 200

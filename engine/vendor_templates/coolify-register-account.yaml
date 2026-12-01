@@ -1,0 +1,24 @@
+id: coolify-register-account
+info:
+  name: Coolify Register User Account - Enabled
+  severity: medium
+  tags:
+  - coolify
+  - register
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/register'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Password again
+    - Coolify
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: goanywhere-mft-login
+info:
+  name: GoAnywhere Managed File Transfer Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - goanywhere
+  - login
+  - filetransfer
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/goanywhere/auth/Login.xhtml'
+  - '{{BaseURL}}/webclient/Login.xhtml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - GoAnywhere Managed File Transfer
+    - GoAnywhere Web Client
+  - type: status
+    status:
+    - 200

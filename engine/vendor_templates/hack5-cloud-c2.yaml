@@ -1,0 +1,25 @@
+id: hack5-cloud-c2
+info:
+  name: Hack5 Cloud C2 - Detect
+  severity: info
+  tags:
+  - c2
+  - ir
+  - osint
+  - hack5c2
+  - panel
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "<title>Hak5 Cloud C\xB2</title>"
+  - type: status
+    status:
+    - 200

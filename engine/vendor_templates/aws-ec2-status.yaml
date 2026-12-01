@@ -1,0 +1,29 @@
+id: aws-ec2-status
+info:
+  name: Amazon EC2 Status
+  severity: info
+  tags:
+  - misconfig
+  - ec2
+  - aws
+  - amazon
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Amazon EC2 Status</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

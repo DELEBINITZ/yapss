@@ -1,0 +1,21 @@
+id: api-visualstudio
+info:
+  name: Visual Studio API Test
+  severity: info
+  tags:
+  - token-spray
+  - visualstudio
+  - microsoft
+requests:
+- method: GET
+  path:
+  - https://api.appcenter.ms/v0.1/apps
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"description":'
+    - '"owner":'

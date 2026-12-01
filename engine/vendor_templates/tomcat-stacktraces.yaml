@@ -1,0 +1,26 @@
+id: tomcat-stacktraces
+info:
+  name: Tomcat Stack Traces Enabled
+  severity: low
+  tags:
+  - misconfig
+  - tech
+  - tomcat
+  - apache
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?f=\['
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "tomcat")
+    - contains(body, "org.apache")
+    - status_code == 400
+    condition: and
+fingerprint:
+  technologies:
+  - tomcat
+  - apache

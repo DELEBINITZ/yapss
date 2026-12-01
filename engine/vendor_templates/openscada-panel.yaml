@@ -1,0 +1,26 @@
+id: openscada-panel
+info:
+  name: OpenSCADA - Panel
+  severity: info
+  tags:
+  - panel
+  - ics
+  - scada
+  - openscada
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OpenSCADA
+    - OpenSCADA
+    - WorkStation
+  - type: status
+    status:
+    - 200

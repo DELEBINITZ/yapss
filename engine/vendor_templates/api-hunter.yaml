@@ -1,0 +1,20 @@
+id: api-hunter
+info:
+  name: Hunter API Test
+  severity: info
+  tags:
+  - token-spray
+  - hunter
+requests:
+- method: GET
+  path:
+  - https://api.hunter.io/v2/domain-search?domain=stripe.com&api_key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"domain"'
+    - '"disposable"'
+    - '"webmail"'

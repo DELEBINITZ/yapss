@@ -1,0 +1,31 @@
+id: openemr-default-login
+info:
+  name: OpenEMR - Default Admin Discovery
+  severity: high
+  tags:
+  - openemr
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /interface/main/main_screen.php?auth=login&site=default HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    new_login_session_management=1&languageChoice=1&authUser={{user}}&clearPass={{pass}}&languageChoice=10
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - main.php?token_main=
+    - OpenEMR
+  - type: status
+    status:
+    - 302

@@ -1,0 +1,27 @@
+id: confluence-installer
+info:
+  name: Confluence Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - confluence
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/setupcluster-start.action'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Choose your deployment type - Confluence
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - confluence

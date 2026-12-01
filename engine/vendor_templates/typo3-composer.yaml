@@ -1,0 +1,28 @@
+id: typo3-composer
+info:
+  name: Typo3 composer.json Exposure
+  severity: low
+  tags:
+  - typo3
+  - cms
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/typo3/sysext/install/composer.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - The Install Tool mounted as the module Tools>Install in TYPO3.
+    - typo3-cms-framework
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - typo3

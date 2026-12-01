@@ -1,0 +1,24 @@
+id: piwigo-installer
+info:
+  name: Piwigo Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - piwigo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - Piwigo ([0-9.]+) \- Installation
+  - type: status
+    status:
+    - 200

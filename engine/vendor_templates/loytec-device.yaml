@@ -1,0 +1,23 @@
+id: loytec-device
+info:
+  name: Loytec Device Info Detection
+  severity: info
+  tags:
+  - iot
+  - loytec
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webui/device_info/device_info'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - device_info
+    - syslog
+  - type: status
+    status:
+    - 200

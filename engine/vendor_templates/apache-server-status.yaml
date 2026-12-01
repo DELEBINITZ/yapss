@@ -1,0 +1,26 @@
+id: apache-server-status
+info:
+  name: Apache Server Status Disclosure
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - apache
+  - debug
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/server-info'
+  - '{{BaseURL}}/server-status'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "Apache Server Status", "Apache Server Information")
+    - contains(body, "Server Version")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - apache

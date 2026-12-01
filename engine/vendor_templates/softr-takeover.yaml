@@ -1,0 +1,27 @@
+id: softr-takeover
+info:
+  name: Softr.io Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - softr
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: and
+    words:
+    - The application you were looking for was built on Softr
+    - Get started with Softr
+  - type: status
+    status:
+    - 404

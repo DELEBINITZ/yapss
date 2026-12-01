@@ -1,0 +1,28 @@
+id: robinhood-phish
+info:
+  name: Robinhood phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - robinhood
+  - trading
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Robinhood: 24/5 Commission-Free Stock Trading & Investing'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"robinhood.com")'
+    condition: and

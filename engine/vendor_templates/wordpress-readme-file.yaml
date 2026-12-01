@@ -1,0 +1,30 @@
+id: wordpress-readme-file
+info:
+  name: WordPress Readme File
+  severity: info
+  tags:
+  - exposure
+  - wordpress
+  - wp
+  - readme
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/readme.html'
+  - '{{BaseURL}}/wp/readme.html'
+  - '{{BaseURL}}/blog/wp/readme.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - WordPress &#8250; ReadMe
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

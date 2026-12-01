@@ -1,0 +1,22 @@
+id: connectwise-control-detect
+info:
+  name: ConnectWise Control  Detect
+  severity: info
+  tags:
+  - tech
+  - connectwise
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ConnectWise Control Remote Support Software
+  - type: status
+    status:
+    - 200

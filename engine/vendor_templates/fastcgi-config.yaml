@@ -1,0 +1,21 @@
+id: fastcgi-config
+info:
+  name: FastCGI Configuration - File Disclosure
+  severity: medium
+  tags:
+  - fastcgi
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/fastcgi.conf'
+  - '{{BaseURL}}/config/fastcgi.conf'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, 'fastcgi_param','fastcgi_script')
+    - contains(content_type, 'application/octet-stream')
+    condition: and

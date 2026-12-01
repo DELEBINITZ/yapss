@@ -1,0 +1,26 @@
+id: bitbucket-panel
+info:
+  name: Bitbucket Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bitbucket
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "com.atlassian.bitbucket.server", "/download/contextbatch/css/bitbucket.page", "/download/contextbatch/js/bitbucket",
+      "bitbucket-webpack-INTERNAL", "bitbucket-header-logo", "bitbucket-theme")
+    - status_code == 200 || status_code == 302
+    condition: and
+fingerprint:
+  technologies:
+  - bitbucket

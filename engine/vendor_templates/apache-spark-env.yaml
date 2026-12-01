@@ -1,0 +1,28 @@
+id: apache-spark-env
+info:
+  name: Apache Spark Environment - Exposure
+  severity: medium
+  tags:
+  - apache
+  - spark
+  - misconfig
+  - environment
+  - bigdata
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/applications'
+  - '{{BaseURL}}/environment/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Spark", "Java")
+    - contains_any(body, "sparkProperties", "appSparkVersion", "Runtime Information", "Spark Properties", "spark.app.name",
+      "sparkUser")
+    condition: and
+fingerprint:
+  technologies:
+  - apache

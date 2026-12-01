@@ -1,0 +1,23 @@
+id: bluesky
+info:
+  name: Bluesky User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - bluesky
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://bsky.app/profile/{{user}}.bsky.social
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - bsky.social on Bluesky

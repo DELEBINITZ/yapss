@@ -1,0 +1,23 @@
+id: pypi
+info:
+  name: Pypi User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - pypi
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://pypi.org/user/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Profile of

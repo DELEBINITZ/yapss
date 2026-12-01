@@ -1,0 +1,28 @@
+id: filebrowser-unauth
+info:
+  name: File Browser Dashboard - Unauthenticated Access
+  severity: medium
+  tags:
+  - misconfig
+  - filebrowser
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - File Browser</title>
+    - window.FileBrowser
+  - type: word
+    part: body
+    condition: and
+    words:
+    - LoginPage":false
+    - '"NoAuth":true'

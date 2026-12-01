@@ -1,0 +1,22 @@
+id: budibase-admin-installer
+info:
+  name: Budibase - Admin Installer
+  severity: high
+  tags:
+  - exposure
+  - setup
+  - installer
+  - budibase
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/global/configs/checklist'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains(header, "X-Budibase-Tenant-Id")
+    - contains_all(body, "\"adminUser\":{\"checked\":false", "\"smtp\"", "\"branding\"", "/builder/portal")
+    condition: and

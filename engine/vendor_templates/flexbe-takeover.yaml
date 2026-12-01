@@ -1,0 +1,27 @@
+id: flexbe-takeover
+info:
+  name: Flexbe Subdomain Takeover
+  severity: high
+  tags:
+  - takeover
+  - flexbe
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Domain not configured
+    - flexbe.com
+  - type: status
+    status:
+    - 404

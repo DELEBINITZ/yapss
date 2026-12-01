@@ -1,0 +1,27 @@
+id: pulse-secure-panel
+info:
+  name: Pulse Secure VPN Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - pulse
+  - vpn
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dana-na/auth/url_default/welcome.cgi'
+  - '{{BaseURL}}/dana-na/auth/url_2/welcome.cgi'
+  - '{{BaseURL}}/dana-na/auth/url_3/welcome.cgi'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - /dana-na/auth/welcome.cgi
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)/dana-na/css/ds(_[a-f0-9]{64})?.css

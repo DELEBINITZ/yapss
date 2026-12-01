@@ -1,0 +1,24 @@
+id: nimsoft-wasp
+info:
+  name: Nimsoft Wasp Detection
+  severity: info
+  tags:
+  - nimsoft
+  - exposure
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Powered by <b>Nimsoft WASP '
+    - <title>WASP</title>
+  - type: status
+    status:
+    - 200

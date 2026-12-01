@@ -1,0 +1,28 @@
+id: zazzle-phish
+info:
+  name: Zazzle phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - zazzle
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Celebrate life\u2019s moments with custom invitations, announcements, photo cards, and more. Discover unique gifts\
+      \ crafted by our community of Independent Creators."
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"zazzle.com")'
+    condition: and

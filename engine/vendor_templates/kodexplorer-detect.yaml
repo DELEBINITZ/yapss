@@ -1,0 +1,19 @@
+id: kodexplorer-detect
+info:
+  name: KodExplorer-detect
+  severity: info
+  tags:
+  - kodexplorer
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>.* - Powered by KodExplorer</title>

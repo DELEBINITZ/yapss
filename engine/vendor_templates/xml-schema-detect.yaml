@@ -1,0 +1,24 @@
+id: xml-schema-detect
+info:
+  name: XML Schema Detection
+  severity: info
+  tags:
+  - miscellaneous
+  - misc
+  - generic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/schema'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - .xsd
+    - Schemas
+  - type: status
+    status:
+    - 200

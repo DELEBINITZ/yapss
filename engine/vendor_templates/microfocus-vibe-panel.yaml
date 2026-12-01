@@ -1,0 +1,24 @@
+id: microfocus-vibe-panel
+info:
+  name: Micro Focus Vibe Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - microfocus
+  - vibe
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ssf/s/portalLogin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Micro Focus Vibe
+    - baseVibeUrl
+  - type: status
+    status:
+    - 200

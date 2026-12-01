@@ -1,0 +1,29 @@
+id: caimore-default-login
+info:
+  name: CAIMORE Gateway  Default Login - Detect
+  severity: high
+  tags:
+  - ciamore-gateway
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /index.asp HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept-Encoding: gzip, deflate
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - AR9344_GATEWAY
+  - type: status
+    status:
+    - 200

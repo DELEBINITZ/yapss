@@ -1,0 +1,19 @@
+id: nicegui-detect
+info:
+  name: NiceGUI Detection
+  severity: info
+  tags:
+  - nicegui
+  - detect
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - x-nicegui-content

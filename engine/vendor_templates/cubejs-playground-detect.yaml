@@ -1,0 +1,28 @@
+id: cubejs-playground-detect
+info:
+  name: Cube.js Playground - Detect
+  severity: info
+  tags:
+  - cubejs
+  - cube
+  - analytics
+  - semantic-layer
+  - data
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Cube.js Playground</title>
+    - id="playground-root"
+    - webpackJsonp@cubejs-client/playground
+  - type: status
+    status:
+    - 200

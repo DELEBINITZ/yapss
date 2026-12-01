@@ -1,0 +1,31 @@
+id: wso2-default-login
+info:
+  name: WSO2 Management Console Default Login
+  severity: high
+  tags:
+  - default-login
+  - wso2
+  - vuln
+requests:
+- raw:
+  - 'POST /carbon/admin/login_action.jsp HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{username}}&password={{password}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - /carbon/admin/index.jsp?loginStatus=true
+    - JSESSIONID
+fingerprint:
+  technologies:
+  - wso2

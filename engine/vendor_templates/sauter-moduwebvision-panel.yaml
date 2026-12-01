@@ -1,0 +1,24 @@
+id: sauter-moduwebvision-panel
+info:
+  name: SAUTER moduWeb Vision Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - moduweb
+  - sauter
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SAUTER moduWeb Vision</title>
+  - type: status
+    status:
+    - 200

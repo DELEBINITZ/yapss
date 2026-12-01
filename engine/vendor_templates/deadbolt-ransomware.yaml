@@ -1,0 +1,19 @@
+id: deadbolt-ransomware
+info:
+  name: Deadbolt Ransomware Detection
+  severity: info
+  tags:
+  - ransomware
+  - deadbolt
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ALL YOUR FILES HAVE BEEN LOCKED BY DEADBOLT.</title>

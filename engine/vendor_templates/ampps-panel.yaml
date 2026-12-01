@@ -1,0 +1,25 @@
+id: ampps-panel
+info:
+  name: AMPPS Login Panel
+  severity: info
+  tags:
+  - panel
+  - ampps
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ampps/index.php?act=login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <a href="http://www.ampps.com">
+    - <title>Login</title>
+    - themes/default/images/ampps/favicon.ico
+  - type: status
+    status:
+    - 200

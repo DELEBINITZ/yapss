@@ -1,0 +1,24 @@
+id: rancher-incomplete-setup
+info:
+  name: Rancher - Incomplete Setup Exposure
+  severity: low
+  tags:
+  - rancher
+  - misconfig
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/v3/settings/first-login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"value":"true"'
+    - '"name":"first-login"'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,20 @@
+id: hasura-panel
+info:
+  name: Hasura GraphQL Console - Detect
+  severity: info
+  tags:
+  - panel
+  - hasura
+  - graphql
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/console'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - 'contains_all(body, "graphql-engine-cdn.hasura.io/console/assets", "consolePath: \"/console\"")'
+    condition: and

@@ -1,0 +1,22 @@
+id: typesense-search-server
+info:
+  name: Typesense Search Server - Detect
+  severity: info
+  tags:
+  - tech
+  - typesense
+  - search
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/health'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "\"ok\":true")
+    - contains(to_lower(header), "x-typesense")
+    - contains(content_type, "application/json")
+    condition: and

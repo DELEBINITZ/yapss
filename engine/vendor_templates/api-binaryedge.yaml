@@ -1,0 +1,20 @@
+id: api-binaryedge
+info:
+  name: BinaryEdge API Test
+  severity: info
+  tags:
+  - recon
+  - binaryedge
+  - token-spray
+requests:
+- method: GET
+  path:
+  - https://api.binaryedge.io/v2/user/subscription
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"subscription"'
+    - '"requests_left"'

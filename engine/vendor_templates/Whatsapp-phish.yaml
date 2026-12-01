@@ -1,0 +1,27 @@
+id: Whatsapp-phish
+info:
+  name: Whatsapp phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - whatsapp
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - WhatsApp | Secure and Reliable Free Private Messaging and Callings
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"whatsapp.com")'
+    condition: and

@@ -1,0 +1,28 @@
+id: wp-call-now-button-fpd
+info:
+  name: WordPress Call Now Button - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - call-now-button
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/call-now-button/call-now-button.php'
+  - '{{BaseURL}}/wp-content/plugins/call-now-button/src/renderers/noop/class-nooprenderer.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "call-now-button")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

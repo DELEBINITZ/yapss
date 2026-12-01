@@ -1,0 +1,26 @@
+id: nexus-repository-anonymous-access
+info:
+  name: Nexus Repository Manager - Anonymous Access Enabled
+  severity: medium
+  tags:
+  - misconfig
+  - nexus
+  - sonatype
+  - exposure
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/service/rest/v1/repositories'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "\"name\"", "\"format\"", "\"type\"")
+    - contains_any(body, "maven", "npm", "docker", "nuget", "pypi", "raw", "apt", "yum")
+    condition: and
+fingerprint:
+  technologies:
+  - nexus

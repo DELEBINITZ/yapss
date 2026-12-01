@@ -1,0 +1,22 @@
+id: adobe-media-server
+info:
+  name: Adobe Media Server Login Panel
+  severity: info
+  tags:
+  - panel
+  - adobe
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Adobe Media Server</title>
+  - type: status
+    status:
+    - 200

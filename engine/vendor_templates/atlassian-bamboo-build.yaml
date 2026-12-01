@@ -1,0 +1,30 @@
+id: atlassian-bamboo-build
+info:
+  name: Atlassian Bamboo Build Dashboard
+  severity: unknown
+  tags:
+  - misconfig
+  - atlassian
+  - bamboo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/allPlans.action'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <th>Project</th>
+    - <th>Plan</th>
+    - <th>Build</th>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

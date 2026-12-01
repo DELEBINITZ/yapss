@@ -1,0 +1,26 @@
+id: promptfoo-detect
+info:
+  name: Promptfoo - Detect
+  severity: info
+  tags:
+  - tech
+  - promptfoo
+  - ai
+  - llm
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>promptfoo</title>
+    - content="LLM testing and evaluation"
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: interswitch-webpay
+info:
+  name: Interswitch Webpay - Credentials Exposure
+  severity: info
+  tags:
+  - exposure
+  - interswitch
+  - webpay
+  - token
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - macKey["']?\s*[:=]\s*["']?[0-9A-Fa-f]{64}["']?
+    - payItemId["']?\s*[:=]\s*["']?\d+["']?
+  - type: word
+    part: body
+    condition: or
+    words:
+    - interswitch
+    - webpay
+    - macKey

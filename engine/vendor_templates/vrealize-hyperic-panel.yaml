@@ -1,0 +1,25 @@
+id: vrealize-hyperic-panel
+info:
+  name: vRealize Hyperic Login Panel - Detect
+  severity: info
+  tags:
+  - login
+  - panel
+  - vrealize
+  - hyperic
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/app/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sign In - Hyperic
+  - type: status
+    status:
+    - 200

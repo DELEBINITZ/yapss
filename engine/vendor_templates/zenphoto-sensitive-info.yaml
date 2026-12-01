@@ -1,0 +1,30 @@
+id: zenphoto-sensitive-info
+info:
+  name: Zenphoto Installation Sensitive Information
+  severity: medium
+  tags:
+  - misconfig
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/zenphoto/zp-core/setup/index.php'
+  - '{{BaseURL}}/zp/zp-core/setup/index.php'
+  - '{{BaseURL}}/gallery/zp-core/setup/index.php'
+  - '{{BaseURL}}/zp-core/setup/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to Zenphoto! This page will set up Zenphoto
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

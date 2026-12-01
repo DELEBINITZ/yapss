@@ -1,0 +1,24 @@
+id: addonfinance-portal
+info:
+  name: AddOnFinance Portal - Detect
+  severity: info
+  tags:
+  - panel
+  - addon
+  - finance
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - AddOnFinancePortal</title>
+  - type: status
+    status:
+    - 200

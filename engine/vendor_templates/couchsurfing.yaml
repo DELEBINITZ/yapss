@@ -1,0 +1,24 @@
+id: couchsurfing
+info:
+  name: Couchsurfing User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - couchsurfing
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.couchsurfing.com/people/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - is on Couchsurfing!
+    - profile_page
+  - type: status
+    status:
+    - 200

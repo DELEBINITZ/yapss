@@ -1,0 +1,29 @@
+id: suitecrm-installer
+info:
+  name: SuiteCRM Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - suitecrm
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'SuiteCRM Setup Wizard:'
+    - Checking Environment
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

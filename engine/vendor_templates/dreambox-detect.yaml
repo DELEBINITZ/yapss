@@ -1,0 +1,22 @@
+id: dreambox-detect
+info:
+  name: DreamBox Detect
+  severity: info
+  tags:
+  - dreambox
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Dreambox WebControl</title>

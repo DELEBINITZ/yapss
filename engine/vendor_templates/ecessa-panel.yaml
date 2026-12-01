@@ -1,0 +1,23 @@
+id: ecessa-panel
+info:
+  name: Ecessa WANworX - Login Panel
+  severity: info
+  tags:
+  - panel
+  - ecessa
+  - sdwan
+  - wanworx
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - webmaster@ecessa.com
+  - type: status
+    status:
+    - 200

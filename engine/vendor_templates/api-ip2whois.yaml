@@ -1,0 +1,20 @@
+id: api-ip2whois
+info:
+  name: IP2WHOIS API Test
+  severity: info
+  tags:
+  - token-spray
+  - ip2whois
+requests:
+- method: GET
+  path:
+  - https://api.ip2whois.com/v2?key={{token}}&domain=daffa.tech&format=json
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"domain"'
+    - '"domain_id"'
+    - '"whois_server"'

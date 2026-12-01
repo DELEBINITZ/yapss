@@ -1,0 +1,26 @@
+id: cvat-panel
+info:
+  name: CVAT Computer Vision Annotation Tool - Detect
+  severity: info
+  tags:
+  - panel
+  - cvat
+  - annotation
+  - ml
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Computer Vision Annotation Tool</title>
+  - type: status
+    status:
+    - 200

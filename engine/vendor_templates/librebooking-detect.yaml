@@ -1,0 +1,26 @@
+id: librebooking-detect
+info:
+  name: LibreBooking - Detect
+  severity: info
+  tags:
+  - tech
+  - librebooking
+  - scheduling
+  - appointment
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>LibreBooking - Log In</title>
+    - librebooking.css
+    - img/librebooking.png
+  - type: status
+    status:
+    - 200

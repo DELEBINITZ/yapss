@@ -1,0 +1,29 @@
+id: shein-phish
+info:
+  name: Shein phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - shein
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SHEIN
+    - Exclusive discounts and the latest trends at SHEIN
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"shein.com")'
+    condition: and

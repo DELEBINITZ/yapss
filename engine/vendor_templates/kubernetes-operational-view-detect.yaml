@@ -1,0 +1,28 @@
+id: kubernetes-operational-view-detect
+info:
+  name: Kubernetes Operational View Detect
+  severity: info
+  tags:
+  - tech
+  - k8s
+  - kubernetes
+  - devops
+  - kube
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Kubernetes Operational View
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - kubernetes

@@ -1,0 +1,26 @@
+id: microsoft-exchange-panel
+info:
+  name: Microsoft Exchange Admin Center Login Panel - Detect
+  severity: info
+  tags:
+  - microsoft
+  - panel
+  - exchange
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/owa/auth/logon.aspx?replaceCurrent=1&url={{BaseURL}}/ecp'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Exchange Admin Center
+fingerprint:
+  technologies:
+  - exchange

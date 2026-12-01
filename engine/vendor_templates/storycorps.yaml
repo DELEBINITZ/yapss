@@ -1,0 +1,23 @@
+id: storycorps
+info:
+  name: StoryCorps User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-blog
+  - storycorps
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://archive.storycorps.org/user/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - archive author

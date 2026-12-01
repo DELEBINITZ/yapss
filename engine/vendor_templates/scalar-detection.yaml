@@ -1,0 +1,31 @@
+id: scalar-detection
+info:
+  name: Scalar API Documentation - Detect
+  severity: info
+  tags:
+  - panel
+  - scalar
+  - api
+  - documentation
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/scalar'
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Scalar API Reference
+    - '@scalar/api-reference'
+    - scalar-references
+    - src="scalar.js
+    - ./scalar.aspnetcore.js
+    - /scalar/v1
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: slackholes
+info:
+  name: SlackHoles User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - slackholes
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://slackholes.com/actor/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Pussy and Ass Sizes

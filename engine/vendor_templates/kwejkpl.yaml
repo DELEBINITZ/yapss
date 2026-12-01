@@ -1,0 +1,23 @@
+id: kwejkpl
+info:
+  name: Kwejk.pl User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - kwejkpl
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://kwejk.pl/uzytkownik/{{user}}#/tablica/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Kwejki u\u017Cytkownika"

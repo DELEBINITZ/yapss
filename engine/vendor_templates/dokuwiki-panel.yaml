@@ -1,0 +1,20 @@
+id: dokuwiki-panel
+info:
+  name: Dokuwiki Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - dokuwiki
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/doku.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "dokuwiki__header", "content=\"DokuWiki", "/dokuwiki/")
+    condition: and

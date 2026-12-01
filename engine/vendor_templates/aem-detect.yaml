@@ -1,0 +1,20 @@
+id: aem-detect
+info:
+  name: Favicon based AEM Detection
+  severity: info
+  tags:
+  - aem
+  - favicon
+  - tech
+  - adobe
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/libs/granite/core/content/login/favicon.ico'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==200 && ("-144483185" == mmh3(base64_py(body)))
+    condition: and

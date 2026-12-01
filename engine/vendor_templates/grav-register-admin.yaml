@@ -1,0 +1,25 @@
+id: grav-register-admin
+info:
+  name: Grav Register Admin User - Detect
+  severity: high
+  tags:
+  - grav
+  - register
+  - admin
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Grav Register Admin User | Grav
+    - admin accounts
+  - type: status
+    status:
+    - 200

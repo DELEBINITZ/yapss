@@ -1,0 +1,24 @@
+id: photoprism-unauth
+info:
+  name: PhotoPrism - Unauth Access
+  severity: high
+  tags:
+  - photoprism
+  - misconfig
+  - unauth
+  - vuln
+requests:
+- raw:
+  - 'GET /api/v1/config HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "mode\":\"user", "PhotoPrism")
+    - contains(content_type, "application/json")
+    condition: and

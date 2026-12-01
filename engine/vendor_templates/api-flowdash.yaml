@@ -1,0 +1,24 @@
+id: api-flowdash
+info:
+  name: Flowdash API Test
+  severity: info
+  tags:
+  - token-spray
+  - flowdash
+requests:
+- raw:
+  - 'GET https://app.flowdash.com/api/v1/workflows HTTP/1.1
+
+    Host: app.flowdash.com
+
+    Authorization: Bearer {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"name":'

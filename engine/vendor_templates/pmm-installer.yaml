@@ -1,0 +1,29 @@
+id: pmm-installer
+info:
+  name: PMM Installation Wizard
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - pmm
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/password-page/ovf/account-credentials-ovf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - PMM Installation Wizard
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

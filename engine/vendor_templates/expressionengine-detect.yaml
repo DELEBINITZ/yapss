@@ -1,0 +1,33 @@
+id: expressionengine-detect
+info:
+  name: ExpressionEngine Detection
+  severity: info
+  tags:
+  - expressionengine
+  - detect
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/robots.txt'
+  - '{{BaseURL}}/sitemap.xml'
+  - '{{BaseURL}}/favicon.ico'
+  - '{{BaseURL}}/system/'
+  - '{{BaseURL}}/themes/'
+  - '{{BaseURL}}/index.php'
+  - '{{BaseURL}}/admin.php'
+  - '{{BaseURL}}/cp/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - ExpressionEngine
+    - Powered by ExpressionEngine
+    - expressionengine.com
+    - X-Powered-By-ExpressionEngine
+  - type: status
+    status:
+    - 200

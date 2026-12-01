@@ -1,0 +1,23 @@
+id: issuu
+info:
+  name: Issuu User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-shopping
+  - issuu
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://issuu.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '- Issuu'

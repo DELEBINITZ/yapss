@@ -1,0 +1,21 @@
+id: ansible-tower-exposure
+info:
+  name: Ansible Tower - Detect
+  severity: info
+  tags:
+  - panel
+  - ansible
+  - redhat
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Ansible Tower</title>
+    - ansible-bootstrap

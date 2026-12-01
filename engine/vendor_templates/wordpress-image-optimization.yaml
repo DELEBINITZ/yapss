@@ -1,0 +1,29 @@
+id: wordpress-image-optimization
+info:
+  name: "Image Optimizer \u2013 Optimize Images and Convert to WebP or AVIF Detection"
+  severity: info
+  tags:
+  - tech
+  - wordpress
+  - wp-plugin
+  - top-100
+  - top-200
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/image-optimization/readme.txt'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)Stable.tag:\s?([\w.]+)
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,21 @@
+id: lorex-panel
+info:
+  name: Lorex Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - detect
+  - lorex
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(tolower(body), "<title>web service</title>", "lorex")
+    - contains_any(body, "/LOREX_webplugin", "lorex_msg")
+    condition: or

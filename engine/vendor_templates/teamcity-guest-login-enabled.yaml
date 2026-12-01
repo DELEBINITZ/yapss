@@ -1,0 +1,27 @@
+id: teamcity-guest-login-enabled
+info:
+  name: JetBrains TeamCity - Guest User Access Enabled
+  severity: high
+  tags:
+  - misconfig
+  - teamcity
+  - jetbrains
+  - vuln
+requests:
+- raw:
+  - 'GET /guestLogin.html?guest=1 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - 'Location: /overview.html'
+    - TCSESSIONID=
+  - type: status
+    status:
+    - 302

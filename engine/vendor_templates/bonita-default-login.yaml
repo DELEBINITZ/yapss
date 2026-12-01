@@ -1,0 +1,32 @@
+id: bonita-default-login
+info:
+  name: Bonita - Default Login
+  severity: high
+  tags:
+  - bonita
+  - default-login
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'POST /bonita/loginservice?redirect=true&redirectUrl=%2Fbonita%2Fapps%2FappDirectoryBonita HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{username}}&password={{password}}&_l=en
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Layout Without Menu
+    - bonitasoft.ui.services
+  - type: status
+    status:
+    - 200

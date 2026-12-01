@@ -1,0 +1,26 @@
+id: topaccess-panel
+info:
+  name: Toshiba TopAccess Panel - Detect
+  severity: info
+  tags:
+  - topaccess
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="TopAccess
+    - locale_TopAccess_Messages
+    - <title>TopAccess
+  - type: status
+    status:
+    - 200

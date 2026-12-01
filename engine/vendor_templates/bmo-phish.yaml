@@ -1,0 +1,30 @@
+id: bmo-phish
+info:
+  name: BMO phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - bmo
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - BMO
+    - We're here to help! BMO offers a wide range of personal and business banking services, including bank accounts, mortgages,
+      credit cards, loans and more.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"bmo.com")'
+    condition: and

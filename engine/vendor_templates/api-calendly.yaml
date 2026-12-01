@@ -1,0 +1,20 @@
+id: api-calendly
+info:
+  name: Calendly API Test
+  severity: info
+  tags:
+  - token-spray
+  - calendly
+requests:
+- method: GET
+  path:
+  - https://calendly.com/api/v1/users/me
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"data":'
+    - '"id":'
+    - '"email":'

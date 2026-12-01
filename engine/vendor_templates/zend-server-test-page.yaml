@@ -1,0 +1,27 @@
+id: zend-server-test-page
+info:
+  name: Zend Server Test Page
+  severity: info
+  tags:
+  - tech
+  - zend
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Zend Server Test Page</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

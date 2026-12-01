@@ -1,0 +1,29 @@
+id: panabit-ixcache-default-login
+info:
+  name: Panabit iXCache - Default Admin Login
+  severity: high
+  tags:
+  - default-login
+  - ixcache
+  - panabit
+  - vuln
+requests:
+- raw:
+  - 'POST /login/userverify.cgi HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    username={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - URL=/cgi-bin/monitor.cgi
+  - type: status
+    status:
+    - 200

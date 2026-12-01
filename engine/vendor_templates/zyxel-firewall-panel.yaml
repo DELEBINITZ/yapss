@@ -1,0 +1,27 @@
+id: zyxel-firewall-panel
+info:
+  name: Zyxel Firewall Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - xyxel
+  - firewall
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /lib/mode_ana
+  - type: word
+    part: body
+    condition: or
+    words:
+    - VPN
+    - USG
+    - ATP

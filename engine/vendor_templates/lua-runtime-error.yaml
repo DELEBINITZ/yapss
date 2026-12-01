@@ -1,0 +1,20 @@
+id: lua-runtime-error
+info:
+  name: LUA Runtime Error - Page
+  severity: info
+  tags:
+  - error
+  - lua
+  - log
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Error 500 : LUA Runtime Error'

@@ -1,0 +1,24 @@
+id: invoice-ninja-installer
+info:
+  name: Invoice Ninja Setup Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - invoice
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Invoice Ninja Setup
+  - type: status
+    status:
+    - 200

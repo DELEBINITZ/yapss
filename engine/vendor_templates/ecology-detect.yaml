@@ -1,0 +1,22 @@
+id: ecology-detect
+info:
+  name: Ecology Detection
+  severity: info
+  tags:
+  - ecology
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - ecology_JSessionid
+  - type: status
+    status:
+    - 200

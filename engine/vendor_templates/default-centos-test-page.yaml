@@ -1,0 +1,19 @@
+id: default-centos-test-page
+info:
+  name: CentOs-WebPanel Test Page
+  severity: info
+  tags:
+  - tech
+  - centos
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>HTTP Server Test Page powered by CentOS-WebPanel.com</title>

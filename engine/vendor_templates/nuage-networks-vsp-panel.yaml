@@ -1,0 +1,27 @@
+id: nuage-networks-vsp-panel
+info:
+  name: Nokia Nuage Networks VSP - Dashboard Panel
+  severity: info
+  tags:
+  - panel
+  - nuage
+  - nokia
+  - vsp
+  - sdn
+  - vpn
+  - network
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Nuage Networks
+    - Nuage Network
+  - type: status
+    status:
+    - 200

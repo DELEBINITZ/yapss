@@ -1,0 +1,27 @@
+id: skyvern-panel
+info:
+  name: Skyvern Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - skyvern
+  - llm
+  - ai
+  - agents
+  - automation
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Skyvern
+  - type: status
+    status:
+    - 200

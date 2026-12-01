@@ -1,0 +1,24 @@
+id: gist
+info:
+  name: Gist User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - gist
+  - github
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://gist.github.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - p-nickname vcard-username d-block
+  - type: status
+    status:
+    - 200

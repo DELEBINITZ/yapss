@@ -1,0 +1,20 @@
+id: api-ddownload
+info:
+  name: ddownload API Test
+  severity: info
+  tags:
+  - token-spray
+  - ddownload
+requests:
+- method: GET
+  path:
+  - https://api-v2.ddownload.com/api/account/info?key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"storage_left"'
+    - '"premium_traffic_left"'
+    - '"email"'

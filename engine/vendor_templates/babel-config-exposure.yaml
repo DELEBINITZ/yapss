@@ -1,0 +1,24 @@
+id: babel-config-exposure
+info:
+  name: Babel Configuration - Detect
+  severity: info
+  tags:
+  - exposure
+  - config
+  - file
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/babel.config.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - module.exports = {
+    - 'presets: ['
+  - type: status
+    status:
+    - 200

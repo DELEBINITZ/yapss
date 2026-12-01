@@ -1,0 +1,26 @@
+id: swarmpit-detect
+info:
+  name: Swarmpit - Detect
+  severity: info
+  tags:
+  - tech
+  - swarmpit
+  - docker
+  - swarm
+  - management
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>swarmpit</title>
+    - content="Lightweight Docker Swarm management UI"
+  - type: status
+    status:
+    - 200

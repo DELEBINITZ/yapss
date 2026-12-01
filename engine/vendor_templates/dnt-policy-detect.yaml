@@ -1,0 +1,27 @@
+id: dnt-policy-detect
+info:
+  name: DNT Policy Declaration
+  severity: info
+  tags:
+  - privacy
+  - dnt
+  - detect
+  - compliance
+  - policy
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.well-known/dnt-policy.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Do not track
+    - Policy
+    - Compliance
+  - type: status
+    status:
+    - 200

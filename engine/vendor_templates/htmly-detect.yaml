@@ -1,0 +1,29 @@
+id: htmly-detect
+info:
+  name: HTMLy - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - htmly
+  - cms
+  - blog
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '<meta name="generator" content="HTMLy(?: v[0-9.]+)?"\s*/?>'
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - href=["'][^"']*/feed/rss["']
+  - type: status
+    status:
+    - 200

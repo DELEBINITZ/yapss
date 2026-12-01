@@ -1,0 +1,29 @@
+id: westpac-phish
+info:
+  name: Westpac phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - westpac
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - From to-do to done, it takes a little Westpac. Westpac offers a range of smart solutions to support your personal, business
+      and corporate banking needs.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"westpac.com.au")'
+    condition: and

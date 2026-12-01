@@ -1,0 +1,27 @@
+id: fusionauth-admin-panel
+info:
+  name: FusionAuth Admin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fusionauth
+  - detect
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/oauth2/authorize'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login | FusionAuth
+    - FusionAuth.OAuth2
+    - content="FusionAuth
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,31 @@
+id: fiware-keyrock-default-login
+info:
+  name: FIWARE Keyrock - Default Login
+  severity: high
+  tags:
+  - fiware
+  - keyrock
+  - idm
+  - default-login
+requests:
+- raw:
+  - 'POST /v1/auth/tokens HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"name":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "\"idm_authorization_config\"", "\"expires_at\"")
+    - regex("\"methods\"\\s*:\\s*\\[\\s*\"password\"\\s*\\]", body)
+    - regex("(?mi)^x-subject-token:\\s*[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\s*$", header)
+    - contains(content_type, "json")
+    - status_code == 201
+    condition: and

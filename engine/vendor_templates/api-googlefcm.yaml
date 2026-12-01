@@ -1,0 +1,21 @@
+id: api-googlefcm
+info:
+  name: Google FCM API Test
+  severity: info
+  tags:
+  - token-spray
+  - google
+  - fcm
+  - firebase
+  - cloud
+  - messaging
+requests:
+- method: POST
+  path:
+  - https://fcm.googleapis.com/fcm/send
+  matchers-condition: or
+  matchers:
+  - type: status
+    status:
+    - 200
+  body: '{''registration_ids'':[''ABC'']}'

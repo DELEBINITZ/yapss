@@ -1,0 +1,24 @@
+id: orchard-installer
+info:
+  name: Orchard Setup Wizard - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - orchard
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Orchard Setup - Get Started
+  - type: status
+    status:
+    - 200

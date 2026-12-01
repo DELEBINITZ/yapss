@@ -1,0 +1,25 @@
+id: virtual-smartzone-installer
+info:
+  name: Virtual SmartZone Setup Wizard - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - virtual-smartzone
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/adminweb/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Virtual SmartZone
+    - Setup Wizard
+  - type: status
+    status:
+    - 200

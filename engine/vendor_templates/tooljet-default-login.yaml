@@ -1,0 +1,36 @@
+id: tooljet-default-login
+info:
+  name: ToolJet - Default Login
+  severity: high
+  tags:
+  - default-login
+  - tooljet
+  - vuln
+requests:
+- raw:
+  - 'POST /api/authenticate HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"email":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"auth_token":'
+    - '"organization_id":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 201

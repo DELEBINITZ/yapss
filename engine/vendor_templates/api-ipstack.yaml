@@ -1,0 +1,20 @@
+id: api-ipstack
+info:
+  name: IPStack API Test
+  severity: info
+  tags:
+  - token-spray
+  - ipstack
+requests:
+- method: GET
+  path:
+  - https://api.ipstack.com/8.8.8.8?access_key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"ip":'
+    - '"hostname":'
+    - '"type":'

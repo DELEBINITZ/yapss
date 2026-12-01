@@ -1,0 +1,30 @@
+id: dolibarr-panel
+info:
+  name: Dolibarr Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - dolibarr
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: DOLSESSID_'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="author" content="Dolibarr Development Team">
+    - authentication mode = dolibarr
+    - Includes JS of Dolibarr
+    - <div class="login_table_title center" title="Dolibarr
+  - type: status
+    status:
+    - 200

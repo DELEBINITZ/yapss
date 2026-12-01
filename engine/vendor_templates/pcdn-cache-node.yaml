@@ -1,0 +1,30 @@
+id: pcdn-cache-node
+info:
+  name: PCDN Cache Node Dataset
+  severity: low
+  tags:
+  - node
+  - pcdn
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Bandwidth
+    - ReportEventID
+    - ReadDiskDuration
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

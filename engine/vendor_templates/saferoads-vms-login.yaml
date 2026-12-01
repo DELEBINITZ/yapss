@@ -1,0 +1,19 @@
+id: saferoads-vms-login
+info:
+  name: Saferoads VMS Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Saferoads VMS

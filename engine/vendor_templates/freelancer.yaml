@@ -1,0 +1,23 @@
+id: freelancer
+info:
+  name: Freelancer User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - freelancer
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.freelancer.com/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '> joined'

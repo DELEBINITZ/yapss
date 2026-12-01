@@ -1,0 +1,23 @@
+id: monstracms-detect
+info:
+  name: MonstraCMS Detection
+  severity: info
+  tags:
+  - tech
+  - monstra
+  - monstracms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="Powered by Monstra
+  - type: status
+    status:
+    - 200

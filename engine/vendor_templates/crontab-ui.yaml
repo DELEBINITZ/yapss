@@ -1,0 +1,24 @@
+id: crontab-ui
+info:
+  name: Crontab UI - Dashboard Exposure
+  severity: high
+  tags:
+  - exposure
+  - crontab
+  - ui
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Crontab UI</title>
+  - type: status
+    status:
+    - 200

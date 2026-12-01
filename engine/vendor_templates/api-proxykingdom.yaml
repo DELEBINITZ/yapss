@@ -1,0 +1,20 @@
+id: api-proxykingdom
+info:
+  name: ProxyKingdom API Test
+  severity: info
+  tags:
+  - token-spray
+  - proxykingdom
+requests:
+- method: GET
+  path:
+  - https://api.proxykingdom.com/proxy?token={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"address"'
+    - '"port"'
+    - '"protocol"'

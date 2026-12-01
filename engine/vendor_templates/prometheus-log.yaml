@@ -1,0 +1,28 @@
+id: prometheus-log
+info:
+  name: Exposed Prometheus
+  severity: low
+  tags:
+  - prometheus
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/prometheus'
+  - '{{BaseURL}}/actuator/prometheus'
+  - '{{BaseURL}}/actuator/prometheus;%2f..%2f..%2f'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - gateway_request_total
+    - logback_events_total
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - prometheus

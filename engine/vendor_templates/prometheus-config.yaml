@@ -1,0 +1,33 @@
+id: prometheus-config
+info:
+  name: Prometheus Config API Endpoint Discovery
+  severity: info
+  tags:
+  - prometheus
+  - config
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/status/config'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"status": "success":'
+    - '"data":'
+    - '"yaml":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+fingerprint:
+  technologies:
+  - prometheus

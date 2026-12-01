@@ -1,0 +1,27 @@
+id: mobilizon-detect
+info:
+  name: Mobilizon - Detect
+  severity: info
+  tags:
+  - mobilizon
+  - fediverse
+  - events
+  - community
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Mobilizon doesn't work properly without JavaScript enabled
+    - /feed/instance/atom
+    - /feed/instance/ics
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: wp-duplicate-page-fpd
+info:
+  name: WordPress Duplicate Page - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - duplicate-page
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/duplicate-page/duplicatepage.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "duplicate-page")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

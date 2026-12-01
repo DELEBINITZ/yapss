@@ -1,0 +1,25 @@
+id: service-pwd
+info:
+  name: service.pwd - Sensitive Information Disclosure
+  severity: high
+  tags:
+  - exposure
+  - listing
+  - service
+  - edb
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_vti_pvt/service.pwd'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '# -FrontPage-'
+  - type: status
+    status:
+    - 200

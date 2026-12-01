@@ -1,0 +1,26 @@
+id: mfiles-web-detect
+info:
+  name: M-Files Web Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - m-files
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/Login.aspx'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>(.*)M-Files Web(.*)</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - M-Files user
+    - M-Files authentication

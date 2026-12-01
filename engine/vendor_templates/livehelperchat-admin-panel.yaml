@@ -1,0 +1,23 @@
+id: livehelperchat-admin-panel
+info:
+  name: Live Helper Chat Admin Login Panel - Detect
+  severity: info
+  tags:
+  - livehelperchat
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/site_admin/user/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Live Helper Chat
+    - Please login
+  - type: status
+    status:
+    - 200

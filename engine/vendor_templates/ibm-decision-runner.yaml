@@ -1,0 +1,24 @@
+id: ibm-decision-runner
+info:
+  name: IBM Decision Runner - Detect
+  severity: info
+  tags:
+  - ibm
+  - detect
+  - tech
+  - ibm-decision-runner
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/DecisionRunner/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Decision Runner</title>
+  - type: status
+    status:
+    - 200

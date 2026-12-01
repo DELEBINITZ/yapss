@@ -1,0 +1,23 @@
+id: teamwork-takeover
+info:
+  name: Teamwork Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - teamwork
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Oops - We didn't find your site.

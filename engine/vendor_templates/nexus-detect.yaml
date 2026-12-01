@@ -1,0 +1,25 @@
+id: nexus-detect
+info:
+  name: Nexus Repository Manager (NRM) Instance Detection Template
+  severity: info
+  tags:
+  - tech
+  - nexus
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/service/rest/swagger.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Nexus Repository Manager
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - nexus

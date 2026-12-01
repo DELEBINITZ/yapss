@@ -1,0 +1,19 @@
+id: kettle-panel
+info:
+  name: Kettle Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kettle
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - basic realm="Kettle"

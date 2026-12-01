@@ -1,0 +1,24 @@
+id: ntopng-traffic-dashboard
+info:
+  name: Ntopng Traffic Dashboard - Detect
+  severity: medium
+  tags:
+  - misconfig
+  - ntopng
+  - dashboard
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>ntopng - Traffic Dashboard</title>
+    - https://github.com/ntop/ntopng
+  - type: status
+    status:
+    - 200

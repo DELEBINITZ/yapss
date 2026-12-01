@@ -1,0 +1,21 @@
+id: device42-panel
+info:
+  name: Device42 Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - device42
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/login/?next=/'
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "device42</title>", "<title>device42")
+    condition: and

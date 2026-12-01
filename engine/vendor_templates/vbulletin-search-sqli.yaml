@@ -1,0 +1,32 @@
+id: vbulletin-search-sqli
+info:
+  name: vBulletin `Search.php` - SQL Injection
+  severity: high
+  tags:
+  - vbulletin
+  - sqli
+  - vuln
+requests:
+- raw:
+  - 'POST /search.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    contenttypeid=7&do=process&humanverify=1&cat[]=-1%27
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - type=dberror
+    - MySQL Error
+  - type: status
+    status:
+    - 200
+    - 503

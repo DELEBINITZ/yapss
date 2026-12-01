@@ -1,0 +1,24 @@
+id: mojoportal-detect
+info:
+  name: Mojoportal - Detect
+  severity: info
+  tags:
+  - tech
+  - mojoportal
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - Powered by mojoPortal
+    - title=['"]mojoPortal
+    - alt=['"]mojoPortal
+  - type: status
+    status:
+    - 200

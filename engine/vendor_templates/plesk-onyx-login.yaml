@@ -1,0 +1,27 @@
+id: plesk-onyx-login
+info:
+  name: Plesk Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - plesk
+  - login
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login_up.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - alt="Plesk Onyx
+    - plesk-build
+    - plesk-revision
+    - plesk-root
+  - type: status
+    status:
+    - 200

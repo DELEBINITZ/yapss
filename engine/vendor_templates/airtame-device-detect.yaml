@@ -1,0 +1,24 @@
+id: airtame-device-detect
+info:
+  name: Airtame Device Detect
+  severity: info
+  tags:
+  - tech
+  - airtame
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - To access the settings of your Airtame
+    - https://airtame.com/download
+  - type: status
+    status:
+    - 200

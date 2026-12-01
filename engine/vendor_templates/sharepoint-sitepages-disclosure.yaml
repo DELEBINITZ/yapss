@@ -1,0 +1,25 @@
+id: sharepoint-sitepages-disclosure
+info:
+  name: Microsoft SharePoint - Site Pages Disclosure
+  severity: low
+  tags:
+  - sharepoint
+  - microsoft
+  - disclosure
+  - sitepages
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/SitePages/Forms/AllPages.aspx'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Site Contents","Libraries","accessible mode")
+    condition: and
+fingerprint:
+  technologies:
+  - sharepoint

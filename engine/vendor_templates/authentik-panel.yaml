@@ -1,0 +1,29 @@
+id: authentik-panel
+info:
+  name: Authentik Panel - Detect
+  severity: info
+  tags:
+  - authentik
+  - sso
+  - mfa
+  - panel
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/static/dist/assets/icons/icon.png'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>authentik</title>
+    - window.authentik
+    - authentik.css
+  - type: dsl
+    dsl:
+    - ("-178113786" == mmh3(base64_py(body)))
+    condition: and

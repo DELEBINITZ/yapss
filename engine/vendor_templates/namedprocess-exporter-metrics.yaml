@@ -1,0 +1,25 @@
+id: namedprocess-exporter-metrics
+info:
+  name: Named Process Exporter
+  severity: low
+  tags:
+  - namedprocess
+  - exposure
+  - debug
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/metrics'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - namedprocess
+    - '# HELP'
+  - type: status
+    status:
+    - 200

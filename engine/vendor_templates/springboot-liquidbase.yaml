@@ -1,0 +1,34 @@
+id: springboot-liquidbase
+info:
+  name: Springboot Liquidbase API
+  severity: low
+  tags:
+  - misconfig
+  - springboot
+  - exposure
+  - liquibase
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/liquibase'
+  - '{{BaseURL}}/actuator/liquibase'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - liquibase
+    - '"FILENAME":"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - application/vnd.spring-boot.actuator
+    - application/vnd.spring-boot.actuator.v1+json
+    - application/vnd.spring-boot.actuator.v2+json
+  - type: status
+    status:
+    - 200

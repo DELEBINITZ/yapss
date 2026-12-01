@@ -1,0 +1,26 @@
+id: privategpt-detect
+info:
+  name: PrivateGPT - Detect
+  severity: info
+  tags:
+  - panel
+  - privategpt
+  - detect
+  - discovery
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - alt=PrivateGPT
+    - title":"My Private GPT
+    - content="My Private GPT
+  - type: status
+    status:
+    - 200

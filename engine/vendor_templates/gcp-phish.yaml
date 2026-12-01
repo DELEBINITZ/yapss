@@ -1,0 +1,31 @@
+id: gcp-phish
+info:
+  name: Google Cloud Platform phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - gcp
+  - google-cloud
+  - cloud
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Meet your business challenges head on with cloud computing services from Google, including data management, hybrid &
+      multi-cloud, and AI & ML.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"cloud.google.com")'
+    - '!contains(host,"google.com")'
+    condition: and

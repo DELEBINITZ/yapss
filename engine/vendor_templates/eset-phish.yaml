@@ -1,0 +1,27 @@
+id: eset-phish
+info:
+  name: eset phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - eset
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Malware Protection & Internet Security &#124; ESET
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"eset.com")'
+    condition: and

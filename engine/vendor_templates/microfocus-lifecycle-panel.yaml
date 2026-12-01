@@ -1,0 +1,22 @@
+id: microfocus-lifecycle-panel
+info:
+  name: Micro Focus Application Lifecycle Management - Panel
+  severity: info
+  tags:
+  - panel
+  - microfocus
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/qcbin/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "micro focus application lifecycle management", "<div class=\"alm_name\">application lifecycle",
+      "<p class=\"alm_header\">application lifecycle")
+    condition: and

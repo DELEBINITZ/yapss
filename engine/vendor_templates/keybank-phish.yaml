@@ -1,0 +1,29 @@
+id: keybank-phish
+info:
+  name: KeyBank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - keybank
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - KeyBank
+    - <title>KeyBank | Banking, Credit Cards, Mortgages, and Loans
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"key.com")'
+    condition: and

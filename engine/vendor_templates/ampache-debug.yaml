@@ -1,0 +1,24 @@
+id: ampache-debug
+info:
+  name: Ampache Debug Page
+  severity: info
+  tags:
+  - misconfig
+  - ampache
+  - debug
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/test.php?action=config'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Ampache Debug
+  - type: status
+    status:
+    - 200

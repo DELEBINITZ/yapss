@@ -1,0 +1,41 @@
+id: gitlab-api-user-enum
+info:
+  name: GitLab - User Information Disclosure Via Open API
+  severity: medium
+  tags:
+  - gitlab
+  - enum
+  - misconfig
+  - disclosure
+  - vuln
+requests:
+- raw:
+  - 'GET /api/v4/users/{{uid}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json, text/plain, */*
+
+    Referer: {{BaseURL}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - username.*
+    - id.*
+    - name.*
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - gitlab

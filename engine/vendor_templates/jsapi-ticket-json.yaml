@@ -1,0 +1,24 @@
+id: jsapi-ticket-json
+info:
+  name: JsAPI Ticket Json
+  severity: low
+  tags:
+  - exposure
+  - jsapi
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jsapi_ticket.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"expire_time":'
+    - '"jsapi_ticket":'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,22 @@
+id: owncloud-status-page
+info:
+  name: Owncloud StatusPage detection
+  severity: info
+  tags:
+  - tech
+  - owncloud
+  - status
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/status.php'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"versionstring":'
+    - '"installed":'
+    - '"edition":'

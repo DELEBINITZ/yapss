@@ -1,0 +1,28 @@
+id: opik-detect
+info:
+  name: Comet Opik - Detect
+  severity: info
+  tags:
+  - tech
+  - opik
+  - comet
+  - ai
+  - llm
+  - observability
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Comet Opik</title>
+    - <div class="size-full" id="root"></div>
+  - type: status
+    status:
+    - 200

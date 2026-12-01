@@ -1,0 +1,24 @@
+id: citrix-hypervisor-page
+info:
+  name: Citrix Hypervisor Page Detection
+  severity: info
+  tags:
+  - tech
+  - citrix
+  - default-page
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Welcome to Citrix Hypervisor
+    - XenCenter
+  - type: status
+    status:
+    - 200

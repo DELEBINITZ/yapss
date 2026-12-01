@@ -1,0 +1,21 @@
+id: deprecated-feature-policy
+info:
+  name: Deprecated Feature-Policy Header - Detection
+  severity: info
+  tags:
+  - misc
+  - headers
+  - deprecated
+  - feature-policy
+  - permissions
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Feature-Policy:'

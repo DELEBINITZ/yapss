@@ -1,0 +1,23 @@
+id: soloto
+info:
+  name: Solo.to User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - soloto
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://solo.to/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - create your own page

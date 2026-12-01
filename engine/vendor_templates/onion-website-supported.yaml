@@ -1,0 +1,21 @@
+id: onion-website-supported
+info:
+  name: Onion Website Supported via Onion-Location Header
+  severity: info
+  tags:
+  - misc
+  - osint
+  - tor
+  - onion
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)onion-location:\s*https?://[a-z0-9]+\.onion

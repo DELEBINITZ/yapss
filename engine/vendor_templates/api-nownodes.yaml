@@ -1,0 +1,27 @@
+id: api-nownodes
+info:
+  name: Nownodes API Test
+  severity: info
+  tags:
+  - token-spray
+  - nownodes
+requests:
+- raw:
+  - 'GET https://bsc-blockbook.nownodes.io/api HTTP/1.1
+
+    Host: bsc-blockbook.nownodes.io
+
+    api-key: {{token}}
+
+    Content-Type: application/json
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"coin":'
+    - '"host":'
+    - '"version":'

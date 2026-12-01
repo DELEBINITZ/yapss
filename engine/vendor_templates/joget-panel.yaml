@@ -1,0 +1,22 @@
+id: joget-panel
+info:
+  name: Joget Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - joget
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jw/web/;'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - System Error
+  - type: status
+    status:
+    - 500

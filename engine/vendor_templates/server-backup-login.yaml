@@ -1,0 +1,23 @@
+id: server-backup-login
+info:
+  name: Server Backup Manager SE Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - idera
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.zul'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Idera Server Backup Manager SE  </title>
+  - type: status
+    status:
+    - 200

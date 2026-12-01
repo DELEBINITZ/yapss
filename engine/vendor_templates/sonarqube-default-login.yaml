@@ -1,0 +1,31 @@
+id: sonarqube-default-login
+info:
+  name: SonarQube Default Login - Detect
+  severity: high
+  tags:
+  - default-login
+  - sonarqube
+  - vuln
+requests:
+- raw:
+  - 'POST /api/authentication/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    login={{username}}&password={{password}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - len(body) == 0
+    - contains(set_cookie, "JWT-SESSION=")
+    condition: and
+fingerprint:
+  technologies:
+  - sonarqube

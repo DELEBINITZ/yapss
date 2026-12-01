@@ -1,0 +1,23 @@
+id: kanboard-database-exposure
+info:
+  name: Kanboard - SQLite Database Exposure
+  severity: high
+  tags:
+  - kanboard
+  - exposure
+  - database
+  - sqlite
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/data/db.sqlite'
+  - '{{BaseURL}}/kanboard/data/db.sqlite'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "SQLite format 3", "CREATE TABLE", "INTEGER PRIMARY KEY")
+    condition: and

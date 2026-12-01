@@ -1,0 +1,23 @@
+id: vibilagare
+info:
+  name: Vibilagare User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - vibilagare
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.vibilagare.se/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Profil p\xE5 vibilagare.se"

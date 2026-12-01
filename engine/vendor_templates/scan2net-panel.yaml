@@ -1,0 +1,25 @@
+id: scan2net-panel
+info:
+  name: Scan2Net - Panel
+  severity: info
+  tags:
+  - panel
+  - scan2net
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /cgi/index.cgi
+    - /scanner_ico.gif
+    - Enhanced Scanning
+  - type: status
+    status:
+    - 200

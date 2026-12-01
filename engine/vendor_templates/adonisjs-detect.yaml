@@ -1,0 +1,20 @@
+id: adonisjs-detect
+info:
+  name: AdonisJS - Detect
+  severity: info
+  tags:
+  - tech
+  - adonisjs
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'X-Powered-By: AdonisJs'

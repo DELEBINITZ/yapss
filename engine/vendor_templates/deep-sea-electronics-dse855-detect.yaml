@@ -1,0 +1,29 @@
+id: deep-sea-electronics-dse855-detect
+info:
+  name: Deep Sea Electronics DSE 855 Generator Controller - Detect
+  severity: info
+  tags:
+  - tech
+  - panel
+  - dse
+  - ics
+  - generator
+  - energy
+  - scada
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>DSE 855</title>
+    - tab-view.css
+    - gui.css
+  - type: status
+    status:
+    - 200

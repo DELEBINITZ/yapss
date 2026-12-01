@@ -1,0 +1,22 @@
+id: nexpose-panel
+info:
+  name: Rapid7 Nexpose VM Security Console - Detect
+  severity: info
+  tags:
+  - nexpose
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.jsp'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(header, "Security Console")
+    - contains(body, "nexposeccusername")
+    - status_code == 200
+    condition: and

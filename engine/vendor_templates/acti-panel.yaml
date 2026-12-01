@@ -1,0 +1,25 @@
+id: acti-panel
+info:
+  name: ACTi Video Monitoring Panel - Detection
+  severity: info
+  tags:
+  - acti
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/videoconfiguration.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Web Configurator
+    - ACTi
+  - type: status
+    status:
+    - 200

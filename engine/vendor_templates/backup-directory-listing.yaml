@@ -1,0 +1,24 @@
+id: backup-directory-listing
+info:
+  name: Backup Directory Listing - Detect
+  severity: low
+  tags:
+  - hackerone
+  - backups
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/backup/'
+  - '{{BaseURL}}/php/backup/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - Index of .*/backup
+  - type: status
+    status:
+    - 200

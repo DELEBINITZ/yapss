@@ -1,0 +1,30 @@
+id: doordash-phish
+info:
+  name: DoorDash phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - doordash
+  - food-delivery
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DoorDash
+    - Get food, grocery, and retail essentials delivered fast. Shop same-day delivery from local stores and restaurants near
+      you.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"doordash.com")'
+    condition: and

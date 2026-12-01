@@ -1,0 +1,28 @@
+id: mixpanel-phish
+info:
+  name: Mixpanel phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - mixpanel
+  - analytics
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Product Analytics &amp; Robust Event Tracking | Mixpanel
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"mixpanel.com")'
+    condition: and

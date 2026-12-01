@@ -1,0 +1,35 @@
+id: nessie-unauth
+info:
+  name: Project Nessie - Unauthenticated API Access
+  severity: high
+  tags:
+  - nessie
+  - iceberg
+  - exposure
+  - misconfig
+  - unauth
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v2/trees'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"references"'
+    - '"hasMore"'
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '"type"\s*:\s*"(BRANCH|TAG)"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

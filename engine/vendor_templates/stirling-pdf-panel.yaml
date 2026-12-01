@@ -1,0 +1,21 @@
+id: stirling-pdf-panel
+info:
+  name: Stirling PDF Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - stirling-pdf
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "<title>StirlingPDF - Sign in", "content=\"StirlingPDF", "window.stirlingPDF")
+    - status_code == 200
+    condition: and

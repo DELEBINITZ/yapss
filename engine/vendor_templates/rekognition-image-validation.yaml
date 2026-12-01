@@ -1,0 +1,23 @@
+id: rekognition-image-validation
+info:
+  name: Rekognition Image Validation Debug UI Panel - Detect
+  severity: info
+  tags:
+  - misconfig
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Rekognition Image Validation Debug UI</title>
+    - Optional Parameters
+  - type: status
+    status:
+    - 200

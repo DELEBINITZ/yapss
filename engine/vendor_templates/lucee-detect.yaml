@@ -1,0 +1,27 @@
+id: lucee-detect
+info:
+  name: Detect Lucee
+  severity: info
+  tags:
+  - tech
+  - lucee
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/lucee/doc/functions.cfm'
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)X-Lucee-Version
+    - '(?i)X-CB-Server: LUCEE'
+    - '(?i)X-IDG-Appserver: Lucee'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Lucee Function Reference

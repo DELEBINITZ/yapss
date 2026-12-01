@@ -1,0 +1,22 @@
+id: rstudio-detect
+info:
+  name: RStudio Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - rstudio
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - RStudio
+  - type: status
+    status:
+    - 302

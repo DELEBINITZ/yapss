@@ -1,0 +1,21 @@
+id: vbulletin-detect
+info:
+  name: vBulletin Detect
+  severity: info
+  tags:
+  - tech
+  - vbulletin
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Powered By vBulletin
+    - content="vBulletin
+    - id="vbulletin_css

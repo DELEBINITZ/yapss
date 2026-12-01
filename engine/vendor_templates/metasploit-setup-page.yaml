@@ -1,0 +1,21 @@
+id: metasploit-setup-page
+info:
+  name: Metasploit Setup and Configuration Page - Detect
+  severity: info
+  tags:
+  - panel
+  - metasploit
+  - setup
+  - rapid7
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/users/new'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Metasploit - Setup and Configuration

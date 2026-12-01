@@ -1,0 +1,28 @@
+id: flutter-web-detect
+info:
+  name: Flutter Web Application - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - flutter
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/flutter_service_worker.js'
+  - '{{BaseURL}}/main.dart.js'
+  - '{{BaseURL}}/flutter_bootstrap.js'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - _flutter.loader.didCreateEngineInitializer
+    - _flutter.buildConfig
+    - flutter-app-manifest
+    - flutter-temp-cache
+    - flutter-app-cache
+    - ext.flutter.disassemble
+    - '#flutterweb-theme'

@@ -1,0 +1,27 @@
+id: nzbget-panel
+info:
+  name: NZBGet Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - nzbget
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>NZBGet</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

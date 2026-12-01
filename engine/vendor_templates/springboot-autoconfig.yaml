@@ -1,0 +1,26 @@
+id: springboot-autoconfig
+info:
+  name: Detect Springboot autoconfig Actuator
+  severity: low
+  tags:
+  - springboot
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/autoconfig'
+  - '{{BaseURL}}/actuator/autoconfig'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - positiveMatches
+    - AuditAutoConfiguration#auditListener
+    - EndpointAutoConfiguration#beansEndpoint
+  - type: status
+    status:
+    - 200

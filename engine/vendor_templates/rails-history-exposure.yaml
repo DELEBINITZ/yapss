@@ -1,0 +1,26 @@
+id: rails-history-exposure
+info:
+  name: Rails/Ruby Console History - Exposure
+  severity: medium
+  tags:
+  - exposure
+  - rails
+  - ruby
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.irb_history'
+  - '{{BaseURL}}/.pry_history'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "User.find", "Rails.application")
+    - '!contains_any(body,"<!DOCTYPE","<html","<script>")'
+    condition: and
+fingerprint:
+  technologies:
+  - rails

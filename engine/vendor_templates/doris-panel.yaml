@@ -1,0 +1,25 @@
+id: doris-panel
+info:
+  name: Doris Panel - Detect
+  severity: info
+  tags:
+  - doris
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Doris</title>
+    - location.pathname.split
+  - type: status
+    status:
+    - 200

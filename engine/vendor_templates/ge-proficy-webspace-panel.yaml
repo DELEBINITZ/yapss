@@ -1,0 +1,31 @@
+id: ge-proficy-webspace-panel
+info:
+  name: GE Proficy WebSpace - Login Panel
+  severity: info
+  tags:
+  - panel
+  - scada
+  - hmi
+  - ics
+  - ge
+  - proficy
+  - webspace
+  - ifix
+  - cimplicity
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Proficy WebSpace
+    - BRAND_NAME_PRODUCT
+    - brand.js
+  - type: status
+    status:
+    - 200

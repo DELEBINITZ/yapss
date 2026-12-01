@@ -1,0 +1,25 @@
+id: java-melody-exposed
+info:
+  name: JavaMelody Monitoring Exposed
+  severity: medium
+  tags:
+  - config
+  - java
+  - javamelody
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/monitoring'
+  - '{{BaseURL}}/..%3B/monitoring'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Monitoring JavaMelody on
+  - type: status
+    status:
+    - 200

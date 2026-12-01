@@ -1,0 +1,25 @@
+id: uvdesk-helpdesk-installer
+info:
+  name: UVDesk Helpdesk Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - uvdesk
+  - helpdesk
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#welcome'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - UVDesk Helpdesk Community Edition - Installation Wizard
+  - type: status
+    status:
+    - 200

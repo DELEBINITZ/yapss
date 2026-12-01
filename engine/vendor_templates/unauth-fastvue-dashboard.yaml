@@ -1,0 +1,30 @@
+id: unauth-fastvue-dashboard
+info:
+  name: Fastvue Dashboard Panel - Unauthenticated Detect
+  severity: medium
+  tags:
+  - panel
+  - fastvue
+  - unauth
+  - misconfig
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Fastvue Sophos Reporter</title>
+    - <title>Fastvue Reporter for SonicWall</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Dashboard
+  - type: status
+    status:
+    - 200

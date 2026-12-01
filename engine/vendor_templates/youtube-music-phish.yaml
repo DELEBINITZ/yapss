@@ -1,0 +1,29 @@
+id: youtube-music-phish
+info:
+  name: YouTube Music phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - youtube-music
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Your browser is deprecated. Please upgrade.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"music.youtube.com")'
+    - '!contains(host,"youtube.com")'
+    condition: and

@@ -1,0 +1,22 @@
+id: azkaban-web-client
+info:
+  name: Azkaban Web Client
+  severity: info
+  tags:
+  - panel
+  - azkaban
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Azkaban Web Client
+  - type: status
+    status:
+    - 200

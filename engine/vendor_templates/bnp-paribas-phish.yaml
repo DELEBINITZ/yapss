@@ -1,0 +1,30 @@
+id: bnp-paribas-phish
+info:
+  name: BNP Paribas phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - bnp-paribas
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - BNP Paribas
+    - <title>Banque BNP Paribas | La banque d&#039;un monde qui change
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"bnpparibas.com")'
+    - '!contains(host,"group.bnpparibas")'
+    condition: and

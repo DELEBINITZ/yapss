@@ -1,0 +1,28 @@
+id: fanatical-phish
+info:
+  name: Fanatical phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - fanatical
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Fanatical
+    - <title>Fanatical
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"fanatical.com")'
+    condition: and

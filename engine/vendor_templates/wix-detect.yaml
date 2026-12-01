@@ -1,0 +1,34 @@
+id: wix-detect
+info:
+  name: Wix Detection
+  severity: info
+  tags:
+  - wix
+  - detect
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/robots.txt'
+  - '{{BaseURL}}/sitemap.xml'
+  - '{{BaseURL}}/favicon.ico'
+  - '{{BaseURL}}/_static/'
+  - '{{BaseURL}}/wix-api'
+  - '{{BaseURL}}/user/login'
+  - '{{BaseURL}}/wix.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Powered by Wix
+    - X-Wix-Request-Id
+    - Wix Static Site
+    - wixsite.com
+  - type: status
+    status:
+    - 200
+    - 403
+    - 404

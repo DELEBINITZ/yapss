@@ -1,0 +1,28 @@
+id: klarna-phish
+info:
+  name: Klarna phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - klarna
+  - payment
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Klarna | Buy now, pay later | Online shopping made simple
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"klarna.com")'
+    condition: and

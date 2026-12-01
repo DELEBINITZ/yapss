@@ -1,0 +1,26 @@
+id: nocodb-panel
+info:
+  name: NocoDB Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - nocodb
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard/#/signin'
+  - '{{BaseURL}}/dashboard/favicon.ico'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="NocoDB
+  - type: dsl
+    dsl:
+    - status_code==200 && ("206985584" == mmh3(base64_py(body)))
+    condition: and

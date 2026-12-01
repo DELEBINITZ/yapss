@@ -1,0 +1,24 @@
+id: openvas-panel
+info:
+  name: OpenVas Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openvas
+  - admin
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Greenbone Security Assistant
+  - type: status
+    status:
+    - 200

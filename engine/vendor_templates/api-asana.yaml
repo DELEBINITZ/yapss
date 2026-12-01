@@ -1,0 +1,20 @@
+id: api-asana
+info:
+  name: Asana API Test
+  severity: info
+  tags:
+  - token-spray
+  - asana
+requests:
+- method: GET
+  path:
+  - https://app.asana.com/api/1.0/users/me
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'data:'
+    - email
+    - name

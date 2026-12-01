@@ -1,0 +1,35 @@
+id: flowfuse-detect
+info:
+  name: FlowFuse - Detect
+  severity: info
+  tags:
+  - flowfuse
+  - flowforge
+  - tech
+  - node-red
+  - industrial
+  - iot
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FlowFuse</title>
+    - <title>Log in - FlowFuse</title>
+    - <title>FlowFuse Dashboard</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - FlowFuse doesn't work properly without JavaScript enabled
+    - meta name="description" content="FlowFuse Dashboard"
+    - theme&#x2F;css&#x2F;forge-common.css
+  - type: status
+    status:
+    - 200

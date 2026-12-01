@@ -1,0 +1,24 @@
+id: dynatrace-rum-detect
+info:
+  name: Dynatrace RUM - Tech Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - rum
+  - dynatrace
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ruxitagentjs_
+    - data-dtconfig=
+  - type: status
+    status:
+    - 200

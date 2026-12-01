@@ -1,0 +1,25 @@
+id: zenphoto-setup
+info:
+  name: Zenphoto <1.5 Installer - Detect
+  severity: critical
+  tags:
+  - misconfig
+  - panel
+  - zenphoto
+  - setup
+  - installer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/zp-core/setup/index.php'
+  - '{{BaseURL}}/zp/zp-core/setup/index.php'
+  - '{{BaseURL}}/gallery/zp-core/setup/index.php'
+  - '{{BaseURL}}/zenphoto/zp-core/setup/index.php'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to Zenphoto! This page will set up Zenphoto

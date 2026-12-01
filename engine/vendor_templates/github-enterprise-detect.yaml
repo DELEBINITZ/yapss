@@ -1,0 +1,19 @@
+id: github-enterprise-detect
+info:
+  name: Github Enterprise Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - github
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "GitHub \xB7 Enterprise"

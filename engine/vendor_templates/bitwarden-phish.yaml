@@ -1,0 +1,27 @@
+id: bitwarden-phish
+info:
+  name: bitwarden phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - bitwarden
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - The password manager trusted by millions | Bitwarden
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"bitwarden.com")'
+    condition: and

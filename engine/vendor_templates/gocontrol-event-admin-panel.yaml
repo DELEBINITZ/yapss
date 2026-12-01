@@ -1,0 +1,25 @@
+id: gocontrol-event-admin-panel
+info:
+  name: Go.Control Event Administration Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - gocontrol
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/'
+  - '{{BaseURL}}/admin/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Event Administration | Superuser Login
+  - type: status
+    status:
+    - 200

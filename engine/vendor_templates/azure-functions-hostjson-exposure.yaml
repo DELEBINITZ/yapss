@@ -1,0 +1,36 @@
+id: azure-functions-hostjson-exposure
+info:
+  name: Azure Functions host.json Configuration Exposure
+  severity: medium
+  tags:
+  - azure
+  - config
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/host.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"version"'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"extensionBundle"'
+    - '"functionTimeout"'
+    - '"logging"'
+    - '"extensions"'
+    - '"healthMonitor"'
+    - '"singleton"'
+    - '"concurrency"'
+    - '"Microsoft.Azure.Functions.ExtensionBundle"'
+  - type: status
+    status:
+    - 200

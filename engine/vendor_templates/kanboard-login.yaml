@@ -1,0 +1,22 @@
+id: kanboard-login
+info:
+  name: Kanboard Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kanboard
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /?controller=UserAjaxController&amp;action=status
+  - type: status
+    status:
+    - 200

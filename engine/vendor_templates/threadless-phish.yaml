@@ -1,0 +1,29 @@
+id: threadless-phish
+info:
+  name: Threadless phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - threadless
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Threadless
+    - Shop our collection of awesome t-shirts, art prints, iphone cases, and more featuring unique designs by the global Threadless
+      artist community.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"threadless.com")'
+    condition: and

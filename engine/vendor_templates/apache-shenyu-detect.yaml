@@ -1,0 +1,27 @@
+id: apache-shenyu-detect
+info:
+  name: Apache Shenyu Gateway Management System - Detect
+  severity: info
+  tags:
+  - tech
+  - shenyu
+  - apache
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Apache ShenYu Gateway</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

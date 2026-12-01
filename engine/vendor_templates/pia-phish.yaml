@@ -1,0 +1,28 @@
+id: pia-phish
+info:
+  name: Private Internet Access phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - pia
+  - vpn
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Private Internet Access: The Best VPN Service For 10+ Years'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"privateinternetaccess.com")'
+    condition: and

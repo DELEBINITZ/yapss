@@ -1,0 +1,22 @@
+id: open-journal-systems
+info:
+  name: Open Journal Systems Detect
+  severity: info
+  tags:
+  - tech
+  - ojs
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i).*<meta.name="generator".content="Open.Journal.Systems.*>
+  - type: status
+    status:
+    - 200

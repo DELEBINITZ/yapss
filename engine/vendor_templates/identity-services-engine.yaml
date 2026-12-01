@@ -1,0 +1,23 @@
+id: identity-services-engine
+info:
+  name: Cisco Identity Services Engine Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cisco
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/admin/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Identity Services Engine</title>
+fingerprint:
+  technologies:
+  - cisco

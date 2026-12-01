@@ -1,0 +1,24 @@
+id: jackett-installer
+info:
+  name: Jackett - Installer
+  severity: high
+  tags:
+  - install
+  - jackett
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/configure'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Jackett
+    - Install</a>
+  - type: status
+    status:
+    - 200

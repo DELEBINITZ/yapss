@@ -1,0 +1,29 @@
+id: winrm-detect
+info:
+  name: Windows Remote Management - Detection
+  severity: info
+  tags:
+  - network
+  - winrm
+  - windows
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/wsman'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 401
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - Microsoft-HTTPAPI\/[0-9\.]+
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Www-Authenticate: NTLM'
+    - 'Www-Authenticate: Negotiate'

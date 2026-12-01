@@ -1,0 +1,27 @@
+id: yugabytedb-detect
+info:
+  name: YugabyteDB - Detect
+  severity: info
+  tags:
+  - tech
+  - yugabytedb
+  - database
+  - sql
+  - cluster
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>YugabyteDB</title>
+    - href='/yb.css'
+    - YugabyteDB Version
+  - type: status
+    status:
+    - 200

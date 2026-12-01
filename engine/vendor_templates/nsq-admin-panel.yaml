@@ -1,0 +1,24 @@
+id: nsq-admin-panel
+info:
+  name: NSQ Admin Panel - Detect
+  severity: medium
+  tags:
+  - nsq
+  - admin
+  - panel
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>nsqadmin</title>
+  - type: status
+    status:
+    - 200

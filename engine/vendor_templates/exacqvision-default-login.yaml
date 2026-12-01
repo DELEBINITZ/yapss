@@ -1,0 +1,38 @@
+id: exacqvision-default-login
+info:
+  name: ExacqVision Default Login
+  severity: high
+  tags:
+  - exacqvision
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /service.web HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+
+    Connection: close
+
+
+    action=login&u={{username}}&p={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"auth":'
+    - '"success": true'

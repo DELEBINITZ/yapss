@@ -1,0 +1,23 @@
+id: b2b-builder-detect
+info:
+  name: B2BBuilder Detect
+  severity: info
+  tags:
+  - b2bbuilder
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="B2Bbuilder"
+    - translateButtonId = "B2Bbuilder"
+  - type: status
+    status:
+    - 200

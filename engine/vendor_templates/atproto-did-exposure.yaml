@@ -1,0 +1,28 @@
+id: atproto-did-exposure
+info:
+  name: Well-Known ATProto DID
+  severity: info
+  tags:
+  - well-known
+  - atproto
+  - bluesky
+  - misc
+  - identity
+  - miscellaneous
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.well-known/atproto-did'
+  - '{{BaseURL}}/well-known-atproto-did'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - atproto
+    - did:plc
+  - type: status
+    status:
+    - 200

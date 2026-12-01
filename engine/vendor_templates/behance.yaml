@@ -1,0 +1,23 @@
+id: behance
+info:
+  name: Behance User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - behance
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.behance.net/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Behance</title>

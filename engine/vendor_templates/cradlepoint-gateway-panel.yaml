@@ -1,0 +1,26 @@
+id: cradlepoint-gateway-panel
+info:
+  name: CradlePoint Gateway - Login Panel
+  severity: info
+  tags:
+  - panel
+  - cradlepoint
+  - gateway
+  - vpn
+  - router
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CradlePoint
+    - cradlepoint.com
+  - type: status
+    status:
+    - 200

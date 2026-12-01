@@ -1,0 +1,22 @@
+id: weatherlink-configuration
+info:
+  name: WeatherLinkIP Configuration Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>WeatherLinkIP Configuration</title>
+  - type: status
+    status:
+    - 200

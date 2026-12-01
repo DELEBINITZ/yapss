@@ -1,0 +1,21 @@
+id: phpmemcached-admin-panel
+info:
+  name: phpMemcachedAdmin Panel
+  severity: medium
+  tags:
+  - phpmemcached
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - phpMemcachedAdmin
+    - Execute Commands on Servers

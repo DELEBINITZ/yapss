@@ -1,0 +1,24 @@
+id: mobsf-framework-exposure
+info:
+  name: MobSF Framework - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - mobsf
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/recent_scans/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Recent Scans
+    - Mobile Security Framework - MobSF
+  - type: status
+    status:
+    - 200

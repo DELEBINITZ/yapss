@@ -1,0 +1,23 @@
+id: cheezburger
+info:
+  name: CHEEZburger User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - cheezburger
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://profile.cheezburger.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - profile-header

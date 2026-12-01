@@ -1,0 +1,29 @@
+id: wp-security-hidden-login-exposure
+info:
+  name: WordPress All-in-One Security <=4.4.1 - Hidden Login Page Exposure
+  severity: medium
+  tags:
+  - wp-plugin
+  - exposure
+  - wordpress
+  - wp
+  - wpscan
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?aiowpsec_do_log_out=1&al_additional_data=1'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Username or Email Address
+    - wp_attempt_focus
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

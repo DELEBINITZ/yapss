@@ -1,0 +1,29 @@
+id: homegenie-detect
+info:
+  name: HomeGenie - Detect
+  severity: info
+  tags:
+  - homegenie
+  - tech
+  - iot
+  - home-automation
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?is)<title>\s*HomeGenie(?:\s*-\s*YoT)?\s*</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - MIG WebService Gateway
+  - type: status
+    status:
+    - 200

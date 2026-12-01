@@ -1,0 +1,29 @@
+id: salesforce-phish
+info:
+  name: Salesforce phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - salesforce
+  - crm
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Salesforce is the #1 AI CRM, helping companies become Agentic Enterprises where humans and agents drive success together
+      through a unified AI, data, and Customer 360 platform.'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"salesforce.com")'
+    condition: and

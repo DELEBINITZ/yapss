@@ -1,0 +1,28 @@
+id: kafka-manager-panel
+info:
+  name: Kafka Manager Panel
+  severity: info
+  tags:
+  - tech
+  - kafka
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Kafka Manager
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Kafka-Manager
+fingerprint:
+  technologies:
+  - apache

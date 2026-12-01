@@ -1,0 +1,24 @@
+id: ruckus-wireless-admin-login
+info:
+  name: Ruckus Wireless Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - exposed
+  - ruckus
+  - ruckuswireless
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.asp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Ruckus Wireless Admin</title>
+  - type: status
+    status:
+    - 200

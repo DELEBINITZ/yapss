@@ -1,0 +1,35 @@
+id: teccom-openmessaging-detect
+info:
+  name: TecConnect OpenMessaging Webservice Detection
+  severity: info
+  tags:
+  - tech
+  - teccom
+  - tecconnect
+  - eol
+  - wsdl
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/openmessaging.asmx?wsdl'
+  - '{{BaseURL}}/tecopenmessaging/openmessaging.asmx?wsdl'
+  - '{{BaseURL}}/tomconnect/openmessaging.asmx?wsdl'
+  - '{{BaseURL}}/tomconnect_apo/openmessaging.asmx?wsdl'
+  - '{{BaseURL}}/tompreprod/openmessaging.asmx?wsdl'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ProcessRequestResponse
+    - ProcessRequestResult
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/xml
+  - type: status
+    status:
+    - 200

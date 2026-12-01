@@ -1,0 +1,25 @@
+id: cloudreve-detect
+info:
+  name: Cloudreve - Detect
+  severity: info
+  tags:
+  - tech
+  - cloudreve
+  - storage
+  - file-sharing
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Cloudreve</title>
+    - /static/img/favicon.ico
+  - type: status
+    status:
+    - 200

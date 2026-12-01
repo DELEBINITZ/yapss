@@ -1,0 +1,32 @@
+id: siemens-simatic-default-login
+info:
+  name: Siemens SIMATIC HMI Miniweb - Default Login
+  severity: high
+  tags:
+  - ics
+  - siemens
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /FormLogin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    Login=Administrator&Redirection=/Templates/Loginpage.html&Password=100
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: and
+    words:
+    - siemens_ad_session=
+    - Auth Form Response
+  - type: status
+    status:
+    - 200

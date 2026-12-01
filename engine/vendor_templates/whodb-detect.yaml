@@ -1,0 +1,25 @@
+id: whodb-detect
+info:
+  name: WhoDB - Detect
+  severity: info
+  tags:
+  - whodb
+  - clidey
+  - database
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Clidey WhoDB</title>
+    - content="WhoDB is the next-generation database explorer"
+  - type: status
+    status:
+    - 200

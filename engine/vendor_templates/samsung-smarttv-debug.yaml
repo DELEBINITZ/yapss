@@ -1,0 +1,24 @@
+id: samsung-smarttv-debug
+info:
+  name: Samsung SmartTV Debug Config
+  severity: info
+  tags:
+  - samsung
+  - tech
+  - iot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Debug Config</title>
+    - MultiScreen Service
+  - type: status
+    status:
+    - 200

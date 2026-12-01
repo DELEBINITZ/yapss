@@ -1,0 +1,25 @@
+id: dbeaver-database-connections
+info:
+  name: DBeaver Database Connections - Detect
+  severity: info
+  tags:
+  - dbeaver
+  - files
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.dbeaver/data-sources.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"folders": {'
+    - '"connection-types": {'
+    - '"connections": {'
+  - type: status
+    status:
+    - 200

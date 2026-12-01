@@ -1,0 +1,29 @@
+id: hikvision-detect
+info:
+  name: Hikvision Panel
+  severity: info
+  tags:
+  - tech
+  - hikvision
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/favicon.ico'
+  - '{{BaseURL}}/doc/page/login.asp'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Hikvision Digital Technology
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Hikvision-Webs
+  - type: dsl
+    dsl:
+    - '''999357577'' == mmh3(base64_py(body))'
+    condition: and

@@ -1,0 +1,22 @@
+id: jira-unauthenticated-user-picker
+info:
+  name: Jira Unauthenticated User Picker
+  severity: info
+  tags:
+  - atlassian
+  - jira
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/secure/popups/UserPickerBrowser.jspa'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - user-picker
+fingerprint:
+  technologies:
+  - jira

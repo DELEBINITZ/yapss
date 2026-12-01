@@ -1,0 +1,21 @@
+id: sglang-detect
+info:
+  name: SGLang - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - sglang
+  - llm
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/get_model_info'
+  - '{{BaseURL}}/metrics'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "\"model_path\"", "\"is_generation\"") || contains(body, "sglang")
+    condition: and

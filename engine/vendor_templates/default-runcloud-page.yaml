@@ -1,0 +1,23 @@
+id: default-runcloud-page
+info:
+  name: RunCloud Default Page
+  severity: info
+  tags:
+  - tech
+  - runcloud
+  - default-page
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome To RunCloud
+  - type: status
+    status:
+    - 200

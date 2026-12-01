@@ -1,0 +1,27 @@
+id: netflow-analyzer-panel
+info:
+  name: Netflow Analyzer Login - Panel
+  severity: info
+  tags:
+  - netflow
+  - analyzer
+  - panel
+  - login
+  - discovery
+requests:
+- raw:
+  - 'GET /netflow/jspui/NetworkSnapShot.jsp HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Login - Netflow Analyzer
+  - type: status
+    status:
+    - 200

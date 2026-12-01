@@ -1,0 +1,22 @@
+id: graphite-browser
+info:
+  name: Graphite Browser Login Panel - Detect
+  severity: info
+  tags:
+  - graphite
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Graphite Browser</title>
+  - type: status
+    status:
+    - 200

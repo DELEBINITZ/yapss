@@ -1,0 +1,27 @@
+id: iomega-emc-shared-nas
+info:
+  name: Iomega LenovoEMC NAS Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cp/Shares?user=&protocol=webaccess&v=2.3'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"access":"read"'
+    - '"access":"readwrite"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - iomega

@@ -1,0 +1,26 @@
+id: xphoneconnect-admin-panel
+info:
+  name: XPhone Connect Admin Interface - Detect
+  severity: info
+  tags:
+  - panel
+  - xphone
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/xphoneconnect/admin/Login.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - XPhone Connect server - Logon
+    - XPhone Web-Meeting
+  - type: status
+    status:
+    - 200

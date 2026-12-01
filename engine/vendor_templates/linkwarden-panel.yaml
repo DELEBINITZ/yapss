@@ -1,0 +1,27 @@
+id: linkwarden-panel
+info:
+  name: Linkwarden Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - linkwarden
+  - bookmarks
+  - selfhosted
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>linkwarden</title>")
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "linkwarden", "_next")
+    condition: and

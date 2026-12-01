@@ -1,0 +1,26 @@
+id: spring-detect
+info:
+  name: Java Spring Detection
+  severity: info
+  tags:
+  - tech
+  - java
+  - spring
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/error'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"status":999'
+  - type: status
+    status:
+    - 500
+fingerprint:
+  technologies:
+  - spring

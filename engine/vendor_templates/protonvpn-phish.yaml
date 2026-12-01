@@ -1,0 +1,29 @@
+id: protonvpn-phish
+info:
+  name: ProtonVPN phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - protonvpn
+  - vpn
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>The best VPN for speed and security
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"protonvpn.com")'
+    - '!contains(host,"proton.me")'
+    condition: and

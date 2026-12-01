@@ -1,0 +1,25 @@
+id: recoverpoint-panel
+info:
+  name: Dell EMC RecoverPoint Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - recoverpoint
+  - dell
+  - emc
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#!/welcome'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - RecoverPoint Wizard
+  - type: status
+    status:
+    - 200

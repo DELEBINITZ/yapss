@@ -1,0 +1,27 @@
+id: opera-phish
+info:
+  name: opera phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - opera
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Opera Web Browser | Faster, Safer, Smarter | Oper
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"opera.com")'
+    condition: and

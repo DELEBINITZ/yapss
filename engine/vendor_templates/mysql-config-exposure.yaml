@@ -1,0 +1,29 @@
+id: mysql-config-exposure
+info:
+  name: MySQL Conifg - Exposure
+  severity: high
+  tags:
+  - exposure
+  - config
+  - mysql
+  - database
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.my.cnf'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - password\s*=\s*["']?[^"'\s]+["']?
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '[client]'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: apache-hive-detect
+info:
+  name: Apache Hive - Detect
+  severity: info
+  tags:
+  - tech
+  - apache
+  - hive
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>HiveServer2</title>
+    - hiveserver2
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

@@ -1,0 +1,28 @@
+id: instacart-phish
+info:
+  name: Instacart phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - instacart
+  - food-delivery
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Instacart | Grocery Delivery or Pickup from Local Stores Near You
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"instacart.com")'
+    condition: and

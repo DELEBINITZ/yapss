@@ -1,0 +1,26 @@
+id: aspnetcore-dev-env
+info:
+  name: ASP.NET Core Development Environment - Exposure
+  severity: info
+  tags:
+  - misconfig
+  - aspnetcore
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Error'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ASPNETCORE_ENVIRONMENT
+    - <environment include="Development">

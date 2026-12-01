@@ -1,0 +1,23 @@
+id: dateinasia
+info:
+  name: Dateinasia User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-dating
+  - dateinasia
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.dateinasia.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - About me

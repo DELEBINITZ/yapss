@@ -1,0 +1,27 @@
+id: pre-commit-config
+info:
+  name: Pre-commit Configuration File - Detect
+  severity: info
+  tags:
+  - exposure
+  - devops
+  - config
+  - cicd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.pre-commit-config.yaml'
+  - '{{BaseURL}}/pre-commit-config.yaml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'repos:'
+    - 'hooks:'
+    - 'rev:'
+  - type: status
+    status:
+    - 200

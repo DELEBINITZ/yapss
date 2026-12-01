@@ -1,0 +1,21 @@
+id: unauth-kafka-config-editor
+info:
+  name: Kafka Config Editor - Unauthenticated Access
+  severity: high
+  tags:
+  - kafka
+  - misconfig
+  - unauth
+  - dashboard
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Config Editor", "Current Config", "Update Config")
+    - status_code == 200
+    condition: and

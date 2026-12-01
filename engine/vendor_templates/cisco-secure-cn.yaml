@@ -1,0 +1,25 @@
+id: cisco-secure-cn
+info:
+  name: Cisco Secure CN Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cisco
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Cisco Secure CN</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - cisco

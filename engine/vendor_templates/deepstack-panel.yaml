@@ -1,0 +1,27 @@
+id: deepstack-panel
+info:
+  name: DeepStack AI Server Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - deepstack
+  - ai
+  - computer-vision
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DeepStack Activated
+    - deepstack.cc
+    - <title>DeepStack</title>
+  - type: status
+    status:
+    - 200

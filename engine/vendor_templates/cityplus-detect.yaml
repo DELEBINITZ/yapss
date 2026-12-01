@@ -1,0 +1,20 @@
+id: cityplus-detect
+info:
+  name: CityPlus - Detect
+  severity: info
+  tags:
+  - cityplus
+  - municipality
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>CityPlus")
+    - status_code == 200
+    condition: and

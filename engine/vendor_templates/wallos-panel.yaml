@@ -1,0 +1,23 @@
+id: wallos-panel
+info:
+  name: Wallos Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - wallos
+  - subscription
+  - selfhosted
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "<title>Wallos - Subscription", "content=\"Wallos", "title=\"Wallos")
+    - contains(body, "styles/login.css")
+    - status_code == 200
+    condition: and

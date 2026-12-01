@@ -1,0 +1,32 @@
+id: openvpn-monitor
+info:
+  name: OpenVPN Monitor - Detect
+  severity: info
+  tags:
+  - openvpn
+  - disclosure
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/openvpn-monitor/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - OpenVPN Status Monitor
+    - Username
+    - VPN IP
+    - Remote IP
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

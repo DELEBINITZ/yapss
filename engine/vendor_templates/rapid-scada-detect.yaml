@@ -1,0 +1,26 @@
+id: rapid-scada-detect
+info:
+  name: Rapid SCADA - Detect
+  severity: info
+  tags:
+  - rapid-scada
+  - tech
+  - scada
+  - ics
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Login - Rapid SCADA</title>
+    - href="https://rapidscada.org"
+    - /js/scada-common.js
+  - type: status
+    status:
+    - 200

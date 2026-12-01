@@ -1,0 +1,31 @@
+id: graphql-wpgraphql-detect
+info:
+  name: Graphql wpgraphql Detect
+  severity: info
+  tags:
+  - tech
+  - graphql
+  - wordpress
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/graphql'
+  - '{{BaseURL}}/api/graphql'
+  - '{{BaseURL}}/query'
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 400
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Syntax Error: Expected Name, found $'
+  body: '{"query":"query { alias1$1:__typename }"}'
+fingerprint:
+  technologies:
+  - wordpress

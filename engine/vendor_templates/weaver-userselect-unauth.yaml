@@ -1,0 +1,25 @@
+id: weaver-userselect-unauth
+info:
+  name: OA E-Office UserSelect Unauthorized Access
+  severity: high
+  tags:
+  - weaver
+  - e-office
+  - oa
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/UserSelect/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - "<title>\u9009\u62E9\u4EBA\u5458</title>"
+    - /UserSelect/dept.php
+  - type: status
+    status:
+    - 200

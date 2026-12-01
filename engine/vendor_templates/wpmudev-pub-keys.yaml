@@ -1,0 +1,27 @@
+id: wpmudev-pub-keys
+info:
+  name: Wpmudev Dashboard Pub Key
+  severity: medium
+  tags:
+  - wordpress
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wpmudev-updates/keys/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of /
+    - .pub
+    - wpmudev
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

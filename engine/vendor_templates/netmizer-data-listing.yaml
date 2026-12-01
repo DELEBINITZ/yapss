@@ -1,0 +1,29 @@
+id: netmizer-data-listing
+info:
+  name: NetMizer LogManagement System Data - Directory Exposure
+  severity: high
+  tags:
+  - netmizer
+  - exposure
+  - listing
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/data/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of /data
+    - bin/
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

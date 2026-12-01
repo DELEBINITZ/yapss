@@ -1,0 +1,28 @@
+id: workspace-one-uem-ssp
+info:
+  name: VMware Workspace ONE UEM Airwatch Self-Service Portal - Detect
+  severity: info
+  tags:
+  - panel
+  - workspaceone
+  - vmware
+  - airwatch
+  - ssp
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/MyDevice/Login'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Self-Service Portal
+    - AirWatch
+fingerprint:
+  technologies:
+  - vmware

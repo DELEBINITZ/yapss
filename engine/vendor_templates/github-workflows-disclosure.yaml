@@ -1,0 +1,25 @@
+id: github-workflows-disclosure
+info:
+  name: Github Workflow Disclosure
+  severity: medium
+  tags:
+  - exposure
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - '(?m)^\s*"?on"?:'
+    - '(?m)^\s*"?jobs"?:'
+    - '(?m)^\s*"?steps"?:'
+    - '(?m)^\s*- "?uses"?:'
+  - type: status
+    status:
+    - 200

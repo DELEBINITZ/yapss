@@ -1,0 +1,30 @@
+id: edelbrock-phish
+info:
+  name: Edelbrock phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - edelbrock
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Edelbrock
+    - Edelbrock is the most respected name in performance! Since 1938, Edelbrock has manufactured its core products in the
+      USA for quality and performance.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"edelbrock.com")'
+    condition: and

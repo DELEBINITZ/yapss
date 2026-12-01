@@ -1,0 +1,24 @@
+id: druid-monitor
+info:
+  name: Alibaba Druid Monitor Unauthorized Access
+  severity: high
+  tags:
+  - druid
+  - alibaba
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/druid/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Druid Stat Index</title>
+  - type: status
+    status:
+    - 200

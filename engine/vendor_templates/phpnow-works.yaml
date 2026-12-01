@@ -1,0 +1,24 @@
+id: phpnow-works
+info:
+  name: PHPnow works - Exposure
+  severity: low
+  tags:
+  - misconfig
+  - phpnow
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>PHPnow Works!</title>
+    - Server Information
+  - type: status
+    status:
+    - 200

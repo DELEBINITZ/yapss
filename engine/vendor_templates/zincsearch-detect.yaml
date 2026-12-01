@@ -1,0 +1,28 @@
+id: zincsearch-detect
+info:
+  name: ZincSearch - Detect
+  severity: info
+  tags:
+  - tech
+  - zincsearch
+  - search
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ZincSearch</title>
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - \./assets/index[.-][A-Za-z0-9_-]+\.js
+  - type: status
+    status:
+    - 200

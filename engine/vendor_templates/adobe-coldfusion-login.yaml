@@ -1,0 +1,28 @@
+id: adobe-coldfusion-login
+info:
+  name: Adobe ColdFusion Component Browser Login Panel
+  severity: info
+  tags:
+  - panel
+  - adobe
+  - coldfusion
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/CFIDE/componentutils/login.cfm'
+  - '{{BaseURL}}/cfide/componentutils/login.cfm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Component Browser Login</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - coldfusion

@@ -1,0 +1,32 @@
+id: justboil-me-image-upload
+info:
+  name: JustBoil.me Images Plugin - Exposed Image Upload
+  severity: medium
+  tags:
+  - justboil
+  - tinymce
+  - plugin
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/plugins/generic/tinymce/plugins/justboil.me/dialog-v4.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - JustBoil.me Images Plugin
+    - TinyMCE
+    - upload_infobar
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

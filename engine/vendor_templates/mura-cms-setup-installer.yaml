@@ -1,0 +1,24 @@
+id: mura-cms-setup-installer
+info:
+  name: Mura CMS Setup Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - mura-cms
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Mura CMS - Setup
+  - type: status
+    status:
+    - 200

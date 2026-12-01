@@ -1,0 +1,23 @@
+id: seagate-nas-login
+info:
+  name: Seagate NAS Login - Detect
+  severity: info
+  tags:
+  - panel
+  - seagate
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Seagate NAS - SEAGATE
+  - type: status
+    status:
+    - 200

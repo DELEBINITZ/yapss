@@ -1,0 +1,27 @@
+id: proton-phish
+info:
+  name: proton phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - proton
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Proton Account: Sign-in'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"proton.me")'
+    condition: and

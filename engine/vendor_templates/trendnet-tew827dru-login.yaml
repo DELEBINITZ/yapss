@@ -1,0 +1,23 @@
+id: trendnet-tew827dru-login
+info:
+  name: TRENDnet TEW-827DRU Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - router
+  - trendnet
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - var model = "TEW-827DRU";
+  - type: status
+    status:
+    - 200

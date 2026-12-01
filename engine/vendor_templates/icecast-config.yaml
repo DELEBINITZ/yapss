@@ -1,0 +1,22 @@
+id: icecast-config
+info:
+  name: Icecast Config - File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - icecast
+  - config
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/icecast.xml'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/xml")
+    - contains_all(body, "<hostname>","<fileserve>")
+    condition: and

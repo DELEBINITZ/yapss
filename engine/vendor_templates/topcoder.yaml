@@ -1,0 +1,23 @@
+id: topcoder
+info:
+  name: Topcoder User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - topcoder
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://profiles.topcoder.com/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Topcoder Top Technology Talent On-Demand

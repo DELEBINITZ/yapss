@@ -1,0 +1,28 @@
+id: docusign-phish
+info:
+  name: DocuSign phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - docusign
+  - esignature
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'title>Docusign | #1 in Electronic Signature and Intelligent Agreement Management'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"docusign.com")'
+    condition: and

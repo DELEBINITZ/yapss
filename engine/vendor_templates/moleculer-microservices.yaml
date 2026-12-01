@@ -1,0 +1,30 @@
+id: moleculer-microservices
+info:
+  name: Moleculer Microservices Project
+  severity: low
+  tags:
+  - misconfig
+  - microservice
+  - moleculer
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Moleculer Microservices Project
+    - Service/Action name
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

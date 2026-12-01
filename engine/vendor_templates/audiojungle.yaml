@@ -1,0 +1,23 @@
+id: audiojungle
+info:
+  name: Audiojungle User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-music
+  - audiojungle
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://audiojungle.net/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s profile on AudioJungle

@@ -1,0 +1,29 @@
+id: sofi-phish
+info:
+  name: SoFi phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - sofi
+  - fintech
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SoFi
+    - '<title>SoFi: Banking, Loans, Invest, Credit Card, &amp; Mortgages'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"sofi.com")'
+    condition: and

@@ -1,0 +1,25 @@
+id: sharepoint-layouts-disclosure
+info:
+  name: Microsoft SharePoint - Layouts Disclosure
+  severity: low
+  tags:
+  - sharepoint
+  - microsoft
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_layouts/15/viewlsts.aspx'
+  - '{{BaseURL}}/_layouts/viewlsts.aspx'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Site Contents","Libraries") || contains_all(body, "All Site Content","accessible mode")
+    condition: and
+fingerprint:
+  technologies:
+  - sharepoint

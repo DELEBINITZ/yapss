@@ -1,0 +1,26 @@
+id: unauthenticated-tensorboard
+info:
+  name: Tensorflow Tensorboard - Unauthenticated Access
+  severity: high
+  tags:
+  - tensorflow
+  - tensorboard
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/data/plugins_listing'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - scalars
+    - loading_mechanism
+    - custom_scalars
+  - type: status
+    status:
+    - 200

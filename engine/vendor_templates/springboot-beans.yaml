@@ -1,0 +1,34 @@
+id: springboot-beans
+info:
+  name: Detect Springboot Beans Actuator
+  severity: low
+  tags:
+  - springboot
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/beans'
+  - '{{BaseURL}}/actuator/beans'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"type"'
+    - '"beans"'
+    - '"dependencies"'
+    - '"scope"'
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - application/vnd.spring-boot.actuator
+    - application/vnd.spring-boot.actuator.v1+json

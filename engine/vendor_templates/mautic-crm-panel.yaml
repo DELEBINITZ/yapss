@@ -1,0 +1,25 @@
+id: mautic-crm-panel
+info:
+  name: Mautic CRM Login Panel - Detect
+  severity: info
+  tags:
+  - tech
+  - mautic
+  - crm
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/s/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Mautic</title>
+    - var mauticBasePath
+  - type: status
+    status:
+    - 200

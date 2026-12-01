@@ -1,0 +1,24 @@
+id: posthog-admin-panel
+info:
+  name: PostHog Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - posthog
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login?next=/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>PostHog</title>
+    - content="PostHog
+    - POSTHOG_HOST
+  - type: status
+    status:
+    - 200

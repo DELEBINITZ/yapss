@@ -1,0 +1,24 @@
+id: onedev-panel
+info:
+  name: OneDev Panel - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - onedev
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/~login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - OneDev
+    - Git Server
+  - type: status
+    status:
+    - 200

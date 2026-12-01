@@ -1,0 +1,24 @@
+id: netscaler-aaa-login
+info:
+  name: NetScaler AAA Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - netscaler
+  - login
+  - edb
+  - citrix
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/logon/LogonPoint/tmindex.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - NetScaler AAA</title>
+    - _ctxstxt_NetscalerAAA

@@ -1,0 +1,24 @@
+id: aruba-airwave-panel
+info:
+  name: Aruba AirWave Management Platform - Login Panel
+  severity: info
+  tags:
+  - panel
+  - aruba
+  - airwave
+  - network-management
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"short_product_name" : "AMP"'
+    - '"product_name" : "AirWave Management Platform"'
+  - type: status
+    status:
+    - 200

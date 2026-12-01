@@ -1,0 +1,24 @@
+id: gilacms-detect
+info:
+  name: GilaCMS Detect
+  severity: info
+  tags:
+  - tech
+  - gilacms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/user'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Homepage | Gila CMS
+    - <meta name="generator" content="Gila CMS">
+  - type: status
+    status:
+    - 200

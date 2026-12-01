@@ -1,0 +1,23 @@
+id: drupal-eol
+info:
+  name: Drupal End-of-Life - Detect
+  severity: info
+  tags:
+  - tech
+  - drupal
+  - eol
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/core/CHANGELOG.txt'
+  - '{{BaseURL}}/CHANGELOG.txt'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(version, '<10.0.0')
+    condition: and
+fingerprint:
+  technologies:
+  - drupal

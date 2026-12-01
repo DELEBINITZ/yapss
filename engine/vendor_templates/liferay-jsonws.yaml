@@ -1,0 +1,29 @@
+id: liferay-jsonws
+info:
+  name: Liferay /api/jsonws - API Exposed
+  severity: low
+  tags:
+  - liferay
+  - exposure
+  - api
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/jsonws'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - .*<title>json-web-services-api<\/title>.*
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

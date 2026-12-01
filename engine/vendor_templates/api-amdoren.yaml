@@ -1,0 +1,19 @@
+id: api-amdoren
+info:
+  name: Amdoren API Test
+  severity: info
+  tags:
+  - token-spray
+  - amdoren
+requests:
+- method: GET
+  path:
+  - https://www.amdoren.com/api/currency.php?api_key={{token}}&from=USD&to=EUR
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"error" : 0'
+    - '"error_message" : "-"'

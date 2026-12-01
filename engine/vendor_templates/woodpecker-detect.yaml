@@ -1,0 +1,20 @@
+id: woodpecker-detect
+info:
+  name: Woodpecker - Detect
+  severity: info
+  tags:
+  - tech
+  - woodpecker
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web-config.js'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "window.woodpecker_")
+    condition: and

@@ -1,0 +1,23 @@
+id: hubski
+info:
+  name: Hubski User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - hubski
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://hubski.com/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '''s profile'

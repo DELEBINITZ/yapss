@@ -1,0 +1,29 @@
+id: mastercard-phish
+info:
+  name: Mastercard phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - mastercard
+  - credit-card
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Mastercard
+    - <title>Mastercard - A global technology company in the payments industry
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"mastercard.com")'
+    condition: and

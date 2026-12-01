@@ -1,0 +1,22 @@
+id: secmail-detect
+info:
+  name: SecMail Login Panel - Detect
+  severity: info
+  tags:
+  - secmail
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/SecMail/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Path=/SecMail
+  - type: status
+    status:
+    - 200

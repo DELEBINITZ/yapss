@@ -1,0 +1,28 @@
+id: coming-soon-page-detect
+info:
+  name: Coming Soon Page Detect
+  severity: info
+  tags:
+  - tech
+  - default-page
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Coming Soon
+    - Future home of something quite cool.
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

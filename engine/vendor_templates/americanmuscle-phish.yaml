@@ -1,0 +1,28 @@
+id: americanmuscle-phish
+info:
+  name: AmericanMuscle phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - americanmuscle
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Performance Muscle Car Parts & Accessories | AmericanMuscle
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"americanmuscle.com")'
+    condition: and

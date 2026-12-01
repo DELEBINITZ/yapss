@@ -1,0 +1,32 @@
+id: redmine-issues-exposure
+info:
+  name: Redmine Issues - Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - redmine
+  - exposure
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/issues.json'
+  - '{{BaseURL}}/issues.json?limit=25'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"issues":'
+    - '"total_count":'
+    - '"project":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

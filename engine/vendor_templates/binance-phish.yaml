@@ -1,0 +1,29 @@
+id: binance-phish
+info:
+  name: Binance phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - binance
+  - crypto
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Binance
+    - "Binance: The World\u2019s Most Trusted Cryptocurrency Exchange to Buy, Trade &amp; Invest in Crypto"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"binance.com")'
+    condition: and

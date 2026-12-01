@@ -1,0 +1,20 @@
+id: typemill-detect
+info:
+  name: TypeMill - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - typemill
+  - cms
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains(tolower(all_headers), ''x-powered-by: typemill'')'
+    - status_code == 200
+    condition: and

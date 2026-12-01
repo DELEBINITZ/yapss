@@ -1,0 +1,27 @@
+id: python-requirements-disclosure
+info:
+  name: Python Requirements File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - python
+  - config
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/requirements.txt'
+  - '{{BaseURL}}/requirements/requirements.txt'
+  - '{{BaseURL}}/app/requirements.txt'
+  - '{{BaseURL}}/src/requirements.txt'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "text/plain")
+    - contains_any(body, "==", ">=", "<=", "~=")
+    - '!contains(body, "<!DOCTYPE") && !contains(body, "<html") && !contains(body, "{\"props\"") && !contains(body, "<script")'
+    - len(body) > 10 && len(body) < 20000
+    condition: and

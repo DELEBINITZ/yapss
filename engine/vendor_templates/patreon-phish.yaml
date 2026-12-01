@@ -1,0 +1,28 @@
+id: patreon-phish
+info:
+  name: Patreon phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - patreon
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Patreon is the best place to build community with your biggest fans, share exclusive work, and turn your passion into
+      a lasting creative business.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"patreon.com")'
+    condition: and

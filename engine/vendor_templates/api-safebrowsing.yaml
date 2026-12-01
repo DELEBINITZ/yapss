@@ -1,0 +1,25 @@
+id: api-safebrowsing
+info:
+  name: Google Safe Browsing API Test
+  severity: info
+  tags:
+  - token-spray
+  - google
+  - safebrowsing
+requests:
+- raw:
+  - 'POST https://safebrowsing.googleapis.com/v4/threatListUpdates:fetch?key={{token}} HTTP/1.1
+
+    Host: safebrowsing.googleapis.com
+
+    Content-Type: application/json
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"clientId"'
+    - '"clientVersion"'

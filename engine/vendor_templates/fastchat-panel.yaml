@@ -1,0 +1,26 @@
+id: fastchat-panel
+info:
+  name: FastChat Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fastchat
+  - llm
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Chat with Open Large Language Models
+    - notice_markdown
+  - type: status
+    status:
+    - 200

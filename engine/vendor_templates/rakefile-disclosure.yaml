@@ -1,0 +1,34 @@
+id: rakefile-disclosure
+info:
+  name: Rakefile - File Disclosure
+  severity: info
+  tags:
+  - devops
+  - exposure
+  - rakefile
+  - config
+  - ruby
+  - rails
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Rakefile'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - application.load_tasks
+    - config/application
+  - type: word
+    part: body
+    condition: and
+    words:
+    - require
+    - desc
+    - 'task :'
+fingerprint:
+  technologies:
+  - rails

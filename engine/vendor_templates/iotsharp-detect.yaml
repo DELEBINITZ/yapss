@@ -1,0 +1,25 @@
+id: iotsharp-detect
+info:
+  name: IoTSharp - Detect
+  severity: info
+  tags:
+  - iotsharp
+  - tech
+  - iot
+  - device-management
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>IoTSharp</title>
+    - content="IoTSharp is an open-source IoT platform
+  - type: status
+    status:
+    - 200

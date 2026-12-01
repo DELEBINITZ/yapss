@@ -1,0 +1,30 @@
+id: opentsdb-status
+info:
+  name: OpenTSDB - Detect
+  severity: low
+  tags:
+  - opentsdb
+  - exposure
+  - logs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/stats?json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - tsd.connectionmgr.connections
+    - tsd.http
+    - host
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

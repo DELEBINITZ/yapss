@@ -1,0 +1,24 @@
+id: langfuse-panel
+info:
+  name: Langfuse Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - langfuse
+  - llm
+  - ai
+  - detect
+  - login
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/api/public/health'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 && contains(to_lower(body), "<title>langfuse")
+    - status_code == 200 && contains(to_lower(header), "x-langfuse-")
+    - status_code == 200 && contains_all(body, "\"status\":\"OK\"", "\"version\"") && contains(to_lower(header), "application/json")
+    condition: or

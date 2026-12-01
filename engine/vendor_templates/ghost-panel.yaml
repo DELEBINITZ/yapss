@@ -1,0 +1,22 @@
+id: ghost-panel
+info:
+  name: Ghost Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ghost
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ghost/#/signin'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Ghost Admin
+    - content="Ghost"

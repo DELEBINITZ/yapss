@@ -1,0 +1,29 @@
+id: esafenet-mysql-fileread
+info:
+  name: Esafenet CDG mysql - File Read
+  severity: high
+  tags:
+  - esafenet
+  - lfi
+  - mysql
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/CDGServer3/SQL/MYSQL/create_SmartSec_mysql.sql'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - varchar
+    - create table
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/x-sql
+  - type: status
+    status:
+    - 200

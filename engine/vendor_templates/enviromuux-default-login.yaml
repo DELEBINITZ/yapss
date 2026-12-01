@@ -1,0 +1,32 @@
+id: enviromuux-default-login
+info:
+  name: Network Technologies Inc ENVIROMUX - Default Login
+  severity: high
+  tags:
+  - default-login
+  - networktechnologies
+  - enviromux
+  - vuln
+requests:
+- raw:
+  - 'POST /goform/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"success":"true"'
+    - '"cookie":"sessionId='
+  - type: status
+    status:
+    - 200

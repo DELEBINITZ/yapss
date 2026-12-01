@@ -1,0 +1,24 @@
+id: extreme-netconfig-ui
+info:
+  name: Extreme NetConfig UI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - tech
+  - hiveos
+  - extreme
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php5'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Extreme NetConfig UI</title>
+  - type: status
+    status:
+    - 200

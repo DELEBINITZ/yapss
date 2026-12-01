@@ -1,0 +1,29 @@
+id: kubernetes-mirantis
+info:
+  name: Mirantis Kubernetes Engine Panel - Detect
+  severity: info
+  tags:
+  - tech
+  - kubernetes
+  - devops
+  - kube
+  - k8s
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Mirantis Kubernetes Engine
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - kubernetes

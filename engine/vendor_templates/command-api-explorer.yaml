@@ -1,0 +1,27 @@
+id: command-api-explorer
+info:
+  name: Command API Explorer Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/explorer.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Command API Explorer</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

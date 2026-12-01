@@ -1,0 +1,23 @@
+id: qnap-photostation-panel
+info:
+  name: QNAP Photo Station Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - photostation
+  - qnap
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/photo/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?m)<title>(.*)Photo Station(.*)<\/title>
+  - type: status
+    status:
+    - 200

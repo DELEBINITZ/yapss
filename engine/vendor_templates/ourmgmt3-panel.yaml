@@ -1,0 +1,23 @@
+id: ourmgmt3-panel
+info:
+  name: OurMGMT3 Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ourmgmt3
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/admin/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - OurMGMT3 Debug client
+  - type: status
+    status:
+    - 200

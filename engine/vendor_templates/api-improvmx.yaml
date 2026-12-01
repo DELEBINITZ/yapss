@@ -1,0 +1,25 @@
+id: api-improvmx
+info:
+  name: ImprovMX API Test
+  severity: info
+  tags:
+  - token-spray
+  - improvmx
+requests:
+- raw:
+  - 'GET https://api.improvmx.com/v3/account HTTP/1.1
+
+    Authorization: Basic {{base64('':'' + token)}}
+
+    Host: api.improvmx.com
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"billing_email":'
+    - '"cancels_on":'
+    - '"company_details":'

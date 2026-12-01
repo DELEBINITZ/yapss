@@ -1,0 +1,29 @@
+id: phuket-cms-sqli
+info:
+  name: Phuket Solution CMS - SQL Injection
+  severity: high
+  tags:
+  - phuket
+  - sqli
+  - phuket-cms
+  - vuln
+requests:
+- raw:
+  - 'GET /properties-list.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'GET /properties-list.php?property-types=%27 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code_2 == 200
+    - contains(content_type_2, "text/html")
+    - contains(body_2, "You have an error in your SQL syntax") && contains(body_1, "Phuket Solution")
+    condition: and

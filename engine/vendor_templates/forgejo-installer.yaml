@@ -1,0 +1,23 @@
+id: forgejo-installer
+info:
+  name: Forgejo Installation Page - Exposure
+  severity: high
+  tags:
+  - install
+  - Forgejo
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Installation - Forgejo: Beyond coding. We Forge.</title>'
+  - type: status
+    status:
+    - 200

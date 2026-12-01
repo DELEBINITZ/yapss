@@ -1,0 +1,23 @@
+id: netsus-server-login
+info:
+  name: NetSUS Server Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - netsus
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webadmin/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>NetSUS Server Login</title>
+  - type: status
+    status:
+    - 200

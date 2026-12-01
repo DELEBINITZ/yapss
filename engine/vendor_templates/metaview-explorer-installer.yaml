@@ -1,0 +1,24 @@
+id: metaview-explorer-installer
+info:
+  name: MetaView Explorer Installer
+  severity: info
+  tags:
+  - misconfig
+  - metaview
+  - installer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - MetaView Explorer
+    - (InstallAnywhere Web Installer)
+  - type: status
+    status:
+    - 200

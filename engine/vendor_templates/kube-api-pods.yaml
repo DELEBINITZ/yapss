@@ -1,0 +1,29 @@
+id: kube-api-pods
+info:
+  name: Kube API Pods
+  severity: info
+  tags:
+  - tech
+  - k8s
+  - kubernetes
+  - devops
+  - kube
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/namespaces/default/pods'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"PodList":'
+    - '"items":'
+fingerprint:
+  technologies:
+  - kubernetes

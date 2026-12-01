@@ -1,0 +1,29 @@
+id: aem-dump-contentnode
+info:
+  name: AEM Dump Content Node Properties
+  severity: medium
+  tags:
+  - misconfig
+  - aem
+  - adobe
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/content.infinity.json'
+  - '{{BaseURL}}/{{path}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"rep:privileges":['
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

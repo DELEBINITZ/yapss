@@ -1,0 +1,20 @@
+id: api-netlify
+info:
+  name: Netlify API Test
+  severity: info
+  tags:
+  - token-spray
+  - netlify
+requests:
+- method: GET
+  path:
+  - https://api.netlify.com/api/v1/sites
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id":'
+    - '"premium":'
+    - '"claimed":'

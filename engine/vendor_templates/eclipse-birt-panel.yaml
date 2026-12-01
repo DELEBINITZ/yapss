@@ -1,0 +1,27 @@
+id: eclipse-birt-panel
+info:
+  name: Eclipse BIRT Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - eclipsebirt
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/reportviewer/'
+  - '{{BaseURL}}/birt/'
+  - '{{BaseURL}}/birt-viewer/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - alt="Eclipse Logo
+    - Eclipse BIRT Home
+  - type: status
+    status:
+    - 200

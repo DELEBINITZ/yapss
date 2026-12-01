@@ -1,0 +1,26 @@
+id: stalwart-mail-server-detect
+info:
+  name: Stalwart Mail Server - Detect
+  severity: info
+  tags:
+  - tech
+  - stalwart
+  - mail-server
+  - mail
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Stalwart Management</title>
+    - TrunkApplicationStarted
+    - _bg.wasm
+  - type: status
+    status:
+    - 200

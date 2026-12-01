@@ -1,0 +1,29 @@
+id: zqnb-educationcloud-exposure
+info:
+  name: ZhongQing Education Cloud Platform - Information Exposure
+  severity: high
+  tags:
+  - exposure
+  - zqnb
+  - education
+  - cloud
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/TeacherQuery/SearchTeacherInSiteWithPagerRecords'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - LoginName
+    - UserAvatar
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

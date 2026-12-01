@@ -1,0 +1,23 @@
+id: backdrop-cms-detect
+info:
+  name: Backdrop CMS - Detect
+  severity: info
+  tags:
+  - tech
+  - backdrop
+  - cms
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/core/profiles/testing/testing.info'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Added by Backdrop CMS packaging script
+    - 'X-Generator: Backdrop CMS'

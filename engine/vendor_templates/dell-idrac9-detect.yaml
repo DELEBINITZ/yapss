@@ -1,0 +1,23 @@
+id: dell-idrac9-detect
+info:
+  name: Detect Dell iDRAC9
+  severity: info
+  tags:
+  - tech
+  - dell
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sysmgmt/2015/bmc/info'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"BuildVersion"'
+    - '"SystemModelName"'
+  - type: status
+    status:
+    - 200

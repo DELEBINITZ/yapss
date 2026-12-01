@@ -1,0 +1,29 @@
+id: exagrid-manager-panel
+info:
+  name: ExaGrid Manager Login Panel - Detect
+  severity: info
+  tags:
+  - exagrid
+  - manager
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ExaGrid Manager
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

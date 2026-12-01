@@ -1,0 +1,27 @@
+id: Chase-phish
+info:
+  name: Chase phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - Chase
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Credit Card, Mortgage, Banking, Auto | Chase Online | Chase.com
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"chase.com")'
+    condition: and

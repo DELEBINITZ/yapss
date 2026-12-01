@@ -1,0 +1,24 @@
+id: openemr-setup-installer
+info:
+  name: OpenEMR Setup Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - openemr
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OpenEMR Setup Tool</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,21 @@
+id: opnsense-panel
+info:
+  name: OPNsense Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - detect
+  - opnsense
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "| OPNsense</title>")
+    - status_code == 200
+    condition: and

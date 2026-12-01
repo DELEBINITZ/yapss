@@ -1,0 +1,28 @@
+id: fortinet-fortimanager-panel
+info:
+  name: Fortinet FortiManager Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fortinet
+  - fortios
+  - fortimanager
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/p/login/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - FortiManager
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - fortios

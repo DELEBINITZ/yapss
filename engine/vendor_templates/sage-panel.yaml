@@ -1,0 +1,24 @@
+id: sage-panel
+info:
+  name: Sage X3 Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sage
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login/page'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Sage  X3</title>
+    - '''/auth/sage-id/registerStart'''
+  - type: status
+    status:
+    - 200

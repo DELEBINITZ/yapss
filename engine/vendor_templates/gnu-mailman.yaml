@@ -1,0 +1,27 @@
+id: gnu-mailman
+info:
+  name: GNU Mailman Panel - Detect
+  severity: info
+  tags:
+  - exposure
+  - mailman
+  - panel
+  - gnu
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mailman/listinfo'
+  - '{{BaseURL}}/listinfo'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Mailing Lists
+    - Description
+    - list
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: webswing-api-version-detect
+info:
+  name: WebSwing REST API Version - Detection
+  severity: info
+  tags:
+  - webswing
+  - rest
+  - api
+  - version
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/rest/version'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - webswing.org
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: rsi
+info:
+  name: Rsi User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - rsi
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://robertsspaceindustries.com/citizens/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CITIZEN DOSSIER

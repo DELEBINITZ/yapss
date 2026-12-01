@@ -1,0 +1,25 @@
+id: ipplan-detect
+info:
+  name: IPPlan - Detect
+  severity: info
+  tags:
+  - tech
+  - ipplan
+  - ipam
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>IPPlan - Main Menu</title>
+    - /menus/libjs/layersmenu
+  - type: status
+    status:
+    - 200

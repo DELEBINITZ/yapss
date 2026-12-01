@@ -1,0 +1,25 @@
+id: spiderfoot
+info:
+  name: SpiderFoot Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - tech
+  - spiderfoot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>SpiderFoot
+    - support@spiderfoot.net
+  - type: status
+    status:
+    - 200

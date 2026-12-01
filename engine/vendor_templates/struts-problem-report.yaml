@@ -1,0 +1,28 @@
+id: struts-problem-report
+info:
+  name: Apache Struts Dev Mode - Detect
+  severity: low
+  tags:
+  - struts
+  - debug
+  - edb
+  - exposure
+  - apache
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Struts Problem Report</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

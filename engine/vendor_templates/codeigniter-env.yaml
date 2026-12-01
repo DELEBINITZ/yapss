@@ -1,0 +1,24 @@
+id: codeigniter-env
+info:
+  name: Codeigniter - .env File Discovery
+  severity: high
+  tags:
+  - config
+  - exposure
+  - codeigniter
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?m)^APP_(NAME|ENV|KEY|DEBUG|URL|PASSWORD)
+    - (?m)^DB_(HOST|PASSWORD|DATABASE)
+  - type: status
+    status:
+    - 200

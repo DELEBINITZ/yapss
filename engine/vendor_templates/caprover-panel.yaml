@@ -1,0 +1,21 @@
+id: caprover-panel
+info:
+  name: CapRover - Panel
+  severity: info
+  tags:
+  - panel
+  - caprover
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "<title>CapRover | Server Dashboard</title>")
+    condition: and

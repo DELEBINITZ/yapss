@@ -1,0 +1,30 @@
+id: api-scrapingant
+info:
+  name: ScrapingAnt API Test
+  severity: info
+  tags:
+  - token-spray
+  - scrapingant
+requests:
+- raw:
+  - 'POST https://api.scrapingant.com/v1/general HTTP/1.1
+
+    Host: api.scrapingant.com
+
+    x-api-key: {{token}}
+
+    Content-Type: application/json
+
+
+    {"url": "https://example.com"}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"content"'
+    - '"cookies"'
+    - '"status_code"'

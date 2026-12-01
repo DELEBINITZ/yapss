@@ -1,0 +1,25 @@
+id: wso2-products-detect
+info:
+  name: WSO2 Products - Detect
+  severity: info
+  tags:
+  - tech
+  - wso2
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/services/Version'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - version.services.core.carbon.wso2.org
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wso2

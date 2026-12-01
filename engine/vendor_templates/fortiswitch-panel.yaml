@@ -1,0 +1,23 @@
+id: fortiswitch-panel
+info:
+  name: Fortiswitch Panel - Detect
+  severity: info
+  tags:
+  - login
+  - panel
+  - fortiswitch
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FortiSwitch
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: shibboleth-detect
+info:
+  name: Shibboleth SSO Detect
+  severity: info
+  tags:
+  - shibboleth
+  - sso
+  - detect
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/shibboleth-idp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Shibboleth IdP</title>
+  - type: status
+    status:
+    - 200

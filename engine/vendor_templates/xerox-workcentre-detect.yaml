@@ -1,0 +1,24 @@
+id: xerox-workcentre-detect
+info:
+  name: Xerox Workcentre Detect
+  severity: info
+  tags:
+  - tech
+  - xerox
+  - workcentre
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.dhtml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - XEROX WORKCENTRE
+    - /header.php?tab=status
+  - type: status
+    status:
+    - 200

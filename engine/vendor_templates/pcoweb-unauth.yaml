@@ -1,0 +1,26 @@
+id: pcoweb-unauth
+info:
+  name: pCOWeb - Unauth
+  severity: high
+  tags:
+  - pcoweb
+  - unauth
+  - misconfig
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config/pw_left_bar.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: and
+    words:
+    - System is using
+    - pCOWeb
+    - Configuration
+  - type: status
+    status:
+    - 200

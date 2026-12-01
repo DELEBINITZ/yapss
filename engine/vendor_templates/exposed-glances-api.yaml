@@ -1,0 +1,24 @@
+id: exposed-glances-api
+info:
+  name: Exposed Glances API
+  severity: low
+  tags:
+  - glances
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - title">Glances</title>
+    - glances.config
+    - <glances></glances>

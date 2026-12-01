@@ -1,0 +1,28 @@
+id: framer-phish
+info:
+  name: Framer phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - framer
+  - design
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Framer: Create a professional website, free. No code website builder loved by designers.'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"framer.com")'
+    condition: and

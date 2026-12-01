@@ -1,0 +1,26 @@
+id: jenkins-api-panel
+info:
+  name: Jenkins API Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - api
+  - jenkins
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - hudson.model.Hudson
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jenkins

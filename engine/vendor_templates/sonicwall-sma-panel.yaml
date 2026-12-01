@@ -1,0 +1,39 @@
+id: sonicwall-sma-panel
+info:
+  name: SonicWall Secure Mobile Access (SMA) Panel - Detection
+  severity: info
+  tags:
+  - sonicwall
+  - sma
+  - ssl-vpn
+  - vpn
+  - tech
+  - detect
+  - login
+  - panel
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  - '{{BaseURL}}/workplace/home.action'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)Server:\s*SMA/\d
+  - type: word
+    part: header
+    condition: or
+    words:
+    - EXTRAWEB_REFERER
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /__extraweb__/
+    - SonicWall
+fingerprint:
+  technologies:
+  - sonicwall

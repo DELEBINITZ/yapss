@@ -1,0 +1,23 @@
+id: palnet
+info:
+  name: Palnet User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-finance
+  - palnet
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.palnet.io/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' - PALnet'

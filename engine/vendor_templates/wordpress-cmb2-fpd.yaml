@@ -1,0 +1,33 @@
+id: wordpress-cmb2-fpd
+info:
+  name: WordPress CMB2 - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - cmb2
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/cmb2/includes/CMB2.php'
+  - '{{BaseURL}}/wp-content/plugins/cmb2/includes/CMB2_Field.php'
+  - '{{BaseURL}}/wp-content/plugins/cmb2/includes/helper-functions.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Fatal error
+    - plugins/cmb2
+    - 'Uncaught Error:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

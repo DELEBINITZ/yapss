@@ -1,0 +1,29 @@
+id: liferay-axis
+info:
+  name: Liferay /api/axis - API Exposed
+  severity: info
+  tags:
+  - misconfig
+  - exposure
+  - liferay
+  - api
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/axis'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - .*<h2>And now\.\.\. Some Services<\/h2>.*
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

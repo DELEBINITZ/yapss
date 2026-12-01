@@ -1,0 +1,21 @@
+id: aapanel-linux-panel
+info:
+  name: aaPanel Linux Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - aapanel
+  - linux
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  - '{{BaseURL}}/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "<title>aaPanel Linux panel", "Login with aaPanel Mobile", "aaPanel Linux panel")
+    condition: and

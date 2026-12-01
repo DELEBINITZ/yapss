@@ -1,0 +1,23 @@
+id: tailscale-panel
+info:
+  name: Tailscale - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - tailscale
+  - vpn
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Tailscale</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,21 @@
+id: checkmk-login
+info:
+  name: Checkmk Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - checkmk
+  - detect
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 || status_code == 401
+    - contains_any(to_lower(body), "check_mk multisite login", "checkmk", "check_mk mobile")
+    condition: and

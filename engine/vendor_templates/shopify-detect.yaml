@@ -1,0 +1,36 @@
+id: shopify-detect
+info:
+  name: Shopify Detection
+  severity: info
+  tags:
+  - shopify
+  - detect
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/robots.txt'
+  - '{{BaseURL}}/sitemap.xml'
+  - '{{BaseURL}}/admin'
+  - '{{BaseURL}}/shopify_app'
+  - '{{BaseURL}}/shopify_api'
+  - '{{BaseURL}}/favicon.ico'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - X-Shopify-Stage
+    - Powered by Shopify
+    - cdn.shopify.com
+    - Shopify Store
+    - Shopify Liquid
+  - type: status
+    status:
+    - 200
+    - 403
+fingerprint:
+  technologies:
+  - shopify

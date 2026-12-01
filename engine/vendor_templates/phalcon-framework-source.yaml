@@ -1,0 +1,24 @@
+id: phalcon-framework-source
+info:
+  name: Phalcon Framework - Source Code Leakage
+  severity: high
+  tags:
+  - exposure
+  - debug
+  - phalcon
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/anything_here'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Phalcon Framework
+    - AnythingHereController
+  - type: status
+    status:
+    - 200

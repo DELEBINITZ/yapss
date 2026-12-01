@@ -1,0 +1,24 @@
+id: slurm-hpc-dashboard
+info:
+  name: Slurm HPC Dashboard - Detect
+  severity: medium
+  tags:
+  - misconfig
+  - slurm
+  - dashboard
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/slurm/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Slurm HPC Dashboard</title>
+    - content="Slurm HPC dashboard
+  - type: status
+    status:
+    - 200

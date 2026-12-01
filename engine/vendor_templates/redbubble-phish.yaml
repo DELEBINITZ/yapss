@@ -1,0 +1,29 @@
+id: redbubble-phish
+info:
+  name: Redbubble phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - redbubble
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Redbubble
+    - Over 700,000 creatives worldwide making things like shirts, stickers, phone cases, and pillows weirdly meaningful. Find
+      your thing or open your own shop.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"redbubble.com")'
+    condition: and

@@ -1,0 +1,28 @@
+id: mattermost-phish
+info:
+  name: Mattermost phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - mattermost
+  - communication
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Mattermost | Collaboration Platform for Mission Critical Work
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"mattermost.com")'
+    condition: and

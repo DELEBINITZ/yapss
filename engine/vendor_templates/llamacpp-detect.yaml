@@ -1,0 +1,30 @@
+id: llamacpp-detect
+info:
+  name: llama.cpp - Detect
+  severity: info
+  tags:
+  - tech
+  - llamacpp
+  - llm
+  - ai
+  - detect
+  - discovery
+requests:
+- raw:
+  - 'GET /health HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"status":"ok"'
+  - type: dsl
+    dsl:
+    - contains(header, "llama.cpp")
+    - status_code == 200
+    condition: and

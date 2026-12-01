@@ -1,0 +1,25 @@
+id: guard-config
+info:
+  name: Guardfile Config - Detect
+  severity: info
+  tags:
+  - exposure
+  - file
+  - guard
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Guardfile'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'guard :'
+    - end
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: stirling-pdf-detect
+info:
+  name: Stirling PDF - Detect
+  severity: info
+  tags:
+  - tech
+  - stirling-pdf
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Stirling PDF
+    - <title>Stirling-PDF
+    - content="Stirling PDF
+    - window.stirlingPDF
+  - type: status
+    status:
+    - 200

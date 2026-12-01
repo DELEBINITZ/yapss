@@ -1,0 +1,29 @@
+id: jira-setup
+info:
+  name: Atlassian JIRA Setup - Installer
+  severity: high
+  tags:
+  - misconfig
+  - jira
+  - atlassian
+  - installer
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/secure/SetupMode!default.jspa'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - JIRA - JIRA setup
+    - jira.webresources:jira-setup"
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jira

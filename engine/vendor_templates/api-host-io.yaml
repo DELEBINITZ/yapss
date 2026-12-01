@@ -1,0 +1,20 @@
+id: api-host-io
+info:
+  name: host.io API Test
+  severity: info
+  tags:
+  - token-spray
+  - hostio
+requests:
+- method: GET
+  path:
+  - https://host.io/api/full/facebook.com?token=${{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"domain"'
+    - '"rank"'
+    - '"url"'

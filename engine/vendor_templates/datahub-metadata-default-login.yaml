@@ -1,0 +1,30 @@
+id: datahub-metadata-default-login
+info:
+  name: DataHub Metadata - Default Login
+  severity: high
+  tags:
+  - datahub
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /logIn HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"username":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: actor=urn:li:corpuser:datahub;'
+  - type: status
+    status:
+    - 200

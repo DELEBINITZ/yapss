@@ -1,0 +1,29 @@
+id: gocd-encryption-key
+info:
+  name: GoCd Encryption Key
+  severity: low
+  tags:
+  - go
+  - gocd
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/go/add-on/business-continuity/api/cipher.aes'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - ([a-z0-9]){32}
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain

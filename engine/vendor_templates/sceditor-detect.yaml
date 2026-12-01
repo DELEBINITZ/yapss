@@ -1,0 +1,23 @@
+id: sceditor-detect
+info:
+  name: SCEditor Detect
+  severity: info
+  tags:
+  - tech
+  - sceditor
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Ticket BBCode editor - SCEditor</title>
+    - title="SCEditor"
+  - type: status
+    status:
+    - 200

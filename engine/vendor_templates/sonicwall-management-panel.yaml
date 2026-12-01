@@ -1,0 +1,23 @@
+id: sonicwall-management-panel
+info:
+  name: SonicWall Management Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sonicwall
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SonicWall - Authentication</title>
+    - SonicWall Administrator
+fingerprint:
+  technologies:
+  - sonicwall

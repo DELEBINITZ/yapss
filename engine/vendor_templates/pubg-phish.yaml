@@ -1,0 +1,28 @@
+id: pubg-phish
+info:
+  name: PUBG phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - pubg
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PUBG
+    - '<title>PUBG: BATTLEGROUNDS'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"pubg.com")'
+    condition: and

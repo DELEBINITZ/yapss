@@ -1,0 +1,21 @@
+id: sekolahku-cms-detect
+info:
+  name: Sekolahku CMS - Detect
+  severity: info
+  tags:
+  - tech
+  - sekolahku
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - sekolahku.web.id
+    - CMS Sekolahku

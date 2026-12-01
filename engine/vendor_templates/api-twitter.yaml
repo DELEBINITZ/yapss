@@ -1,0 +1,19 @@
+id: api-twitter
+info:
+  name: Twitter API Test
+  severity: info
+  tags:
+  - token-spray
+  - twitter
+requests:
+- method: GET
+  path:
+  - https://api.twitter.com/1.1/account_activity/all/subscriptions/count.json
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"account_name":'
+    - '"subscriptions_count_all":'

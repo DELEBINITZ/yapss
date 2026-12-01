@@ -1,0 +1,28 @@
+id: roundcube-webmail-portal
+info:
+  name: Roundcube webmail
+  severity: info
+  tags:
+  - roundcube
+  - portal
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/webmail/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - '"rcversion":\d\d\d\d'
+    - (?i)roundcube
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - roundcube

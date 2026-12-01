@@ -1,0 +1,24 @@
+id: plone-cms-detect
+info:
+  name: Plone CMS detect
+  severity: info
+  tags:
+  - tech
+  - plone
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<meta name="generator" content="Plone - '
+    - <div xmlns:css="http://namespaces.plone.org/diazo/css"
+    - /++plone++static/plone-compiled.css
+    - /++plone++static/tinymce-styles.css
+    - '>Powered by Plone &amp; Python</a>'

@@ -1,0 +1,29 @@
+id: milesight-system-log
+info:
+  name: Milesight Industrial Cellular Routers - Information Disclosure
+  severity: high
+  tags:
+  - milesight
+  - log
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/lang/log/system.log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - daemon.info
+    - authpriv.info
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: zoho-phish
+info:
+  name: Zoho phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - zoho
+  - business
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Zoho - Cloud Software Suite and SaaS Applications for Businesses
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"zoho.com")'
+    condition: and

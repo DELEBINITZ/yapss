@@ -1,0 +1,27 @@
+id: telegram-phish
+info:
+  name: telegram phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - telegram
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Telegram is a cloud-based mobile and desktop messaging app with a focus on security and speed.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"telegram.org")'
+    condition: and

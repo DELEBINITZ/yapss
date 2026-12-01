@@ -1,0 +1,29 @@
+id: ucmdb-default-login
+info:
+  name: Micro Focus Universal CMDB Default Login
+  severity: high
+  tags:
+  - ucmdb
+  - default-login
+  - packetstorm
+  - vuln
+requests:
+- raw:
+  - 'POST /ucmdb-ui/cms/loginRequest.do; HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    customerID=1&isEncoded=false&userName={{username}}&password={{base64(password)}}&ldapServerName=UCMDB
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - LWSSO_COOKIE_KEY

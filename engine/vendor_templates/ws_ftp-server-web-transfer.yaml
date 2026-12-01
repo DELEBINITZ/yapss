@@ -1,0 +1,20 @@
+id: ws_ftp-server-web-transfer
+info:
+  name: WS_FTP Server Web Transfer - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - ws_ftp
+  - progress
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, 'Web Transfer Client')
+    - status_code == 200
+    condition: and

@@ -1,0 +1,23 @@
+id: bonga-cams
+info:
+  name: Bonga cams User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - bonga-cams
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://pt.bongacams.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Chat p\xFAblico ao vivo de"

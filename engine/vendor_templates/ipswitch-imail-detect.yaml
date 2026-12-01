@@ -1,0 +1,20 @@
+id: ipswitch-imail-detect
+info:
+  name: Ipswitch IMail Server - Detect
+  severity: info
+  tags:
+  - tech
+  - ipswitch
+  - imail
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(header, "Ipswitch-IMail")
+    condition: and

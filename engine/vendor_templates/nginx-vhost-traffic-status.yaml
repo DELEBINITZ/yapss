@@ -1,0 +1,28 @@
+id: nginx-vhost-traffic-status
+info:
+  name: Nginx Vhost Traffic Status
+  severity: low
+  tags:
+  - status
+  - nginx
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/status'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Nginx Vhost Traffic Status
+    - Host
+    - Zone
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - nginx

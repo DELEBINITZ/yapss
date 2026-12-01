@@ -1,0 +1,25 @@
+id: unauthenticated-prtg
+info:
+  name: PRTG Traffic Grapher - Unauthenticated Access
+  severity: high
+  tags:
+  - config
+  - unauth
+  - prtg
+  - edb
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sensorlist.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PRTG Traffic Grapher
+  - type: status
+    status:
+    - 200

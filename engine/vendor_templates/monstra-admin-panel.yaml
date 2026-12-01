@@ -1,0 +1,22 @@
+id: monstra-admin-panel
+info:
+  name: Monstra Admin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - monstra
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="Monstra Admin Area
+  - type: status
+    status:
+    - 200

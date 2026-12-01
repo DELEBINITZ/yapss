@@ -1,0 +1,23 @@
+id: speaker-deck
+info:
+  name: Speaker Deck User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - speaker-deck
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://speakerdeck.com/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ) on Speaker Deck</title>

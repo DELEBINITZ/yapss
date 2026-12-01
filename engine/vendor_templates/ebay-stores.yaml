@@ -1,0 +1,23 @@
+id: ebay-stores
+info:
+  name: Ebay stores User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-shopping
+  - ebay-stores
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.ebay.com/str/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '| eBay Stores</title>'

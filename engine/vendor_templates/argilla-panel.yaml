@@ -1,0 +1,32 @@
+id: argilla-panel
+info:
+  name: Argilla Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - argilla
+  - llm
+  - ai
+  - data-labelling
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Argilla</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - argilla.io
+    - __NUXT__
+  - type: status
+    status:
+    - 200

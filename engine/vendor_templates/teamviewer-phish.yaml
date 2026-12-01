@@ -1,0 +1,27 @@
+id: teamviewer-phish
+info:
+  name: teamviewer phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - teamviewer
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "TeamViewer \u2013 The Remote Connectivity Software"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"teamviewer.com")'
+    condition: and

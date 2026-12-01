@@ -1,0 +1,24 @@
+id: inngest-detect
+info:
+  name: Inngest - Detect
+  severity: info
+  tags:
+  - tech
+  - inngest
+  - workflow
+  - orchestration
+  - automation
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "<title>Inngest Server</title>")
+    - contains(to_lower(header), "x-inngest-server-kind:")
+    condition: and

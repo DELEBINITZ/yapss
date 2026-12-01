@@ -1,0 +1,24 @@
+id: tailon-panel
+info:
+  name: Tailon Panel - Detect
+  severity: unknown
+  tags:
+  - panel
+  - tailon
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Tailon
+    - class="tailon-dark
+  - type: status
+    status:
+    - 200

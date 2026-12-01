@@ -1,0 +1,31 @@
+id: square-phish
+info:
+  name: Square phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - square
+  - payment
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sell anywhere. Diversify revenue streams. Streamline operations. Manage your staff. Get paid faster. Sign up for Square
+      today.
+    - Square Dashboard
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"squareup.com")'
+    - '!contains(host,"square.com")'
+    condition: and

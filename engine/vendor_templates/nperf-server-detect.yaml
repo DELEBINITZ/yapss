@@ -1,0 +1,26 @@
+id: nperf-server-detect
+info:
+  name: nPerf Server - Detect
+  severity: info
+  tags:
+  - tech
+  - nperf
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>nPerfServer</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Nperfserver-Remote-Endpoint
+    - nPerf/

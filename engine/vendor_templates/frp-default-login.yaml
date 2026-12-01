@@ -1,0 +1,27 @@
+id: frp-default-login
+info:
+  name: FRP Default Login
+  severity: high
+  tags:
+  - frp
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /api/proxy/tcp HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"proxies":'
+  - type: status
+    status:
+    - 200

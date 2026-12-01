@@ -1,0 +1,23 @@
+id: opcache-status-exposure
+info:
+  name: OPcache Status Page - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - status
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/opcache-status/'
+  - '{{BaseURL}}/php-opcache-status/'
+  - '{{BaseURL}}/opcache-status/opcache.php'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <th>opcache_enabled</th>
+    - <th>opcache_hit_rate</th>

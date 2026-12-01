@@ -1,0 +1,26 @@
+id: jira-detect
+info:
+  name: Jira Detect
+  severity: info
+  tags:
+  - tech
+  - panel
+  - jira
+  - atlassian
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/secure/Dashboard.jspa'
+  - '{{BaseURL}}/jira/secure/Dashboard.jspa'
+  - '{{BaseURL}}/login.jsp'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Project Management Software
+fingerprint:
+  technologies:
+  - jira

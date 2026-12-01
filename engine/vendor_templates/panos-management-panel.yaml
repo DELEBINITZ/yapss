@@ -1,0 +1,26 @@
+id: panos-management-panel
+info:
+  name: PAN-OS Management Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - panos
+  - login
+  - detect
+  - paloaltonetworks
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/php/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <TITLE>Login</TITLE>
+    - PAN_FORM_CONTENT
+  - type: status
+    status:
+    - 200

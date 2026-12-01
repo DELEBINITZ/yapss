@@ -1,0 +1,22 @@
+id: dedecms-openredirect
+info:
+  name: DedeCMS - Open Redirect
+  severity: medium
+  tags:
+  - dedecms
+  - redirect
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/plus/download.php?open=1&link=aHR0cHM6Ly9pbnRlcmFjdC5zaA=='
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Location: https://interact.sh'
+  - type: status
+    status:
+    - 302

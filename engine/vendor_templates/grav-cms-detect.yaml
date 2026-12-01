@@ -1,0 +1,25 @@
+id: grav-cms-detect
+info:
+  name: Grav CMS Detect
+  severity: info
+  tags:
+  - tech
+  - grav
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: grav-site-'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="generator" content="GravCMS" />

@@ -1,0 +1,24 @@
+id: gladinet-centrestack-panel
+info:
+  name: CentreStack Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - centrestack
+  - login
+  - gladinet
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/portal/loginpage.aspx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CentreStack - Login
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: myq-panel
+info:
+  name: MyQ Print Server Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - myq
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/en'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>MyQ
+    - Wsf_App
+  - type: status
+    status:
+    - 200

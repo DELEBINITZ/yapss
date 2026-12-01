@@ -1,0 +1,24 @@
+id: easy-viserlabs-installer
+info:
+  name: Easy Installer by ViserLab - Exposure
+  severity: high
+  tags:
+  - install
+  - easy
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Easy Installer by ViserLab</title>
+  - type: status
+    status:
+    - 200

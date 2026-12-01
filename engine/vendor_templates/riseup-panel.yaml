@@ -1,0 +1,29 @@
+id: riseup-panel
+info:
+  name: Rise Up Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - riseup
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Account/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - cfg.envRiseUp
+    - imgresize.riseup.ai
+    - content.riseup.ai
+  - type: word
+    part: body
+    condition: or
+    words:
+    - login-page
+  - type: status
+    status:
+    - 200

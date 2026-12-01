@@ -1,0 +1,36 @@
+id: alfacgiapi-wordpress
+info:
+  name: alfacgiapi
+  severity: low
+  tags:
+  - wordpress
+  - listing
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-includes/ALFA_DATA/'
+  - '{{BaseURL}}/wp-content/uploads/alm_templates/ALFA_DATA/alfacgiapi/'
+  - '{{BaseURL}}/ALFA_DATA/alfacgiapi/'
+  - '{{BaseURL}}/cgi-bin/ALFA_DATA/alfacgiapi/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Index of
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /wp-content/plugins/
+    - /wp-includes/ALFA_DATA/
+    - /ALFA_DATA/alfacgiapi/
+    - /cgi-bin/ALFA_DATA/alfacgiapi/
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

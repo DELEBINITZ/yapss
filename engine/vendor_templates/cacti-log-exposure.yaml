@@ -1,0 +1,39 @@
+id: cacti-log-exposure
+info:
+  name: Cacti Log - Exposure
+  severity: medium
+  tags:
+  - cacti
+  - log
+  - exposure
+  - file
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cacti/log/cacti.log'
+  - '{{BaseURL}}/log/cacti.log'
+  - '{{BaseURL}}/cacti.log'
+  - '{{BaseURL}}/include/cacti.log'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '(?i)SYSTEM STATS: Time:'
+    - '(?i)POLLER: Poller\['
+    - (?i)Cacti\[[0-9]+\]
+    - '(?i)CMDPHP:'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SYSTEM STATS
+    - 'Method:'
+    - 'Processes:'
+    - 'Threads:'
+    - 'Hosts:'
+  - type: status
+    status:
+    - 200

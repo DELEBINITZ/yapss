@@ -1,0 +1,27 @@
+id: adobe-phish
+info:
+  name: adobe phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - adobe
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Adobe: Creative, marketing and document management solutions'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"adobe.com")'
+    condition: and

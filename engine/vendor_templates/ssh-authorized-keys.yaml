@@ -1,0 +1,29 @@
+id: ssh-authorized-keys
+info:
+  name: SSH Authorized Keys File - Detect
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - ssh
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.ssh/authorized_keys'
+  - '{{BaseURL}}/_/.ssh/authorized_keys'
+  - '{{BaseURL}}/authorized_keys'
+  - '{{BaseURL}}/.authorized_keys'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ssh-dss
+    - ssh-ed25519
+    - ssh-rsa
+    - ecdsa-sha2-nistp256
+  - type: status
+    status:
+    - 200

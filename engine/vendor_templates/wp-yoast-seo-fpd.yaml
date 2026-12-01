@@ -1,0 +1,34 @@
+id: wp-yoast-seo-fpd
+info:
+  name: WordPress Yoast SEO - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - yoast
+  - seo
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wordpress-seo/src/main.php'
+  - '{{BaseURL}}/wp-content/plugins/wordpress-seo/admin/class-admin.php'
+  - '{{BaseURL}}/wp-content/plugins/wordpress-seo/inc/class-wpseo-utils.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Fatal error
+    - /plugins/wordpress-seo
+    - 'Uncaught TypeError:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

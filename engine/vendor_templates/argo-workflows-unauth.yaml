@@ -1,0 +1,33 @@
+id: argo-workflows-unauth
+info:
+  name: Argo Workflows - Unauthenticated Dashboard
+  severity: high
+  tags:
+  - misconfig
+  - argo
+  - kubernetes
+  - unauth
+  - workflow
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/workflows/argo'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"metadata"'
+    - '"items"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - kubernetes

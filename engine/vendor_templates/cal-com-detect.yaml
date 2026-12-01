@@ -1,0 +1,22 @@
+id: cal-com-detect
+info:
+  name: Cal.com - Detect
+  severity: info
+  tags:
+  - tech
+  - cal-com
+  - calcom
+  - scheduling
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "<title>Login | Cal.com</title>", "href=\"/api/logo\"")
+    condition: and

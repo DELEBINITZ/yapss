@@ -1,0 +1,28 @@
+id: scotiabank-phish
+info:
+  name: Scotiabank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - scotiabank
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Scotiabank Global Site
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"scotiabank.com")'
+    condition: and

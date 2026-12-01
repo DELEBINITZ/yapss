@@ -1,0 +1,20 @@
+id: api-scraperapi
+info:
+  name: ScraperAPI API Test
+  severity: info
+  tags:
+  - token-spray
+  - scraperapi
+requests:
+- method: GET
+  path:
+  - http://api.scraperapi.com/account?api_key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"concurrencyLimit"'
+    - '"concurrentRequests"'
+    - '"requestLimit"'

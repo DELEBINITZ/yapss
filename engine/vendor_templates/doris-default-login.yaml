@@ -1,0 +1,38 @@
+id: doris-default-login
+info:
+  name: Apache Doris - Default Login
+  severity: high
+  tags:
+  - apache
+  - default-login
+  - doris
+  - vuln
+requests:
+- raw:
+  - 'POST /rest/v1/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{basicAuth}}
+
+    Content-Type: application/json; charset=utf-8
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - msg":"Login success!"
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

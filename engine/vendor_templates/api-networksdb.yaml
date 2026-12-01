@@ -1,0 +1,25 @@
+id: api-networksdb
+info:
+  name: NetworksDB API Test
+  severity: info
+  tags:
+  - token-spray
+  - networkdb
+requests:
+- raw:
+  - 'GET https://networksdb.io/api/key HTTP/1.1
+
+    Host: networksdb.io
+
+    X-Api-Key: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"subscription_id":'
+    - '"req_limit":'
+    - '"resets_at":'

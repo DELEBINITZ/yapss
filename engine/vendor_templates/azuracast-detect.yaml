@@ -1,0 +1,23 @@
+id: azuracast-detect
+info:
+  name: AzuraCast - Detect
+  severity: info
+  tags:
+  - azuracast
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Log In - AzuraCast</title>
+    - href="https://azuracast.com/"
+  - type: status
+    status:
+    - 200

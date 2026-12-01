@@ -1,0 +1,28 @@
+id: libretime-detect
+info:
+  name: LibreTime - Detect
+  severity: info
+  tags:
+  - libretime
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>[^<]*LibreTime</title>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /css/radio-page/radio-page.css
+    - /embed/weekly-program
+  - type: status
+    status:
+    - 200

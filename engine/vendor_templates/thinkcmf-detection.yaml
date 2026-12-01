@@ -1,0 +1,24 @@
+id: thinkcmf-detection
+info:
+  name: ThinkCMF Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - thinkcmf
+  - login
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="author" content="ThinkCMF">
+  - type: status
+    status:
+    - 200

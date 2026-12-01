@@ -1,0 +1,29 @@
+id: mathesar-detect
+info:
+  name: Mathesar - Detect
+  severity: info
+  tags:
+  - tech
+  - mathesar
+  - database
+  - postgresql
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Mathesar - Login</title>
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - /static/icons/favicon\.[a-f0-9]+\.ico
+  - type: status
+    status:
+    - 200

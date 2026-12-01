@@ -1,0 +1,24 @@
+id: kedacom-network-panel
+info:
+  name: Kedacom Network Keyboard Console Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - kedacom
+  - network
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u7F51\u7EDC\u952E\u76D8\u63A7\u5236\u53F0"
+  - type: status
+    status:
+    - 200

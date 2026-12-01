@@ -1,0 +1,28 @@
+id: pubspec-config
+info:
+  name: Pubspec YAML Configuration File - Detect
+  severity: info
+  tags:
+  - exposure
+  - devops
+  - pubsec
+  - config
+  - cicd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pubspec.yaml'
+  - '{{BaseURL}}/assets/pubspec.yaml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'version:'
+    - 'environment:'
+    - 'dependencies:'
+  - type: status
+    status:
+    - 200

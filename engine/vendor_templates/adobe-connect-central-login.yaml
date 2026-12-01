@@ -1,0 +1,23 @@
+id: adobe-connect-central-login
+info:
+  name: Adobe Connect Central Login Panel
+  severity: info
+  tags:
+  - adobe
+  - panel
+  - connect-central
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/system/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Adobe Connect Central Login</title>
+  - type: status
+    status:
+    - 200

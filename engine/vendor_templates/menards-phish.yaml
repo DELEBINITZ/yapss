@@ -1,0 +1,29 @@
+id: menards-phish
+info:
+  name: Menards phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - menards
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Menards
+    - title>Home at Menards&#174;
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"menards.com")'
+    condition: and

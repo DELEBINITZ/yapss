@@ -1,0 +1,32 @@
+id: laravel-ignition-log-viewer
+info:
+  name: Laravel Ignition - Log Viewer Information Disclosure
+  severity: medium
+  tags:
+  - laravel
+  - ignition
+  - logs
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_ignition/logs'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{"log_messages"'
+    - exception
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - laravel

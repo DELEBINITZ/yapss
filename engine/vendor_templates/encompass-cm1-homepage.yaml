@@ -1,0 +1,29 @@
+id: encompass-cm1-homepage
+info:
+  name: Encompass CM1 Home Page - Detect
+  severity: info
+  tags:
+  - misconfig
+  - encompass
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Encompass CM1 Home Page
+    - 'DIAGNOSTIC LINKS:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: bdsmlr
+info:
+  name: BDSMLR User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - bdsmlr
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.bdsmlr.com
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - login

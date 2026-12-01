@@ -1,0 +1,22 @@
+id: splunk-login
+info:
+  name: Splunk SOAR Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - splunk
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login?next=/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Splunk SOAR</title>
+  - type: status
+    status:
+    - 200

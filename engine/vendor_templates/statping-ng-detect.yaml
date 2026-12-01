@@ -1,0 +1,30 @@
+id: statping-ng-detect
+info:
+  name: Statping-ng - Detect
+  severity: info
+  tags:
+  - tech
+  - statping-ng
+  - monitoring
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*Statping[^<]* - Service Monitoring</title>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <meta name="title" content="
+    - Statping
+    - ' - Service Monitoring">'
+  - type: status
+    status:
+    - 200

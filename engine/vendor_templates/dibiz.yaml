@@ -1,0 +1,23 @@
+id: dibiz
+info:
+  name: DIBIZ User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - dibiz
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.dibiz.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - mailto:?subject=

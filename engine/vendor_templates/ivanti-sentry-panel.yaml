@@ -1,0 +1,22 @@
+id: ivanti-sentry-panel
+info:
+  name: Ivanti Sentry Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ivanti
+  - discovery
+  - login
+  - sentry
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mics/login.jsp'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Ivanti System Manager
+    - sentry

@@ -1,0 +1,25 @@
+id: couchdb-adminparty
+info:
+  name: CouchDB Admin Default - Detect
+  severity: high
+  tags:
+  - couchdb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_users/_all_docs'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - CouchDB/
+    - Erlang OTP/
+  - type: word
+    part: body
+    condition: and
+    words:
+    - total_rows
+    - offset

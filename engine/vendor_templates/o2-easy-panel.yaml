@@ -1,0 +1,25 @@
+id: o2-easy-panel
+info:
+  name: O2 Router Setup Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - o2
+  - easy
+  - iot
+  - router
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>O2 Easy Setup</title>
+  - type: status
+    status:
+    - 200

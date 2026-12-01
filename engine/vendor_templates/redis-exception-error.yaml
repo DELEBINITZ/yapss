@@ -1,0 +1,28 @@
+id: redis-exception-error
+info:
+  name: Redis Exception Connection Error Page
+  severity: low
+  tags:
+  - exposure
+  - redis
+  - logs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - redis.exceptions.ConnectionError
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 500

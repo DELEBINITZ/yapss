@@ -1,0 +1,28 @@
+id: manageengine-exchangereporter
+info:
+  name: ZOHO ManageEngine Exchange Reporter Plus Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zoho
+  - manageengine
+  - zohocorp
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/exchange/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Exchange Reporter Plus
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - manageengine

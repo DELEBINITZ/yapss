@@ -1,0 +1,31 @@
+id: keila-detect
+info:
+  name: Keila - Detect
+  severity: info
+  tags:
+  - tech
+  - keila
+  - newsletter
+  - marketing
+  - mail
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - "(?is)<title>\\s*Sign in\\s*\xB7\\s*Keila\\s*</title>"
+  - type: word
+    part: body
+    condition: and
+    words:
+    - content="Open Source Newsletters"
+    - placeholder="you@keila.io"
+  - type: status
+    status:
+    - 200

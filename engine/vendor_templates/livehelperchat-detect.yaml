@@ -1,0 +1,26 @@
+id: livehelperchat-detect
+info:
+  name: Live Helper Chat Detect
+  severity: info
+  tags:
+  - livehelperchat
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/doc/CHANGELOG.txt'
+  - '{{BaseURL}}/doc/README.txt'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)Live.Helper.Chat
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)Copyright.\(c\).2019.Remigijus.Kiminas

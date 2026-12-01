@@ -1,0 +1,34 @@
+id: springboot-integrationgraph
+info:
+  name: Springboot Actuator integrationgraph
+  severity: low
+  tags:
+  - misconfig
+  - springboot
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/integrationgraph'
+  - '{{BaseURL}}/actuator/integrationgraph'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - provider
+    - integrationPatternType
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - application/vnd.spring-boot.actuator
+    - application/vnd.spring-boot.actuator.v1+json
+    - application/vnd.spring-boot.actuator.v2+json
+    - application/vnd.spring-boot.actuator.v3+json
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: facturascripts-installer
+info:
+  name: FacturaScripts Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - facturascripts
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - FacturaScripts installer
+    - connect to the database
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

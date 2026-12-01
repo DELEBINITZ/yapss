@@ -1,0 +1,23 @@
+id: tooljet-panel
+info:
+  name: ToolJet Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - tooljet
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login?redirectTo=/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ToolJet - Dashboard
+  - type: status
+    status:
+    - 200

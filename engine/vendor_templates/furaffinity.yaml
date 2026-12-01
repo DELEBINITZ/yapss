@@ -1,0 +1,23 @@
+id: furaffinity
+info:
+  name: FurAffinity User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - furaffinity
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.furaffinity.net/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Userpage of

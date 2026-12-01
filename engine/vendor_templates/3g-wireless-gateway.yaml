@@ -1,0 +1,25 @@
+id: 3g-wireless-gateway
+info:
+  name: 3G Wireless Gateway Detection
+  severity: info
+  tags:
+  - panel
+  - router
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/htmlcode/html/indexdefault.asp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - g_i3gState
+    - g_sysinfo_sim_state
+    - g_iUID
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: parallels-hsphere-detect
+info:
+  name: Parallels H-Sphere Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - parallels
+  - hsphere
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Parallels H-Sphere</title>
+    - <TITLE>H-SPHERE</TITLE>
+  - type: status
+    status:
+    - 200

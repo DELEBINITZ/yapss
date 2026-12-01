@@ -1,0 +1,24 @@
+id: raspberry-shake-config
+info:
+  name: Raspberry Shake Config Detection
+  severity: medium
+  tags:
+  - misconfig
+  - unauth
+  - iot
+  - raspberry
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Raspberry Shake Config
+  - type: status
+    status:
+    - 200

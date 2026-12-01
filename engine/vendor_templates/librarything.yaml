@@ -1,0 +1,23 @@
+id: librarything
+info:
+  name: LibraryThing User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - librarything
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.librarything.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Collections

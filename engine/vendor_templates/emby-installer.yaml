@@ -1,0 +1,24 @@
+id: emby-installer
+info:
+  name: Emby Installation Page - Exposure
+  severity: high
+  tags:
+  - install
+  - emby
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web/index.html?start=wizard#!/wizard/wizardstart.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Auto-Install
+    - emby-elements
+  - type: status
+    status:
+    - 200

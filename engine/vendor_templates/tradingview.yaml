@@ -1,0 +1,23 @@
+id: tradingview
+info:
+  name: Tradingview User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-finance
+  - tradingview
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.tradingview.com/u/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u2014 Trading Ideas &amp;"

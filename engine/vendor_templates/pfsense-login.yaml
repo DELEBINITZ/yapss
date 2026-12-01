@@ -1,0 +1,22 @@
+id: pfsense-login
+info:
+  name: pfSense Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - pfsense
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>pfSense - Login</title>
+  - type: status
+    status:
+    - 200

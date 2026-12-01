@@ -1,0 +1,24 @@
+id: wg-easy-panel
+info:
+  name: WireGuard Easy (wg-easy) - Login Panel
+  severity: info
+  tags:
+  - panel
+  - wireguard
+  - wg-easy
+  - vpn
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - wg-easy
+  - type: status
+    status:
+    - 200

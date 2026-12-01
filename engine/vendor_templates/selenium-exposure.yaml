@@ -1,0 +1,26 @@
+id: selenium-exposure
+info:
+  name: Selenium - Node Exposure
+  severity: high
+  tags:
+  - misconfig
+  - selenium
+  - misconfiguration
+  - rce
+  - chromium
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wd/hub'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - WebDriverRequest
+    - <title>WebDriver Hub</title>
+  - type: status
+    status:
+    - 200

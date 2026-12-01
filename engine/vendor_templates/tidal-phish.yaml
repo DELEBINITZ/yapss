@@ -1,0 +1,28 @@
+id: tidal-phish
+info:
+  name: Tidal phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - tidal
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - tidal.com
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"tidal.com")'
+    condition: and

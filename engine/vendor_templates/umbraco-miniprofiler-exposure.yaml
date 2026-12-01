@@ -1,0 +1,28 @@
+id: umbraco-miniprofiler-exposure
+info:
+  name: Umbraco Mini Profiler - Exposure
+  severity: low
+  tags:
+  - umbraco
+  - miniprofiler
+  - exposure
+  - debug
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mini-profiler-resources/results'
+  - '{{BaseURL}}/umbraco/mini-profiler-resources/results'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - StartupProfiler
+    - var profiler =
+    - '"DurationMilliseconds"'
+  - type: status
+    status:
+    - 200

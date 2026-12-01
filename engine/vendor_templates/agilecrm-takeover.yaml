@@ -1,0 +1,23 @@
+id: agilecrm-takeover
+info:
+  name: AgileCRM Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - agilecrm
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sorry, this page is no longer available.

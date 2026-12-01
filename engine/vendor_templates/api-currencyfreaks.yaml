@@ -1,0 +1,20 @@
+id: api-currencyfreaks
+info:
+  name: CurrencyFreaks API Test
+  severity: info
+  tags:
+  - token-spray
+  - currencyfreaks
+requests:
+- method: GET
+  path:
+  - https://api.currencyfreaks.com/latest?apikey={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"date"'
+    - '"base"'
+    - '"rates"'

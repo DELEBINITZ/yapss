@@ -1,0 +1,29 @@
+id: pluxml-detect
+info:
+  name: PluXml - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - pluxml
+  - cms
+  - blog
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - href=["'][^"']*/themes/[^/]+/css/plucss(?:\.min)?\.css\?v=[0-9.]+
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - href=["'][^"']*/feed\.php\?rss/commentaires["']
+  - type: status
+    status:
+    - 200

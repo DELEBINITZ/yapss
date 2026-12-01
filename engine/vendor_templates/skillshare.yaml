@@ -1,0 +1,25 @@
+id: skillshare
+info:
+  name: Skill Share User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - skillshare
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.skillshare.com/en/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"username":'
+    - '"email":'
+    - '"isTopTeacher":'
+  - type: status
+    status:
+    - 200

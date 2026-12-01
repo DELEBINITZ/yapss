@@ -1,0 +1,27 @@
+id: nginx-status
+info:
+  name: Nginx Status Page
+  severity: info
+  tags:
+  - misconfig
+  - nginx
+  - status
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/nginx_status'
+  - '{{BaseURL}}/nginx-status'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Active connections:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - nginx

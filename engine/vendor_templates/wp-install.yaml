@@ -1,0 +1,27 @@
+id: wp-install
+info:
+  name: WordPress Exposed Installation
+  severity: critical
+  tags:
+  - misconfig
+  - panel
+  - wordpress
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-admin/install.php?step=1'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>WordPress &rsaquo; Installation</title>
+    - Site Title
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

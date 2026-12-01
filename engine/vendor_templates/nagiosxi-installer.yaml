@@ -1,0 +1,24 @@
+id: nagiosxi-installer
+info:
+  name: Nagios XI Installer
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - nagiosxi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/nagiosxi/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Nagios XI Installation
+  - type: status
+    status:
+    - 200

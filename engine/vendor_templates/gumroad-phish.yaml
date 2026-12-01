@@ -1,0 +1,27 @@
+id: gumroad-phish
+info:
+  name: Gumroad phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - gumroad
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Start selling what you know, see what sticks, and get paid. Simple and effective.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"gumroad.com")'
+    condition: and

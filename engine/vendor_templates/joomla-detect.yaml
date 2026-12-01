@@ -1,0 +1,38 @@
+id: joomla-detect
+info:
+  name: Joomla! Detect
+  severity: info
+  tags:
+  - tech
+  - joomla
+  - cms
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/administrator/manifests/files/joomla.xml'
+  - '{{BaseURL}}/language/en-GB/en-GB.xml'
+  - '{{BaseURL}}/README.txt'
+  - '{{BaseURL}}/modules/custom.xml'
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <version>
+    - <creationDate>
+    - </metafile>
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?:<div[^>]+id="wrapper_r"|<(?:link|script)[^>]+(?:feed|components)/com_|<table[^>]+class="pill)
+    - (?i)<meta\s+name=["']generator["']\s+content=["']\s*joomla[^"']*
+    - (?i)Joomla_([\d.|\d]+)_version_history
+    - FILES_JOOMLA_XML_DESCRIPTION
+fingerprint:
+  technologies:
+  - joomla

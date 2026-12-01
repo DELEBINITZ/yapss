@@ -1,0 +1,23 @@
+id: enablix-panel
+info:
+  name: Enablix Panel - Detect
+  severity: info
+  tags:
+  - enablix
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.html#/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Enablix</title>
+  - type: status
+    status:
+    - 200

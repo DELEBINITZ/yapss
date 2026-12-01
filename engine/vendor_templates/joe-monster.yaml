@@ -1,0 +1,23 @@
+id: joe-monster
+info:
+  name: Joe Monster User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - joe-monster
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://joemonster.org/bojownik/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - jest prywatny

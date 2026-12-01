@@ -1,0 +1,23 @@
+id: kafka-center-login
+info:
+  name: Apache Kafka Control Center Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kafka
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Kafka Center</title>
+fingerprint:
+  technologies:
+  - apache

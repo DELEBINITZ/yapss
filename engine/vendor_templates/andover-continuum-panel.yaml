@@ -1,0 +1,26 @@
+id: andover-continuum-panel
+info:
+  name: Andover Continuum BMS - Login Panel
+  severity: info
+  tags:
+  - panel
+  - andover
+  - continuum
+  - ics
+  - bms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Andover Continuum
+    - Andover Continuum Embedded WebServer
+  - type: status
+    status:
+    - 200

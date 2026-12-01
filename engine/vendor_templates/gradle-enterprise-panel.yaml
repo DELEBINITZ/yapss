@@ -1,0 +1,19 @@
+id: gradle-enterprise-panel
+info:
+  name: Gradle Enterprise Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - gradle
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Gradle Enterprise</title>

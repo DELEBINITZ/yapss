@@ -1,0 +1,24 @@
+id: wishpond-takeover
+info:
+  name: Wishpond Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - wishpond
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - https://www.wishpond.com/404?campaign=true
+    - "Oops! There isn\u2019t a Wishpond Campaign published to this page."

@@ -1,0 +1,42 @@
+id: open-proxy-external
+info:
+  name: Open Proxy To External Network
+  severity: medium
+  tags:
+  - exposure
+  - config
+  - proxy
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'GET https://test.s3.amazonaws.com HTTP/1.1
+
+    Host: test.s3.amazonaws.com
+
+
+    '
+  - 'GET http://{{interactsh-url}} HTTP/1.1
+
+    Host: {{interactsh-url}}
+
+
+    '
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body_1, "<HostId>", "</HostId>")
+    - contains(header_2, "X-Interactsh-Version")
+    condition: and
+  - type: dsl
+    dsl:
+    - '!contains(body_3, "<HostId>")'
+    - '!contains(header_3, "X-Interactsh-Version")'
+    condition: and

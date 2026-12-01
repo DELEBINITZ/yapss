@@ -1,0 +1,29 @@
+id: inductive-automation-ignition-panel
+info:
+  name: Inductive Automation Ignition - Gateway Panel
+  severity: info
+  tags:
+  - panel
+  - scada
+  - hmi
+  - ics
+  - ignition
+  - inductive-automation
+  - opc-ua
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Ignition Gateway</title>
+    - Inductive Automation
+    - /res/perspective/client.js
+  - type: status
+    status:
+    - 200

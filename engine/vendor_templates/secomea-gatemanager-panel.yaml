@@ -1,0 +1,25 @@
+id: secomea-gatemanager-panel
+info:
+  name: Secomea GateManager Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - secomea
+  - gatemanager
+  - login
+  - detect
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Secomea", "/lib/land_gm.png")
+    - status_code == 200
+    condition: and

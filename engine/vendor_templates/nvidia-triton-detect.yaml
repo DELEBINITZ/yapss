@@ -1,0 +1,25 @@
+id: nvidia-triton-detect
+info:
+  name: Triton Inference Server - Detect
+  severity: info
+  tags:
+  - oss
+  - nvidia
+  - triton
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/v2'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '{"name":"triton",'
+    - '"extensions"'
+  - type: status
+    status:
+    - 200

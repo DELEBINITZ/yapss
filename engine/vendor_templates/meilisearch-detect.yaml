@@ -1,0 +1,20 @@
+id: meilisearch-detect
+info:
+  name: Meilisearch - Detect
+  severity: info
+  tags:
+  - meilisearch
+  - detect
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Meilisearch is running")
+    condition: and

@@ -1,0 +1,19 @@
+id: default-fastcgi-page
+info:
+  name: Fastcgi Default Test Page
+  severity: info
+  tags:
+  - tech
+  - fastcgi
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>TurnKey NGINX PHP FastCGI Server</title>

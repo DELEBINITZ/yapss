@@ -1,0 +1,22 @@
+id: appcms-detect
+info:
+  name: AppCms Detect
+  severity: info
+  tags:
+  - tech
+  - appcms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <!-- Powerd by AppCMS (.*) -->
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,35 @@
+id: exposed-alps-spring
+info:
+  name: Exposed Spring Data REST Application-Level Profile Semantics (ALPS)
+  severity: medium
+  tags:
+  - exposure
+  - spring
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/profile'
+  - '{{BaseURL}}/api/profile'
+  - '{{BaseURL}}/alps/profile'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - _links
+    - /alps/
+    - profile
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/hal+json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - spring

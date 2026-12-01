@@ -1,0 +1,26 @@
+id: thanos-prometheus-exposure
+info:
+  name: Thanos Prometheus Setup - Exposure
+  severity: high
+  tags:
+  - thanos
+  - prometheus
+  - exposure
+  - setup
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/graph'
+  - '{{BaseURL}}/classic/graph'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "THANOS_COMPONENT", "THANOS_QUERY_URL") || contains_all(body, "<title>Thanos", "href=\"/classic/\">Thanos</a>")
+    condition: and
+fingerprint:
+  technologies:
+  - prometheus

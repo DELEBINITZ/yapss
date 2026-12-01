@@ -1,0 +1,24 @@
+id: codechef
+info:
+  name: CodeChef User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - codechef
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.codechef.com/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - CodeChef User Profile for
+    - CodeChef

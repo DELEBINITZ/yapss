@@ -1,0 +1,32 @@
+id: tomcat-snoop-servlet-exposed
+info:
+  name: Apache Tomcat - Snoop Servlet Information Disclosure
+  severity: info
+  tags:
+  - apache
+  - jakarta
+  - tomcat
+  - exposure
+  - info-leak
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/examples/jsp/snp/snoop.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Request Information
+    - Path info
+    - Server name
+    - Remote address
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache
+  - tomcat

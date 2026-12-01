@@ -1,0 +1,28 @@
+id: deliveroo-phish
+info:
+  name: deliveroo phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - deliveroo
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Deliveroo - Takeaway Food Delivery from Local Restaurants &amp; Shops
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"deliveroo.com")'
+    - '!contains(host,"deliveroo.co.uk")'
+    condition: and

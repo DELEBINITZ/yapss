@@ -1,0 +1,25 @@
+id: supershell-c2
+info:
+  name: Supershell C2 - Detect
+  severity: info
+  tags:
+  - c2
+  - ir
+  - osint
+  - supershell
+  - panel
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "<title>Supershell - \u767B\u5F55</title>"
+  - type: status
+    status:
+    - 200

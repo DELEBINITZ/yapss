@@ -1,0 +1,25 @@
+id: freescout-installer
+info:
+  name: FreeScout Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - freescout
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - FreeScout Installer
+    - Easy Installation and Setup Wizard
+  - type: status
+    status:
+    - 200

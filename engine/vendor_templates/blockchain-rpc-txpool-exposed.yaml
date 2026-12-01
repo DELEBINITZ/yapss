@@ -1,0 +1,41 @@
+id: blockchain-rpc-txpool-exposed
+info:
+  name: Blockchain RPC - txpool_content Exposed
+  severity: high
+  tags:
+  - misconfig
+  - blockchain
+  - rpc
+  - txpool
+  - mev
+  - web3
+requests:
+- raw:
+  - 'POST / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"jsonrpc":"2.0","method":"txpool_content","params":[],"id":1}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"jsonrpc"'
+    - '"result"'
+    - '"pending"'
+    - '"queued"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

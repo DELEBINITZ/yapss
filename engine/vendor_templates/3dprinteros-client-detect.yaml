@@ -1,0 +1,29 @@
+id: 3dprinteros-client-detect
+info:
+  name: 3DPrinterOS Client - Detect
+  severity: info
+  tags:
+  - 3dprinteros
+  - tech
+  - iot
+  - 3d-printing
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>3DPrinterOS Client</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - aiohttp/
+  - type: status
+    status:
+    - 401

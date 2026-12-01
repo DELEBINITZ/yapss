@@ -1,0 +1,28 @@
+id: graphql-gqlgen-detect
+info:
+  name: Graphql Gqlgen Detect
+  severity: info
+  tags:
+  - tech
+  - graphql
+  - gqlgen
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/graphql'
+  - '{{BaseURL}}/api/graphql'
+  - '{{BaseURL}}/query'
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 400
+  - type: word
+    part: body
+    condition: or
+    words:
+    - expected at least one definition
+  body: '{"query":"query { __typename { }"}'

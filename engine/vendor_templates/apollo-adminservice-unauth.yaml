@@ -1,0 +1,32 @@
+id: apollo-adminservice-unauth
+info:
+  name: Apollo Admin Service - Unauthenticated Access
+  severity: medium
+  tags:
+  - misconfig
+  - unauth
+  - apollo
+  - apolloadminservice
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/apps'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - appId
+    - orgName
+    - ownerName
+    - dataChangeCreatedBy
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

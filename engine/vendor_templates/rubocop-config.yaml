@@ -1,0 +1,26 @@
+id: rubocop-config
+info:
+  name: Rubocop Configuration - Detect
+  severity: info
+  tags:
+  - exposure
+  - files
+  - config
+  - ruby
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.rubocop.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'AllCops:'
+    - 'Include:'
+    - 'Exclude:'
+  - type: status
+    status:
+    - 200

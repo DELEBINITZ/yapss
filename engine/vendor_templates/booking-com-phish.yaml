@@ -1,0 +1,29 @@
+id: booking-com-phish
+info:
+  name: Booking.com phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - booking
+  - travel
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Booking.com
+    - Booking.com | Official site | The best hotels, flights, car rentals &amp; accommodations
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"booking.com")'
+    condition: and

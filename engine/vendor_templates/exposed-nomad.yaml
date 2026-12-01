@@ -1,0 +1,31 @@
+id: exposed-nomad
+info:
+  name: Nomad - Exposed Jobs
+  severity: medium
+  tags:
+  - nomad
+  - devops
+  - hashicorp
+  - panel
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/jobs'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Nomad
+    - nomad-ui
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

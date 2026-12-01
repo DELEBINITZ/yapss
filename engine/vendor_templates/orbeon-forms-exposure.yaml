@@ -1,0 +1,27 @@
+id: orbeon-forms-exposure
+info:
+  name: Orbeon Forms Exposure
+  severity: info
+  tags:
+  - exposure
+  - orbeon
+  - forms
+  - form-runner
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/orbeon/'
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Orbeon
+    - home</a>
+    - Quick Links
+  - type: status
+    status:
+    - 200

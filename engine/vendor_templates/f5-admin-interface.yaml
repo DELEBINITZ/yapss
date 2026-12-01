@@ -1,0 +1,26 @@
+id: f5-admin-interface
+info:
+  name: F5 Admin Interface - Detect
+  severity: info
+  tags:
+  - f5
+  - admin
+  - detect
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/tmui/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Configuration Utility
+    - F5 Networks
+  - type: status
+    status:
+    - 200

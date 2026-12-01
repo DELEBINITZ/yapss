@@ -1,0 +1,24 @@
+id: tools4ever-ssrpm-panel
+info:
+  name: Tools4Ever Self-Service Reset Password Manager - Panel
+  severity: info
+  tags:
+  - detect
+  - panel
+  - tools4ever
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ssrpmbody
+    - /Scripts/CommonFunctions.js

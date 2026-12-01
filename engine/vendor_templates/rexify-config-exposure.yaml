@@ -1,0 +1,30 @@
+id: rexify-config-exposure
+info:
+  name: Rexify Configuration - Exposure
+  severity: high
+  tags:
+  - exposure
+  - config
+  - rexify
+  - rex
+  - devops
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Rexfile'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - use Rex
+    - task
+    - group
+    - user
+    - password
+    - desc
+  - type: status
+    status:
+    - 200

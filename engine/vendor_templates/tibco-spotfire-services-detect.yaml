@@ -1,0 +1,23 @@
+id: tibco-spotfire-services-detect
+info:
+  name: TIBCO Spotfire Statistics Services - Detect
+  severity: info
+  tags:
+  - tech
+  - tibco
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/SplusServer/'
+  - '{{BaseURL}}/RServer/'
+  - '{{BaseURL}}/TERR/'
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(to_lower(body), "tibco spotfire statistics services", "spotfire statistics services")
+    - contains(header, "TIBCO Spotfire Server")
+    condition: or

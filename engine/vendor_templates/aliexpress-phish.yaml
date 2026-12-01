@@ -1,0 +1,27 @@
+id: aliexpress-phish
+info:
+  name: aliexpress phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - aliexpress
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - AliExpress - Affordable Prices on Top Brands with Free Shipping
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"aliexpress.com")'
+    condition: and

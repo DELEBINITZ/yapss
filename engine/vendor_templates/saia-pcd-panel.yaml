@@ -1,0 +1,24 @@
+id: saia-pcd-panel
+info:
+  name: Saia PCD Web Server Panel - Detect
+  severity: info
+  tags:
+  - saia
+  - login
+  - panel
+  - pcd
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pwdform.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Saia PCD Web Server</title>
+  - type: status
+    status:
+    - 200

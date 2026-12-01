@@ -1,0 +1,22 @@
+id: webcamxp-5
+info:
+  name: WebcamXP 5 Login Panel - Detect
+  severity: info
+  tags:
+  - iot
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/home.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>webcamXP 5</title>
+  - type: status
+    status:
+    - 200

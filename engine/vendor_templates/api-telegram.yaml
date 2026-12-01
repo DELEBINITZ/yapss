@@ -1,0 +1,21 @@
+id: api-telegram
+info:
+  name: Telegram API Test
+  severity: info
+  tags:
+  - token-spray
+  - telegram
+requests:
+- method: GET
+  path:
+  - https://api.telegram.org/bot{{token}}/getMe
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id"'
+    - '"is_bot"'
+    - '"first_name:"'
+    - '"username"'

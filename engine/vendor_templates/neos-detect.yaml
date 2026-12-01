@@ -1,0 +1,20 @@
+id: neos-detect
+info:
+  name: Neos CMS detection
+  severity: info
+  tags:
+  - tech
+  - neos
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - This website is powered by Neos

@@ -1,0 +1,27 @@
+id: qmail-admin-login
+info:
+  name: QmailAdmin Login Panel - Detect
+  severity: info
+  tags:
+  - qmail
+  - panel
+  - qmail_project
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/qmailadmin/qmailadmin.cgi'
+  - '{{BaseURL}}/cgi-bin/qmailadmin/qmailadmin'
+  - '{{BaseURL}}/cgi-bin/qmailadmin'
+  - '{{BaseURL}}/cgi-ssl/qmailadmin/qmailadmin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - QmailAdmin
+  - type: status
+    status:
+    - 200

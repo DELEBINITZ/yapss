@@ -1,0 +1,30 @@
+id: deutsche-bank-phish
+info:
+  name: Deutsche Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - deutsche-bank
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Deutsche Bank
+    - "Discover Deutsche Bank, one of the world\u2019s leading financial services providers. News and Information about the\
+      \ bank and its products"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"db.com")'
+    condition: and

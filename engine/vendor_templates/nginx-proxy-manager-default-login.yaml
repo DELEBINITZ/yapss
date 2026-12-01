@@ -1,0 +1,32 @@
+id: nginx-proxy-manager-default-login
+info:
+  name: Nginx Proxy Manager - Default Login
+  severity: high
+  tags:
+  - nginx
+  - proxy-manager
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /api/tokens HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"identity": "admin@example.com","secret": "changeme"}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "{\"token", "expires\":")
+    - contains(content_type, "application/json")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - nginx

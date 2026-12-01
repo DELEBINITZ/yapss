@@ -1,0 +1,30 @@
+id: azuredeploy-json
+info:
+  name: Azure Resource Manager Template - File Exposure
+  severity: medium
+  tags:
+  - azure
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/azuredeploy.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"$schema":'
+    - '"contentVersion":'
+    - '"parameters":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

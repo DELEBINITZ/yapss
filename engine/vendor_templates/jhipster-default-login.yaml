@@ -1,0 +1,38 @@
+id: jhipster-default-login
+info:
+  name: JHipster Platform - Default Login
+  severity: high
+  tags:
+  - jhipster
+  - default-login
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'POST /api/authenticate HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"username":"{{username}}","password":"{{password}}","rememberMe":false}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{"id_token":"ey'
+  - type: word
+    part: header
+    condition: and
+    words:
+    - application/json
+    - 'Authorization: Bearer'
+  - type: status
+    status:
+    - 200

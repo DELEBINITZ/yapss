@@ -1,0 +1,23 @@
+id: kik
+info:
+  name: Kik User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - kik
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://ws2.kik.com/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - firstName

@@ -1,0 +1,22 @@
+id: api-fullhunt
+info:
+  name: FullHunt API Test
+  severity: info
+  tags:
+  - scan
+  - recon
+  - fullhunt
+  - token-spray
+requests:
+- method: GET
+  path:
+  - https://fullhunt.io/api/v1/domain/interact.sh/details
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"dns"'
+    - '"hosts"'
+    - '"domain"'

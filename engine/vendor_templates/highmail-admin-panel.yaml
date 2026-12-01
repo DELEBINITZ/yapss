@@ -1,0 +1,24 @@
+id: highmail-admin-panel
+info:
+  name: HighMail Admin Login Panel - Detect
+  severity: info
+  tags:
+  - highmail
+  - panel
+  - aryanic
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - HighMail
+  - type: status
+    status:
+    - 200

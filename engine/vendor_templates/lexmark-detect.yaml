@@ -1,0 +1,23 @@
+id: lexmark-detect
+info:
+  name: Lexmark Device Detect
+  severity: info
+  tags:
+  - tech
+  - airtame
+  - printer
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>Lexmark (.*)</title>
+  - type: status
+    status:
+    - 200

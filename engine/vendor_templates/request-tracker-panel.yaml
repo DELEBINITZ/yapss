@@ -1,0 +1,22 @@
+id: request-tracker-panel
+info:
+  name: Request Tracker - Panel
+  severity: info
+  tags:
+  - panel
+  - login
+  - request
+  - tracker
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - RT.Config
+    - RT.CurrentUser

@@ -1,0 +1,29 @@
+id: linode-phish
+info:
+  name: Linode phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - linode
+  - cloud
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Linode
+    - <title>The World&#39;s Most Distributed Cloud Computing Platform | Akamai
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"linode.com")'
+    condition: and

@@ -1,0 +1,21 @@
+id: concourse-ci-panel
+info:
+  name: Concourse CI Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - concourse
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Concourse</title>
+    - login to Concourse

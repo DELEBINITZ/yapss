@@ -1,0 +1,23 @@
+id: friendfinder-x
+info:
+  name: FriendFinder-X User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-dating
+  - friendfinder-x
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.friendfinder-x.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '''s Dating Profile on FriendFinder-x'

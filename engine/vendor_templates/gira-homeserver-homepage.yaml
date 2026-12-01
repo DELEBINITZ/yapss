@@ -1,0 +1,28 @@
+id: gira-homeserver-homepage
+info:
+  name: Gira HomeServer 4 Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - gira
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Gira HomeServer 4
+    - Home page
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

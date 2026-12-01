@@ -1,0 +1,28 @@
+id: printify-phish
+info:
+  name: Printify phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - printify
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Printify
+    - '<title>Printify: Build your eCommerce business in minutes.'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"printify.com")'
+    condition: and

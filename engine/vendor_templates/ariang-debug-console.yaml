@@ -1,0 +1,23 @@
+id: ariang-debug-console
+info:
+  name: AriaNg Debug Console - Exposure
+  severity: medium
+  tags:
+  - exposure
+  - ariang
+  - debug
+  - console
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - AriaNg Debug Console
+    - '''Downloading'''

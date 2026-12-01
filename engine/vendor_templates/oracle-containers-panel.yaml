@@ -1,0 +1,27 @@
+id: oracle-containers-panel
+info:
+  name: Oracle Containers for J2EE 10g Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - oracle
+  - containers
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to Oracle Containers for J2EE 10g
+    - Administration Guide is included
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

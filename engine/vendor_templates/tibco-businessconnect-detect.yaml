@@ -1,0 +1,20 @@
+id: tibco-businessconnect-detect
+info:
+  name: TIBCO BusinessConnect - Detect
+  severity: info
+  tags:
+  - tibco
+  - detect
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(header, "TIBCO BusinessConnect")
+    condition: and

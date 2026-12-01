@@ -1,0 +1,18 @@
+id: api-apiflash
+info:
+  name: ApiFlash API Test
+  severity: info
+  tags:
+  - token-spray
+  - apiflash
+requests:
+- method: GET
+  path:
+  - https://api.apiflash.com/v1/urltoimage?access_key={{token}}&url=https://selfcontained.test
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - net::ERR_NAME_NOT_RESOLVED at https://selfcontained.test

@@ -1,0 +1,26 @@
+id: pgweb-detect
+info:
+  name: Pgweb - Detect
+  severity: info
+  tags:
+  - tech
+  - pgweb
+  - database
+  - postgresql
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>pgweb</title>
+    - src="static/js/ace-pgsql.js"
+    - id="table_connection"
+  - type: status
+    status:
+    - 200

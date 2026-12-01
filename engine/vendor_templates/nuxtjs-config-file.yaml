@@ -1,0 +1,26 @@
+id: nuxtjs-config-file
+info:
+  name: Nuxtjs Config File - File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - files
+  - nuxtjs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/nuxt.config.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - export default {
+    - 'buildModules: ['
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/javascript

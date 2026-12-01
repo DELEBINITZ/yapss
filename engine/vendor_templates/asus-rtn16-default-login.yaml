@@ -1,0 +1,26 @@
+id: asus-rtn16-default-login
+info:
+  name: ASUS RT-N16 - Default Login
+  severity: high
+  tags:
+  - default-login
+  - asus
+  - rt-n16
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ASUS
+    - RT-N16
+    - System Status
+    - Network Map
+  - type: status
+    status:
+    - 200

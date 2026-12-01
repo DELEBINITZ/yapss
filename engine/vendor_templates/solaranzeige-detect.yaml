@@ -1,0 +1,26 @@
+id: solaranzeige-detect
+info:
+  name: Solaranzeige - Detect
+  severity: info
+  tags:
+  - solaranzeige
+  - tech
+  - iot
+  - solar
+  - energy
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Open Source Projekt Solaranzeige</title>
+    - <title>Solaranzeige</title>
+  - type: status
+    status:
+    - 200

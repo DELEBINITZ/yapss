@@ -1,0 +1,24 @@
+id: metasploit-panel
+info:
+  name: Metasploit Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - metasploit
+  - login
+  - rapid7
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Metasploit</title>
+  - type: status
+    status:
+    - 200

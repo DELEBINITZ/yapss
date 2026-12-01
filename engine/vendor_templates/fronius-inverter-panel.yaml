@@ -1,0 +1,27 @@
+id: fronius-inverter-panel
+info:
+  name: Fronius Inverter - Login Panel
+  severity: info
+  tags:
+  - panel
+  - fronius
+  - ics
+  - scada
+  - solar
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Fronius Inverter</title>
+    - Fronius
+    - inverter
+  - type: status
+    status:
+    - 200

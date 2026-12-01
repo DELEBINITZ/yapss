@@ -1,0 +1,28 @@
+id: wp-iwp-client-listing
+info:
+  name: WordPress Plugin Iwp-client Listing
+  severity: info
+  tags:
+  - wordpress
+  - listing
+  - plugin
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/iwp-client/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - wp-content/plugins/iwp-client/
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

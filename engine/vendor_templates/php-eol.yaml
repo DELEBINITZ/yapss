@@ -1,0 +1,23 @@
+id: php-eol
+info:
+  name: PHP End-of-Life - Detect
+  severity: info
+  tags:
+  - tech
+  - php
+  - eol
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - compare_versions(version, '<8.0.0')
+    - contains(tolower(header), 'php')
+    condition: and
+fingerprint:
+  technologies:
+  - php

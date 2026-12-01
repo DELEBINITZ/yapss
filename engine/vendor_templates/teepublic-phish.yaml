@@ -1,0 +1,27 @@
+id: teepublic-phish
+info:
+  name: TeePublic phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - teepublic
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Artist-Made Apparel and Other Gift Ideas. BFCM Deals Up to 40% Off! | TeePublic
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"teepublic.com")'
+    condition: and

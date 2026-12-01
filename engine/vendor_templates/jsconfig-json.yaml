@@ -1,0 +1,30 @@
+id: jsconfig-json
+info:
+  name: Visual Studio Code jsconfig.json - Detect
+  severity: info
+  tags:
+  - devops
+  - exposure
+  - jsconfig
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jsconfig.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"compilerOptions": {'
+    - '"typeAcquisition": {'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

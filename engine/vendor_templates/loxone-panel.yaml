@@ -1,0 +1,22 @@
+id: loxone-panel
+info:
+  name: Loxone Intercom Video Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - loxone
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Loxone Intercom Video</title>
+  - type: status
+    status:
+    - 200

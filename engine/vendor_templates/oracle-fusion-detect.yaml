@@ -1,0 +1,27 @@
+id: oracle-fusion-detect
+info:
+  name: Oracle Fusion Middleware - Detect
+  severity: info
+  tags:
+  - oracle
+  - middleware
+  - detect
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Welcome to Oracle Fusion Middleware
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

@@ -1,0 +1,23 @@
+id: synology-web-station
+info:
+  name: Synology Web Station Page - Detect
+  severity: info
+  tags:
+  - tech
+  - synology
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Hello! Welcome to Synology Web Station!</title>
+  - type: status
+    status:
+    - 200

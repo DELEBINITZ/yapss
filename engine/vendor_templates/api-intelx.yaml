@@ -1,0 +1,22 @@
+id: api-intelx
+info:
+  name: Intelligence X API Test
+  severity: info
+  tags:
+  - scan
+  - recon
+  - intelx
+  - token-spray
+requests:
+- method: GET
+  path:
+  - https://2.intelx.io/authenticate/info
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - added
+    - preview
+    - buckets

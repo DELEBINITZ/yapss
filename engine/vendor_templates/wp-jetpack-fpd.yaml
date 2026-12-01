@@ -1,0 +1,26 @@
+id: wp-jetpack-fpd
+info:
+  name: JetPack - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - wp
+  - wp-plugin
+  - jetpack
+  - fpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/jetpack/jetpack.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Fatal error", "undefined function", "jetpack.php")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,21 @@
+id: elgg-installer
+info:
+  name: Elgg - Installation
+  severity: high
+  tags:
+  - install
+  - elgg
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains_any(body,"Elgg Install : Welcome", "Installing Elgg", "Welcome to Elgg")'
+    - status_code == 200
+    condition: and

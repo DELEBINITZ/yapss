@@ -1,0 +1,22 @@
+id: launchrock-takeover
+info:
+  name: Launchrock Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - It looks like you may have taken a wrong turn somewhere. Don't worry...it happens to all of us.

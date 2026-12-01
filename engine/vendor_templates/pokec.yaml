@@ -1,0 +1,23 @@
+id: pokec
+info:
+  name: Pokec User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - pokec
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://pokec.azet.sk/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - idReportedUser

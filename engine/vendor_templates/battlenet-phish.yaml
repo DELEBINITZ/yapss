@@ -1,0 +1,28 @@
+id: battlenet-phish
+info:
+  name: battlenet phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - battlenet
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Battle.net Login
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"battle.net")'
+    - '!contains(host,"blizzard.com")'
+    condition: and

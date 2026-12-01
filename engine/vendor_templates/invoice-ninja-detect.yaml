@@ -1,0 +1,25 @@
+id: invoice-ninja-detect
+info:
+  name: Invoice Ninja - Detect
+  severity: info
+  tags:
+  - tech
+  - invoice-ninja
+  - invoicing
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Invoice Ninja</title>
+    - /bundle.
+    - /manifest.json
+  - type: status
+    status:
+    - 200

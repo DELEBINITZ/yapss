@@ -1,0 +1,24 @@
+id: apple-discussions
+info:
+  name: Apple Discussions User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - apple
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://discussions.apple.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Apple Community
+    - communities.apple.com

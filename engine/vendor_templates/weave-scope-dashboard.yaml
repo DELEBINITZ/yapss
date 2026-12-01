@@ -1,0 +1,20 @@
+id: weave-scope-dashboard
+info:
+  name: Weave Scope Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Weave Scope</title>
+    - __WEAVEWORKS_CSRF_TOKEN
+    - __CSRF_TOKEN_PLACEHOLDER__

@@ -1,0 +1,22 @@
+id: solarwinds-servuftp-detect
+info:
+  name: SolarWinds Serv-U File Server Panel - Detect
+  severity: info
+  tags:
+  - solarwinds
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - Serv-U
+  - type: status
+    status:
+    - 200

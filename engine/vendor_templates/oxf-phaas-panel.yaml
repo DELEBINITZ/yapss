@@ -1,0 +1,25 @@
+id: oxf-phaas-panel
+info:
+  name: OXF Phishing as a Service Panel - Detect
+  severity: info
+  tags:
+  - c2
+  - oxf
+  - phishing
+  - panel
+  - login
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "<title>Login \xB7 OXF Panel"
+  - type: status
+    status:
+    - 200

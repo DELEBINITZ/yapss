@@ -1,0 +1,24 @@
+id: digitalrebar-login
+info:
+  name: RackN Digital Rebar Login Panel - Detect
+  severity: info
+  tags:
+  - rackn
+  - digitalrebar
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/ui'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Digital Rebar

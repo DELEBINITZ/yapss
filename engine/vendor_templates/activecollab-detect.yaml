@@ -1,0 +1,24 @@
+id: activecollab-detect
+info:
+  name: activecollab detect
+  severity: info
+  tags:
+  - acsoft
+  - tech
+  - activecollab
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - http://www.activecollab.com
+    - <form method="post" id="system_form_2" class="uniForm focusFirstField">
+  - type: status
+    status:
+    - 200

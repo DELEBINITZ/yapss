@@ -1,0 +1,23 @@
+id: pcgamer
+info:
+  name: PCGamer User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - pcgamer
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://forums.pcgamer.com/members/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Joined

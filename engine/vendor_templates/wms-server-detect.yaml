@@ -1,0 +1,20 @@
+id: wms-server-detect
+info:
+  name: Wms-Server detect
+  severity: info
+  tags:
+  - tech
+  - wms
+  - httpserver
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - WMSServer/

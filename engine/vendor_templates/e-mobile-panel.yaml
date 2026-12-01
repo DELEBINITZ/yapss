@@ -1,0 +1,25 @@
+id: e-mobile-panel
+info:
+  name: E-mobile Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - e-mobile
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.do?'
+  - '{{BaseURL}}/login/login.do?'
+  - '{{BaseURL}}/manager/login.do?'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - E-Mobile&nbsp;
+    - Weaver E-Mobile
+  - type: status
+    status:
+    - 200

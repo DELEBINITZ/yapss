@@ -1,0 +1,23 @@
+id: heylink
+info:
+  name: Heylink User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - heylink
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://heylink.me/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - HeyLink.me |

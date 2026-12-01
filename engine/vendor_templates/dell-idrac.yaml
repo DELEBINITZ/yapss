@@ -1,0 +1,26 @@
+id: dell-idrac
+info:
+  name: Dell IDRAC Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - idrac
+  - dell
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/restgui/start.html'
+  - '{{BaseURL}}/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <idrac-start-screen
+    - thisIDRACText
+  - type: status
+    status:
+    - 200

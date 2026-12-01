@@ -1,0 +1,22 @@
+id: dont-panic-traceback
+info:
+  name: DON'T PANIC Traceback
+  severity: low
+  tags:
+  - traceback
+  - dont-panic
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - most recent call last
+    - Traceback
+    - DON'T PANIC

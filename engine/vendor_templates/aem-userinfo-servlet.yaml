@@ -1,0 +1,28 @@
+id: aem-userinfo-servlet
+info:
+  name: AEM UserInfo Servlet Credentials Exposure
+  severity: info
+  tags:
+  - aem
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/libs/cq/security/userinfo.json'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"userID":'
+    - '"userName":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

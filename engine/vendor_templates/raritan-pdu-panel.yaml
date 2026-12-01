@@ -1,0 +1,27 @@
+id: raritan-pdu-panel
+info:
+  name: Raritan PDU - Login Panel
+  severity: info
+  tags:
+  - panel
+  - raritan
+  - pdu
+  - ics
+  - power
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Product: Raritan PDU'
+    - PDU G2
+    - responsive-gui
+  - type: status
+    status:
+    - 200

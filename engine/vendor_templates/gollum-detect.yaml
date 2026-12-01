@@ -1,0 +1,29 @@
+id: gollum-detect
+info:
+  name: Gollum - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - gollum
+  - wiki
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /gollum/assets/
+  - type: word
+    part: body
+    condition: or
+    words:
+    - var pageFullPath =
+    - var pageFullPath   =
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: wikidot
+info:
+  name: Wikidot User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - wikidot
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://www.wikidot.com/user:info/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Wikidot.com:'

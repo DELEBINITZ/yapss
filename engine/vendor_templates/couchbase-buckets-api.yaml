@@ -1,0 +1,29 @@
+id: couchbase-buckets-api
+info:
+  name: Couchbase Buckets Unauthenticated REST API - Detect
+  severity: medium
+  tags:
+  - exposure
+  - couchbase
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pools/default/buckets'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"couchbase":'
+    - '"bucket":'
+    - '"data":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

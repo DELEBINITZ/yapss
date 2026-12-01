@@ -1,0 +1,21 @@
+id: exposed-kafdrop
+info:
+  name: Publicly exposed Kafdrop Interface
+  severity: low
+  tags:
+  - exposure
+  - misconfig
+  - kafdrop
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '<title>Kafdrop: Broker List</title>'
+    - Kafka Cluster Overview

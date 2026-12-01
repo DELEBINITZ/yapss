@@ -1,0 +1,25 @@
+id: hpe-oneview-panel
+info:
+  name: HPE OneView - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - hpe
+  - hp
+  - oneview
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OneView
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: tenable-sc-panel
+info:
+  name: Tenable Security Center - Login Panel
+  severity: info
+  tags:
+  - panel
+  - tenable
+  - tenable-sc
+  - securitycenter
+  - vulnerability-management
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Tenable.sc</title>
+  - type: status
+    status:
+    - 200

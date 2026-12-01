@@ -1,0 +1,29 @@
+id: moxa-mxview-panel
+info:
+  name: Moxa MXview One - Network Management Panel
+  severity: info
+  tags:
+  - panel
+  - ics
+  - ot
+  - networking
+  - moxa
+  - mxview
+  - industrial-ethernet
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - MXview One Central Manager
+    - MXview
+    - Central Manager
+  - type: status
+    status:
+    - 200

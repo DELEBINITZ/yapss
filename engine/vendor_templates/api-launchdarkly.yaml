@@ -1,0 +1,27 @@
+id: api-launchdarkly
+info:
+  name: LaunchDarkly REST API
+  severity: info
+  tags:
+  - token-spray
+  - launchdarkly
+requests:
+- raw:
+  - 'GET https://app.launchdarkly.com/api/v2/members HTTP/1.1
+
+    Host: app.launchdarkly.com
+
+    Authorization: {{token}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"totalCount":'
+    - '"items":'

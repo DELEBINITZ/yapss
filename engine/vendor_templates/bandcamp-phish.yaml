@@ -1,0 +1,29 @@
+id: bandcamp-phish
+info:
+  name: Bandcamp phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - bandcamp
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Bandcamp
+    - Discover amazing music and directly support the artists who make it.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"bandcamp.com")'
+    condition: and

@@ -1,0 +1,25 @@
+id: dozzle-container-logs
+info:
+  name: Dozzle - Logs Exposure
+  severity: medium
+  tags:
+  - exposure
+  - logs
+  - dozzle
+  - docker
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"authorizationNeeded": "false"'
+    - Dozzle
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: facefusion-panel
+info:
+  name: FaceFusion Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - facefusion
+  - ai
+  - face-swap
+  - deepfake
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - FaceFusion
+    - _app.config.js
+  - type: status
+    status:
+    - 200

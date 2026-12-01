@@ -1,0 +1,25 @@
+id: peplink-panel
+info:
+  name: Peplink Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - peplink
+  - router
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/MANGA/index.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - init_company_name = "Peplink"
+    - <title>Web Admin | Welcome
+  - type: status
+    status:
+    - 200

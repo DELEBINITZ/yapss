@@ -1,0 +1,25 @@
+id: multilaser-pro-setup
+info:
+  name: Multilaser Pro Setup Page - Detect
+  severity: high
+  tags:
+  - misconfig
+  - multilaser
+  - setup
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wizard.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Setup Wizard
+    - multilaser.png
+  - type: status
+    status:
+    - 200

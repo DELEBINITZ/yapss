@@ -1,0 +1,22 @@
+id: angular-detect
+info:
+  name: Angular detect
+  severity: info
+  tags:
+  - tech
+  - angular
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ng-version=
+fingerprint:
+  technologies:
+  - angular

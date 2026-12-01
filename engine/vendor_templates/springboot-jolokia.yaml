@@ -1,0 +1,35 @@
+id: springboot-jolokia
+info:
+  name: Detects Springboot Jolokia Actuator
+  severity: low
+  tags:
+  - misconfig
+  - springboot
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jolokia'
+  - '{{BaseURL}}/actuator/jolokia'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"config":{'
+    - '"agentId":"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - application/vnd.spring-boot.actuator
+    - application/vnd.spring-boot.actuator.v1+json
+    - application/vnd.spring-boot.actuator.v2+json
+    - application/vnd.spring-boot.actuator.v3+json
+    - text/plain
+  - type: status
+    status:
+    - 200

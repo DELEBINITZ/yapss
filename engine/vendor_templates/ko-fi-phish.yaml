@@ -1,0 +1,28 @@
+id: ko-fi-phish
+info:
+  name: Ko-fi phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - ko-fi
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Ko-fi
+    - <title>Ko-fi | Make money doing what you love
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"ko-fi.com")'
+    condition: and

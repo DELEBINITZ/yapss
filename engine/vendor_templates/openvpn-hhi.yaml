@@ -1,0 +1,23 @@
+id: openvpn-hhi
+info:
+  name: OpenVPN Host Header Injection
+  severity: info
+  tags:
+  - openvpn
+  - hostheader-injection
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - https://{{randstr}}.tld/__session_start__/
+    - openvpn_sess
+  - type: status
+    status:
+    - 302

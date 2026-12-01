@@ -1,0 +1,25 @@
+id: spip-install
+info:
+  name: SPIP Install - Exposure
+  severity: high
+  tags:
+  - exposure
+  - spip
+  - install
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ecrire/?exec=install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Installing publication system...
+    - SPIP
+  - type: status
+    status:
+    - 200

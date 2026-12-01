@@ -1,0 +1,24 @@
+id: sugarcrm-install
+info:
+  name: SugarCRM Exposed Installation
+  severity: high
+  tags:
+  - misconfig
+  - sugar
+  - sugarcrm
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Sugar Setup Wizard
+  - type: status
+    status:
+    - 200

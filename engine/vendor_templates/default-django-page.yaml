@@ -1,0 +1,22 @@
+id: default-django-page
+info:
+  name: Django Default Page
+  severity: info
+  tags:
+  - tech
+  - django
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>The install worked successfully! Congratulations!</title>
+fingerprint:
+  technologies:
+  - django

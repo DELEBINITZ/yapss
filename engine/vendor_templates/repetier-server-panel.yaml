@@ -1,0 +1,25 @@
+id: repetier-server-panel
+info:
+  name: Repetier Server Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - repetier
+  - detect
+  - repetier-server
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#!/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="Repetier-Server
+    - About Repetier-Server
+  - type: status
+    status:
+    - 200

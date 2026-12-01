@@ -1,0 +1,29 @@
+id: bagisto-detect
+info:
+  name: Bagisto - Detect
+  severity: info
+  tags:
+  - tech
+  - bagisto
+  - webkul
+  - commerce
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <meta\s+name="generator"\s+content="Bagisto"
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <!-- Built With Bagisto -->
+  - type: status
+    status:
+    - 200

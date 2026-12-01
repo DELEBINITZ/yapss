@@ -1,0 +1,28 @@
+id: lucee-default-login
+info:
+  name: Lucee - Default Login
+  severity: high
+  tags:
+  - lucee
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST {{path}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    login_passwordweb={{password}}&lang=en&rememberMe=s&submit=submit
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "Overview - Lucee Web Administrator")
+    - '!contains(body, "Access is protected")'
+    - status_code == 200
+    condition: and

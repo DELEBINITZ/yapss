@@ -1,0 +1,36 @@
+id: bitrix-log-file-disclosure
+info:
+  name: Bitrix Site Manager - Log File Disclosure
+  severity: medium
+  tags:
+  - exposure
+  - bitrix
+  - logs
+  - files
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/bitrix/modules/updater.log'
+  - '{{BaseURL}}/bitrix/modules/updater_partner.log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - LICENSE_KEY
+    - CUpdateClient
+    - UPD_SUCCESS
+    - UPD_ERROR
+    - SUPD_VER
+    - bitm_
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

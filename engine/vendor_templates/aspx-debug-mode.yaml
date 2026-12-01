@@ -1,0 +1,29 @@
+id: aspx-debug-mode
+info:
+  name: ASP.NET Debugging Enabled
+  severity: medium
+  tags:
+  - debug
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'DEBUG /Foobar-debug.aspx HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Command: stop-debug
+
+    Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+
+    Content-Length: 2
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - len(body) == 2
+    - regex("^OK$", body)
+    - status_code == 200
+    condition: and

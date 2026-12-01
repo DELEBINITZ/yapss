@@ -1,0 +1,25 @@
+id: siemens-logo8-panel
+info:
+  name: Siemens Logo! 8 Web - Panel
+  severity: info
+  tags:
+  - ics
+  - siemens
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/logo_login.shtm?!App-Language=1'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - LOGO! Login
+    - ReadMe OSS
+  - type: status
+    status:
+    - 200

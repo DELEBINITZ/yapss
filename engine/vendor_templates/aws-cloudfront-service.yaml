@@ -1,0 +1,22 @@
+id: aws-cloudfront-service
+info:
+  name: AWS Cloudfront service detection
+  severity: info
+  tags:
+  - aws
+  - tech
+  - service
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains(tolower(header), ''x-cache: hit from cloudfront'')'
+    - 'contains(tolower(header), ''x-cache: refreshhit from cloudfront'')'
+    - 'contains(tolower(header), ''x-cache: miss from cloudfront'')'
+    - 'contains(tolower(header), ''x-cache: error from cloudfront'')'
+    condition: or

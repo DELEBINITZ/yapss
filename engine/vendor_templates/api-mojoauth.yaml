@@ -1,0 +1,25 @@
+id: api-mojoauth
+info:
+  name: MojoAuth API Test
+  severity: info
+  tags:
+  - token-spray
+  - mojoauth
+requests:
+- raw:
+  - 'POST https://api.mojoauth.com/token/jwks HTTP/1.1
+
+    Host: api.mojoauth.com
+
+    X-API-Key: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"keys"'
+    - '"kty"'
+    - '"kid"'

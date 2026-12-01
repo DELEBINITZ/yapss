@@ -1,0 +1,22 @@
+id: zblogphp-panel
+info:
+  name: Z-BlogPHP Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zblogphp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="generator" content="Z-BlogPHP
+  - type: status
+    status:
+    - 200

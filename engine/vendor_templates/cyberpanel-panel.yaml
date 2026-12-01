@@ -1,0 +1,24 @@
+id: cyberpanel-panel
+info:
+  name: Cyberpanel Login Panel - Detect
+  severity: info
+  tags:
+  - cyberpanel
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>(.*)CyberPanel(.*)</title>
+  - type: status
+    status:
+    - 200

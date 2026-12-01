@@ -1,0 +1,23 @@
+id: cameo
+info:
+  name: Cameo User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-shopping
+  - cameo
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.cameo.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - aggregateRating

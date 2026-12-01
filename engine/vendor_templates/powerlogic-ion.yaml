@@ -1,0 +1,23 @@
+id: powerlogic-ion
+info:
+  name: PowerLogic ION Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - edb
+  - schneider-electric
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - PowerLogic ION
+  - type: status
+    status:
+    - 200

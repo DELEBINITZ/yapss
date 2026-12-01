@@ -1,0 +1,27 @@
+id: apache-impala
+info:
+  name: Apache Impala - Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - apache
+  - impala
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Apache Impala
+    - Process Info
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

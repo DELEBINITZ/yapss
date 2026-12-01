@@ -1,0 +1,23 @@
+id: hadoop-exposure
+info:
+  name: Apache Hadoop Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - apache
+  - hadoop
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dfshealth.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <div class="navbar-brand">Hadoop</div>
+fingerprint:
+  technologies:
+  - apache

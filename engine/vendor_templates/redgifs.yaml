@@ -1,0 +1,23 @@
+id: redgifs
+info:
+  name: REDGIFS User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - redgifs
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://api.redgifs.com/v1/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - followers

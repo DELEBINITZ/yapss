@@ -1,0 +1,28 @@
+id: wordpress-meta-box-fpd
+info:
+  name: WordPress Meta Box - Full Path Disclosure
+  severity: low
+  tags:
+  - wordpress
+  - wp-plugin
+  - fpd
+  - disclosure
+  - meta-box
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/meta-box/meta-box.php'
+  - '{{BaseURL}}/wp-content/plugins/meta-box/inc/loader.php'
+  - '{{BaseURL}}/wp-content/plugins/meta-box/inc/core.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 || status_code == 500
+    - contains(body, "wp-content/plugins/meta-box")
+    - contains_all(body, "Fatal error", "Uncaught Error:") || contains_all(body, "Warning:","failed to open stream")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

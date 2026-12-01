@@ -1,0 +1,20 @@
+id: api-currencylayer
+info:
+  name: Currencylayer API Test
+  severity: info
+  tags:
+  - token-spray
+  - currencylayer
+requests:
+- method: GET
+  path:
+  - http://api.currencylayer.com/live?access_key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"terms"'
+    - '"source"'
+    - '"quotes"'

@@ -1,0 +1,43 @@
+id: tiny-filemanager-default-login
+info:
+  name: Tiny File Manager - Default Login
+  severity: high
+  tags:
+  - default-login
+  - tiny
+  - filemanager
+  - vuln
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    fm_usr={{user}}&fm_pwd={{pass}}&token={{token}}
+
+    '
+  - 'GET /?p= HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - admin
+    - You are logged in
+    - Tiny File Manager
+  - type: status
+    status:
+    - 200

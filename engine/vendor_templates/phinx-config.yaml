@@ -1,0 +1,25 @@
+id: phinx-config
+info:
+  name: Phinx Configuration Exposure
+  severity: medium
+  tags:
+  - devops
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/phinx.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'paths:'
+    - 'environments:'
+    - 'development:'
+  - type: status
+    status:
+    - 200

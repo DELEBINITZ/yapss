@@ -1,0 +1,24 @@
+id: iparapheur-detect
+info:
+  name: Iparapheur - Detect
+  severity: info
+  tags:
+  - iparapheur
+  - detect
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>iparapheur</title>
+    - Libriciel SCOP
+  - type: status
+    status:
+    - 200

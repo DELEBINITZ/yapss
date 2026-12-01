@@ -1,0 +1,24 @@
+id: redmine-cli-detect
+info:
+  name: Detect Redmine CLI Configuration File
+  severity: info
+  tags:
+  - tech
+  - redmine
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.redmine-cli'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - default
+    - my_id
+    - root_url
+  - type: status
+    status:
+    - 200

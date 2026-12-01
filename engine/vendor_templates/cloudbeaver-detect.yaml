@@ -1,0 +1,27 @@
+id: cloudbeaver-detect
+info:
+  name: CloudBeaver Community - Detect
+  severity: info
+  tags:
+  - cloudbeaver
+  - dbeaver
+  - community
+  - database
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>CloudBeaver Community</title>
+    - id="app-loading-screen"
+    - 'var _ROOT_URI_ = '
+  - type: status
+    status:
+    - 200

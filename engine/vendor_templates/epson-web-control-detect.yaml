@@ -1,0 +1,28 @@
+id: epson-web-control-detect
+info:
+  name: Epson Printer
+  severity: info
+  tags:
+  - panel
+  - unauth
+  - epson
+  - edb
+  - iot
+  - printer
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/home'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Epson Web Control
+    - Basic Control
+    - Advanced
+  - type: status
+    status:
+    - 200

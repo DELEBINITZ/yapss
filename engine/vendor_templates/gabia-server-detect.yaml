@@ -1,0 +1,23 @@
+id: gabia-server-detect
+info:
+  name: Gabia Server - Detection
+  severity: info
+  tags:
+  - tech
+  - gabia
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - 'Server: gabia'
+  - type: status
+    status:
+    - 200

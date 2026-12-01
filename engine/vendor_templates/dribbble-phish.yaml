@@ -1,0 +1,28 @@
+id: dribbble-phish
+info:
+  name: Dribbble phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - dribbble
+  - design
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Dribbble - Discover the World's Top Designers &amp; Creative Professionals
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"dribbble.com")'
+    condition: and

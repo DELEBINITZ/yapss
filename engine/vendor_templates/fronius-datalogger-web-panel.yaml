@@ -1,0 +1,27 @@
+id: fronius-datalogger-web-panel
+info:
+  name: Fronius Datalogger Web - Login Panel
+  severity: info
+  tags:
+  - panel
+  - fronius
+  - ics
+  - scada
+  - solar
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Fronius Datalogger Web
+    - Fronius
+    - datalogger
+  - type: status
+    status:
+    - 200

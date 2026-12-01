@@ -1,0 +1,23 @@
+id: salon24
+info:
+  name: Salon24 User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-blog
+  - salon24
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.salon24.pl/u/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Strona g\u0142\xF3wna"

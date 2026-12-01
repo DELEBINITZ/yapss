@@ -1,0 +1,31 @@
+id: weblate-public-project-exposure
+info:
+  name: Weblate Public Project - Exposure
+  severity: info
+  tags:
+  - misconfig
+  - exposure
+  - weblate
+  - public
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/projects/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Weblate
+    - Untranslated
+    - Browse all projects
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

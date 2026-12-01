@@ -1,0 +1,27 @@
+id: funkwhale-detect
+info:
+  name: Funkwhale - Detect
+  severity: info
+  tags:
+  - funkwhale
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Funkwhale</title>
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <meta\s+name=["']?generator["']?\s+content=["']?Funkwhale["']?
+  - type: status
+    status:
+    - 200

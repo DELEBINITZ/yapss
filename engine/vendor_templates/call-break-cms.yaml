@@ -1,0 +1,18 @@
+id: call-break-cms
+info:
+  name: Call Break CMS Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Call Break CMS</title>

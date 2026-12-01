@@ -1,0 +1,24 @@
+id: dvwa-setup
+info:
+  name: DVWA Exposed Setup Page
+  severity: high
+  tags:
+  - dvwa
+  - setup
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Database Setup
+    - Create / Reset Database
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: xampp-phpinfo-detect
+info:
+  name: XAMPP PHP info Page - Detect
+  severity: low
+  tags:
+  - config
+  - exposure
+  - phpinfo
+  - vuln
+  - xampp
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PHP Extension
+    - PHP Version
+    - xampp
+  - type: status
+    status:
+    - 200

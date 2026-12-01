@@ -1,0 +1,28 @@
+id: ovhcloud-backup-config
+info:
+  name: OVHcloud Backup Configuration - Exposure
+  severity: high
+  tags:
+  - ovh
+  - ovhcloud
+  - backup
+  - config
+  - exposure
+  - cloud
+  - openstack
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ovh-backups.json'
+  - '{{BaseURL}}/config/ovh-backups.json'
+  - '{{BaseURL}}/backup/ovh-backups.json'
+  - '{{BaseURL}}/storage/ovh-backups.json'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body,'accessKey','secretKey')
+    - contains(content_type,'application/json')
+    condition: and

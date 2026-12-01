@@ -1,0 +1,27 @@
+id: rockwell-factorytalk-viewpoint-panel
+info:
+  name: Rockwell Automation FactoryTalk ViewPoint - Panel
+  severity: info
+  tags:
+  - panel
+  - ics
+  - scada
+  - rockwell
+  - factorytalk
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /ftvp/ViewPoint.aspx
+    - <title>FTVP</title>
+    - /ftvp/Images/favicon.ico
+  - type: status
+    status:
+    - 200

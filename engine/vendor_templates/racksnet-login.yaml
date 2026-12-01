@@ -1,0 +1,22 @@
+id: racksnet-login
+info:
+  name: Racksnet Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - racksnet
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - My Datacenter - Login
+  - type: status
+    status:
+    - 200

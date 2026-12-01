@@ -1,0 +1,22 @@
+id: icewarp-panel-detect
+info:
+  name: IceWarp Login Panel - Detect
+  severity: info
+  tags:
+  - icewarp
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webmail/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - IceWarp
+  - type: status
+    status:
+    - 200

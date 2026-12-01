@@ -1,0 +1,27 @@
+id: cloud-config
+info:
+  name: Cloud Config File Exposure
+  severity: medium
+  tags:
+  - exposure
+  - cloud
+  - devops
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cloud-config.yml'
+  - '{{BaseURL}}/core-cloud-config.yml'
+  - '{{BaseURL}}/cloud-config.txt'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - ssh_authorized_keys
+    - '#cloud-config'
+  - type: status
+    status:
+    - 200

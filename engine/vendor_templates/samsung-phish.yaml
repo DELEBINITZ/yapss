@@ -1,0 +1,27 @@
+id: samsung-phish
+info:
+  name: samsung phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - samsung
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Samsung UK | Mobile | Home Electronics | Home Appliances | TV
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"samsung.com")'
+    condition: and

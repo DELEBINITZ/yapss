@@ -1,0 +1,24 @@
+id: urbackup-panel
+info:
+  name: UrBackup Panel - Detect
+  severity: info
+  tags:
+  - urbackup
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>UrBackup - Keeps your data safe</title>
+  - type: status
+    status:
+    - 200

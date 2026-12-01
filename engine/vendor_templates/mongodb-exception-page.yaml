@@ -1,0 +1,20 @@
+id: mongodb-exception-page
+info:
+  name: MongoDB Exception - Page
+  severity: info
+  tags:
+  - error
+  - mongodb
+  - log
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - MongoDB Exception

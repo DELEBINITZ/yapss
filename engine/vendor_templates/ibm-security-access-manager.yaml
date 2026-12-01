@@ -1,0 +1,33 @@
+id: ibm-security-access-manager
+info:
+  name: IBM Security Access Manager Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ibm
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>IBM Security Access Manager</title>
+    - IBM Security <em>Access Manager</em>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - IBM Security Access Manager for Web
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /mga/sps/authsvc/policy/forgot_username
+    - /mga/sps/authsvc/policy/forgot_password

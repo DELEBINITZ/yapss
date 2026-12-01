@@ -1,0 +1,32 @@
+id: adcs-certificate
+info:
+  name: Microsoft AD CS Web Enrollment - Detect
+  severity: info
+  tags:
+  - ad
+  - adcs
+  - exposure
+  - files
+  - web-enrollment
+  - detect
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/certenroll/'
+  - '{{BaseURL}}/CertEnroll/'
+  - '{{BaseURL}}/certsrv/'
+  - '{{BaseURL}}/certsrv'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - regex("(?i)href=[^>]*[.](crl|crt|cer|p7b)[^a-z0-9]", body)
+    - contains_any(tolower(body), "certenroll", "locmscertsrv", "certificate services")
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code == 200 || status_code == 401 || status_code == 403
+    - contains_any(tolower(body), "locmscertsrv", "certificate services", "web enrollment")
+    condition: and

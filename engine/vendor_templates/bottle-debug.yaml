@@ -1,0 +1,28 @@
+id: bottle-debug
+info:
+  name: Bottle debug mode enabled
+  severity: info
+  tags:
+  - bottle
+  - exposure
+  - debug
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Sorry, the requested URL '
+    - ' caused an error:'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <tt>&#039;{{BaseURL}}&#039;</tt>
+    - <tt>&#039;{{BaseURL}}/&#039;</tt>

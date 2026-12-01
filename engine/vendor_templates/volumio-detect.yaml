@@ -1,0 +1,23 @@
+id: volumio-detect
+info:
+  name: Volumio - Detect
+  severity: info
+  tags:
+  - volumio
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Volumio - The Music Player</title>
+    - ng-app="volumio"
+  - type: status
+    status:
+    - 200

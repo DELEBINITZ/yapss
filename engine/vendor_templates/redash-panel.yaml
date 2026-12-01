@@ -1,0 +1,23 @@
+id: redash-panel
+info:
+  name: Redash Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - redash
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login to Redash</title>
+    - <title>Login | Redash</title>
+  - type: status
+    status:
+    - 200

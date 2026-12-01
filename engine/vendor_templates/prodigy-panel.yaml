@@ -1,0 +1,34 @@
+id: prodigy-panel
+info:
+  name: Prodigy Annotation Tool - Unauthenticated Exposure
+  severity: medium
+  tags:
+  - panel
+  - prodigy
+  - ai
+  - data-annotation
+  - misconfig
+  - exposure
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Prodigy</title>
+    - id="root"
+    - src="bundle.js"
+  - type: word
+    part: header
+    condition: or
+    words:
+    - uvicorn
+  - type: status
+    status:
+    - 200

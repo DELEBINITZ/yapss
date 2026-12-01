@@ -1,0 +1,29 @@
+id: umbrel-detect
+info:
+  name: Umbrel - Detect
+  severity: info
+  tags:
+  - tech
+  - umbrel
+  - detect
+  - self-hosted
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Umbrel</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <h1>umbrelOS</h1>
+    - Umbrel doesn't work properly without JavaScript enabled
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,33 @@
+id: grafana-metrics-exposure
+info:
+  name: Grafana Metrics Endpoint - Information Disclosure
+  severity: low
+  tags:
+  - grafana
+  - exposure
+  - metrics
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/metrics'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - grafana_build_info
+    - '# TYPE grafana_'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+fingerprint:
+  technologies:
+  - grafana

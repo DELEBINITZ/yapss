@@ -1,0 +1,24 @@
+id: qBittorrent-panel
+info:
+  name: qBittorrent Web UI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - qbittorrent
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - qBittorrent Web UI
+    - alt="qBittorrent
+  - type: status
+    status:
+    - 200

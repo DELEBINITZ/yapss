@@ -1,0 +1,23 @@
+id: patreon
+info:
+  name: Patreon User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-finance
+  - patreon
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.patreon.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'full_name":'

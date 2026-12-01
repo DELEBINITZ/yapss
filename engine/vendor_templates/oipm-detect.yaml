@@ -1,0 +1,19 @@
+id: oipm-detect
+info:
+  name: One Identity Password Manager Detection
+  severity: info
+  tags:
+  - panel
+  - oneidentity
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/PMUser/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - One Identity Password Manager

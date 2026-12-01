@@ -1,0 +1,25 @@
+id: flowable-detect
+info:
+  name: Flowable - Detect
+  severity: info
+  tags:
+  - tech
+  - flowable
+  - bpm
+  - workflow
+  - automation
+  - low-code
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "<title>Flowable Design</title>", "<title>Flowable Control</title>", "<title>Flowable</title>")
+    - contains_any(body, "xmlns:flowable=", "ng-app=flowableModeler", "window.flowable", "flowable-logo.png")
+    condition: and

@@ -1,0 +1,28 @@
+id: nginx-ui-dashboard
+info:
+  name: Nginx UI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - nginx
+  - exposure
+  - f5
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Nginx UI
+    - Main Config
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - nginx

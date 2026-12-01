@@ -1,0 +1,25 @@
+id: papercut-ng-panel
+info:
+  name: PaperCut NG Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - papercut
+  - detect
+  - papercut-ng
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/user'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="PaperCut
+    - <title>PaperCut Login
+  - type: status
+    status:
+    - 200

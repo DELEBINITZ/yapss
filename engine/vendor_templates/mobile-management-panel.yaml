@@ -1,0 +1,24 @@
+id: mobile-management-panel
+info:
+  name: Mobile Management Platform Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mobile
+  - management
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u79FB\u52A8\u7BA1\u7406\u5E73\u53F0-\u4F01\u4E1A\u7BA1\u7406"
+    - Mobile management platform
+  - type: status
+    status:
+    - 200

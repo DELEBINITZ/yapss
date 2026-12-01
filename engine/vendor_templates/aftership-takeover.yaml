@@ -1,0 +1,22 @@
+id: aftership-takeover
+info:
+  name: Aftership - Subdomain Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Oops.</h2><p class="text-muted text-tight">The page you're looking for doesn't exist.

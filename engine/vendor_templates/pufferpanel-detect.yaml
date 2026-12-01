@@ -1,0 +1,24 @@
+id: pufferpanel-detect
+info:
+  name: PufferPanel - Detect
+  severity: info
+  tags:
+  - pufferpanel
+  - tech
+  - detect
+  - gaming
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>PufferPanel</title>
+    - This site needs JavaScript to work
+  - type: status
+    status:
+    - 200

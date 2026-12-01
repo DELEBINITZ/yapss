@@ -1,0 +1,23 @@
+id: gumroad
+info:
+  name: Gumroad User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-shopping
+  - gumroad
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.gumroad.com/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s profile picture

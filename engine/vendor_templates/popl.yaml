@@ -1,0 +1,23 @@
+id: popl
+info:
+  name: Popl User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - popl
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://poplme.co/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - MuiTypography-root MuiTypography-body1 css-kj7pvm

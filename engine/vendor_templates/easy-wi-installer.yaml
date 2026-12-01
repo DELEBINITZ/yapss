@@ -1,0 +1,24 @@
+id: easy-wi-installer
+info:
+  name: Easy-WI Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - easy-wi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to the Easy-WI installer!
+  - type: status
+    status:
+    - 200

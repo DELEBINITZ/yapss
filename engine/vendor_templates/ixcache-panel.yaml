@@ -1,0 +1,22 @@
+id: ixcache-panel
+info:
+  name: iXCache Login Panel - Detect
+  severity: info
+  tags:
+  - ixcache
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>iXCache</title>
+  - type: status
+    status:
+    - 302

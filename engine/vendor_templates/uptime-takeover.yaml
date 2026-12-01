@@ -1,0 +1,26 @@
+id: uptime-takeover
+info:
+  name: Uptime Takeover Detection
+  severity: high
+  tags:
+  - takeover
+  - uptime
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <html><body>You are being <a href="https://uptime.betterstack.com">redirected</a>.</body></html>
+  - type: status
+    status:
+    - 302

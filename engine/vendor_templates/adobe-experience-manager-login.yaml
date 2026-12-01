@@ -1,0 +1,23 @@
+id: adobe-experience-manager-login
+info:
+  name: Adobe Experience Manager Login Panel
+  severity: info
+  tags:
+  - panel
+  - aem
+  - adobe
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/libs/granite/core/content/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AEM Sign In</title>
+  - type: status
+    status:
+    - 200

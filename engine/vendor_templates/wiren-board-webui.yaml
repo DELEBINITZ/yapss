@@ -1,0 +1,29 @@
+id: wiren-board-webui
+info:
+  name: Wiren Board WebUI Panel - Detect
+  severity: medium
+  tags:
+  - panel
+  - exposure
+  - wiren
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#!/dashboards'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Wiren Board Web UI
+    - accessLevel
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

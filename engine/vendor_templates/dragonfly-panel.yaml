@@ -1,0 +1,23 @@
+id: dragonfly-panel
+info:
+  name: DragonFly Login - Panel
+  severity: info
+  tags:
+  - dragonfly
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - href="logo-dragonfly.png"
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: api-mywot
+info:
+  name: My Web of Trust API
+  severity: info
+  tags:
+  - token-spray
+  - weboftrust
+requests:
+- raw:
+  - 'GET https://scorecard.api.mywot.com/v3/targets?t=hbo.com&t=google.com HTTP/1.1
+
+    Host: scorecard.api.mywot.com
+
+    x-user-id: {{id}}
+
+    x-api-key: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"target":'
+    - '"safety":'

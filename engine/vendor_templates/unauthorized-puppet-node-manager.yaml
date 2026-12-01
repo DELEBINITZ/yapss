@@ -1,0 +1,22 @@
+id: unauthorized-puppet-node-manager
+info:
+  name: Puppet Node Manager - Unauthorized Access
+  severity: medium
+  tags:
+  - node
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <a href="/nodes">Nodes</a>
+  - type: status
+    status:
+    - 200

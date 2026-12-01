@@ -1,0 +1,28 @@
+id: sonicwall-sslvpn-panel
+info:
+  name: SonicWall Virtual Office SSL VPN Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sonicwall
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/welcome'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Virtual Office</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - SonicWALL SSLVPN Web Server
+    - SonicWALL SSL-VPN Web Server
+fingerprint:
+  technologies:
+  - sonicwall

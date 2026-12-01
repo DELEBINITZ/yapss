@@ -1,0 +1,23 @@
+id: detect-sentry
+info:
+  name: Detect Sentry Instance
+  severity: info
+  tags:
+  - ssrf
+  - sentry
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sentry.init
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: unauth-apache-kafka-ui
+info:
+  name: Apache Kafka - Unauthorized UI Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - apache
+  - kafka
+  - unauth
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/ui/clusters/kafka-ui/brokers'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>UI for Apache Kafka</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

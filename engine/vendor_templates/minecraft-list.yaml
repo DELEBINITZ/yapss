@@ -1,0 +1,23 @@
+id: minecraft-list
+info:
+  name: Minecraft List User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - minecraft-list
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://minecraftlist.com/players/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - -->was seen on<!--

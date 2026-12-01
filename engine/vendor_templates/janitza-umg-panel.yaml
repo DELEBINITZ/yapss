@@ -1,0 +1,23 @@
+id: janitza-umg-panel
+info:
+  name: Janitza UMG Power Meter - Login Panel
+  severity: info
+  tags:
+  - panel
+  - ics
+  - janitza
+  - power-meter
+  - energy
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Janitza electronics")
+    - contains_any(body, "UMG", "janitza.de")
+    condition: and

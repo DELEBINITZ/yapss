@@ -1,0 +1,24 @@
+id: aqua-enterprise-panel
+info:
+  name: Aqua Enterprise - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - aqua
+  - aquasec
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Aqua Enterprise</title>
+    - <title>Aqua Cloud Native Security Platform</title>
+  - type: status
+    status:
+    - 200

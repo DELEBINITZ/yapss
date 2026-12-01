@@ -1,0 +1,23 @@
+id: pritunl-panel
+info:
+  name: Pritunl - Panel
+  severity: info
+  tags:
+  - pritunl
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Pritunl</title>
+  - type: status
+    status:
+    - 200

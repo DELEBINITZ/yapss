@@ -1,0 +1,29 @@
+id: ace-admin-dashboard
+info:
+  name: Ace Admin Dashboard - Detect
+  severity: medium
+  tags:
+  - misconfig
+  - exposure
+  - aceadmin
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Dashboard - Ace Admin
+    - overview & stats
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

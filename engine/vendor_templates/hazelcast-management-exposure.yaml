@@ -1,0 +1,23 @@
+id: hazelcast-management-exposure
+info:
+  name: Hazelcast Management Center - Configuration Exposure
+  severity: medium
+  tags:
+  - config
+  - exposure
+  - hazelcast
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/hazelcast/rest/cluster'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - memberVersion
+    - members
+  - type: status
+    status:
+    - 200

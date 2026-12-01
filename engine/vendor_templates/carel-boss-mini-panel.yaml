@@ -1,0 +1,22 @@
+id: carel-boss-mini-panel
+info:
+  name: CAREL Boss Mini - Login Panel Detected
+  severity: info
+  tags:
+  - panel
+  - carel
+  - boss-mini
+  - ics
+  - login
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/boss/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "boss_logo", "System administration", "Login")
+    - status_code == 200
+    condition: and

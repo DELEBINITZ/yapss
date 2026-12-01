@@ -1,0 +1,25 @@
+id: scribble-diffusion-panel
+info:
+  name: Scribble Diffusion Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - scribble
+  - detect
+  - discovery
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Scribble Diffusion
+    - content="Scribble Diffusion
+  - type: status
+    status:
+    - 200

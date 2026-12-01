@@ -1,0 +1,40 @@
+id: cs141-default-login
+info:
+  name: UPS Adapter CS141 SNMP Module Default Login
+  severity: medium
+  tags:
+  - hiawatha
+  - iot
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /api/login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: application/json, text/plain, */*
+
+    Content-Type: application/json
+
+
+    {"userName":"{{user}}","password":"{{pass}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - accessToken
+    - application/json
+  - type: word
+    part: body
+    condition: and
+    words:
+    - accessToken
+    - AdminFirstTime
+  - type: status
+    status:
+    - 200

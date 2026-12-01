@@ -1,0 +1,36 @@
+id: circarlife-installer
+info:
+  name: CirCarLife - Installer
+  severity: critical
+  tags:
+  - scada
+  - circontrol
+  - circarlife
+  - setup
+  - exposure
+  - panel
+  - installer
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/html/setup.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - CirCarLife Scada
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>- setup</title>
+    - Network setup
+    - Modem setup
+    - Security setup
+  - type: status
+    status:
+    - 200

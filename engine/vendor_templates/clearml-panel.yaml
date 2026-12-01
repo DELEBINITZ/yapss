@@ -1,0 +1,25 @@
+id: clearml-panel
+info:
+  name: ClearML Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - clearml
+  - mlops
+  - ai
+  - detect
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "ClearML", "automate and orchestrate your ML stack")
+    condition: and

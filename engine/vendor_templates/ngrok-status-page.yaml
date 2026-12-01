@@ -1,0 +1,24 @@
+id: ngrok-status-page
+info:
+  name: Ngrok Status Page
+  severity: low
+  tags:
+  - ngrok
+  - misconfig
+  - status
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/status'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ngrok</title>
+    - <title>ngrok - Status</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,20 @@
+id: api-cooperhewitt
+info:
+  name: Cooper Hewitt API
+  severity: info
+  tags:
+  - token-spray
+  - cooperhewitt
+requests:
+- method: GET
+  path:
+  - https://api.collection.cooperhewitt.org/rest/?method=api.spec.formats&access_token={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"stat":'
+    - '"formats":'
+    - '"default_format":'

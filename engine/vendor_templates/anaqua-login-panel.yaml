@@ -1,0 +1,23 @@
+id: anaqua-login-panel
+info:
+  name: Anaqua Login - Panel
+  severity: info
+  tags:
+  - anaqua
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/anaqua/Public/Login.aspx?ReturnUrl=%2fanaqua%2f'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Anaqua User Sign On
+  - type: status
+    status:
+    - 200

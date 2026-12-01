@@ -1,0 +1,22 @@
+id: api-apigee-edge
+info:
+  name: Apigee Edge API Test
+  severity: info
+  tags:
+  - token-spray
+  - apigee
+requests:
+- method: GET
+  path:
+  - https://apimonitoring.enterprise.apigee.com/alerts
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"uuid":'
+    - '"name":'

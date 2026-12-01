@@ -1,0 +1,30 @@
+id: kubeview-dashboard
+info:
+  name: KubeView Dashboard - Detect
+  severity: info
+  tags:
+  - exposure
+  - k8s
+  - kubernetes
+  - kubeview
+  - dashboard
+  - panel
+  - kubeview_project
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>KubeView</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - kubernetes

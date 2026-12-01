@@ -1,0 +1,25 @@
+id: freshrss-api
+info:
+  name: FreshRSS Google Reader API Exposure
+  severity: low
+  tags:
+  - exposure
+  - freshrss
+  - google
+  - api
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - FreshRSS API endpoints
+    - Google Reader compatible API
+  - type: status
+    status:
+    - 200

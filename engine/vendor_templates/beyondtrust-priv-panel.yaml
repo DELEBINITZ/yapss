@@ -1,0 +1,23 @@
+id: beyondtrust-priv-panel
+info:
+  name: BeyondTrust Privileged Remote Access - Panel
+  severity: info
+  tags:
+  - panel
+  - beyondtrust
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login/login'
+  - '{{BaseURL}}/login/pre_login_agreement'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title>beyondtrust privileged remote access login", "privileged-remote-access") && contains(to_lower(body),
+      "login")
+    condition: and

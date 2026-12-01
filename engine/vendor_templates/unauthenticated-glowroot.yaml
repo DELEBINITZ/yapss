@@ -1,0 +1,30 @@
+id: unauthenticated-glowroot
+info:
+  name: Glowroot Anonymous User
+  severity: high
+  tags:
+  - misconfig
+  - unauth
+  - glowroot
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/backend/admin/users?username=anonymous'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"username":"anonymous"'
+    - '"Administrator"'
+    - '"newPassword":""'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: wp-enable-media-replace-log
+info:
+  name: WordPress Plugin Enable Media Replace - Log File Exposure
+  severity: medium
+  tags:
+  - wordpress
+  - wp
+  - wp-plugin
+  - enable-media-replace
+  - log
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/uploads/EnableMediaReplace.log'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Deprecated", "enable-media-replace")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

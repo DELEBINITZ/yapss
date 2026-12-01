@@ -1,0 +1,22 @@
+id: rustici-content-controller
+info:
+  name: Rustici Content Controller Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - rustici
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Rustici Content Controller</title>
+  - type: status
+    status:
+    - 200

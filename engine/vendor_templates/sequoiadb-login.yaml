@@ -1,0 +1,25 @@
+id: sequoiadb-login
+info:
+  name: SequoiaDB Login Panel - Detect
+  severity: info
+  tags:
+  - sequoiadb
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.html#/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SequoiaDB</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

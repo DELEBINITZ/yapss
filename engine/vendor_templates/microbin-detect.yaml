@@ -1,0 +1,25 @@
+id: microbin-detect
+info:
+  name: MicroBin - Detect
+  severity: info
+  tags:
+  - microbin
+  - tech
+  - detect
+  - pastebin
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>MicroBin</title>
+    - id="pasta-form"
+    - /static/aes.js
+  - type: status
+    status:
+    - 200

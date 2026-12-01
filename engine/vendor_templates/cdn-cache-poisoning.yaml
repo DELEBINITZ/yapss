@@ -1,0 +1,32 @@
+id: cdn-cache-poisoning
+info:
+  name: Misconfigured CDN Cache Poisoning via X-Amz-Server-Side-Encryption Header
+  severity: unknown
+  tags:
+  - cache
+  - aws
+  - poisoning
+  - cdn
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'GET /?{{string}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    X-Amz-Server-Side-Encryption: {{randstr}}
+
+    '
+  - 'GET /?{{string}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body_2, "{{randstr}}")
+    - status_code_2==400
+    condition: and

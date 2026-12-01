@@ -1,0 +1,29 @@
+id: regions-bank-phish
+info:
+  name: Regions Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - regions-bank
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Regions Bank
+    - Sign On
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"regions.com")'
+    condition: and

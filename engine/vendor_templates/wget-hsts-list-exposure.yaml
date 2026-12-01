@@ -1,0 +1,24 @@
+id: wget-hsts-list-exposure
+info:
+  name: WGET HSTS List Exposure
+  severity: info
+  tags:
+  - devops
+  - exposure
+  - wget
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.wget-hsts'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - HSTS 1.0 Known Hosts database for GNU Wget
+  - type: status
+    status:
+    - 200

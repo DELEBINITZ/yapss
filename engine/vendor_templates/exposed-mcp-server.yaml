@@ -1,0 +1,39 @@
+id: exposed-mcp-server
+info:
+  name: Exposed MCP JSON-RPC 2.0 API Detection
+  severity: unknown
+  tags:
+  - mcp
+  - jsonrpc
+  - devtools
+  - exposure
+  - api
+  - ai
+  - llm
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/mcp/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - jsonrpc
+    - result
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '"available_tools"\s*:\s*\['
+    - '"name"\s*:\s*"get_tools"'
+    - '"server_status"\s*:\s*\{'
+    - '"observatories_by_type"'
+    - '"parameters"\s*:\s*\{'
+    - '"tools"\s*:\s*\[.*?\]'
+    - '"resources"\s*:\s*\[.*?\]'
+    - '"prompts"\s*:\s*\[.*?\]'
+  body: "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"{{method}}\",\n  \"params\": {},\n  \"id\": 1\n}\n"

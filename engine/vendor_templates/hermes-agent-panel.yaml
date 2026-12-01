@@ -1,0 +1,25 @@
+id: hermes-agent-panel
+info:
+  name: Hermes Agent Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - hermes-agent
+  - login
+  - detect
+  - discovery
+  - ai
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - "contains_all(body, \"<title>Sign in \u2014 Hermes Agent\", \"/auth/password-login\")"
+    - status_code == 200
+    condition: and

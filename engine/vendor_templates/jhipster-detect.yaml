@@ -1,0 +1,23 @@
+id: jhipster-detect
+info:
+  name: JHipster Detect
+  severity: info
+  tags:
+  - tech
+  - jhipster
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/i18n/en.json'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - JHipster
+    - '@jhipster'
+    - Welcome, Java Hipster!
+    - jhipster-error

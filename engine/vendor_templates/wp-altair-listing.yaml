@@ -1,0 +1,30 @@
+id: wp-altair-listing
+info:
+  name: Altair WordPress theme v4.8 - Directory Listing
+  severity: info
+  tags:
+  - wordpress
+  - listing
+  - wp-theme
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/themes/altair/modules/'
+  - '{{BaseURL}}/wp-content/themes/altair/functions/'
+  - '{{BaseURL}}/wp-content/themes/altair/images/flip/'
+  - '{{BaseURL}}/wp-content/themes/altair/images/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - wp-content/themes/altair
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,23 @@
+id: fandom
+info:
+  name: Fandom User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - fandom
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.fandom.com/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '| Profile | Fandom'

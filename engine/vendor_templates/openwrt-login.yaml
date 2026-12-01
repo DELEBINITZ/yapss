@@ -1,0 +1,22 @@
+id: openwrt-login
+info:
+  name: Opentwrt Login / Configuration Interface
+  severity: info
+  tags:
+  - openwrt
+  - router
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/cgi-bin/luci/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OpenWrt
+    - Powered by LuCI

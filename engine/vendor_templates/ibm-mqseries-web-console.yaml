@@ -1,0 +1,22 @@
+id: ibm-mqseries-web-console
+info:
+  name: IBM MQ Web Console Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ibm
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ibmmq/console/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>MQ Console</title>
+  - type: status
+    status:
+    - 200

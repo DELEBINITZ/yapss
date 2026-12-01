@@ -1,0 +1,24 @@
+id: ids-skills-installer
+info:
+  name: IDP Skills Installer - Exposure
+  severity: high
+  tags:
+  - install
+  - ids
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/install/main'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>IDP Skills Installer</title>
+  - type: status
+    status:
+    - 200

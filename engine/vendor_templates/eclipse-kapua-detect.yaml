@@ -1,0 +1,26 @@
+id: eclipse-kapua-detect
+info:
+  name: Eclipse Kapua - Detect
+  severity: info
+  tags:
+  - eclipse
+  - kapua
+  - tech
+  - iot
+  - device-management
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Eclipse Kapua&trade; Console</title>
+    - src="js/kapuaconsole/console.js"
+  - type: status
+    status:
+    - 200

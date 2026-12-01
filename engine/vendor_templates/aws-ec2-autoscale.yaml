@@ -1,0 +1,26 @@
+id: aws-ec2-autoscale
+info:
+  name: AWS EC2 Auto Scaling Lab
+  severity: info
+  tags:
+  - exposure
+  - ec2
+  - aws
+  - amazon
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - AWS EC2 Auto Scaling Lab
+    - EC2 Instance Metadata
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: symfony-security-config
+info:
+  name: Symfony Security Configuration File - Detect
+  severity: info
+  tags:
+  - config
+  - exposure
+  - symfony
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config/packages/security.yaml'
+  - '{{BaseURL}}/app/config/security.yml'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'security:'
+    - 'firewalls:'
+    - 'access_control:'

@@ -1,0 +1,25 @@
+id: apex-central-panel
+info:
+  name: TrendMicro Apex Central Login - Panel
+  severity: info
+  tags:
+  - panel
+  - trendmicro
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webapp/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Login</title>
+    - images/logo_trend_20.png
+    - Action=GetLogonInfo
+  - type: status
+    status:
+    - 200

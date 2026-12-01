@@ -1,0 +1,25 @@
+id: superagi-panel
+info:
+  name: SuperAGI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - superagi
+  - ai
+  - agent
+  - detect
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>SuperAGI</title>")
+    - status_code == 200 || status_code == 404
+    condition: and

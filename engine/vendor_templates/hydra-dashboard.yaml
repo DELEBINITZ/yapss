@@ -1,0 +1,25 @@
+id: hydra-dashboard
+info:
+  name: Hydra Router Dashboard - Detect
+  severity: info
+  tags:
+  - panel
+  - exposure
+  - hydra
+  - hydra_project
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Hydra Router Dashboard
+    - 'screen: ''dashboard'''
+  - type: status
+    status:
+    - 200

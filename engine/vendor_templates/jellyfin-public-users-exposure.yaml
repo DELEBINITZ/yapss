@@ -1,0 +1,35 @@
+id: jellyfin-public-users-exposure
+info:
+  name: Jellyfin Public Users - Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - jellyfin
+  - exposure
+  - api
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Users/Public'
+  - '{{BaseURL}}/jellyfin/Users/Public'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"Name"'
+    - '"ServerId"'
+    - '"Id"'
+    - '"Policy"'
+    - '"Configuration"'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

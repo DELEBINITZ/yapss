@@ -1,0 +1,19 @@
+id: chirpstack-login
+info:
+  name: ChirpStack LoRaWAN Detection
+  severity: info
+  tags:
+  - panel
+  - chirpstack
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ChirpStack LoRaWAN

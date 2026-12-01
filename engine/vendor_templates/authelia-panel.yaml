@@ -1,0 +1,23 @@
+id: authelia-panel
+info:
+  name: Authelia Panel - Detect
+  severity: info
+  tags:
+  - login
+  - panel
+  - authelia
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login - Authelia</title>
+  - type: status
+    status:
+    - 200

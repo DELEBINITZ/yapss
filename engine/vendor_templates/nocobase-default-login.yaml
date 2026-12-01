@@ -1,0 +1,37 @@
+id: nocobase-default-login
+info:
+  name: NocoBase - Default Login
+  severity: high
+  tags:
+  - default-login
+  - nocobase
+  - vuln
+requests:
+- raw:
+  - 'POST {{path}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"account": "{{username}}", "password": "{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"username":'
+    - '"email":'
+    - systemSettings
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

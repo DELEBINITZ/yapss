@@ -1,0 +1,27 @@
+id: wso2-management-console
+info:
+  name: WSO2 Management Console Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - wso2
+  - edb
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/carbon/admin/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - <title>WSO2 Management Console</title>
+    - WSO2 Carbon Server
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wso2

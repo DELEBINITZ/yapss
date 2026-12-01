@@ -1,0 +1,28 @@
+id: apache-hive-config
+info:
+  name: Apache Hive Configuration - Exposure
+  severity: medium
+  tags:
+  - apache
+  - hive
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/conf'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - hive.conf.
+    - <configuration>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

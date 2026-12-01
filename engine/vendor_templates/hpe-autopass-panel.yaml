@@ -1,0 +1,27 @@
+id: hpe-autopass-panel
+info:
+  name: HPE AutoPass License Server - Panel Detection
+  severity: info
+  tags:
+  - panel
+  - exposure
+  - misconfig
+  - hpe
+  - autopass
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/autopass'
+  - https://{{Host}}:5814/autopass
+  - https://{{Host}}:5814/autopass/
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - AutoPass License Server
+  - type: status
+    status:
+    - 200
+    - 404

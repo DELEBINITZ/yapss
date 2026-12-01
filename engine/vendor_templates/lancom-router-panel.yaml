@@ -1,0 +1,24 @@
+id: lancom-router-panel
+info:
+  name: Lancom Router Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - lancom
+  - router
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - alt="LANCOM Systems GmbH"
+    - class="outside_device_string_common">LANCOM
+  - type: status
+    status:
+    - 200

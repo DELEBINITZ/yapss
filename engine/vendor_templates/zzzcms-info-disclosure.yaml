@@ -1,0 +1,32 @@
+id: zzzcms-info-disclosure
+info:
+  name: Zzzcms 1.75 - Information Disclosure
+  severity: low
+  tags:
+  - zzzcms
+  - info
+  - disclosure
+  - vuln
+requests:
+- raw:
+  - 'GET /plugins/webuploader/js/webconfig.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - var adminpath
+    - var imageMaxSize=
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

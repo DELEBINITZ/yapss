@@ -1,0 +1,27 @@
+id: ee-mobile-phish
+info:
+  name: ee phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - ee
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Superfast 5G &amp; 4G Phones, Tablets and Fibre Broadband | EE
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"ee.co.uk")'
+    condition: and

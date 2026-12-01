@@ -1,0 +1,27 @@
+id: 4D-detect
+info:
+  name: 4D Detection
+  severity: info
+  tags:
+  - 4D
+  - detect
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /4DACTION/
+    - /4DSTATS
+    - /4DHTMLSTATS
+    - /4DCACHECLEAR
+    - /4DWEBTEST
+  - type: status
+    status:
+    - 200

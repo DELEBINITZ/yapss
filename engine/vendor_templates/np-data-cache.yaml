@@ -1,0 +1,24 @@
+id: np-data-cache
+info:
+  name: NP Data Cache Panel - Detect
+  severity: info
+  tags:
+  - np
+  - panel
+  - cache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - NP Data Cache
+    - Server logs (if subscribed)
+  - type: status
+    status:
+    - 200

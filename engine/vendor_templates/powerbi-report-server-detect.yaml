@@ -1,0 +1,21 @@
+id: powerbi-report-server-detect
+info:
+  name: PowerBI Report Server - Detect
+  severity: info
+  tags:
+  - panel
+  - powerbi
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/reports/api/v2.0/System'
+  - '{{BaseURL}}/reports/browse'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "power bi report server", "powerbireportserver", "<title>report server web portal</title>")
+    condition: and

@@ -1,0 +1,23 @@
+id: trakt
+info:
+  name: Trakt User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-video
+  - trakt
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://trakt.tv/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - s profile - Trakt

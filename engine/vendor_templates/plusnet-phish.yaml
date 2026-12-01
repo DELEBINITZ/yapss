@@ -1,0 +1,27 @@
+id: plusnet-phish
+info:
+  name: plusnet phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - plusnet
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Multi-Award Winner with Even Faster UK Broadband | Plusnet
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"plus.net")'
+    condition: and

@@ -1,0 +1,28 @@
+id: yahoo-phish
+info:
+  name: Yahoo phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - yahoo
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Best-in-class Yahoo Mail, breaking local, national and global news, finance, sport, music, films and more. You get more
+      out of the web, you get more out of life.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"yahoo.com")'
+    condition: and

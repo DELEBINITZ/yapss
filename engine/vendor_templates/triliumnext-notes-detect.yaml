@@ -1,0 +1,22 @@
+id: triliumnext-notes-detect
+info:
+  name: TriliumNext Notes - Detect
+  severity: info
+  tags:
+  - tech
+  - trilium
+  - triliumnext
+  - notes
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "<title>Trilium Notes</title>", "id=\"trilium-app\"", "Trilium requires JavaScript to be enabled.")
+    condition: and

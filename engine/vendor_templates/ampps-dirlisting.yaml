@@ -1,0 +1,27 @@
+id: ampps-dirlisting
+info:
+  name: AMPPS by Softaculous Panel - Directory Listing - Detect
+  severity: info
+  tags:
+  - panel
+  - ampps
+  - softaculous
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/client/'
+  - '{{BaseURL}}/files/'
+  - '{{BaseURL}}/icons/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>[AMPPS] - Web Local</title>
+    - Powered by AMPPS
+  - type: status
+    status:
+    - 200

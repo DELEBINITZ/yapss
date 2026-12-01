@@ -1,0 +1,22 @@
+id: bigbluebutton-detect
+info:
+  name: BigBlueButton Detect
+  severity: info
+  tags:
+  - tech
+  - bigbluebutton
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>BigBlueButton</title>
+  - type: status
+    status:
+    - 200

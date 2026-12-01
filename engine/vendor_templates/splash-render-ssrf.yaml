@@ -1,0 +1,24 @@
+id: splash-render-ssrf
+info:
+  name: Splash Render - SSRF
+  severity: high
+  tags:
+  - splash
+  - ssrf
+  - oast
+  - oss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/render.html?url=https://oast.live'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Interactsh Server
+  - type: status
+    status:
+    - 200

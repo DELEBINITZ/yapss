@@ -1,0 +1,27 @@
+id: fortiadc-panel
+info:
+  name: FortiADC Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - fortinet
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/#navigate/Login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FortiADC</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

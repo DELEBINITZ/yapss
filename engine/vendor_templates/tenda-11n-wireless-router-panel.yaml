@@ -1,0 +1,22 @@
+id: tenda-11n-wireless-router-panel
+info:
+  name: Tenda 11n Wireless Router - Admin Panel
+  severity: info
+  tags:
+  - panel
+  - tenda
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.asp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Tenda 11N Wireless Router Login Screen</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: jboss-admin-console-panel
+info:
+  name: JBoss AS/EAP Admin Console - Panel
+  severity: info
+  tags:
+  - jboss
+  - admin-console
+  - panel
+  - seam
+  - login
+requests:
+- raw:
+  - 'GET /admin-console/login.seam HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "JBoss AS Admin", "JBoss EAP Admin", "Embedded Jopr")
+    condition: and
+fingerprint:
+  technologies:
+  - jboss

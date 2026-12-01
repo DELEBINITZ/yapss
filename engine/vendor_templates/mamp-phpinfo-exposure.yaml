@@ -1,0 +1,22 @@
+id: mamp-phpinfo-exposure
+info:
+  name: MAMP - PHP Info Exposure
+  severity: low
+  tags:
+  - mamp
+  - phpinfo
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/MAMP/phpinfo.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "phpinfo()", "PHP Version")
+    - contains_any(body, "MAMP", "/Applications/MAMP", "C:\\MAMP")
+    condition: and

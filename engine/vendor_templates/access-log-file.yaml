@@ -1,0 +1,30 @@
+id: access-log-file
+info:
+  name: Publicly accessible access-log file
+  severity: low
+  tags:
+  - logs
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/access.log'
+  - '{{BaseURL}}/log/access.log'
+  - '{{BaseURL}}/logs/access.log'
+  - '{{BaseURL}}/application/logs/access.log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"GET /'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

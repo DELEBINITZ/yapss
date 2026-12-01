@@ -1,0 +1,20 @@
+id: api-vercel
+info:
+  name: Vercel - API Detection
+  severity: info
+  tags:
+  - token-spray
+  - vercel
+requests:
+- method: GET
+  path:
+  - https://api.vercel.com/www/user
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"user":'
+    - '"username":'
+    - '"email":'

@@ -1,0 +1,30 @@
+id: rdweb-panel
+info:
+  name: RD Web Access Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - rdp
+  - web-access
+  - Microsoft
+  - detect
+  - microsoft
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/RDWeb/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - TSWAFeatureCheckCookie=true; path=/RDWeb/
+  - type: word
+    part: all
+    condition: and
+    words:
+    - <rdp-client-top-view>
+    - Microsoft Remote Desktop

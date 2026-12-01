@@ -1,0 +1,23 @@
+id: biolink
+info:
+  name: Biolink User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - biolink
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://bio.link/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - profile:username

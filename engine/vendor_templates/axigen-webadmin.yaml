@@ -1,0 +1,22 @@
+id: axigen-webadmin
+info:
+  name: Axigen Web Admin Detection
+  severity: info
+  tags:
+  - axigen
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "<title>Axigen\_WebAdmin</title>"
+  - type: status
+    status:
+    - 200

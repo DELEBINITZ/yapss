@@ -1,0 +1,28 @@
+id: swarmui-panel
+info:
+  name: SwarmUI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - swarmui
+  - stablediffusion
+  - ai
+  - image-generation
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/Login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - version-display
+    - SwarmUI
+  - type: status
+    status:
+    - 200

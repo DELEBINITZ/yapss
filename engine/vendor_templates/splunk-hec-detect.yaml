@@ -1,0 +1,22 @@
+id: splunk-hec-detect
+info:
+  name: Splunk HEC - Detect
+  severity: info
+  tags:
+  - tech
+  - splunk
+  - hec
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/services/collector/health'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "text\":\"HEC is healthy\",\"code")
+    - contains(header, "application/json")
+    condition: and

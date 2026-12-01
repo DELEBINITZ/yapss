@@ -1,0 +1,28 @@
+id: wp-oceanwp-fpd
+info:
+  name: WordPress OceanWP - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-theme
+  - fpd
+  - oceanwp
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/themes/oceanwp/inc/helpers.php'
+  - '{{BaseURL}}/wp-content/themes/oceanwp/inc/customizer/customizer.php'
+  - '{{BaseURL}}/wp-content/themes/oceanwp/inc/walker/menu-walker.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Fatal error", "/themes/oceanwp", "Uncaught Error:")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,23 @@
+id: symfony-conflicting-misconfig
+info:
+  name: Symfony Conflicting Headers - Information Disclosure
+  severity: medium
+  tags:
+  - misconfig
+  - symfony
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Symfony\Component\HttpFoundation\Exception\ConflictingHeadersException
+  - type: status
+    status:
+    - 500

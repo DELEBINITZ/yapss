@@ -1,0 +1,25 @@
+id: datasette-detect
+info:
+  name: Datasette - Detect
+  severity: info
+  tags:
+  - tech
+  - datasette
+  - database
+  - data
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '<title>Datasette:'
+    - href="https://datasette.io/" title="Datasette v
+  - type: status
+    status:
+    - 200

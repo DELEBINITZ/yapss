@@ -1,0 +1,24 @@
+id: syncthing-dashboard
+info:
+  name: Syncthing Dashboard Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - syncthing
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - The Syncthing Authors.
+    - Actions
+  - type: status
+    status:
+    - 200

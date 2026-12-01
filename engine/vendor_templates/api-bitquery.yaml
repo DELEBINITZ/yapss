@@ -1,0 +1,23 @@
+id: api-bitquery
+info:
+  name: Bitquery API Test
+  severity: info
+  tags:
+  - token-spray
+  - bitquery
+requests:
+- raw:
+  - 'POST https://graphql.bitquery.io HTTP/1.1
+
+    Host: graphql.bitquery.io
+
+    X-API-KEY: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"message": "No query string was present"'

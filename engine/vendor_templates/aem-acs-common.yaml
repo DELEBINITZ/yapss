@@ -1,0 +1,26 @@
+id: aem-acs-common
+info:
+  name: Adobe AEM ACS Common Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - aem
+  - adobe
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/etc/acs-commons/jcr-compare.html'
+  - '{{BaseURL}}/etc/acs-commons/workflow-remover.html'
+  - '{{BaseURL}}/etc/acs-commons/version-compare.html'
+  - '{{BaseURL}}/etc/acs-commons/oak-index-manager.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Version Compare | ACS AEM Commons</title>
+    - <title>Oak Index Manager | ACS AEM Commons</title>
+    - <title>JCR Compare | ACS AEM Commons</title>
+    - <title>Workflow Remover | ACS AEM Commons</title>

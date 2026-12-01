@@ -1,0 +1,31 @@
+id: autoset-detect
+info:
+  name: AutoSet Page - Detect
+  severity: info
+  tags:
+  - tech
+  - php
+  - autoset
+  - apache
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AutoSet
+    - alt">AutoSet
+    - logo-map logo-autoset
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - php
+  - apache

@@ -1,0 +1,26 @@
+id: mantisbt-anonymous-login
+info:
+  name: mantisbt - Anonymous Login
+  severity: medium
+  tags:
+  - default-logins
+  - anonymous
+  - mantisbt
+  - default-login
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/my_view_page.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"user-info">anonymous</span>'
+    - My View
+    - Roadmap
+  - type: status
+    status:
+    - 200

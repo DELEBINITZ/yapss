@@ -1,0 +1,24 @@
+id: pyramid-debug-toolbar
+info:
+  name: Pyramid Debug Toolbar
+  severity: medium
+  tags:
+  - pyramid
+  - logs
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_debug_toolbar/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Pyramid Debug Toolbar</title>
+    - Pyramid DebugToolbar</a>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: tekon-info-leak
+info:
+  name: Tekon - Unauthenticated Log Leak
+  severity: low
+  tags:
+  - tekon
+  - exposure
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/log.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - -- Logs begin at
+    - end at
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200

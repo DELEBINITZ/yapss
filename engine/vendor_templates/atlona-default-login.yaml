@@ -1,0 +1,33 @@
+id: atlona-default-login
+info:
+  name: Atlona AT-OME-MS42 - Default Login
+  severity: high
+  tags:
+  - atlona
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /cgi-bin/login.cgi?ssid={{base64(''admin:Atlona'')}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic undefined
+
+    X-Requested-With: XMLHttpRequest
+
+    Accept: application/json, text/javascript, */*; q=0.01
+
+    Content-Type: application/json
+
+    Cookie: SSID=
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "Login Success!")
+    - contains(content_type, "application/json")
+    - status_code == 200
+    condition: and

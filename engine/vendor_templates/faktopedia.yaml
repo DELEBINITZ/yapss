@@ -1,0 +1,23 @@
+id: faktopedia
+info:
+  name: Faktopedia User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - faktopedia
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://faktopedia.pl/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Zamieszcza fakty od:'

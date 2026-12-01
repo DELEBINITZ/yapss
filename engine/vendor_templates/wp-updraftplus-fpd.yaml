@@ -1,0 +1,31 @@
+id: wp-updraftplus-fpd
+info:
+  name: WordPress UpdraftPlus - Full Path Disclosure
+  severity: low
+  tags:
+  - wp
+  - wordpress
+  - wp-plugin
+  - fpd
+  - updraftplus
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/updraftplus/admin.php'
+  - '{{BaseURL}}/wp-content/plugins/updraftplus/class-updraftplus.php'
+  - '{{BaseURL}}/wp-content/plugins/updraftplus/restorer.php'
+  - '{{BaseURL}}/wp-content/plugins/updraftplus/backup.php'
+  - '{{BaseURL}}/wp-content/plugins/updraftplus/includes/class-commands.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "updraftplus")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

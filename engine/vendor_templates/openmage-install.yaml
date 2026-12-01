@@ -1,0 +1,24 @@
+id: openmage-install
+info:
+  name: OpenMage Installation Wizard
+  severity: high
+  tags:
+  - misconfig
+  - openmage
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - OpenMage Installation Wizard
+  - type: status
+    status:
+    - 200

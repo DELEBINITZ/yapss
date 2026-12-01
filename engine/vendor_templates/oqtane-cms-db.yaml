@@ -1,0 +1,31 @@
+id: oqtane-cms-db
+info:
+  name: Oqtane CMS Database - Detect
+  severity: info
+  tags:
+  - detect
+  - tech
+  - api
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/database'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - controlType"
+    - Oqtane
+    - dbType"
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

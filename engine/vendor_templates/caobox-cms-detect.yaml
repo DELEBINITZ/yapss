@@ -1,0 +1,31 @@
+id: caobox-cms-detect
+info:
+  name: Caobox CMS - Detect
+  severity: info
+  tags:
+  - detect
+  - caobox
+  - cms
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Caobox CMS
+    - powered by Caobox
+    - Welcome to Caobox
+    - Caobox version
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)caobox
+    - (?i)caobox\s+(v[0-9.]+)
+    - (?i)<title>Caobox CMS

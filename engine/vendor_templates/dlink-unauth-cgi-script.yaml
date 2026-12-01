@@ -1,0 +1,25 @@
+id: dlink-unauth-cgi-script
+info:
+  name: D-Link DNS Series  CGI Script - Unauthenticated
+  severity: low
+  tags:
+  - unauth
+  - dlink
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/info.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Product=
+    - Version=
+    - Model=
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,20 @@
+id: hyperdx-panel
+info:
+  name: HyperDX Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - hyperdx
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/search'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), ">hyperdx</span>", ">loading hyperdx<")
+    condition: and

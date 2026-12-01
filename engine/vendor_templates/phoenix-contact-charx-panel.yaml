@@ -1,0 +1,24 @@
+id: phoenix-contact-charx-panel
+info:
+  name: Phoenix Contact CHARX SEC-3XXX AC Charging Controller Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - phoenix-contact
+  - charx
+  - ics
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Phoenix Contact - CHARX</title>
+  - type: status
+    status:
+    - 200

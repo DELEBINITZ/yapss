@@ -1,0 +1,21 @@
+id: blackbox-exporter-exposure
+info:
+  name: Blackbox Exporter - Exposure
+  severity: high
+  tags:
+  - blackbox
+  - misconfig
+  - unauth
+  - exporter
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Blackbox Exporter","Recent Probes")
+    - status_code == 200
+    condition: and

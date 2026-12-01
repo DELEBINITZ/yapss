@@ -1,0 +1,19 @@
+id: yopass-panel
+info:
+  name: Yopass Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - yopass
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Yopass

@@ -1,0 +1,29 @@
+id: janitza-gridvis-detect
+info:
+  name: Janitza GridVis Energy Management - Detect
+  severity: info
+  tags:
+  - tech
+  - panel
+  - janitza
+  - ics
+  - energy
+  - scada
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/landingpage'
+  - '{{BaseURL}}/landingpage/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>GridVis</title>
+    - /landingpage/img/favicon.ico
+    - gve-8janitza.energy.security
+  - type: status
+    status:
+    - 200

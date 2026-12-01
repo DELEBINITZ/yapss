@@ -1,0 +1,24 @@
+id: glpi-project_glpi
+info:
+  name: GLPI Panel - Detect
+  severity: info
+  tags:
+  - glpi
+  - edb
+  - panel
+  - glpi-project
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/CHANGELOG.md'
+  - '{{BaseURL}}/glpi/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - GLPI
+    - glpi-project.org

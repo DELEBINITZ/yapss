@@ -1,0 +1,27 @@
+id: divi-form-builder-detect
+info:
+  name: Divi Form Builder - Detect
+  severity: info
+  tags:
+  - tech
+  - wordpress
+  - wp-plugin
+  - divi-form-builder
+  - divi
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - wp-content/plugins/divi-form-builder
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

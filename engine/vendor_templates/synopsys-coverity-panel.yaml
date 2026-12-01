@@ -1,0 +1,23 @@
+id: synopsys-coverity-panel
+info:
+  name: Synopsys Coverity Panel
+  severity: info
+  tags:
+  - panel
+  - coverity
+  - synopsys
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>Coverity&reg; :: Sign in</title>'
+  - type: status
+    status:
+    - 200

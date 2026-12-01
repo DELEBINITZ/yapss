@@ -1,0 +1,23 @@
+id: ruoyi-detect
+info:
+  name: RuoYi Detect
+  severity: info
+  tags:
+  - tech
+  - ruoyi
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\u82E5\u4F9D\u7BA1\u7406\u7CFB\u7EDF"
+    - /static/ruoyi
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: ccm-detect
+info:
+  name: Clear-Com Core Configuration Manager Panel - Detect
+  severity: low
+  tags:
+  - panel
+  - clearcom
+  - ccm
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CCM - Authentication Failure
+  - type: status
+    status:
+    - 401

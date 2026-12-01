@@ -1,0 +1,24 @@
+id: redpanda-console
+info:
+  name: Redpanda Console - Exposure
+  severity: medium
+  tags:
+  - misconfig
+  - redpanda
+  - console
+  - streaming
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/overview'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Redpanda Console
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: ibarn-installer
+info:
+  name: iBarn Installer - Exposure
+  severity: high
+  tags:
+  - ibarn
+  - installer
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - iBarn
+    - install()
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: peing
+info:
+  name: Peing User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - peing
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://peing.net/api/v2/items/?type=answered&account={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - items

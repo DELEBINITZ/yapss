@@ -1,0 +1,21 @@
+id: amazon-ecs-defualt-page
+info:
+  name: Amazon ECS Sample App Default Page - Detect
+  severity: info
+  tags:
+  - amazon
+  - tech
+  - default
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Amazon ECS Sample App")
+    - status_code == 200
+    condition: and

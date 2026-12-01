@@ -1,0 +1,24 @@
+id: helm-dashboard-exposure
+info:
+  name: Helm Dashboard - Exposure
+  severity: medium
+  tags:
+  - helm
+  - exposure
+  - dashboard
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Helm Dashboard</title>
+  - type: status
+    status:
+    - 200

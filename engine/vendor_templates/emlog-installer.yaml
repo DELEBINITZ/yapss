@@ -1,0 +1,25 @@
+id: emlog-installer
+info:
+  name: Emlog Pro - Installation
+  severity: high
+  tags:
+  - emlog
+  - install
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '>MySQL'
+    - install.php?action=install
+    - emlog
+  - type: status
+    status:
+    - 200

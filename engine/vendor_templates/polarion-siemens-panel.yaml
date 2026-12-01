@@ -1,0 +1,25 @@
+id: polarion-siemens-panel
+info:
+  name: Polarion Siemens Login - Panel
+  severity: info
+  tags:
+  - polarion
+  - siemens
+  - login
+  - panel
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/polarion/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Polarion AG
+  - type: status
+    status:
+    - 200

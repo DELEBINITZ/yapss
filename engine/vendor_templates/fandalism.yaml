@@ -1,0 +1,23 @@
+id: fandalism
+info:
+  name: Fandalism User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - fandalism
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://fandalism.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - fandalism_:user

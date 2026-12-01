@@ -1,0 +1,23 @@
+id: playstation-network
+info:
+  name: Playstation Network User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - playstation-network
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://psnprofiles.com/xhr/search/users?q={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <div class="progress-bar small level">

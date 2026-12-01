@@ -1,0 +1,21 @@
+id: webtransfer-client-panel
+info:
+  name: Web Transfer Client Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - webtransferclient
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ThinClient/WTM/public/index.html'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "<title>Web Transfer Client")
+    condition: and

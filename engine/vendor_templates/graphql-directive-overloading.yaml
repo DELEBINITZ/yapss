@@ -1,0 +1,33 @@
+id: graphql-directive-overloading
+info:
+  name: GraphQL Directive Overloading
+  severity: info
+  tags:
+  - graphql
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'POST /graphql HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"query": "query cop { __typename @aa@aa@aa@aa@aa@aa@aa@aa@aa@aa }", "operationName": "cop"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: and
+    regex:
+    - \"errors\":\s*\[.*?\]
+    - \"message\":\s*\".*?@aa.*?\"
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json

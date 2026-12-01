@@ -1,0 +1,28 @@
+id: dzs-zoomsounds-listing
+info:
+  name: WordPress Plugin dzs zoomsounds
+  severity: info
+  tags:
+  - wordpress
+  - listing
+  - wp-plugin
+  - wp
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/dzs-zoomsounds/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - /wp-content/plugins/dzs-zoomsounds
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

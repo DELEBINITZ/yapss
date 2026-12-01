@@ -1,0 +1,27 @@
+id: lightstreamer-dashboard-exposure
+info:
+  name: Lightstreamer Dashboard Exposure
+  severity: medium
+  tags:
+  - exposure
+  - lightstreamer
+  - dashboard
+  - misconfig
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard/'
+  - '{{BaseURL}}/lightstreamer/dashboard/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Lightstreamer Monitoring Dashboard
+    - performance
+  - type: status
+    status:
+    - 200

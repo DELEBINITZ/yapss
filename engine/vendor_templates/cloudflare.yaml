@@ -1,0 +1,23 @@
+id: cloudflare
+info:
+  name: Cloudflare User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - cloudflare
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://community.cloudflare.com/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '- Cloudflare Community'

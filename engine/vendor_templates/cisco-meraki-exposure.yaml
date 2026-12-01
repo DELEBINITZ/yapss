@@ -1,0 +1,28 @@
+id: cisco-meraki-exposure
+info:
+  name: Cisco Meraki Local Status Page - Detect
+  severity: info
+  tags:
+  - panel
+  - cisco
+  - meraki
+  - disclosure
+  - edb
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 && contains_all(body, "device_noun", "healthy_message", "Your client connection")
+    - status_code >= 300 && status_code < 400 && contains(header, "devices.meraki.direct")
+    condition: or
+fingerprint:
+  technologies:
+  - cisco

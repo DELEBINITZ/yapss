@@ -1,0 +1,30 @@
+id: esmtprc-config
+info:
+  name: eSMTP - Config Discovery
+  severity: high
+  tags:
+  - esmtp
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.esmtprc'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: word
+    part: body
+    condition: and
+    words:
+    - hostname
+    - username
+    - password
+  - type: status
+    status:
+    - 200

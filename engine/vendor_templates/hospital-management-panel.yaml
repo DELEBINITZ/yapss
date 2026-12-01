@@ -1,0 +1,26 @@
+id: hospital-management-panel
+info:
+  name: Hospital Management System Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - hms
+  - cms
+  - hospital_management_system_project
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Hospital Management System
+    - Doctors Login
+    - Admin Login
+  - type: status
+    status:
+    - 200

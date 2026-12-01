@@ -1,0 +1,26 @@
+id: default-websphere-liberty
+info:
+  name: WebSphere Liberty Default Page
+  severity: info
+  tags:
+  - tech
+  - websphere
+  - liberty
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - WebSphere Liberty
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - websphere

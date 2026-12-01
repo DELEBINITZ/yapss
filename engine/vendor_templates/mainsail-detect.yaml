@@ -1,0 +1,25 @@
+id: mainsail-detect
+info:
+  name: Mainsail - Detect
+  severity: info
+  tags:
+  - mainsail
+  - tech
+  - iot
+  - 3d-printing
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Mainsail</title>
+    - content="Mainsail is the popular web interface for Klipper."
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: gotosocial-detect
+info:
+  name: GoToSocial - Detect
+  severity: info
+  tags:
+  - gotosocial
+  - fediverse
+  - social
+  - activitypub
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - served by an instance of GoToSocial
+    - /assets/dist/about.css
+  - type: status
+    status:
+    - 200

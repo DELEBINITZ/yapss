@@ -1,0 +1,26 @@
+id: github-page-config
+info:
+  name: Github pages config file
+  severity: info
+  tags:
+  - github
+  - exposure
+  - config
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/_config.yml'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - jekyll
+    - title
+    - baseurl

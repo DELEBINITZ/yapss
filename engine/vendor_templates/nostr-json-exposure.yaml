@@ -1,0 +1,29 @@
+id: nostr-json-exposure
+info:
+  name: Well-Known Nostr JSON
+  severity: info
+  tags:
+  - well-known
+  - nostr
+  - miscellaneous
+  - misc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.well-known/nostr.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"names": {'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

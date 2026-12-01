@@ -1,0 +1,27 @@
+id: wp-migrate-db-fpd
+info:
+  name: WordPress WP Migrate DB - Full Path Disclosure
+  severity: low
+  tags:
+  - wordpress
+  - wp
+  - wp-plugin
+  - fpd
+  - wp-migrate-db
+  - wpmdb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wp-migrate-db/wp-migrate-db.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error:") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "wp-migrate-db")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

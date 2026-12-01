@@ -1,0 +1,23 @@
+id: acrolinx-dashboard
+info:
+  name: Acrolinx Dashboard
+  severity: info
+  tags:
+  - acrolinx
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Acrolinx Dashboard</title>
+    - Acrolinx</title>
+  - type: status
+    status:
+    - 200

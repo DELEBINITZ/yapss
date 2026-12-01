@@ -1,0 +1,26 @@
+id: polynote-panel
+info:
+  name: Polynote Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - polynote
+  - notebook
+  - scala
+  - python
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Polynote</title>
+  - type: status
+    status:
+    - 200

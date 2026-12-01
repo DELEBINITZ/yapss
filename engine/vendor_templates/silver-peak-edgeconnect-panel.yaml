@@ -1,0 +1,28 @@
+id: silver-peak-edgeconnect-panel
+info:
+  name: Silver Peak / HPE Aruba EdgeConnect - Orchestrator Panel
+  severity: info
+  tags:
+  - panel
+  - silver-peak
+  - edgeconnect
+  - aruba
+  - sdwan
+  - vpn
+  - network
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - EdgeConnect
+    - Silver Peak
+    - silverpeak
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: ms-exchange-local-domain
+info:
+  name: Microsoft Exchange Autodiscover - Local Domain Exposure
+  severity: info
+  tags:
+  - misconfig
+  - microsoft
+  - ms-exchange
+  - ad
+  - dc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/autodiscover/autodiscover.json?Protocol=ActiveSync&Email=user@domain.tld&RedirectCount=1'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)(X-Calculatedbetarget:)
+  - type: status
+    status:
+    - 200
+    - 302

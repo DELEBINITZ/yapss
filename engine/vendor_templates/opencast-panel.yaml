@@ -1,0 +1,22 @@
+id: opencast-panel
+info:
+  name: Opencast Admin Panel Discovery
+  severity: info
+  tags:
+  - panel
+  - opencast
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin-ng/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Opencast</title>
+  - type: status
+    status:
+    - 200

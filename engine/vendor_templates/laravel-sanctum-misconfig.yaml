@@ -1,0 +1,41 @@
+id: laravel-sanctum-misconfig
+info:
+  name: Laravel Sanctum - Stateful Domain CSRF Misconfiguration
+  severity: medium
+  tags:
+  - laravel
+  - sanctum
+  - csrf
+  - misconfig
+  - cors
+requests:
+- raw:
+  - 'GET /sanctum/csrf-cookie HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Origin: https://evil.oast.pro
+
+    Referer: https://evil.oast.pro
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - XSRF-TOKEN
+  - type: regex
+    part: header
+    condition: and
+    regex:
+    - (?i)access-control-allow-origin:\s*https?://evil\.oast\.pro
+    - (?i)access-control-allow-credentials:\s*true
+  - type: status
+    status:
+    - 200
+    - 204
+fingerprint:
+  technologies:
+  - laravel

@@ -1,0 +1,26 @@
+id: zipline-panel
+info:
+  name: Diced Zipline - Detect
+  severity: info
+  tags:
+  - diced
+  - zipline
+  - login
+  - panel
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"title":"Zipline"'
+    - "Zipline \u2013 Login</title>"
+  - type: status
+    status:
+    - 200

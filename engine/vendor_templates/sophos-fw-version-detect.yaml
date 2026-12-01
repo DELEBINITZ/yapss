@@ -1,0 +1,24 @@
+id: sophos-fw-version-detect
+info:
+  name: Sophos Firewall Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sophos
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webconsole/webpages/login.jsp'
+  - '{{BaseURL}}/userportal/webpages/myaccount/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Sophos</title>
+    - uiLangToHTMLLangAttributeValueMapping
+  - type: status
+    status:
+    - 200

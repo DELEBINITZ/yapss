@@ -1,0 +1,25 @@
+id: rubrik-panel
+info:
+  name: Rubrik - Login Panel
+  severity: info
+  tags:
+  - panel
+  - rubrik
+  - backup
+  - storage
+  - login
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Rubrik</title>
+    - ng-app="rubrikApp"
+  - type: status
+    status:
+    - 200

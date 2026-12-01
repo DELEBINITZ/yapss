@@ -1,0 +1,23 @@
+id: hihello
+info:
+  name: HiHello User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - hihello
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.hihello.me/author/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>HiHello Blog Author: '

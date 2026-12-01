@@ -1,0 +1,23 @@
+id: unauth-spark-api
+info:
+  name: Unauthenticated Spark REST API
+  severity: critical
+  tags:
+  - spark
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/v1/submissions'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 400
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Missing an action
+    - serverSparkVersion

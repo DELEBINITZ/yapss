@@ -1,0 +1,25 @@
+id: netflix-conductor-ui
+info:
+  name: Netflix Conductor UI Panel - Detect
+  severity: info
+  tags:
+  - webserver
+  - netflix
+  - conductor
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Conductor UI</title>
+    - <title>Workflow UI</title>

@@ -1,0 +1,28 @@
+id: napa-phish
+info:
+  name: NAPA Auto Parts phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - napa
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - NAPA Auto Parts - Buy Car &amp; Truck Parts Online | Auto Supply Stores Near Me
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"napaonline.com")'
+    condition: and

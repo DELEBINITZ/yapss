@@ -1,0 +1,25 @@
+id: ws-ftp-log
+info:
+  name: WS FTP File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - ftp
+  - logs
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ws_ftp.log'
+  - '{{BaseURL}}/WS_FTP.LOG'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - \d{4}\.\d{2}\.\d{2} \d{2}:\d{2} [A-Z] C:\\
+    - \d{4}\.\d{2}\.\d{2} \d{2}:\d{2} [A-Z] D:\\
+  - type: status
+    status:
+    - 200

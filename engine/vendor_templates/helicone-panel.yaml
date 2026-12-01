@@ -1,0 +1,26 @@
+id: helicone-panel
+info:
+  name: Helicone Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - helicone
+  - llm
+  - ai
+  - observability
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Helicone - Open-Source Generative AI Platform for Developers
+  - type: status
+    status:
+    - 200

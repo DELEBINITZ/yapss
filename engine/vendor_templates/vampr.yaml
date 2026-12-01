@@ -1,0 +1,24 @@
+id: vampr
+info:
+  name: Vampr User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - vampr
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.vampr.me/artist/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SKILLS</h2>
+    - GENRES</h2>
+  - type: status
+    status:
+    - 200

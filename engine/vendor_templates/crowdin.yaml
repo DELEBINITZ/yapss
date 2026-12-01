@@ -1,0 +1,23 @@
+id: crowdin
+info:
+  name: Crowdin User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - crowdin
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://crowdin.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ") \u2013 Crowdin"

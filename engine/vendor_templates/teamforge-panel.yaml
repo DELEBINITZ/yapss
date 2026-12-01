@@ -1,0 +1,24 @@
+id: teamforge-panel
+info:
+  name: TeamForge Panel - Detection
+  severity: info
+  tags:
+  - panel
+  - teamforge
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '<title>TeamForge :'
+    - Log In to TeamForge
+  - type: status
+    status:
+    - 200

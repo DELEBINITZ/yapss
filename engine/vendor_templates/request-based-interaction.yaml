@@ -1,0 +1,73 @@
+id: request-based-interaction
+info:
+  name: OOB Request Based Interaction
+  severity: info
+  tags:
+  - oast
+  - ssrf
+  - generic
+  - vuln
+requests:
+- raw:
+  - 'GET / HTTP/1.1
+
+    Host: {{interactsh-url}}
+
+    Cache-Control: no-transform
+
+    Accept: */*
+
+
+    '
+  - 'GET / HTTP/1.1
+
+    Host: @{{interactsh-url}}
+
+    Cache-Control: no-transform
+
+    Accept: */*
+
+
+    '
+  - 'GET http://{{interactsh-url}}/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cache-Control: no-transform
+
+    Accept: */*
+
+
+    '
+  - 'GET @{{interactsh-url}}/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cache-Control: no-transform
+
+    Accept: */*
+
+
+    '
+  - 'GET {{interactsh-url}}:80/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cache-Control: no-transform
+
+    Accept: */*
+
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - http
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns

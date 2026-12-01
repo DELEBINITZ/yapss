@@ -1,0 +1,26 @@
+id: moxa-vpn-router-panel
+info:
+  name: Moxa OnCell VPN - Login Panel
+  severity: info
+  tags:
+  - moxo
+  - oncel
+  - vpn
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Login.asp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Moxa OnCell
+    - Login
+  - type: status
+    status:
+    - 200

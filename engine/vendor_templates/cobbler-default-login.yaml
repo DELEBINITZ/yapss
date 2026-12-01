@@ -1,0 +1,36 @@
+id: cobbler-default-login
+info:
+  name: Cobbler Default Login
+  severity: high
+  tags:
+  - cobbler
+  - default-login
+  - api
+  - seclists
+  - vuln
+requests:
+- raw:
+  - "POST {{BaseURL}}/cobbler_api HTTP/1.1\nHost: {{Hostname}}\nContent-Type: text/xml\nAccept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\n\
+    \n<?xml version='1.0'?>\n<methodCall>\n  <methodName>login</methodName>\n  <params>\n    <param>\n      <value>\n    \
+    \    <string>{{username}}</string>\n      </value>\n    </param>\n    <param>\n      <value>\n        <string>{{password}}</string>\n\
+    \      </value>\n    </param>\n  </params>\n</methodCall>\n"
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/xml
+  - type: dsl
+    dsl:
+    - '!contains(tolower(body), ''<name>faultCode</name>'')'
+    - '!contains(tolower(body), ''login failed'')'
+    condition: or
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (.*[a-zA-Z0-9].+==)</string></value>

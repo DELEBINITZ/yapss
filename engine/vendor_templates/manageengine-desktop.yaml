@@ -1,0 +1,27 @@
+id: manageengine-desktop
+info:
+  name: ZOHO ManageEngine Desktop Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zoho
+  - manageengine
+  - zohocorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/configurations'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ManageEngine Desktop Central 10</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - manageengine

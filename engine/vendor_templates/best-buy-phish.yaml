@@ -1,0 +1,27 @@
+id: best-buy-phish
+info:
+  name: best buy phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - bestbuy
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Best Buy | Official Online Store | Shop Now &amp; Save
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"bestbuy.com")'
+    condition: and

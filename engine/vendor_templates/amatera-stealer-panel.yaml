@@ -1,0 +1,26 @@
+id: amatera-stealer-panel
+info:
+  name: Amatera Stealer C2 Panel - Detect
+  severity: info
+  tags:
+  - c2
+  - amatera
+  - stealer
+  - panel
+  - login
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sign-in'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Amatera App
+    - Amatera Stealer
+  - type: status
+    status:
+    - 200

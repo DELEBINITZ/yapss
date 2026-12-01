@@ -1,0 +1,23 @@
+id: internet-archive-user-search
+info:
+  name: Internet Archive User Search User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - internet-archive-user-search
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://archive.org/search.php?query={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <!--/.item-ia-->

@@ -1,0 +1,25 @@
+id: winstone-detect
+info:
+  name: Winstone Servlet Engine
+  severity: info
+  tags:
+  - tech
+  - winstone
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)Server:\s*Winstone Servlet Engine\s*v?[0-9.]+
+    - (?i)Winstone/[0-9.]+
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?i)X-Powered-By:\s*Servlet/[0-9.]+\s*\(Winstone/[0-9.]+\)

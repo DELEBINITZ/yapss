@@ -1,0 +1,30 @@
+id: credit-agricole-phish
+info:
+  name: "Cr\xE9dit Agricole phishing Detection"
+  severity: info
+  tags:
+  - phishing
+  - credit-agricole
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - "Cr\xE9dit Agricole"
+    - "Cr\xE9dit Agricole 1re banque de l&#039;habitat, de l&#039;agriculture, des entreprises, des pros, des collectivites\
+      \ territoriales"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"credit-agricole.com")'
+    condition: and

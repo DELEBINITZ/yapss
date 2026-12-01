@@ -1,0 +1,29 @@
+id: meddream-dicom-viewer-panel
+info:
+  name: MedDream DICOM Viewer - Panel
+  severity: info
+  tags:
+  - panel
+  - meddream
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - src="js/md.main.min.
+    - unsupported-browser-msg
+  - type: word
+    part: header
+    condition: or
+    words:
+    - MEDDREAMSESSID
+  - type: status
+    status:
+    - 200

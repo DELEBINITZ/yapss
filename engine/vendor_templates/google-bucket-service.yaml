@@ -1,0 +1,25 @@
+id: google-bucket-service
+info:
+  name: Detect websites using Google bucket storage
+  severity: info
+  tags:
+  - google
+  - tech
+  - bucket
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(tolower(header), 'x-goog-component-count')
+    - contains(tolower(header), 'x-goog-expiration')
+    - contains(tolower(header), 'x-goog-generation')
+    - contains(tolower(header), 'x-goog-metageneration')
+    - contains(tolower(header), 'x-goog-stored-content-encoding')
+    - contains(tolower(header), 'x-goog-stored-content-length')
+    - contains(tolower(header), 'x-guploader-uploadid')
+    condition: or

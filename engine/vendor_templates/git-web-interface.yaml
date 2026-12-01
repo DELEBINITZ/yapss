@@ -1,0 +1,22 @@
+id: git-web-interface
+info:
+  name: Git web interface
+  severity: low
+  tags:
+  - git
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - git web interface version
+  - type: status
+    status:
+    - 200

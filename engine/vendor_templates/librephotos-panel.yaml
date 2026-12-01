@@ -1,0 +1,25 @@
+id: librephotos-panel
+info:
+  name: LibrePhotos Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - librephotos
+  - detect
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>LibrePhotos
+  - type: status
+    status:
+    - 200
+    - 404

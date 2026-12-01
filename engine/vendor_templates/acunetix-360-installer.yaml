@@ -1,0 +1,30 @@
+id: acunetix-360-installer
+info:
+  name: Acunetix 360 Installer
+  severity: info
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - acunetix
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wizard/database/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Acunetix 360 - Installation Wizard
+    - License
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

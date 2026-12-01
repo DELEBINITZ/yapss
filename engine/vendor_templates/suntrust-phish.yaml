@@ -1,0 +1,29 @@
+id: suntrust-phish
+info:
+  name: SunTrust phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - suntrust
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SunTrust
+    - Sign On
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"suntrust.com")'
+    condition: and

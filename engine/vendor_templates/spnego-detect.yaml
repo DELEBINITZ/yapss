@@ -1,0 +1,20 @@
+id: spnego-detect
+info:
+  name: SPNEGO - Detect
+  severity: info
+  tags:
+  - miscellaneous
+  - misc
+  - windows
+  - spnego
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains(tolower(header), ''www-authenticate: negotiate'')'
+    condition: and

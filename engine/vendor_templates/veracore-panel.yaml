@@ -1,0 +1,25 @@
+id: veracore-panel
+info:
+  name: Veracore Login - Detect
+  severity: info
+  tags:
+  - panel
+  - veracore
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/veracore/Home/#systems'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - VeraCore
+    - /veracore/img/LoginLogo.png
+  - type: status
+    status:
+    - 200

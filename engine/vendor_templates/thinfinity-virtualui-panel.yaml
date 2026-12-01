@@ -1,0 +1,24 @@
+id: thinfinity-virtualui-panel
+info:
+  name: Thinfinity VirtualUI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - thinfinity
+  - virtualui
+  - cybelesoft
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Thinfinity VirtualUI</title>
+  - type: status
+    status:
+    - 200

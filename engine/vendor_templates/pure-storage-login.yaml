@@ -1,0 +1,22 @@
+id: pure-storage-login
+info:
+  name: Pure Storage Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - purestorage
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Pure Storage Login</title>
+  - type: status
+    status:
+    - 200

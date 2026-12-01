@@ -1,0 +1,27 @@
+id: langsmith-panel
+info:
+  name: LangSmith Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - langsmith
+  - langchain
+  - llm
+  - ai
+  - observability
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>LangSmith</title>
+  - type: status
+    status:
+    - 200

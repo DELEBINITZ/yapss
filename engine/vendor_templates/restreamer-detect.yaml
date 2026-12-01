@@ -1,0 +1,26 @@
+id: restreamer-detect
+info:
+  name: Restreamer - Detect
+  severity: info
+  tags:
+  - restreamer
+  - tech
+  - detect
+  - streaming
+  - media
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Restreamer</title>
+    - datarhei Restreamer logo
+    - Did you mean to go to the admin panel?
+  - type: status
+    status:
+    - 200

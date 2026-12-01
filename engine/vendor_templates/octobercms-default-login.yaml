@@ -1,0 +1,41 @@
+id: octobercms-default-login
+info:
+  name: OctoberCMS - Default Admin Discovery
+  severity: high
+  tags:
+  - octobercms
+  - default-login
+  - oss
+  - vuln
+requests:
+- raw:
+  - 'GET /backend/backend/auth/signin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Origin: {{BaseURL}}
+
+    '
+  - 'POST /backend/backend/auth/signin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Origin: {{BaseURL}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    _token={{token}}&postback=1&login={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - october_session=
+    - admin_auth=
+  - type: status
+    status:
+    - 302

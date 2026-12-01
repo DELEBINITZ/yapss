@@ -1,0 +1,23 @@
+id: symantec-dlp-login
+info:
+  name: Symantec Data Loss Prevention Login Panel - Detect
+  severity: info
+  tags:
+  - symantec
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ProtectManager/Logon'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Symantec Data Loss Prevention</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,21 @@
+id: tabby-panel
+info:
+  name: Tabby Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - tabby
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/signin'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Tabby - Sign In")
+    - status_code == 200
+    condition: and

@@ -1,0 +1,20 @@
+id: monitorr-panel
+info:
+  name: Monitorr Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - monitorr
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "content=\"Monitorr", "Monitorr is loading", "title=\"Monitorr Settings")
+    condition: and

@@ -1,0 +1,28 @@
+id: netlify-phish
+info:
+  name: Netlify phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - netlify
+  - hosting
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Build with AI or code, deploy instantly. One platform with everything you need to make real apps live.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"netlify.com")'
+    condition: and

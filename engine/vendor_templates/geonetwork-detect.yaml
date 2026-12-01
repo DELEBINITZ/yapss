@@ -1,0 +1,29 @@
+id: geonetwork-detect
+info:
+  name: GeoNetwork - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - geonetwork
+  - geospatial
+  - catalogue
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ng-app="gn_search
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /geonetwork/static/
+  - type: status
+    status:
+    - 200

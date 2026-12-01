@@ -1,0 +1,23 @@
+id: crevado
+info:
+  name: Crevado User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - crevado
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.crevado.com/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Portfolio

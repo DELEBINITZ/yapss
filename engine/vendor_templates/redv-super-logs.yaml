@@ -1,0 +1,22 @@
+id: redv-super-logs
+info:
+  name: RED-V Super Digital Signage System RXV-A740R - Log Information Disclosure
+  severity: medium
+  tags:
+  - redv
+  - log
+  - disclosure
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/downloader.log'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "text/plain")
+    - contains_all(body, "Log file", "[LogParser]", "[INFO]")
+    condition: and

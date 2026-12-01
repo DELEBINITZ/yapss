@@ -1,0 +1,25 @@
+id: jira-unauthenticated-installed-gadgets
+info:
+  name: Jira Unauthenticated Installed gadgets
+  severity: info
+  tags:
+  - atlassian
+  - jira
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/rest/config/1.0/directory'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - jaxbDirectoryContents
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - jira

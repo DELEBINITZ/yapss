@@ -1,0 +1,26 @@
+id: everything-listing
+info:
+  name: Everything Server Exposure
+  severity: high
+  tags:
+  - exposure
+  - everything
+  - listing
+  - voidtools
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Everything</title>
+    - indexof
+  - type: status
+    status:
+    - 200

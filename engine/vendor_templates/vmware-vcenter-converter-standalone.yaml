@@ -1,0 +1,26 @@
+id: vmware-vcenter-converter-standalone
+info:
+  name: VMware vCenter Converter Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - vmware
+  - vcenter
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - VMware vCenter Converter Standalone
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - vmware

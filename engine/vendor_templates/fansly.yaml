@@ -1,0 +1,23 @@
+id: fansly
+info:
+  name: Fansly User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - fansly
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://apiv2.fansly.com/api/v1/account?usernames={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - username

@@ -1,0 +1,25 @@
+id: netbeans-config
+info:
+  name: Netbeans Config - Detect
+  severity: info
+  tags:
+  - netbeans
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/nbproject/project.properties'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?mi)^src.dir=
+    - (?mi)^build.[a-zA-Z]+=
+    - (?mi)^jar.[a-zA-Z]+=
+  - type: status
+    status:
+    - 200

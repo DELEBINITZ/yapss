@@ -1,0 +1,35 @@
+id: jumpserver-panel
+info:
+  name: JumpServer Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - jumpserver
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/core/auth/login/'
+  - '{{BaseURL}}/users/login/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '(?i)<title>(
+
+      .*)JumpServer Open Source Bastion Host(
+
+      .*)</title>'
+    - "(?i)<title>(\n.*)JumpServer \u5F00\u6E90\u5821\u5792\u673A(\n.*)</title>"
+    - '(?i)<title>
+
+      *Jumpserver.*?
+
+      *</title>'
+    - (?i)>Welcome to the Jumpserver.*?</h2>
+  - type: status
+    status:
+    - 200

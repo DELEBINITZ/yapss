@@ -1,0 +1,29 @@
+id: capital-one-phish
+info:
+  name: Capital One phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - capital-one
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Capital One
+    - <title>Capital One | Credit Cards, Checking, Savings &amp; Auto Loans
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"capitalone.com")'
+    condition: and

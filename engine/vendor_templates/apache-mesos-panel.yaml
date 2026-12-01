@@ -1,0 +1,28 @@
+id: apache-mesos-panel
+info:
+  name: Apache Mesos - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - apache
+  - mesos
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}:5050'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Mesos</title>
+    - Apache
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

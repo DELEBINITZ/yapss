@@ -1,0 +1,22 @@
+id: aerocms-detect
+info:
+  name: AeroCMS Detect
+  severity: info
+  tags:
+  - tech
+  - aerocms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - content="(.*)AeroCMS(.*)
+  - type: status
+    status:
+    - 200

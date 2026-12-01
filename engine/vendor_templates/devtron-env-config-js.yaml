@@ -1,0 +1,21 @@
+id: devtron-env-config-js
+info:
+  name: Devtron JavaScript Environment Configuration - Exposure
+  severity: low
+  tags:
+  - javascript
+  - config
+  - exposure
+  - devtron
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard/env-config.js'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "window._env_", "CENTRAL_API_ENDPOINT", "DEVTRON_APP_DETAILS_POLLING_INTERVAL")
+    - contains(content_type, "application/javascript")
+    - status_code == 200
+    condition: and

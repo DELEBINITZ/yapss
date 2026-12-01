@@ -1,0 +1,28 @@
+id: graphql-flutter-detect
+info:
+  name: Graphql Flutter Detect
+  severity: info
+  tags:
+  - tech
+  - graphql
+  - flutter
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/graphql'
+  - '{{BaseURL}}/api/graphql'
+  - '{{BaseURL}}/query'
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 400
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Directive "deprecated" may not be used on FIELD.
+  body: '{"query":"query { __typename @deprecated }"}'

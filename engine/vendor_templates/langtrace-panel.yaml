@@ -1,0 +1,27 @@
+id: langtrace-panel
+info:
+  name: Langtrace Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - langtrace
+  - llm
+  - ai
+  - observability
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Langtrace</title>
+    - Open source observability for your LLM applications
+  - type: status
+    status:
+    - 200

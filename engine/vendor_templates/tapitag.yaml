@@ -1,0 +1,23 @@
+id: tapitag
+info:
+  name: TAPiTAG User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - tapitag
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://account.tapitag.co/tapitag/api/v1/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - User details are Showing

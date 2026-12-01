@@ -1,0 +1,32 @@
+id: wordpress-total-upkeep-backup-download
+info:
+  name: WordPress Total Upkeep Database and Files Backup Download
+  severity: high
+  tags:
+  - wordpress
+  - wp-plugin
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/boldgrid-backup/cron/restore-info.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"filepath"'
+    - /wp-content/boldgrid_backup_
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

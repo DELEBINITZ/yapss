@@ -1,0 +1,23 @@
+id: fatpipe-mpvpn-panel
+info:
+  name: FatPipe MPVPN - Panel Detect
+  severity: info
+  tags:
+  - tech
+  - fatpipe
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/fpui/jsp/login.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>FatPipe MPVPN&nbsp;| Log in</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: jellyseerr-login-panel
+info:
+  name: Jellyseerr Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - jellyseerr
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Jellyseerr</title>
+    - content="Jellyseerr
+    - applicationTitle":"Jellyseerr
+  - type: status
+    status:
+    - 200

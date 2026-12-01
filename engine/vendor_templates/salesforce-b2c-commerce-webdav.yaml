@@ -1,0 +1,24 @@
+id: salesforce-b2c-commerce-webdav
+info:
+  name: Salesforce B2C Commerce WebDAV - Detection
+  severity: info
+  tags:
+  - salesforce
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /waroot/style.css
+    - /waroot/system_arrow.gif
+  - type: status
+    status:
+    - 404

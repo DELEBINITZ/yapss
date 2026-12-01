@@ -1,0 +1,21 @@
+id: amazon-ec2-detect
+info:
+  name: Amazon EC2 Server Detect
+  severity: info
+  tags:
+  - tech
+  - aws
+  - ec2
+  - amazon
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: EC2ws'

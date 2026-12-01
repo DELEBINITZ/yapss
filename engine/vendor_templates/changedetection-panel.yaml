@@ -1,0 +1,26 @@
+id: changedetection-panel
+info:
+  name: Changedetection.io Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - changedetection
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - changedetection.io</a>
+    - title="Changedetection.io
+    - <title>Change Detection
+    - Change</strong>Detection.io
+  - type: status
+    status:
+    - 200

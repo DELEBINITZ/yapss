@@ -1,0 +1,20 @@
+id: jeecg-boot-detect
+info:
+  name: Jeecg-Boot Detect
+  severity: info
+  tags:
+  - jeecg-boot
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/jeecg-boot/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Jeecg-Boot

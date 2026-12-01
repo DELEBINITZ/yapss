@@ -1,0 +1,20 @@
+id: api-exchangerateapi
+info:
+  name: ExchangeRate-API API Test
+  severity: info
+  tags:
+  - token-spray
+  - exchangerateapi
+requests:
+- method: GET
+  path:
+  - https://v6.exchangerate-api.com/v6/{{token}}/latest/USD
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"time_next_update_utc"'
+    - '"base_code"'
+    - '"conversion_rates"'

@@ -1,0 +1,28 @@
+id: microsoft-phish
+info:
+  name: Microsoft phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - microsoft
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Login | Microsoft 365
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"office.com")'
+    - '!contains(host,"microsoft.com")'
+    condition: and

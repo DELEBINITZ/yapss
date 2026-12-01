@@ -1,0 +1,28 @@
+id: monzo-phish
+info:
+  name: Monzo phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - monzo
+  - fintech
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Organise, save & invest with a free UK current account, joint account or business account. Make your money more Monzo.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"monzo.com")'
+    condition: and

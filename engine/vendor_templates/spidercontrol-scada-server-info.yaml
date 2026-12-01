@@ -1,0 +1,26 @@
+id: spidercontrol-scada-server-info
+info:
+  name: SpiderControl SCADA Web Server - Sensitive Information Exposure
+  severity: high
+  tags:
+  - spidercontrol
+  - scada
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/GetSrvInfo.exe'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - powered by SpiderControl
+    - LSWEBSERVER
+    - SCWEBSERVICES

@@ -1,0 +1,29 @@
+id: fedex-phish
+info:
+  name: FedEx phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - fedex
+  - shipping
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - FedEx
+    - <title>Track &amp; Ship Online or Find Nearby Locations | FedEx
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"fedex.com")'
+    condition: and

@@ -1,0 +1,20 @@
+id: api-block
+info:
+  name: block.io API Test
+  severity: info
+  tags:
+  - token-spray
+  - block
+requests:
+- method: GET
+  path:
+  - https://block.io/api/v2/get_balance/?api_key={{token}}
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"network"'
+    - '"available_balance"'
+    - '"pending_received_balance"'

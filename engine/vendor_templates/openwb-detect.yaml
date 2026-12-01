@@ -1,0 +1,26 @@
+id: openwb-detect
+info:
+  name: openWB - Detect
+  severity: info
+  tags:
+  - openwb
+  - tech
+  - iot
+  - ev
+  - energy
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>openWB</title>
+    - name="apple-mobile-web-app-title" content="openWB"
+  - type: status
+    status:
+    - 200

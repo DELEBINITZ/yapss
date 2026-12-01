@@ -1,0 +1,25 @@
+id: smtp2go-detect
+info:
+  name: SMTP2GO Detect
+  severity: info
+  tags:
+  - tech
+  - smtp2go
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>SMTP2GO</title>
+    - 2022 &copy; SMTP2GO.
+    - mailto:ticket@smtp2go.com
+    - href="https://www.smtp2go.com/"
+  - type: status
+    status:
+    - 200

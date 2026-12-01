@@ -1,0 +1,28 @@
+id: node-express-status
+info:
+  name: Node Express Status - Detect
+  severity: low
+  tags:
+  - node
+  - express
+  - misconfig
+  - status
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Express Status
+    - CPU Usage
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - express

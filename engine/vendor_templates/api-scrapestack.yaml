@@ -1,0 +1,18 @@
+id: api-scrapestack
+info:
+  name: Scrapestack API Test
+  severity: info
+  tags:
+  - token-spray
+  - scrapestack
+requests:
+- method: GET
+  path:
+  - https://api.scrapestack.com/scrape?access_key={{token}}&url=https://oast.me
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <h1> Interactsh Server </h1>

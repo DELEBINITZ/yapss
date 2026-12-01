@@ -1,0 +1,25 @@
+id: gogs-installer
+info:
+  name: Gogs (Go Git Service) - Installer
+  severity: critical
+  tags:
+  - misconfig
+  - exposure
+  - gogs
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - General Settings
+    - Database Settings
+  - type: status
+    status:
+    - 200

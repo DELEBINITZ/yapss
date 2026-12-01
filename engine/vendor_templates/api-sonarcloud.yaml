@@ -1,0 +1,18 @@
+id: api-sonarcloud
+info:
+  name: SonarCloud API Test
+  severity: info
+  tags:
+  - token-spray
+  - sonarcloud
+requests:
+- method: GET
+  path:
+  - https://sonarcloud.io/api/authentication/validate
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '{"valid": true}'

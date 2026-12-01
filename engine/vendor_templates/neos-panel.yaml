@@ -1,0 +1,24 @@
+id: neos-panel
+info:
+  name: Neos CMS Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - neos
+  - cms
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/neos/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Neos comes with ABSOLUTELY NO WARRANTY
+  - type: status
+    status:
+    - 200

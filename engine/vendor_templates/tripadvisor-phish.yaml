@@ -1,0 +1,28 @@
+id: tripadvisor-phish
+info:
+  name: TripAdvisor phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - tripadvisor
+  - travel
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - tripadvisor.com
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"tripadvisor.com")'
+    condition: and

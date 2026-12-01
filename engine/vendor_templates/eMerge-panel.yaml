@@ -1,0 +1,25 @@
+id: eMerge-panel
+info:
+  name: Nortek Linear eMerge Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - emerge
+  - nortek
+  - nortekcontrol
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>(.*)Linear eMerge(.*)</title>
+    - /emerge.ico
+  - type: status
+    status:
+    - 200

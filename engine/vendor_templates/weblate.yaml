@@ -1,0 +1,23 @@
+id: weblate
+info:
+  name: Weblate User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - weblate
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://hosted.weblate.org/user/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Ion Adrian-Ionut @ Hosted Weblate

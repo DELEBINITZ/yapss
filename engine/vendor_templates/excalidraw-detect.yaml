@@ -1,0 +1,24 @@
+id: excalidraw-detect
+info:
+  name: Excalidraw - Detect
+  severity: info
+  tags:
+  - tech
+  - excalidraw
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - property="og:site_name" content="Excalidraw"
+    - window.EXCALIDRAW_ASSET_PATH =
+  - type: status
+    status:
+    - 200

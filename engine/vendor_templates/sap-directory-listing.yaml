@@ -1,0 +1,29 @@
+id: sap-directory-listing
+info:
+  name: SAP Directory Listing
+  severity: medium
+  tags:
+  - sap
+  - listing
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/irj/go/km/navigation/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - title="~system"
+    - NetWeaver
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

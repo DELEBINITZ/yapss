@@ -1,0 +1,25 @@
+id: mysqld-exporter-metrics
+info:
+  name: MySQL Exporter Panel - Detect
+  severity: info
+  tags:
+  - mysqld
+  - exposure
+  - debug
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/metrics'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - mysqld
+    - '# HELP'
+  - type: status
+    status:
+    - 200

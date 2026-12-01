@@ -1,0 +1,26 @@
+id: gitea-userenum
+info:
+  name: Gitea - User Enumeration
+  severity: low
+  tags:
+  - tech
+  - gitea
+  - enumeration
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/explore/users/sitemap-1.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - /schemas/sitemap/
+    - lastmod
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - gitea

@@ -1,0 +1,34 @@
+id: confluence-dashboard
+info:
+  name: Confluence Dashboard Exposed
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - confluence
+  - atlassian
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Dashboard - Confluence
+    - title="Spaces">
+    - Atlassian Confluence
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - confluence

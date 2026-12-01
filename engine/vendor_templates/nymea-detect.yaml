@@ -1,0 +1,25 @@
+id: nymea-detect
+info:
+  name: nymea - Detect
+  severity: info
+  tags:
+  - nymea
+  - tech
+  - iot
+  - smart-home
+  - home-automation
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?mi)^Server:\s*nymea/[0-9]
+  - type: status
+    status:
+    - 404

@@ -1,0 +1,25 @@
+id: strongshop-installer
+info:
+  name: StrongShop Installer - Exposure
+  severity: high
+  tags:
+  - strongshop
+  - installer
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/index.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - StrongShop
+    - id="install
+  - type: status
+    status:
+    - 200

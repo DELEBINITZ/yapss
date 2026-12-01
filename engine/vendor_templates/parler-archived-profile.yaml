@@ -1,0 +1,23 @@
+id: parler-archived-profile
+info:
+  name: Parler archived profile User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-archived
+  - parler-archived-profile
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://archive.org/wayback/available?url=https://parler.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"archived_snapshots": {"closest"'

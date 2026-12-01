@@ -1,0 +1,25 @@
+id: thinger-io-detect
+info:
+  name: Thinger.io - Detect
+  severity: info
+  tags:
+  - thinger
+  - tech
+  - iot
+  - device-management
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Thinger.io | Cloud Console</title>
+    - <title>Thinger.io - Cloud Console</title>
+  - type: status
+    status:
+    - 200

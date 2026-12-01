@@ -1,0 +1,31 @@
+id: roxy-fileman
+info:
+  name: Roxy File Manager - Panel Detect
+  severity: info
+  tags:
+  - tech
+  - roxy
+  - fileman
+  - panel
+  - roxyfileman
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/index.html'
+  - '{{BaseURL}}/fileman/index.html'
+  - '{{BaseURL}}/fileman/php/fileslist.php'
+  - '{{BaseURL}}/fileman/asp_net/main.ashx'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Roxy file manager
+    - RoxyFileman
+    - '[{"p":"'
+  - type: status
+    status:
+    - 200

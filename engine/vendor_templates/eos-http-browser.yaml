@@ -1,0 +1,25 @@
+id: eos-http-browser
+info:
+  name: EOS HTTP Browser
+  severity: medium
+  tags:
+  - exposure
+  - eos
+  - httpbrowser
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/eos/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - STAT TEST
+  - type: status
+    status:
+    - 200

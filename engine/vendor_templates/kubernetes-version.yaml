@@ -1,0 +1,26 @@
+id: kubernetes-version
+info:
+  name: Kubernetes Version Exposure
+  severity: info
+  tags:
+  - tech
+  - k8s
+  - kubernetes
+  - devops
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/version'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - gitVersion
+    - goVersion
+    - platform
+fingerprint:
+  technologies:
+  - kubernetes

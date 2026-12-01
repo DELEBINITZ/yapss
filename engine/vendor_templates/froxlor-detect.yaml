@@ -1,0 +1,22 @@
+id: froxlor-detect
+info:
+  name: Froxlor Detect
+  severity: info
+  tags:
+  - tech
+  - froxlor
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Froxlor Server Management Panel</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,22 @@
+id: acunetix-panel-detect
+info:
+  name: Acunetix Login Panel
+  severity: info
+  tags:
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Acunetix</title>
+    - <acx-root></acx-root>
+  - type: status
+    status:
+    - 200

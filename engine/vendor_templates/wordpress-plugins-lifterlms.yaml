@@ -1,0 +1,28 @@
+id: wordpress-plugins-lifterlms
+info:
+  name: WordPress Plugin lifterlms Listing
+  severity: info
+  tags:
+  - wordpress
+  - listing
+  - plugin
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/lifterlms/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - /wp-content/plugins/lifterlms/
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

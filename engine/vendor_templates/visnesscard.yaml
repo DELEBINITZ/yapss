@@ -1,0 +1,23 @@
+id: visnesscard
+info:
+  name: Visnesscard User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - visnesscard
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://my.visnesscard.com/Home/GetCard/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - end_point

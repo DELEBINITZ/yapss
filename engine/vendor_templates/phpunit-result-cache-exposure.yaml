@@ -1,0 +1,24 @@
+id: phpunit-result-cache-exposure
+info:
+  name: PHPUnit Result Cache File Exposure
+  severity: low
+  tags:
+  - config
+  - exposure
+  - devops
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.phpunit.result.cache'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"defects"'
+  - type: status
+    status:
+    - 200

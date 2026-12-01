@@ -1,0 +1,23 @@
+id: opnhap-detect
+info:
+  name: OpenHAP Detection
+  severity: info
+  tags:
+  - tech
+  - iot
+  - openhab
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - openHAB
+  - type: status
+    status:
+    - 200

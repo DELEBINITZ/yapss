@@ -1,0 +1,40 @@
+id: jellyfin-default-login
+info:
+  name: Jellyfin Console - Default Login
+  severity: high
+  tags:
+  - default-login
+  - jellyfin
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'POST /Users/authenticatebyname HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+    X-Emby-Authorization: MediaBrowser Client="Jellyfin Web", Device="Browser", DeviceId="DeviceID", Version="Version"
+
+
+    {"Username":"{{username}}","Pw":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - User":{"Name
+    - '"LastLoginDate":'
+    - 'AccessToken":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

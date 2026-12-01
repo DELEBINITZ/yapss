@@ -1,0 +1,22 @@
+id: netlify-cms
+info:
+  name: Netlify CMS Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - netlify
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/index.html'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Netlify CMS

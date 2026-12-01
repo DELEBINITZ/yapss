@@ -1,0 +1,27 @@
+id: cloud-metadata
+info:
+  name: GCP/AWS Metadata Disclosure
+  severity: low
+  tags:
+  - misconfig
+  - exposure
+  - devops
+  - cloud
+  - aws
+  - gcp
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"instance_metadata":'
+    - '"cloud":'
+  - type: status
+    status:
+    - 200

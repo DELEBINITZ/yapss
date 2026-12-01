@@ -1,0 +1,24 @@
+id: tornado-server-login
+info:
+  name: Tornado Server Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - tornado
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Welcome to Docmosis Tornado
+    - 'Please log in:'
+  - type: status
+    status:
+    - 200

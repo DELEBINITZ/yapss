@@ -1,0 +1,23 @@
+id: uwsgi-ini
+info:
+  name: uwsgi.ini File Exposure
+  severity: info
+  tags:
+  - exposure
+  - uwsgi
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/uwsgi.ini'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '[uwsgi]'
+  - type: status
+    status:
+    - 200

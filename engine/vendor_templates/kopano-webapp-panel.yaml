@@ -1,0 +1,21 @@
+id: kopano-webapp-panel
+info:
+  name: Kopano WebApp Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kopano
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webapp/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "<title>Kopano WebApp", "content=\"Kopano WebApp")
+    condition: and

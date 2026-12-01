@@ -1,0 +1,24 @@
+id: skysea-panel
+info:
+  name: SKYSEA Client View Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - skysea
+  - detect
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SKYSEA Client View
+  - type: status
+    status:
+    - 200

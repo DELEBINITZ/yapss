@@ -1,0 +1,26 @@
+id: apache-sling-detect
+info:
+  name: Apache Sling - Detect
+  severity: info
+  tags:
+  - apache
+  - sling
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/starter.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Apache Sling
+    - sling.apache
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

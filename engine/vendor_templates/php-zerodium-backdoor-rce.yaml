@@ -1,0 +1,24 @@
+id: php-zerodium-backdoor-rce
+info:
+  name: PHP 8.1.0-dev - Backdoor Remote Code Execution
+  severity: critical
+  tags:
+  - php
+  - backdoor
+  - rce
+  - zerodium
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - int(77777355556)
+fingerprint:
+  technologies:
+  - php

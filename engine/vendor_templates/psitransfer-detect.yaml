@@ -1,0 +1,24 @@
+id: psitransfer-detect
+info:
+  name: PsiTransfer - Detect
+  severity: info
+  tags:
+  - tech
+  - psitransfer
+  - file-sharing
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>PsiTransfer</title>
+    - github.com/psi-4ward/psitransfer
+  - type: status
+    status:
+    - 200

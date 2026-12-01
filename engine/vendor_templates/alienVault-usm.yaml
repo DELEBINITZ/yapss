@@ -1,0 +1,22 @@
+id: alienVault-usm
+info:
+  name: AlienVault USM Login Panel
+  severity: info
+  tags:
+  - panel
+  - alienvault
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ossim/session/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AlienVault USM
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: sevone-nms-network-manager
+info:
+  name: SevOne NMS Network Manager
+  severity: info
+  tags:
+  - sevone
+  - manager
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SevOne NMS - Network Manager
+  - type: status
+    status:
+    - 200

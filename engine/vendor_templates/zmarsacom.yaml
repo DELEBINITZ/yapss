@@ -1,0 +1,23 @@
+id: zmarsacom
+info:
+  name: Zmarsa.com User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - zmarsacom
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://zmarsa.com/uzytkownik/{{user}}/glowna/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Galeria u\u017Cytkownika"

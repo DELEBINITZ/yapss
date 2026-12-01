@@ -1,0 +1,24 @@
+id: s3cmd-config
+info:
+  name: S3CMD Configuration - Detect
+  severity: info
+  tags:
+  - amazon
+  - config
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/s3cmd.ini'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[default]'
+    - access_key
+  - type: status
+    status:
+    - 200

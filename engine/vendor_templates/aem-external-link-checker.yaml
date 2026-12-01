@@ -1,0 +1,30 @@
+id: aem-external-link-checker
+info:
+  name: Adobe AEM External Link Checker Exposure
+  severity: unknown
+  tags:
+  - misconfig
+  - aem
+  - adobe
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/etc/linkchecker.html'
+  - '{{BaseURL}}/var/linkchecker.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>External Link Checker</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

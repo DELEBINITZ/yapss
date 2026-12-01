@@ -1,0 +1,22 @@
+id: default-oracle-application-page
+info:
+  name: Oracle Application Server Containers
+  severity: info
+  tags:
+  - tech
+  - oracle
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>Oracle Application Server
+fingerprint:
+  technologies:
+  - oracle

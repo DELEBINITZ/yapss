@@ -1,0 +1,33 @@
+id: CNVD-2021-32799
+info:
+  name: 360 Xintianqing - SQL Injection
+  severity: high
+  tags:
+  - cnvd2021
+  - cnvd
+  - '360'
+  - xintianqing
+  - sqli
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/dp/rptsvcsyncpoint?ccid=1'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"reason":'
+    - '"success"'
+    - '"antiadwa":'
+    - '"clientupgrade":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

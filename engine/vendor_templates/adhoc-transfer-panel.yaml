@@ -1,0 +1,26 @@
+id: adhoc-transfer-panel
+info:
+  name: WS-FTP Ad Hoc Transfer Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - wsftp
+  - ad-hoc
+  - detect
+  - login
+  - progress
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/AHT/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Ad Hoc Transfer
+  - type: status
+    status:
+    - 200

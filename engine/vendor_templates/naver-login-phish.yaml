@@ -1,0 +1,28 @@
+id: naver-login-phish
+info:
+  name: naver login phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - naver
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "\uB124\uC774\uBC84 : \uB85C\uADF8\uC778"
+    - "\uB85C\uADF8\uC778"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"nid.naver.com")'
+    condition: and

@@ -1,0 +1,23 @@
+id: jamf-setup-assistant
+info:
+  name: Jamf Pro Setup Assistant Panel - Detect
+  severity: info
+  tags:
+  - jamf
+  - setup
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setupAssistant.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Jamf Pro Setup Assistant
+  - type: status
+    status:
+    - 200

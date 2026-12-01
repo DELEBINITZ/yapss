@@ -1,0 +1,24 @@
+id: sftpgo-admin-setup
+info:
+  name: SFTPGo Admin - Setup
+  severity: high
+  tags:
+  - sftpgo
+  - misconfig
+  - setup
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/web/admin/setup'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SFTPGo - Setup
+    - SFTPGo you need to create an admin user
+  - type: status
+    status:
+    - 200

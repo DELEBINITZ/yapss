@@ -1,0 +1,22 @@
+id: owasp-juice-shop-detect
+info:
+  name: OWASP Juice Shop
+  severity: info
+  tags:
+  - tech
+  - owasp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OWASP Juice Shop</title>
+  - type: status
+    status:
+    - 200

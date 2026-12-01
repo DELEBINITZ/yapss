@@ -1,0 +1,27 @@
+id: ansible-semaphore-panel
+info:
+  name: Ansible Semaphore Panel Detect
+  severity: info
+  tags:
+  - panel
+  - ansible
+  - semaphore
+  - cicd
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Ansible Semaphore</title>
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title(.*)>Semaphore</title>

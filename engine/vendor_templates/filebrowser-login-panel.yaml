@@ -1,0 +1,27 @@
+id: filebrowser-login-panel
+info:
+  name: File Browser Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - filebrowser
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login'
+  - '{{BaseURL}}/static/img/icons/favicon-32x32.png'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - File Browser</title>
+    - window.FileBrowser
+  - type: dsl
+    dsl:
+    - status_code==200 && ('1052926265' == mmh3(base64_py(body)))
+    condition: and

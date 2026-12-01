@@ -1,0 +1,25 @@
+id: wago-plc-panel
+info:
+  name: WAGO PLC Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - wago
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/plc/webvisu.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <TITLE>CoDeSys WebVisualization</TITLE>
+    - webvisu.jar,minml.jar
+  - type: word
+    part: header
+    condition: or
+    words:
+    - WAGO_Webs

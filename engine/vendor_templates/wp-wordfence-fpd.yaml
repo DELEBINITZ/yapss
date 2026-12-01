@@ -1,0 +1,29 @@
+id: wp-wordfence-fpd
+info:
+  name: Wordfence - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - wp
+  - wp-plugin
+  - wordfence
+  - fpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/wordfence/wordfence.php'
+  - '{{BaseURL}}/wp-content/plugins/wordfence/lib/wfAPI.php'
+  - '{{BaseURL}}/wp-content/plugins/wordfence/waf/bootstrap.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error") || contains_all(body, "Warning:", "failed to open stream")
+    - status_code == 200 || status_code == 500
+    - contains(body, "wordfence")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,28 @@
+id: evse-web-panel
+info:
+  name: EVSE Web Interface Panel - Detection
+  severity: info
+  tags:
+  - panel
+  - evlink
+  - evse
+  - login
+  - detect
+  - schneider-electric
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/cgi-bin/cgiServer?worker=LoginForm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - EVSE Web Interface</title>
+    - Charging station</title>
+  - type: status
+    status:
+    - 200

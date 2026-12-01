@@ -1,0 +1,24 @@
+id: crater-detect
+info:
+  name: Crater - Detect
+  severity: info
+  tags:
+  - tech
+  - crater
+  - detect
+  - invoicing
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Crater - Self Hosted Invoicing Platform</title>
+    - /build/assets/main.
+  - type: status
+    status:
+    - 200

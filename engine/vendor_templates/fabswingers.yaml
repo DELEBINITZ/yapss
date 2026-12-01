@@ -1,0 +1,23 @@
+id: fabswingers
+info:
+  name: Fabswingers User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-dating
+  - fabswingers
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.fabswingers.com/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - View Profile

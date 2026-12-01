@@ -1,0 +1,20 @@
+id: sqlbuddy-panel
+info:
+  name: SQL Buddy Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sqlbuddy
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/sqlbuddy/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, '<title>SQL Buddy')
+    condition: and

@@ -1,0 +1,25 @@
+id: cisco-systems-login
+info:
+  name: Cisco Systems Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cisco
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Cisco Systems Login
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - cisco

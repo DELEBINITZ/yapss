@@ -1,0 +1,23 @@
+id: mastodon-tflnetpl
+info:
+  name: Mastodon-tfl.net.pl User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mastodon-tflnetpl
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://tfl.net.pl/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '@tfl.net.pl'

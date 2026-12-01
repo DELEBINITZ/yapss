@@ -1,0 +1,21 @@
+id: weaver-checkserver-sqli
+info:
+  name: Ecology OA CheckServer - SQL Injection
+  severity: high
+  tags:
+  - weaver
+  - ecology
+  - sqli
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mobile/plugin/CheckServer.jsp?type=mobileSetting'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(header, 'application/json','ecology_')
+    - contains(body, 'error\":\"system error') && !contains(body, 'securityIntercept')
+    condition: and

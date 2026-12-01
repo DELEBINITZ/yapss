@@ -1,0 +1,29 @@
+id: mantisbt-installer
+info:
+  name: MantisBT Installation Exposure
+  severity: high
+  tags:
+  - misconfig
+  - mantisbt
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Administration - Installation - MantisBT
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

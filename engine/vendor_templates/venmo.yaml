@@ -1,0 +1,23 @@
+id: venmo
+info:
+  name: Venmo User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-finance
+  - venmo
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://account.venmo.com/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - profileInfo_username__

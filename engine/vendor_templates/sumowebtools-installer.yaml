@@ -1,0 +1,30 @@
+id: sumowebtools-installer
+info:
+  name: SumoWebTools Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - sumowebtools
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SumoWebTools Installer
+    - configure
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

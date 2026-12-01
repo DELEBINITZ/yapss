@@ -1,0 +1,23 @@
+id: lenovo-thinkserver-panel
+info:
+  name: Lenovo ThinkServer System Manager Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - thinkserver
+  - lenovo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Lenovo ThinkServer System Manager - Login</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: api-front
+info:
+  name: Frontapp API
+  severity: info
+  tags:
+  - token-spray
+  - front
+requests:
+- raw:
+  - 'GET https://api2.frontapp.com/accounts HTTP/1.1
+
+    Host: api2.frontapp.com
+
+    Authorization: Bearer {{token}}
+
+    Accept: application/json
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - logo_url
+    - name

@@ -1,0 +1,23 @@
+id: mantisbt-panel
+info:
+  name: MantisBT Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mantisbt
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login_page.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'title="MantisBT: Text Search"'
+    - 'title="MantisBT: Issue Id"'
+  - type: status
+    status:
+    - 200

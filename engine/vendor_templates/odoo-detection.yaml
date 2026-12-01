@@ -1,0 +1,29 @@
+id: odoo-detection
+info:
+  name: Odoo - Detect
+  severity: info
+  tags:
+  - tech
+  - odoo
+  - detect
+  - discovery
+requests:
+- raw:
+  - 'POST /web/webclient/version_info HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains(body, "server_version")
+    condition: and

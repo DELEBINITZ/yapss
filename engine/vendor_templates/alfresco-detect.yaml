@@ -1,0 +1,25 @@
+id: alfresco-detect
+info:
+  name: Alfresco CMS Detection
+  severity: info
+  tags:
+  - alfresco
+  - tech
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/alfresco/api/-default-/public/cmis/versions/1.1/atom'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - org\/alfresco\/api\/opencmis\/OpenCMIS.get
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

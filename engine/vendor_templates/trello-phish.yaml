@@ -1,0 +1,29 @@
+id: trello-phish
+info:
+  name: Trello phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - trello
+  - productivity
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Make the impossible, possible with Trello. The ultimate tool to boost your productivity. Escape the clutter and chaos\u2014\
+      stay efficient with Inbox, Boards, and Planner from anywhere, even on mobile."
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"trello.com")'
+    condition: and

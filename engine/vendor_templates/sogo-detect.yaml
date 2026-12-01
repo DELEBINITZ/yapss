@@ -1,0 +1,24 @@
+id: sogo-detect
+info:
+  name: SOGo Detect
+  severity: info
+  tags:
+  - sogo
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/SOGo'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="SOGo Web Interface"
+    - sg-default="SOGo
+  - type: status
+    status:
+    - 200

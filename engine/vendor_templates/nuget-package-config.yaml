@@ -1,0 +1,29 @@
+id: nuget-package-config
+info:
+  name: NuGet Package.config File Disclosure
+  severity: info
+  tags:
+  - exposure
+  - sass
+  - devops
+  - cicd
+  - nuget
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/packages.config'
+  - '{{BaseURL}}/.nuget/packages.config'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <?xml version="1.0" encoding="utf-8"?>
+    - <packages>
+    - </packages>
+  - type: status
+    status:
+    - 200

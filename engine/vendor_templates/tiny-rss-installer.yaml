@@ -1,0 +1,29 @@
+id: tiny-rss-installer
+info:
+  name: Tiny Tiny RSS Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - tiny
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Tiny Tiny RSS - Installer
+    - Test configuration
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

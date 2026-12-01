@@ -1,0 +1,27 @@
+id: kace-sma-installer
+info:
+  name: KACE Systems Management Appliance - Installer
+  severity: high
+  tags:
+  - kace
+  - sma
+  - installer
+  - exposure
+  - quest
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/common/setup.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Initial Setup
+    - setup_wizard
+    - KACE
+  - type: status
+    status:
+    - 200

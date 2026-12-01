@@ -1,0 +1,24 @@
+id: grafana-detect
+info:
+  name: Grafana Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - grafana
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  - '{{BaseURL}}/graph/login'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Grafana</title>
+fingerprint:
+  technologies:
+  - grafana

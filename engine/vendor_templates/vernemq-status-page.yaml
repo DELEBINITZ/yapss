@@ -1,0 +1,26 @@
+id: vernemq-status-page
+info:
+  name: VerneMQ Status Page
+  severity: low
+  tags:
+  - misconfig
+  - vernemq
+  - status
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/status'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - VerneMQ
+    - Issues
+    - Cluster Overview
+    - Node Status
+  - type: status
+    status:
+    - 200

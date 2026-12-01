@@ -1,0 +1,28 @@
+id: graphql-java-detect
+info:
+  name: Graphql Java Detect
+  severity: info
+  tags:
+  - tech
+  - graphql
+  - java
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/graphql'
+  - '{{BaseURL}}/api/graphql'
+  - '{{BaseURL}}/query'
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 400
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Invalid Syntax : offending token ''queryy'''
+  body: '{"query":"queryy { __typename }"}'

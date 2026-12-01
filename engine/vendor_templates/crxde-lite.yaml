@@ -1,0 +1,22 @@
+id: crxde-lite
+info:
+  name: CRXDE Lite - Exposure
+  severity: low
+  tags:
+  - aem
+  - crxde
+  - exposure
+  - adobe
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/crx/de/index.jsp'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>CRXDE Lite</title>

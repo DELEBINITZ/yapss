@@ -1,0 +1,32 @@
+id: trust-center-detect
+info:
+  name: Trust Center Page - Detect
+  severity: info
+  tags:
+  - misc
+  - trust
+  - center
+  - generic
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/trust'
+  - '{{BaseURL}}/trust-center'
+  - '{{BaseURL}}/trust-center.html'
+  - '{{BaseURL}}/security'
+  - '{{BaseURL}}/compliance'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Trust Center
+    - Powered by Safebase
+    - TrustShare Overview
+    - static.vanta.com/static/entry-trust-report.js
+  - type: status
+    status:
+    - 200

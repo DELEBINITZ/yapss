@@ -1,0 +1,22 @@
+id: group-ib-panel
+info:
+  name: Group-IB Managed XDR Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - groupib
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Group-IB Managed XDR</title>
+  - type: status
+    status:
+    - 200

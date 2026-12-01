@@ -1,0 +1,20 @@
+id: mybb-full-path-disclosure
+info:
+  name: MyBB - Full Path Disclosure
+  severity: low
+  tags:
+  - mybb
+  - misconfig
+  - fpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/inc/cachehandlers/disk.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Fatal error", "Uncaught Error")
+    condition: and

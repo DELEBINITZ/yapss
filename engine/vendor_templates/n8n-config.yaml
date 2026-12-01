@@ -1,0 +1,37 @@
+id: n8n-config
+info:
+  name: N8n - Config
+  severity: medium
+  tags:
+  - n8n
+  - config
+  - exposed
+  - vuln
+requests:
+- raw:
+  - 'GET /rest/settings HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - isDocker
+    - databaseType
+    - nodeJsVersion
+    - versionCli
+    - instanceId
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

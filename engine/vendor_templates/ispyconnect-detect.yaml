@@ -1,0 +1,24 @@
+id: ispyconnect-detect
+info:
+  name: iSpyConnect - Detect
+  severity: info
+  tags:
+  - tech
+  - ispy
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - iSpy is running
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: iSpy'

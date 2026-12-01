@@ -1,0 +1,28 @@
+id: digital-ocean-phish
+info:
+  name: digital ocean phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - digital-ocean
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DigitalOcean | Cloud Infrastructure for Developers
+    - DigitalOcean
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"digitalocean.com")'
+    condition: and

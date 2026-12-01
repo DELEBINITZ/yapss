@@ -1,0 +1,24 @@
+id: ivanti-traffic-manager-panel
+info:
+  name: Ivanti Traffic Manager Panel - Detect
+  severity: info
+  tags:
+  - detect
+  - traffic-manager
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/apps/zxtm/login.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Login (Virtual Traffic Manager
+  - type: status
+    status:
+    - 200

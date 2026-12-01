@@ -1,0 +1,30 @@
+id: compalex-panel-detect
+info:
+  name: Compalex Panel - Detect
+  severity: medium
+  tags:
+  - tech
+  - php
+  - compalex
+  - sql
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/{{paths}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>COMPALEX
+    - <h1>Compalex
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - php

@@ -1,0 +1,23 @@
+id: livezilla-login-panel
+info:
+  name: LiveZilla Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - livezilla
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mobile/index.php'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - LiveZilla

@@ -1,0 +1,29 @@
+id: calendly-phish
+info:
+  name: Calendly phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - calendly
+  - scheduling
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Calendly is the modern scheduling platform that makes \u201Cfinding time\u201D a breeze. When connecting is easy, your\
+      \ teams can get more done."
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"calendly.com")'
+    condition: and

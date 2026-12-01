@@ -1,0 +1,22 @@
+id: dawarich-detect
+info:
+  name: Dawarich - Detect
+  severity: info
+  tags:
+  - tech
+  - dawarich
+  - location
+  - selfhosted
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/health'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(header, "X-Dawarich-Version")
+    - contains(body, "\"status\":\"ok\"")
+    condition: and

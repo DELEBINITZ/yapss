@@ -1,0 +1,27 @@
+id: manageengine-analytics
+info:
+  name: ZOHO ManageEngine Analytics Plus Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zoho
+  - manageengine
+  - zohocorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/iam/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ManageEngine Analytics Plus</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - manageengine

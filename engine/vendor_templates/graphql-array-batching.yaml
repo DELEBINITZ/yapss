@@ -1,0 +1,43 @@
+id: graphql-array-batching
+info:
+  name: GraphQL Array-based Batching
+  severity: info
+  tags:
+  - graphql
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'POST /graphql HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    [{"query":"query {\n __typename \n }"}, {"query":"mutation { \n __typename \n }"}]
+
+    '
+  - 'POST /api/graphql HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    [{"query":"query {\n __typename \n }"}, {"query":"mutation { \n __typename \n }"}]
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - :"Query"
+    - :"Mutations"
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

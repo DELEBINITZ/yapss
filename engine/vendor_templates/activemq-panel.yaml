@@ -1,0 +1,27 @@
+id: activemq-panel
+info:
+  name: Apache ActiveMQ Exposure
+  severity: info
+  tags:
+  - panel
+  - activemq
+  - apache
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/'
+  - '{{BaseURL}}/demo/'
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title>apache activemq</title>", "<h2>welcome to the apache activemq!</h2>", "manage activemq
+      broker", "activemq console")
+    condition: and
+fingerprint:
+  technologies:
+  - apache

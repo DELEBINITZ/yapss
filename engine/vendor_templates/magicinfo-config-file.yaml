@@ -1,0 +1,19 @@
+id: magicinfo-config-file
+info:
+  name: Samsung MagicINFO Configuration File
+  severity: info
+  tags:
+  - config
+  - exposure
+  - magicinfo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/MagicInfo/config.js'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "globalConfig", "MagicINFO", "samsung")
+    condition: and

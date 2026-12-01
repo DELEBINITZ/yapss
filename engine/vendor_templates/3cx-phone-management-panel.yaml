@@ -1,0 +1,20 @@
+id: 3cx-phone-management-panel
+info:
+  name: 3CX Phone System Management Console - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - 3cx
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 3CX Phone System Management Console
+    - Welcome to the 3CX Management Console

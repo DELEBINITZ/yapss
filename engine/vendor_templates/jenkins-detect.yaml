@@ -1,0 +1,29 @@
+id: jenkins-detect
+info:
+  name: Jenkins Detection
+  severity: info
+  tags:
+  - tech
+  - jenkins
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/whoAmI/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'x-jenkins:'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Jenkins
+fingerprint:
+  technologies:
+  - jenkins

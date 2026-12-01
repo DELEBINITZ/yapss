@@ -1,0 +1,22 @@
+id: netris-dashboard-panel
+info:
+  name: Netris Dashboard Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - netris
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Netris Dashboard
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: dhl-phish
+info:
+  name: DHL phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - dhl
+  - shipping
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DHL
+    - DHL is the global leader in the logistics industry. Specializing in international shipping, courier services and transportation.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"dhl.com")'
+    condition: and

@@ -1,0 +1,25 @@
+id: craftcms-admin-panel
+info:
+  name: Craft CMS Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - craftcms
+  - nystudio107
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/login'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - title="Powered by Craft CMS"
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <a id=\"poweredby\" href=\"http:\/\/craftcms.com\/\"

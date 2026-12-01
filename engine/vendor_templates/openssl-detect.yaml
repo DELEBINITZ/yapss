@@ -1,0 +1,22 @@
+id: openssl-detect
+info:
+  name: Openssl Detect
+  severity: info
+  tags:
+  - tech
+  - openssl
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - OpenSSL
+  - type: status
+    status:
+    - 200

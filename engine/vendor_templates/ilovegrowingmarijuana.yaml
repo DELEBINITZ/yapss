@@ -1,0 +1,23 @@
+id: ilovegrowingmarijuana
+info:
+  name: Ilovegrowingmarijuana User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - ilovegrowingmarijuana
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://support.ilovegrowingmarijuana.com/u/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>  Profile - '

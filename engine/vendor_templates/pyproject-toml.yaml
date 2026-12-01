@@ -1,0 +1,29 @@
+id: pyproject-toml
+info:
+  name: pyproject.toml Configuration - Detect
+  severity: info
+  tags:
+  - exposure
+  - pyproject
+  - pip
+  - devops
+  - cicd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pyproject.toml'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[tool.black]'
+    - exclude =
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '[tool.poetry]'
+    - name =

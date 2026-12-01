@@ -1,0 +1,21 @@
+id: rocketchat-panel
+info:
+  name: RocketChat Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - rocketchat
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "<title>Rocket.Chat", "content=\"Rocket.Chat")
+    condition: and

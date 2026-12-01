@@ -1,0 +1,27 @@
+id: apache-jspwiki-ip-userenum
+info:
+  name: Apache JSPWiki - User IP Enumeration
+  severity: low
+  tags:
+  - jspwiki
+  - apache
+  - enumeration
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Wiki.jsp?page=SystemInfo'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <b>Active Wiki Users</b>
+    - Number of active sessions
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

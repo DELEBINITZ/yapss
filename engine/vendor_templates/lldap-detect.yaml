@@ -1,0 +1,25 @@
+id: lldap-detect
+info:
+  name: LLDAP - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - lldap
+  - ldap
+  - iam
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>LLDAP Administration</title>
+    - LLDAP requires JavaScript
+  - type: status
+    status:
+    - 200

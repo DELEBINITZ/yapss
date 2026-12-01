@@ -1,0 +1,28 @@
+id: wordpress-plugins-ultimate-member
+info:
+  name: WordPress Plugin Ultimate Member
+  severity: info
+  tags:
+  - wordpress
+  - listing
+  - plugin
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/ultimate-member/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of
+    - /wp-content/plugins/ultimate-member/
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

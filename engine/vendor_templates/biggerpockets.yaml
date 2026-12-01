@@ -1,0 +1,23 @@
+id: biggerpockets
+info:
+  name: BiggerPockets User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-finance
+  - biggerpockets
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.biggerpockets.com/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '| BiggerPockets</title>'

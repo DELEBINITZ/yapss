@@ -1,0 +1,22 @@
+id: ddwrt-panel
+info:
+  name: DD-WRT - Router Panel
+  severity: info
+  tags:
+  - panel
+  - ddwrt
+  - router
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - DD-WRT
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: websheets-config
+info:
+  name: Websheets Configuration File - Detect
+  severity: high
+  tags:
+  - websheets
+  - config
+  - exposure
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ws-config.json'
+  - '{{BaseURL}}/ws-config.example.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"db-password":'
+    - '"db-database":'
+  - type: status
+    status:
+    - 200

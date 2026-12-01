@@ -1,0 +1,24 @@
+id: openbao-webui-detect
+info:
+  name: OpenBao Web UI Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openbao
+  - detect
+  - ui
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>OpenBao
+    - Welcome to OpenBao
+  - type: status
+    status:
+    - 200

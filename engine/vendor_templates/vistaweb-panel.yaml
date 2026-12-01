@@ -1,0 +1,20 @@
+id: vistaweb-panel
+info:
+  name: Vista Web Login Panel
+  severity: info
+  tags:
+  - panel
+  - vistaweb
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/account/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "login") && contains(body, "/lib/@resa/identityserver/") && contains(body, "resa.aero")
+    condition: and

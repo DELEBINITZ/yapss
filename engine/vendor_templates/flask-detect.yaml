@@ -1,0 +1,34 @@
+id: flask-detect
+info:
+  name: Flask Detection
+  severity: info
+  tags:
+  - flask
+  - detect
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/robots.txt'
+  - '{{BaseURL}}/sitemap.xml'
+  - '{{BaseURL}}/favicon.ico'
+  - '{{BaseURL}}/index.php'
+  - '{{BaseURL}}/static/'
+  - '{{BaseURL}}/flask/'
+  - '{{BaseURL}}/health/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - Powered by Flask
+    - flask.palletsprojects.com
+    - X-Powered-By-Flask
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - flask

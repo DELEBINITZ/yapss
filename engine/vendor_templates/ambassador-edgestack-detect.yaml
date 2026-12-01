@@ -1,0 +1,24 @@
+id: ambassador-edgestack-detect
+info:
+  name: Ambassador Edge Stack - Detect
+  severity: info
+  tags:
+  - tech
+  - ambassador
+  - gateway
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Ambassador Edge Stack</p>
+  - type: status
+    status:
+    - 200
+    - 404

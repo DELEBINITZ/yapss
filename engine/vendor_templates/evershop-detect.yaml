@@ -1,0 +1,29 @@
+id: evershop-detect
+info:
+  name: EverShop - Detect
+  severity: info
+  tags:
+  - tech
+  - evershop
+  - commerce
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - var eContext =
+    - Evershop. All Rights Reserved.
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <(?:script|link)[^>]+/assets/frontStore/
+  - type: status
+    status:
+    - 200

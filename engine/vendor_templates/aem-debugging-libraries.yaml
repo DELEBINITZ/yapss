@@ -1,0 +1,26 @@
+id: aem-debugging-libraries
+info:
+  name: Adobe AEM Debugging Client Libraries
+  severity: info
+  tags:
+  - misconfig
+  - aem
+  - adobe
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/libs/cq/ui/content/dumplibs.html'
+  - '{{BaseURL}}/libs/granite/ui/content/dumplibs.validate.html'
+  - '{{BaseURL}}/libs/granite/ui/content/dumplibs.rebuild.html'
+  - '{{BaseURL}}/libs/granite/ui/content/dumplibs.test.html'
+  - '{{BaseURL}}/libs/granite/ui/content/dumplibs.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Client Libraries</title>
+    - <title>Rebuild Client Libraries</title>
+    - <title>Client Libraries Test Output</title>

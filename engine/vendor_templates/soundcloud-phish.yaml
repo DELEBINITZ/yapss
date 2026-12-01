@@ -1,0 +1,28 @@
+id: soundcloud-phish
+info:
+  name: SoundCloud phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - soundcloud
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Stream and listen to music online for free with SoundCloud
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"soundcloud.com")'
+    condition: and

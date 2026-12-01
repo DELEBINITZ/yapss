@@ -1,0 +1,28 @@
+id: seldon-core-detect
+info:
+  name: Seldon Core - Detect
+  severity: info
+  tags:
+  - tech
+  - seldon-core
+  - ml
+  - ai
+  - mlops
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '"name":\s*"seldon-pipelinegateway"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - seldon-pipelinegateway

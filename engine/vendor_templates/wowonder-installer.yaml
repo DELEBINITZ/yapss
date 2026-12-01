@@ -1,0 +1,24 @@
+id: wowonder-installer
+info:
+  name: WoWonder Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - wowonder
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - WoWonder | Installation
+  - type: status
+    status:
+    - 200

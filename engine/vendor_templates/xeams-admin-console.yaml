@@ -1,0 +1,27 @@
+id: xeams-admin-console
+info:
+  name: Xeams Admin Console Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - xeams
+  - admin
+  - console
+  - synametrics
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/FrontController'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Xeams Admin Console
+    - eXtended Email And Messaging Server</span>
+  - type: status
+    status:
+    - 200

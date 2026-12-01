@@ -1,0 +1,25 @@
+id: drupal-jsonapi-user-listing
+info:
+  name: Drupal JSON:API Username Listing - Detect
+  severity: medium
+  tags:
+  - drupal
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jsonapi/user/user'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - \{"display_name":"([A-Sa-z0-9-_]+)"\}
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - drupal

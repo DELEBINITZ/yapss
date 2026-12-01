@@ -1,0 +1,23 @@
+id: graphicssocial-mastodon-instance
+info:
+  name: Graphics.social (Mastodon Instance) User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - graphicssocial-mastodon-instance
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://graphics.social/api/v1/accounts/lookup?acct={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - display_name

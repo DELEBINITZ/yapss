@@ -1,0 +1,26 @@
+id: wordpress-emergency-script
+info:
+  name: WordPress Emergency Script
+  severity: info
+  tags:
+  - wordpress
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/emergency.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Your use of this script is at your sole risk
+    - WordPress Administrator
+    - Update Options
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

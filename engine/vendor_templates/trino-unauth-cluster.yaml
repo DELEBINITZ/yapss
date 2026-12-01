@@ -1,0 +1,28 @@
+id: trino-unauth-cluster
+info:
+  name: Trino Cluster Overview - Unauthenticated Dashboard Exposure
+  severity: medium
+  tags:
+  - cluster
+  - unauth
+  - trino
+  - misconfig
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/ui/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Cluster Overview
+    - Query Details
+  - type: status
+    status:
+    - 200
+  body: 'username={{randstr}}&password=&redirectPath=
+
+    '

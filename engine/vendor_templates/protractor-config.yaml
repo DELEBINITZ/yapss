@@ -1,0 +1,30 @@
+id: protractor-config
+info:
+  name: Protractor Configuration Exposure
+  severity: low
+  tags:
+  - devops
+  - exposure
+  - protractor
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/protractor.conf.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - exports.config
+    - 'capabilities:'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/javascript
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: xalgorix-detect
+info:
+  name: Xalgorix - Detect
+  severity: info
+  tags:
+  - tech
+  - xalgorix
+  - detect
+  - ai
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Xalgorix
+  - type: status
+    status:
+    - 200

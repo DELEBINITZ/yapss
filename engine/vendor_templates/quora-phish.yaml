@@ -1,0 +1,27 @@
+id: quora-phish
+info:
+  name: quora phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - quora
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Quora - A place to share knowledge and better understand the world
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"quora.com")'
+    condition: and

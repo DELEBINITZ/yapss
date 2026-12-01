@@ -1,0 +1,20 @@
+id: api-stripe
+info:
+  name: Stripe API Test
+  severity: info
+  tags:
+  - token-spray
+  - stripe
+requests:
+- method: GET
+  path:
+  - https://api.stripe.com/v1/charges
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"object":'
+    - '"url":'
+    - '"data":'

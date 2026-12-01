@@ -1,0 +1,27 @@
+id: bigip-apm-detect
+info:
+  name: BIGIP APM - Detect
+  severity: info
+  tags:
+  - bigip
+  - tech
+  - f5
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pre/config.php?version=2.0'
+  - '{{BaseURL}}/pre/config.php?version=3.0'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - F5 Networks
+    - <PROFILE VERSION=
+    - <VERSION>
+  - type: status
+    status:
+    - 200

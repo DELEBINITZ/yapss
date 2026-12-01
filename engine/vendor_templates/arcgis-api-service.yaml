@@ -1,0 +1,27 @@
+id: arcgis-api-service
+info:
+  name: ArcGIS REST Services Directory - Detect
+  severity: info
+  tags:
+  - panel
+  - arcgis
+  - rest
+  - api
+  - detect
+  - esri
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/arcgis/rest/services'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - REST Services Directory
+    - ArcGIS
+  - type: status
+    status:
+    - 200

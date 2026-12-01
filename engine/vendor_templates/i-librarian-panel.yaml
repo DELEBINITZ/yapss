@@ -1,0 +1,21 @@
+id: i-librarian-panel
+info:
+  name: I-Librarian Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - i-librarian
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "<title>I, Librarian", "I, Librarian Free")
+    - status_code == 200
+    condition: and

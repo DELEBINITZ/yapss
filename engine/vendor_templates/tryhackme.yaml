@@ -1,0 +1,24 @@
+id: tryhackme
+info:
+  name: TryHackMe User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - tryhackme
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://tryhackme.com/p/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - profileUsername
+    - profileAvatar
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: aws-redirect
+info:
+  name: Subdomain takeover AWS S3
+  severity: info
+  tags:
+  - aws
+  - takeover
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 307
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Location: https://aws.amazon.com/s3/'

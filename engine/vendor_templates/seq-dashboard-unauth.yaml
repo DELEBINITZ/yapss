@@ -1,0 +1,25 @@
+id: seq-dashboard-unauth
+info:
+  name: Seq Dashboard - Unauthenticated
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - seq
+  - dashboard
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/dashboards'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Log out
+    - dashboards</a>
+  - type: status
+    status:
+    - 200

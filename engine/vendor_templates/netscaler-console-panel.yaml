@@ -1,0 +1,24 @@
+id: netscaler-console-panel
+info:
+  name: NetScaler Console - Panel
+  severity: info
+  tags:
+  - netscaler
+  - console
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin_ui/mas/ent/login.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>NetScaler Console</title>
+  - type: status
+    status:
+    - 200

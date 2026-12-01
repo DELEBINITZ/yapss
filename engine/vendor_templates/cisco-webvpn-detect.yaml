@@ -1,0 +1,32 @@
+id: cisco-webvpn-detect
+info:
+  name: Cisco WebVPN Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cisco
+  - vpn
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/webvpn.html'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CISCO
+    - AnyConnect
+    - SSLVPN Service
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - webvpncontext=00@.+
+    - webvpn=
+fingerprint:
+  technologies:
+  - cisco

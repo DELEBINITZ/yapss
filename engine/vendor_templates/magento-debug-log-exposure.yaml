@@ -1,0 +1,26 @@
+id: magento-debug-log-exposure
+info:
+  name: Magento Debug Log - Exposure
+  severity: medium
+  tags:
+  - magento
+  - exposure
+  - logs
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/var/log/debug.log'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "main.DEBUG", "main.CRITICAL", "main.ERROR", "main.INFO")
+    - contains_any(body, "Magento\\", "/vendor/magento/", "cache_invalidate", "Cron Job")
+    - contains_any(content_type, "text/x-log")
+    - status_code == 200
+    condition: and
+fingerprint:
+  technologies:
+  - magento

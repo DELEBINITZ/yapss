@@ -1,0 +1,18 @@
+id: api-scrapingdog
+info:
+  name: ScrapingDog API Test
+  severity: info
+  tags:
+  - token-spray
+  - scrapingdog
+requests:
+- method: GET
+  path:
+  - https://api.scrapingdog.com/scrape?api_key={{token}}&url=https://example.com/ip&dynamic=false
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Example Domain</title>

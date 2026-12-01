@@ -1,0 +1,23 @@
+id: fotka
+info:
+  name: Fotka User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - fotka
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://api.fotka.com/v2/user/dataStatic?login={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - profil

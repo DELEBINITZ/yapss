@@ -1,0 +1,21 @@
+id: firefly-iii-detect
+info:
+  name: Firefly III - Detect
+  severity: info
+  tags:
+  - tech
+  - firefly-iii
+  - finance
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "<title>Login to Firefly III</title>", "alt=\"Firefly III Logo\"")
+    condition: and

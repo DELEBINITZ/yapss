@@ -1,0 +1,24 @@
+id: sunbird-dcim-panel
+info:
+  name: Sunbird DCIM - Detect
+  severity: info
+  tags:
+  - sunbird
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/dcim/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>dcTrack - Operations</title>
+  - type: status
+    status:
+    - 200

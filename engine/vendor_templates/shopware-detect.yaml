@@ -1,0 +1,28 @@
+id: shopware-detect
+info:
+  name: Shopware CMS detect
+  severity: info
+  tags:
+  - tech
+  - shopware
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin'
+  - '{{BaseURL}}/backend'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Realisiert mit Shopware
+    - Realised with Shopware
+    - Shopware Administration (c) shopware AG
+    - <title>Shopware 5 - Backend (c) shopware AG</title>
+    - Shopware.Application.start
+  - type: status
+    status:
+    - 200

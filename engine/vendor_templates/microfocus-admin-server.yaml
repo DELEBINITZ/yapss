@@ -1,0 +1,25 @@
+id: microfocus-admin-server
+info:
+  name: Micro Focus Enterprise Server Admin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - microfocus
+  - detect
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/nps/servlet/portalservice'
+  - '{{BaseURL}}/nds'
+  - '{{BaseURL}}/_LOGIN_SERVER_'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 && contains(to_lower(header), "micro focus dsd")
+    - status_code == 200 && contains_any(to_lower(body), "micro focus imanager", "micro focus imonitor", "micro focus remote
+      manager", "micro focus open enterprise server")
+    condition: or

@@ -1,0 +1,31 @@
+id: kafka-center-default-login
+info:
+  name: Apache Kafka Center Default Login
+  severity: high
+  tags:
+  - kafka
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /login/system HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+
+    {"name":"{{username}}","password":"{{password}}","checkbox":false}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"code":200'
+    - '"name":"admin"'
+  - type: status
+    status:
+    - 200

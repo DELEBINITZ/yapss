@@ -1,0 +1,29 @@
+id: kube-api-deployments
+info:
+  name: Kube API Deployments
+  severity: info
+  tags:
+  - tech
+  - k8s
+  - kubernetes
+  - devops
+  - kube
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/apis/apps/v1/namespaces/default/deployments'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"DeploymentList":'
+    - '"items":'
+fingerprint:
+  technologies:
+  - kubernetes

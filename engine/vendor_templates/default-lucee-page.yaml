@@ -1,0 +1,19 @@
+id: default-lucee-page
+info:
+  name: Lucee Default Page
+  severity: info
+  tags:
+  - tech
+  - lucee
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Rapid web development with Lucee!</title>

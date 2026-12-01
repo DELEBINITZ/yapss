@@ -1,0 +1,24 @@
+id: ibm-security-verify-panel
+info:
+  name: IBM Security Verify Access Login - Panel
+  severity: info
+  tags:
+  - panel
+  - ibm
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>IBM Security Verify Access</title>
+  - type: status
+    status:
+    - 200

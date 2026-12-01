@@ -1,0 +1,43 @@
+id: vidyo-default-login
+info:
+  name: Vidyo Default Login
+  severity: medium
+  tags:
+  - vidyo
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /super/login.html?lang=en HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Origin: {{BaseURL}}
+
+    '
+  - 'POST /super/super_security_check;jsessionid={{session}}?csrf_tkn={{csrf_tkn}} HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Origin: {{BaseURL}}
+
+    Referer: {{RootURL}}/super/login.html?lang=en
+
+    Cookie: JSESSIONID={{session}} ; VidyoPortalSuperLanguage=en
+
+
+    username={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - /super/index.html
+  - type: status
+    status:
+    - 302

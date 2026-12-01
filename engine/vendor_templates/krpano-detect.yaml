@@ -1,0 +1,23 @@
+id: krpano-detect
+info:
+  name: Krpano Panorama Viewer - Detection
+  severity: info
+  tags:
+  - tech
+  - krpano
+  - viewer
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/krpano.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - embedpano({
+    - passQueryParameters:true
+    - swf

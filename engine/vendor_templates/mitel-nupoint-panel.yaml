@@ -1,0 +1,21 @@
+id: mitel-nupoint-panel
+info:
+  name: Mitel NuPoint Unified Messaging Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mitel
+  - nupoint-unified-messaging
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/npm-admin/showLoginPage.do'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>NuPoint Unified Messaging - Login</title>")
+    - status_code == 200
+    condition: and

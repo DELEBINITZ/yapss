@@ -1,0 +1,29 @@
+id: npm-anonymous-cli
+info:
+  name: NPM Anonymous CLI Metrics Exposure
+  severity: info
+  tags:
+  - exposure
+  - npm
+  - config
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.npm/anonymous-cli-metrics.json'
+  - '{{BaseURL}}/anonymous-cli-metrics.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"metricId":'
+    - '"metrics":'
+    - '"successfulInstalls":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json

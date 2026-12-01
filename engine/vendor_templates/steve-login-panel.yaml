@@ -1,0 +1,23 @@
+id: steve-login-panel
+info:
+  name: SteVe Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - steve
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/manager/signin'
+  - '{{BaseURL}}/steve/manager/signin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SteVe - Steckdosenverwaltung
+  - type: status
+    status:
+    - 200

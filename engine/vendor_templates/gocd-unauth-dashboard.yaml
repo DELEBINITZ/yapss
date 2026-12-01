@@ -1,0 +1,30 @@
+id: gocd-unauth-dashboard
+info:
+  name: GoCd Unauth Dashboard
+  severity: medium
+  tags:
+  - go
+  - gocd
+  - unauth
+  - misconfig
+  - vuln
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/go/admin/pipelines/create?group=defaultGroup'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Create a pipeline - Go</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

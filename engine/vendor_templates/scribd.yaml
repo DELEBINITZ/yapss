@@ -1,0 +1,24 @@
+id: scribd
+info:
+  name: Scribd User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - scribd
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.scribd.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Scribd
+    - user-profile

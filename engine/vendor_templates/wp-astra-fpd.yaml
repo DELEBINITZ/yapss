@@ -1,0 +1,28 @@
+id: wp-astra-fpd
+info:
+  name: WordPress Astra - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wp
+  - wp-theme
+  - wordpress
+  - fpd
+  - vuln
+  - astra
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/themes/astra/assets/svg/logo-svg-icons/icons-v6-0.php'
+  - '{{BaseURL}}/wp-content/themes/astra/inc/addons/scroll-to-top/class-astra-scroll-to-top.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "/themes/astra/")
+    - contains_all(body, "Fatal error", "Uncaught Error:")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

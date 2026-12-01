@@ -1,0 +1,23 @@
+id: rumbleuser
+info:
+  name: RumbleUser User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-political
+  - rumbleuser
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://rumble.com/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' href=https://rumble.com/user/'

@@ -1,0 +1,62 @@
+id: jira-servicedesk-signup
+info:
+  name: Atlassian Jira Service Desk Signup
+  severity: medium
+  tags:
+  - atlassian
+  - servicedesk
+  - jira
+  - confluence
+  - vuln
+requests:
+- raw:
+  - 'GET /servicedesk/customer/user/signup HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /servicedesk/customer/user/signup HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+    Origin: {{RootURL}}
+
+    Referer: {{RootURL}}/servicedesk/customer/user/signup
+
+
+    {"email":"","fullname":"{{randstr}}","password":"","captcha":"","secondaryEmail":""}
+
+    '
+  - 'GET /secure/Signup!default.jspa HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /secure/Signup.jspa HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Origin: {{RootURL}}
+
+    Referer: {{RootURL}}/secure/Signup.jspa
+
+
+    email=&fullname={{randstr}}&username=&password=&Signup=Sign+up
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - signup.validation.errors
+    - signup-username-error
+fingerprint:
+  technologies:
+  - jira
+  - confluence

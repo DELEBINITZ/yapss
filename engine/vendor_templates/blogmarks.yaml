@@ -1,0 +1,23 @@
+id: blogmarks
+info:
+  name: Blogmarks User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-misc
+  - blogmarks
+  - discovery
+requests:
+- method: GET
+  path:
+  - http://blogmarks.net/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - class="mark"

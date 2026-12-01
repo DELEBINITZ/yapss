@@ -1,0 +1,21 @@
+id: anteon-dashboard-unauth
+info:
+  name: Anteon Dashboard - Unauthenticated
+  severity: medium
+  tags:
+  - anteon
+  - misconfig
+  - dashboard
+  - unauth
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, 'Anteon','Monitoring Solution')
+    - status_code == 200
+    condition: and

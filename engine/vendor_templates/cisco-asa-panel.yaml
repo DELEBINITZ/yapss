@@ -1,0 +1,23 @@
+id: cisco-asa-panel
+info:
+  name: Cisco ASA VPN Panel - Detect
+  severity: info
+  tags:
+  - cisco
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/+CSCOE+/logon.html'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /+CSCOU+/portal.css
+    - SSL VPN Service
+fingerprint:
+  technologies:
+  - cisco

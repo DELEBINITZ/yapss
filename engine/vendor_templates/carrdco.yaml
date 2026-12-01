@@ -1,0 +1,23 @@
+id: carrdco
+info:
+  name: Carrd.co User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - carrdco
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.carrd.co
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ( Made with Carrd )

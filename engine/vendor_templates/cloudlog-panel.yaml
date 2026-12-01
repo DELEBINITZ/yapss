@@ -1,0 +1,22 @@
+id: cloudlog-panel
+info:
+  name: Cloudlog Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - cloudlog
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/index.php/user/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "<title>Login - Cloudlog", "Login to Cloudlog", "/CloudLog_logo.png")
+    - status_code == 200
+    condition: and

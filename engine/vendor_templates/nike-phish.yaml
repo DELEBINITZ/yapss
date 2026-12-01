@@ -1,0 +1,29 @@
+id: nike-phish
+info:
+  name: Nike phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - nike
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Nike
+    - <title>Nike. Just Do It. Nike.com
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"nike.com")'
+    condition: and

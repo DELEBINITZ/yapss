@@ -1,0 +1,26 @@
+id: codeception-config
+info:
+  name: Codeception YAML Configuration File - Detect
+  severity: low
+  tags:
+  - exposure
+  - devops
+  - codeception
+  - config
+  - cicd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/codeception.yml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'paths:'
+    - 'settings:'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,33 @@
+id: springboot-httpexchanges
+info:
+  name: Detects Springboot HTTP Exchanges Actuator
+  severity: low
+  tags:
+  - springboot
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/httpexchanges'
+  - '{{BaseURL}}/actuator/httpexchanges'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"exchanges"'
+    - '"request"'
+    - '"response"'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+    - application/vnd.spring-boot.actuator
+    - application/vnd.spring-boot.actuator.v3+json
+  - type: status
+    status:
+    - 200

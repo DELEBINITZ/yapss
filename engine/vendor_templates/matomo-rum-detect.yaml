@@ -1,0 +1,46 @@
+id: matomo-rum-detect
+info:
+  name: Matomo (Piwik) RUM - Tech Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - rum
+  - matomo
+  - piwik
+  - analytics
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code >= 200 && status_code < 400
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(tolower(all_headers), 'text/html') || contains(tolower(body), '<html')
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - window\._paq
+    - _paq\.push\s*\(
+    - var\s+_paq\s*=\s*window\._paq
+    - MatomoTagManager
+    - window\.MatomoTagManager
+    - _paq\.push\s*\(\s*\[\s*['"]trackPageView['"]
+    - _paq\.push\s*\(\s*\[\s*['"]setSiteId['"]
+    - _paq\.push\s*\(\s*\[\s*['"]setTrackerUrl['"]
+    - _paq\.push\s*\(\s*\[\s*['"]enableLinkTracking['"]
+    - (Matomo|Piwik)\.getTracker\s*\(
+    - src\s*=\s*['"][^'"]*(matomo|piwik)\.js['"]
+    - g\.src\s*=\s*[^;]*(matomo|piwik)\.js
+    - '[''"]https?://[^''"]+/(matomo|piwik)\.php[''"]'
+    - u\s*\+\s*['"](matomo|piwik)\.php['"]
+    - '[a-z0-9-]+\.matomo\.cloud/'
+    - <img[^>]+src\s*=\s*['"][^'"]*(matomo|piwik)\.php\?idsite=
+    - name=['"]generator['"]\s+content=['"](Matomo|Piwik)

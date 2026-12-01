@@ -1,0 +1,23 @@
+id: raddleme
+info:
+  name: Raddle.me User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - raddleme
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://raddle.me/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - sidebar__title

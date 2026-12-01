@@ -1,0 +1,30 @@
+id: aem-explorer-nodetypes
+info:
+  name: Adobe AEM Explorer NodeTypes Exposure
+  severity: high
+  tags:
+  - misconfig
+  - aem
+  - adobe
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/crx/explorer/nodetypes/index.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - nodetypeadmin
+    - Registered Node Types
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

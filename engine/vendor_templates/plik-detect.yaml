@@ -1,0 +1,25 @@
+id: plik-detect
+info:
+  name: Plik - Detect
+  severity: info
+  tags:
+  - tech
+  - plik
+  - file-sharing
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Plik</title>
+    - ng-app="plik"
+    - github.com/root-gg/plik
+  - type: status
+    status:
+    - 200

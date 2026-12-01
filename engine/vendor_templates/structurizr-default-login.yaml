@@ -1,0 +1,45 @@
+id: structurizr-default-login
+info:
+  name: Structurizr - Default Login
+  severity: high
+  tags:
+  - structurizr
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /signin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Origin: {{RootURL}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    username={{username}}&password={{password}}&_csrf={{csrf}}&hash=
+
+    '
+  - 'GET /dashboard HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: and
+    words:
+    - <a href="/dashboard">
+    - Sign out
+  - type: status
+    status:
+    - 200

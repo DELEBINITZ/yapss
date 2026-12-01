@@ -1,0 +1,23 @@
+id: sporcle
+info:
+  name: Sporcle User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-gaming
+  - sporcle
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.sporcle.com/user/{{user}}/people/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '''s Sporcle Friends'

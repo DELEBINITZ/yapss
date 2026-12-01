@@ -1,0 +1,26 @@
+id: sensu-go-default-login
+info:
+  name: Sensu Go - Default Login
+  severity: high
+  tags:
+  - sensu
+  - sensu-go
+  - default-login
+requests:
+- raw:
+  - 'GET /auth HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Authorization: Basic {{base64(username + '':'' + password)}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - regex("\"access_token\"\\s*:\\s*\"eyJ", body)
+    - contains_all(body, "\"refresh_token\"", "\"expires_at\"")
+    - contains(content_type, "json")
+    - status_code == 200
+    condition: and

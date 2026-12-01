@@ -1,0 +1,25 @@
+id: sciencelogic-sl1-panel
+info:
+  name: ScienceLogic SL1 (EM7) Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sciencelogic
+  - sl1
+  - login
+  - detect
+  - discovery
+requests:
+- raw:
+  - 'GET /em7/index.em7 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "login.em7", "css.em7")
+    - status_code == 200
+    condition: and

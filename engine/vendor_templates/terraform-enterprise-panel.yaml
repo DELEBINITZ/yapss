@@ -1,0 +1,20 @@
+id: terraform-enterprise-panel
+info:
+  name: Terraform Enterprise Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - terraform
+  - hashicorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/session'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Terraform Enterprise

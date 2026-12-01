@@ -1,0 +1,31 @@
+id: cambium-networks-default-login
+info:
+  name: Canopy 5.7GHz Access Point - Default Login
+  severity: high
+  tags:
+  - default-login
+  - cambium
+  - canopy
+  - vuln
+requests:
+- raw:
+  - 'POST /login.cgi  HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    &Session=0&CanopyUsername={{username}}&CanopyPassword={{password}}&login=Login&webguisubmit=submit
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Logged in as root
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,21 @@
+id: easyvista-panel
+info:
+  name: EasyVista Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - easyvista
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title>easyvista apps</title>", "easyvista-bundle.min.js", "packages_com_easyvista_core")
+    condition: and

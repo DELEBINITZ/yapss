@@ -1,0 +1,40 @@
+id: oidc-signing-alg-none-supported
+info:
+  name: OpenID Connect - Unsigned (alg none) ID Token Supported
+  severity: medium
+  tags:
+  - oidc
+  - openid
+  - oauth
+  - jwt
+  - keycloak
+  - misconfig
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.well-known/openid-configuration'
+  - '{{BaseURL}}/realms/master/.well-known/openid-configuration'
+  - '{{BaseURL}}/auth/realms/master/.well-known/openid-configuration'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"id_token_signing_alg_values_supported"'
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '"id_token_signing_alg_values_supported"\s*:\s*\[[^\]]*"none"'
+fingerprint:
+  technologies:
+  - keycloak

@@ -1,0 +1,23 @@
+id: patronite
+info:
+  name: Patronite User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-finance
+  - patronite
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://patronite.pl/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Zosta\u0144 Patronem"

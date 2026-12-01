@@ -1,0 +1,24 @@
+id: lufi-detect
+info:
+  name: Lufi - Detect
+  severity: info
+  tags:
+  - tech
+  - lufi
+  - file-sharing
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Lufi</title>
+    - /css/lufi.css
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,24 @@
+id: npm-log-file
+info:
+  name: Publicly accessible NPM Log file
+  severity: low
+  tags:
+  - npm
+  - logs
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/npm-debug.log'
+  - '{{BaseURL}}/assets/npm-debug.log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - info it worked if it ends with ok
+  - type: status
+    status:
+    - 200

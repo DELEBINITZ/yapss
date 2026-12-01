@@ -1,0 +1,37 @@
+id: apollo-server-detect
+info:
+  name: Apollo Server GraphQL Introspection - Detect
+  severity: info
+  tags:
+  - apollo
+  - detect
+  - graphql
+  - tech
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/graphql'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Content-Type: application/json'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - GraphQL introspection is not allowed by Apollo Server
+  - type: status
+    status:
+    - 400
+  body: '{"query":"query IntrospectionQuery{__schema{queryType{name}mutationType{name}subscriptionType{name}types{...FullType}directives{name
+    description locations args{...InputValue}}}}fragment FullType on __Type{kind name description fields(includeDeprecated:true){name
+    description args{...InputValue}type{...TypeRef}isDeprecated deprecationReason}inputFields{...InputValue}interfaces{...TypeRef}enumValues(includeDeprecated:true){name
+    description isDeprecated deprecationReason}possibleTypes{...TypeRef}}fragment InputValue on __InputValue{name description
+    type{...TypeRef}defaultValue}fragment TypeRef on __Type{kind name ofType{kind name ofType{kind name ofType{kind name ofType{kind
+    name ofType{kind name ofType{kind name ofType{kind name}}}}}}}}"}
+
+    '

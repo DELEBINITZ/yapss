@@ -1,0 +1,34 @@
+id: cobbler-version
+info:
+  name: Cobbler Version Detection
+  severity: info
+  tags:
+  - tech
+  - cobbler
+  - api
+  - discovery
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/cobbler_api'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <name>version</name>
+  body: '<?xml version=''1.0''?>
+
+    <methodCall>
+
+    <methodName>extended_version</methodName>
+
+    <params></params>
+
+    </methodCall>
+
+    '

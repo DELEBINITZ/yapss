@@ -1,0 +1,30 @@
+id: ampache-music-installer
+info:
+  name: Ampache Music Installer
+  severity: high
+  tags:
+  - misconfig
+  - ampache
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'Ampache :: For the Love of Music - Installation'
+    - Choose Installation Language
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

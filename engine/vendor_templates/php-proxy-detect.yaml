@@ -1,0 +1,27 @@
+id: php-proxy-detect
+info:
+  name: PHP Proxy Detect
+  severity: info
+  tags:
+  - tech
+  - php
+  - proxy
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/proxy'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>PHP-Proxy</title>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - php

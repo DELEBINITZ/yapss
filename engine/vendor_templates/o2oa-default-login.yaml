@@ -1,0 +1,42 @@
+id: o2oa-default-login
+info:
+  name: O2OA - Default Login
+  severity: high
+  tags:
+  - o2oa
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /x_organization_assemble_authentication/jaxrs/authentication/captcha HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cookie: x-token=anonymous
+
+    Authorization: anonymous
+
+    Accept: text/html,application/json,*/*
+
+    Content-Type: application/json; charset=UTF-8
+
+
+    {"credential":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"type": "success"'
+    - distinguishedName
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

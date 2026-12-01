@@ -1,0 +1,23 @@
+id: unauthenticated-alert-manager
+info:
+  name: Alert Manager - Unauthenticated Access
+  severity: high
+  tags:
+  - unauth
+  - alertmanager
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/alerts'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Alertmanager</title>
+  - type: status
+    status:
+    - 200

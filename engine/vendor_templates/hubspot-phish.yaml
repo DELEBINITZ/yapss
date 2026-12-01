@@ -1,0 +1,28 @@
+id: hubspot-phish
+info:
+  name: HubSpot phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - hubspot
+  - crm
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>HubSpot | Software &amp; Tools for your Business - Homepage
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"hubspot.com")'
+    condition: and

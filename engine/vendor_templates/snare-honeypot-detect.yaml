@@ -1,0 +1,29 @@
+id: snare-honeypot-detect
+info:
+  name: Snare Honeypot - Detect
+  severity: info
+  tags:
+  - snare
+  - honeypot
+  - ir
+  - cti
+  - discovery
+requests:
+- raw:
+  - 'GET / HTTP/1337
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Python/3.10 aiohttp/3.8.3
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Bad status line 'Expected dot'

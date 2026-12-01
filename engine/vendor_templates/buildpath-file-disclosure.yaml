@@ -1,0 +1,25 @@
+id: buildpath-file-disclosure
+info:
+  name: .buildpath - File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - files
+  - buildpath
+  - config
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.buildpath'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - </buildpath>
+    - <?xml
+  - type: status
+    status:
+    - 200

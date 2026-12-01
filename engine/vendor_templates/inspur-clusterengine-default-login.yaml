@@ -1,0 +1,34 @@
+id: inspur-clusterengine-default-login
+info:
+  name: Inspur Clusterengine 4 - Default Admin Login
+  severity: high
+  tags:
+  - default-login
+  - inspur
+  - clusterengine
+  - vuln
+requests:
+- raw:
+  - 'POST /login HTTP/1.1
+
+    Host: {{Hostname}}
+
+
+    op=login&username={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '"exitcode":0'
+  - type: word
+    part: header
+    condition: and
+    words:
+    - username=admin|pwd
+  - type: status
+    status:
+    - 200

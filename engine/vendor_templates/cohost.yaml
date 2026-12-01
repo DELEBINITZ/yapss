@@ -1,0 +1,23 @@
+id: cohost
+info:
+  name: Cohost User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - cohost
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://cohost.org/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - cohost! - @

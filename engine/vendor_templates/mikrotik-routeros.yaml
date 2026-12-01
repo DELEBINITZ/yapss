@@ -1,0 +1,40 @@
+id: mikrotik-routeros
+info:
+  name: MikroTik Router OS Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - mikrotik
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - If this device is not in your possession, please contact your local network administrator
+    - .mikrotik.com
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>mikrotik routeros > administration</title>
+    - <title>Mikrotik Router
+    - <img src="/webcfg/
+    - <title>MikroTik RouterOS Managing Webpage</title>
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Please log on to use the mikrotik hotspot service
+    - mikrotik hotspot > login
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Server: mikrotik httpproxy'

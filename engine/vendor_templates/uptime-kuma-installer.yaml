@@ -1,0 +1,21 @@
+id: uptime-kuma-installer
+info:
+  name: Uptime Kuma - Installer
+  severity: high
+  tags:
+  - exposure
+  - setup
+  - installer
+  - uptime-kuma
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup-database-info'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "\"needSetup\":true", "runningSetup", "isEnabledEmbeddedMariaDB")
+    - contains(content_type, "application/json")
+    - status_code == 200
+    condition: and

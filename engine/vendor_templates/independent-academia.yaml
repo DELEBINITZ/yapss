@@ -1,0 +1,23 @@
+id: independent-academia
+info:
+  name: Independent academia User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - independent-academia
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://independent.academia.edu/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '- Academia.edu'

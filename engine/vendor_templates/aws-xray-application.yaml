@@ -1,0 +1,29 @@
+id: aws-xray-application
+info:
+  name: AWS X-Ray Sample Application
+  severity: info
+  tags:
+  - misconfig
+  - aws
+  - x-ray
+  - amazon
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AWS X-Ray Sample Application</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

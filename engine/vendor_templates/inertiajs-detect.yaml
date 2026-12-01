@@ -1,0 +1,34 @@
+id: inertiajs-detect
+info:
+  name: Inertia.js - Detect
+  severity: info
+  tags:
+  - tech
+  - inertiajs
+  - inertia
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - data-page="[^"]*&quot;component&quot;[^"]*&quot;props&quot;[^"]*&quot;url&quot;
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'data-page=''[^'']*"component":[^'']*"props":[^'']*"url":'
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - '<script[^>]*data-page=["''][^>]*>[^<]*"component":[^<]*"props":[^<]*"url":'
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - (?im)^vary:[^\r\n]*x-inertia

@@ -1,0 +1,26 @@
+id: sonarqube-login
+info:
+  name: SonarQube Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sonarqube
+  - sonarsource
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sessions/new'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SonarQube
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - sonarqube

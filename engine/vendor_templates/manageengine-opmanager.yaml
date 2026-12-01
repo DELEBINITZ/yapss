@@ -1,0 +1,29 @@
+id: manageengine-opmanager
+info:
+  name: ZOHO ManageEngine OpManager Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - zoho
+  - manageengine
+  - zohocorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <div class='opmIconsHolder'>
+    - <div class='opmLoginFieldHolder'>
+    - <div class='opmIconsRight'>
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - manageengine

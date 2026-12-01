@@ -1,0 +1,29 @@
+id: unauth-pact-broker
+info:
+  name: Unauth Pact Broker - Detect
+  severity: medium
+  tags:
+  - pactbroker
+  - misconfig
+  - unauth
+  - pacts
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/pacts'
+  - '{{BaseURL}}/ui/relationships'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Pacts</title>") || contains(body, "<title>Pact Broker</title>")
+    - status_code == 200
+    condition: and
+  - type: dsl
+    dsl:
+    - contains(body, "_links")
+    - contains(body, "pb:pacticipants") || contains(body, "pb:publish-pact") || contains(body, "pb:webhooks")
+    - status_code == 200
+    condition: and

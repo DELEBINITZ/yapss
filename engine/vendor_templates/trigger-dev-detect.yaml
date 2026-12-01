@@ -1,0 +1,24 @@
+id: trigger-dev-detect
+info:
+  name: Trigger.dev - Detect
+  severity: info
+  tags:
+  - tech
+  - trigger-dev
+  - detect
+  - automation
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Login to Trigger.dev</title>
+    - href="https://trigger.dev"
+  - type: status
+    status:
+    - 200

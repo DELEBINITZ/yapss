@@ -1,0 +1,29 @@
+id: wgetrc-config
+info:
+  name: Wgetrc Configuration File - Detect
+  severity: info
+  tags:
+  - devops
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wgetrc'
+  - '{{BaseURL}}/.wgetrc'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /etc/wgetrc
+    - wget.info
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/octet-stream
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,29 @@
+id: persis-panel
+info:
+  name: Persis Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - persis
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/main'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Persis</title>
+    - /persis/
+    - persis.require
+    - persis.ui.progress
+    - images_persis/
+  - type: status
+    status:
+    - 200
+    - 301
+    - 302

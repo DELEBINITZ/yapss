@@ -1,0 +1,37 @@
+id: pulmi-login-check
+info:
+  name: pulmi.com Login Check
+  severity: critical
+  tags:
+  - cloud
+  - creds-stuffing
+  - login-check
+  - pulmi
+  - vuln
+requests:
+- raw:
+  - 'POST https://api.pulumi.com/api/console/email/login HTTP/1.1
+
+    Host: api.pulumi.com
+
+    Content-Type: application/json
+
+    Origin: https://app.pulumi.com
+
+    Referer: https://app.pulumi.com/
+
+
+    {"emailOrLogin":"{{username}}","password":"{{password}}"}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - pulumiAccessToken
+    - userInfo
+  - type: status
+    status:
+    - 200

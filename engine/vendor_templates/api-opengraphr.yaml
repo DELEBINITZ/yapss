@@ -1,0 +1,20 @@
+id: api-opengraphr
+info:
+  name: OpenGraphr API Test
+  severity: info
+  tags:
+  - token-spray
+  - opengraphr
+requests:
+- method: GET
+  path:
+  - https://api.opengraphr.com/v1/og?api_token={{token}}&url=https://google.com
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"title"'
+    - '"image"'
+    - '"url"'

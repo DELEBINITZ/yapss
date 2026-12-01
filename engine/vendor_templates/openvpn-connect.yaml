@@ -1,0 +1,22 @@
+id: openvpn-connect
+info:
+  name: OpenVPN Connect Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - openvpn
+  - connect
+  - vpn
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?src=connect'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="OpenVPN Connect
+    - <title>OpenVPN Connect</title>

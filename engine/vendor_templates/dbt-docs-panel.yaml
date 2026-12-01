@@ -1,0 +1,22 @@
+id: dbt-docs-panel
+info:
+  name: dbt Docs Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - dbt
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>dbt Docs</title>
+  - type: status
+    status:
+    - 200

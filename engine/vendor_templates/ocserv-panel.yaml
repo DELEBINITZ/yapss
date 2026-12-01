@@ -1,0 +1,25 @@
+id: ocserv-panel
+info:
+  name: OpenConnect VPN Server (ocserv) - Detect
+  severity: info
+  tags:
+  - panel
+  - ocserv
+  - openconnect
+  - vpn
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - ocserv
+    - OCServer
+  - type: status
+    status:
+    - 200

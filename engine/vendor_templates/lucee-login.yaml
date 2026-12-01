@@ -1,0 +1,27 @@
+id: lucee-login
+info:
+  name: Lucee Web and Lucee Server Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - lucee
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/lucee/admin/web.cfm'
+  - '{{BaseURL}}/lucee/admin/server.cfm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Login - Lucee Web Administrator</title>
+    - <title>Login - Lucee Server Administrator</title>
+    - lucee-admin-search-input
+    - lucee-docs-search-input
+    - server-lucee-small.png.cfm
+  - type: status
+    status:
+    - 200

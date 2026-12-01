@@ -1,0 +1,26 @@
+id: castopod-detect
+info:
+  name: Castopod - Detect
+  severity: info
+  tags:
+  - castopod
+  - tech
+  - detect
+  - podcast
+  - media
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Castopod
+    - title="Castopod"
+    - alt="Castopod"
+  - type: status
+    status:
+    - 200

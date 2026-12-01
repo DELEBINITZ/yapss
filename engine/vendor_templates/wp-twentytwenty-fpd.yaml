@@ -1,0 +1,26 @@
+id: wp-twentytwenty-fpd
+info:
+  name: WordPress Twenty Twenty Theme - Full Path Disclosure
+  severity: info
+  tags:
+  - debug
+  - wordpress
+  - fpd
+  - vuln
+  - twentytwenty
+  - wp-themes
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/themes/twentytwenty/functions.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Call to undefined function add_action()")
+    - contains(body, "/themes/twentytwenty/")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

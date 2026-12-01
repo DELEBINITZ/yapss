@@ -1,0 +1,30 @@
+id: nodebb-installer
+info:
+  name: NodeBB Web Installer
+  severity: high
+  tags:
+  - misconfig
+  - nodebb
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - NodeBB Web Installer
+    - Create an Administrator account
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,32 @@
+id: socks5-vpn-config
+info:
+  name: Socks5 VPN - Sensitive File Disclosure
+  severity: high
+  tags:
+  - esocks5
+  - exposure
+  - misconfig
+  - files
+  - disclosure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/backup/config.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <config>
+    - password=
+    - username=
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/xml
+  - type: status
+    status:
+    - 200

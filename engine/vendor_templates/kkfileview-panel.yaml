@@ -1,0 +1,22 @@
+id: kkfileview-panel
+info:
+  name: kkFileView Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - kkfileview
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/index'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "<title>kkFileView\u6F14\u793A\u9996\u9875</title>"
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: veeam-backup-gcp
+info:
+  name: Veeam Backup for Google Cloud Platform Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - google
+  - cloud
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Veeam Backup for GCP</title>
+  - type: status
+    status:
+    - 200

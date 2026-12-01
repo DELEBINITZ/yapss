@@ -1,0 +1,32 @@
+id: apache-streampark-default-login
+info:
+  name: Apache Streampark - Default Login
+  severity: high
+  tags:
+  - apache
+  - streampark
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'POST /passport/signin HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+
+
+    password={{password}}&username={{username}}&loginType=PASSWORD
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "application/json")
+    - contains_all(body, "userId\":", "username\":", "token\":", "expire\":")
+    condition: and
+fingerprint:
+  technologies:
+  - apache

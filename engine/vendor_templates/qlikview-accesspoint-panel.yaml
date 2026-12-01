@@ -1,0 +1,21 @@
+id: qlikview-accesspoint-panel
+info:
+  name: QlikView AccessPoint Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - qlikview
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/qlikview/FormLogin.htm'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "<title>qlikview - accesspoint", "alt=\"qlikview")
+    condition: and

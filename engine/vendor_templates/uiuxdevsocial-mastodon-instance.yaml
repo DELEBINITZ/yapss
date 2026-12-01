@@ -1,0 +1,23 @@
+id: uiuxdevsocial-mastodon-instance
+info:
+  name: Uiuxdev.social (Mastodon Instance) User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - uiuxdevsocial-mastodon-instance
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://uiuxdev.social/api/v1/accounts/lookup?acct={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - display_name

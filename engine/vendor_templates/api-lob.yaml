@@ -1,0 +1,25 @@
+id: api-lob
+info:
+  name: Lob API Test
+  severity: info
+  tags:
+  - token-spray
+  - lob
+requests:
+- raw:
+  - 'GET https://api.lob.com/v1/addresses HTTP/1.1
+
+    Authorization: Basic {{base64(token + '':'')}}
+
+    Host: api.lob.com
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"id"'
+    - '"description"'
+    - '"name"'

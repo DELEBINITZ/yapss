@@ -1,0 +1,27 @@
+id: prestashop-admin-panel
+info:
+  name: Prestashop Admin Login Panel - Detect
+  severity: info
+  tags:
+  - prestashop
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/{{paths}}/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PrestaShop
+    - class="show-forgot-password
+  - type: word
+    part: body
+    condition: and
+    words:
+    - themes/default/css/admin-theme.css
+    - class="show-forgot-password

@@ -1,0 +1,30 @@
+id: apache-skywalking-dashboard
+info:
+  name: Apache SkyWalking - Dashboard
+  severity: high
+  tags:
+  - apache
+  - skywalking
+  - misconfig
+  - exposure
+requests:
+- raw:
+  - 'GET /dashboard/list HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - title>Apache SkyWalking
+    - /css/monaco-editor
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

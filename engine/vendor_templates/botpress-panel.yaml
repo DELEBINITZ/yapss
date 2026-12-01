@@ -1,0 +1,26 @@
+id: botpress-panel
+info:
+  name: Botpress Admin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - botpress
+  - chatbot
+  - ai
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '@botpress/ui-admin'
+    - webpackJsonp
+  - type: status
+    status:
+    - 200

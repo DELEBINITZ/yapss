@@ -1,0 +1,24 @@
+id: elmah-log-file
+info:
+  name: ELMAH Exposure
+  severity: high
+  tags:
+  - logs
+  - elmah
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/elmah'
+  - '{{BaseURL}}/elmah.axd'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Error Log for
+  - type: status
+    status:
+    - 200

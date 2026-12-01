@@ -1,0 +1,27 @@
+id: dynamicweb-panel
+info:
+  name: Dynamicweb Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - dynamicweb
+  - discovery
+requests:
+- raw:
+  - 'GET /Admin/Access/default.aspx HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept-Encoding: gzip, deflate
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Dynamicweb
+  - type: status
+    status:
+    - 200

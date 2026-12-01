@@ -1,0 +1,27 @@
+id: filezilla-phish
+info:
+  name: filezilla phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - filezilla
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - FileZilla - The free FTP solution
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"filezilla-project.org")'
+    condition: and

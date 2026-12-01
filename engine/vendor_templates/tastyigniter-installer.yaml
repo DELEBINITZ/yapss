@@ -1,0 +1,24 @@
+id: tastyigniter-installer
+info:
+  name: TastyIgniter Setup Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - tastyigniter
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/setup/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - TastyIgniter - Setup
+  - type: status
+    status:
+    - 200

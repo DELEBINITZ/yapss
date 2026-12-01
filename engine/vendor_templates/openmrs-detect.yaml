@@ -1,0 +1,29 @@
+id: openmrs-detect
+info:
+  name: OpenMRS - Detect
+  severity: info
+  tags:
+  - tech
+  - openmrs
+  - emr
+  - healthcare
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?i)<title>[^<]*OpenMRS[^<]*</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /openmrs/
+  - type: status
+    status:
+    - 200

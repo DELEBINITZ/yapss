@@ -1,0 +1,29 @@
+id: checkpoint-panel
+info:
+  name: Checkpoint Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - checkpoint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sslvpn/Login/Login'
+  - '{{BaseURL}}/Login/Login'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Check Point Software Technologies Ltd. All rights reserved.
+    - /Login/images/CompanyLogo.png
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html

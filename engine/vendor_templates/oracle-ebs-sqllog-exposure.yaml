@@ -1,0 +1,35 @@
+id: oracle-ebs-sqllog-exposure
+info:
+  name: Oracle EBS SQL Log - Exposure
+  severity: medium
+  tags:
+  - oracle
+  - ebs
+  - exposure
+  - log
+  - sensitive
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/html/bin/sqlnet.log'
+  - '{{BaseURL}}/OA_HTML/bin/sqlnet.log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DESCRIPTION=
+    - USER=
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - oracle

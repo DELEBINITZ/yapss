@@ -1,0 +1,22 @@
+id: tembosocial-panel
+info:
+  name: TemboSocial Admin Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - tembosocial
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>TemboSocial Administration</title>
+  - type: status
+    status:
+    - 200

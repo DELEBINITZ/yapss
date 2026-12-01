@@ -1,0 +1,23 @@
+id: httpbin-panel
+info:
+  name: HTTPBin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - httpbin
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>httpbin.org</title>
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,54 @@
+id: magnolia-default-login
+info:
+  name: Magnolia CMS Default Login - Detect
+  severity: high
+  tags:
+  - magnolia
+  - default-login
+  - vuln
+requests:
+- raw:
+  - 'GET /.magnolia/admincentral HTTP/1.1
+
+    Host: {{Hostname}}
+
+    '
+  - 'POST /.magnolia/admincentral HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cookie: csrf={{csrf}};JSESSIONID={{session}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Origin: {{BaseURL}}
+
+    Referer: {{BaseURL}}/.magnolia/admincentral
+
+
+    mgnlUserId={{username}}&mgnlUserPSWD={{password}}&csrf={{csrf}}
+
+    '
+  - 'GET /.magnolia/admincentral/PUSH?v-uiId=1 HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cookie: csrf={{csrf}}; JSESSIONID={{session}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: all
+    condition: and
+    words:
+    - '"changes":'
+    - '"resources":'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

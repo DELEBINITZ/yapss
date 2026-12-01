@@ -1,0 +1,28 @@
+id: api-alienvault
+info:
+  name: AlienVault Open Threat Exchange (OTX) API Test
+  severity: info
+  tags:
+  - token-spray
+  - alienvault
+  - exchange
+requests:
+- raw:
+  - 'GET https://otx.alienvault.com/api/v1/pulses/subscribed?page=1 HTTP/1.1
+
+    Host: otx.alienvault.com
+
+    X-OTX-API-KEY: {{token}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"$schema":'
+    - '"properties":'
+fingerprint:
+  technologies:
+  - exchange

@@ -1,0 +1,23 @@
+id: truth-social
+info:
+  name: Truth Social User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - truth-social
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://truthsocial.com/api/v1/accounts/lookup?acct={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - display_name

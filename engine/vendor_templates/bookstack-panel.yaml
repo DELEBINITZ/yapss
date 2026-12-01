@@ -1,0 +1,29 @@
+id: bookstack-panel
+info:
+  name: BookStack Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bookstack
+  - bookstackapp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>BookStack</title>
+    - <span class="logo-text">BookStack</span>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Set-Cookie: bookstack_session'
+  - type: status
+    status:
+    - 200

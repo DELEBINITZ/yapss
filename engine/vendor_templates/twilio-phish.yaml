@@ -1,0 +1,28 @@
+id: twilio-phish
+info:
+  name: Twilio phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - twilio
+  - communication
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Communications APIs with AI and data for SMS, Voice, Email | Twilio
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"twilio.com")'
+    condition: and

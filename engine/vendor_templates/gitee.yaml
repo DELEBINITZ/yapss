@@ -1,0 +1,23 @@
+id: gitee
+info:
+  name: Gitee User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - gitee
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://gitee.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Commits, issues, and pull requests will appear

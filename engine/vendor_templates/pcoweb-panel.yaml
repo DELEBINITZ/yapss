@@ -1,0 +1,26 @@
+id: pcoweb-panel
+info:
+  name: pCOWeb Panel - Detect
+  severity: info
+  tags:
+  - pcoweb
+  - panel
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/http/index.html'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>(.*)pCOWeb(.*)</title>
+    - pCOWeb</h2>
+  - type: status
+    status:
+    - 200

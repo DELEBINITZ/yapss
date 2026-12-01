@@ -1,0 +1,26 @@
+id: schneider-ecostruxure-building-operation-webstation-panel
+info:
+  name: Schneider EcoStruxure Building Operation WebStation - Login Panel
+  severity: info
+  tags:
+  - panel
+  - schneider
+  - ecostruxure
+  - webstation
+  - bms
+  - ics
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Building Operation WebStation</title>
+    - apple-mobile-web-app-title" content="WebStation"
+  - type: status
+    status:
+    - 200

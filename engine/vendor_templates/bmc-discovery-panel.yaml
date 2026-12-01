@@ -1,0 +1,23 @@
+id: bmc-discovery-panel
+info:
+  name: BMC Discovery Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - bmc
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'BMC Discovery:'
+    - <span class="logo-product">Discovery</span>
+  - type: status
+    status:
+    - 200

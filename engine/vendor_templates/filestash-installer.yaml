@@ -1,0 +1,25 @@
+id: filestash-installer
+info:
+  name: Filestash - Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - exposure
+  - install
+  - filestash
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/setup'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Admin Console</title>
+    - component-loader
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,30 @@
+id: proget-detect
+info:
+  name: ProGet - Detect
+  severity: info
+  tags:
+  - tech
+  - proget
+  - inedo
+  - artifact
+  - repository
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'x-proget-version:'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /resources/styles/proget.css
+  - type: status
+    status:
+    - 200

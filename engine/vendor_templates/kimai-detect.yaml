@@ -1,0 +1,24 @@
+id: kimai-detect
+info:
+  name: Kimai - Detect
+  severity: info
+  tags:
+  - tech
+  - kimai
+  - time-tracking
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Kimai
+    - kimai_profile
+  - type: status
+    status:
+    - 200

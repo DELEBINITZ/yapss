@@ -1,0 +1,22 @@
+id: ackee-panel
+info:
+  name: Ackee Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - ackee
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/favicon.ico'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==200 && contains(tolower(body), "<title>ackee")
+    - status_code==200 && ("-1495233116" == mmh3(base64_py(body)))
+    condition: or

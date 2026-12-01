@@ -1,0 +1,27 @@
+id: deezer-phish
+info:
+  name: deezer phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - deezer
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Deezer | Listen to music | Online music streaming platform
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"deezer.com")'
+    condition: and

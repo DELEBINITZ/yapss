@@ -1,0 +1,25 @@
+id: sphinxonline-panel
+info:
+  name: SphinxOnline Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sphinxonline
+  - login
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/SphinxAuth/Account/Login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Connection - SphinxOnline</title>
+    - SphinxOnline</span>
+  - type: status
+    status:
+    - 200

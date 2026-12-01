@@ -1,0 +1,23 @@
+id: vllm-api-detect
+info:
+  name: vLLM OpenAI-Compatible Server - Detect
+  severity: info
+  tags:
+  - tech
+  - vllm
+  - llm
+  - ai
+  - ml
+  - openai
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "vLLM", "/v1/models", "/v1/chat/completions")
+    condition: and

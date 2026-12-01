@@ -1,0 +1,26 @@
+id: openbas-detect
+info:
+  name: OpenBAS - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - openbas
+  - openaev
+  - bas
+  - security
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>OpenBAS - Open Breach & Attack Simulation Platform</title>
+    - OpenBAS is an open source platform allowing organizations to plan, schedule and conduct adversary simulation campaigns
+  - type: status
+    status:
+    - 200

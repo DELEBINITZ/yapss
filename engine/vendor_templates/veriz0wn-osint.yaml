@@ -1,0 +1,22 @@
+id: veriz0wn-osint
+info:
+  name: Veriz0wn OSINT - Detect
+  severity: info
+  tags:
+  - veriz0wn
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - 'Veriz0wn : OSINT'
+  - type: status
+    status:
+    - 200

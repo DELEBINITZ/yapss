@@ -1,0 +1,25 @@
+id: cors-misconfig
+info:
+  name: CORS Misconfiguration
+  severity: info
+  tags:
+  - cors
+  - generic
+  - misconfig
+  - vuln
+requests:
+- raw:
+  - 'GET  HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Origin: {{cors_origin}}
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains(tolower(header), ''access-control-allow-origin: {{cors_origin}}'')'
+    - 'contains(tolower(header), ''access-control-allow-credentials: true'')'
+    condition: and

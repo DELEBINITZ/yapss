@@ -1,0 +1,29 @@
+id: pinpoint-unauth
+info:
+  name: PinPoint Unauth
+  severity: high
+  tags:
+  - pippoint
+  - unauth
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/applications.pinpoint'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - applicationName
+    - serviceType
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

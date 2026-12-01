@@ -1,0 +1,31 @@
+id: chatgpt-phish
+info:
+  name: ChatGPT phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - chatgpt
+  - openai
+  - ai
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>ChatGPT
+    - ChatGPT helps you get answers, find inspiration, and be more productive.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"chatgpt.com")'
+    - '!contains(host,"openai.com")'
+    condition: and

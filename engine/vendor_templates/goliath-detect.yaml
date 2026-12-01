@@ -1,0 +1,19 @@
+id: goliath-detect
+info:
+  name: Goliath Detection
+  severity: info
+  tags:
+  - tech
+  - goliath
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - Goliath+

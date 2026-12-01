@@ -1,0 +1,24 @@
+id: mastodon-social-vivaldi
+info:
+  name: Mastodon-social vivaldi User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - mastodon
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://social.vivaldi.net/@{{user}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - profile:username
+    - Followers
+  - type: status
+    status:
+    - 200

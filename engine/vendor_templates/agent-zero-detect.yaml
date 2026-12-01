@@ -1,0 +1,20 @@
+id: agent-zero-detect
+info:
+  name: Agent-Zero Application - Detect
+  severity: info
+  tags:
+  - agent-zero
+  - detect
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "Agent Zero") && contains(body, "a0version")
+    condition: and

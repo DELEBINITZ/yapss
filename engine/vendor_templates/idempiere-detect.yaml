@@ -1,0 +1,26 @@
+id: idempiere-detect
+info:
+  name: iDempiere - Detect
+  severity: info
+  tags:
+  - tech
+  - idempiere
+  - erp
+  - crm
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>iDempiere Application Home</title>
+    - Welcome to iDempiere
+    - idempiereMonitor
+  - type: status
+    status:
+    - 200

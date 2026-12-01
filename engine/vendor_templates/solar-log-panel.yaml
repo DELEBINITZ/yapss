@@ -1,0 +1,29 @@
+id: solar-log-panel
+info:
+  name: Solar-Log - Monitoring Panel
+  severity: info
+  tags:
+  - panel
+  - solar-log
+  - solar
+  - energy
+  - ics
+  - monitoring
+  - ot
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Solar-Log
+    - solar-log.com
+    - "Solar-Log\u2122"
+  - type: status
+    status:
+    - 200

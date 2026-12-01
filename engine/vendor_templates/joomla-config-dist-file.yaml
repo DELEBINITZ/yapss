@@ -1,0 +1,33 @@
+id: joomla-config-dist-file
+info:
+  name: Joomla! Configuration File - Detect
+  severity: low
+  tags:
+  - config
+  - exposure
+  - joomla
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/configuration.php-dist'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Joomla
+    - JConfig
+    - '@package'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/plain
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - joomla

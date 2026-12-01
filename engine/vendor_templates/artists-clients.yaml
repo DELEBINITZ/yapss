@@ -1,0 +1,23 @@
+id: artists-clients
+info:
+  name: Artists & Clients User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-art
+  - artists-clients
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://artistsnclients.com/people/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Member Since

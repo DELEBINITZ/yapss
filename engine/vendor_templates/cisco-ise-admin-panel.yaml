@@ -1,0 +1,26 @@
+id: cisco-ise-admin-panel
+info:
+  name: Cisco ISE Admin Login Panel - Detect
+  severity: info
+  tags:
+  - cisco
+  - ise
+  - admin
+  - login
+  - panel
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/login.jsp'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200 && contains(body, "document.title =\'Identity Services Engine\';")
+    - status_code == 403 && contains(body, "<title>Identity Services Engine</title>")
+    condition: and
+fingerprint:
+  technologies:
+  - cisco

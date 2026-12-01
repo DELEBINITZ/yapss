@@ -1,0 +1,22 @@
+id: default-apache-test-page
+info:
+  name: Apache HTTP Server Test Page
+  severity: info
+  tags:
+  - tech
+  - apache
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Apache HTTP Server Test Page powered by CentOS</title>
+fingerprint:
+  technologies:
+  - apache

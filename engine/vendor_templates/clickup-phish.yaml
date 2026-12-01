@@ -1,0 +1,28 @@
+id: clickup-phish
+info:
+  name: ClickUp phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - clickup
+  - productivity
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "ClickUp\u2122 | Maximize productivity \u2022 Software, AI, and humans converge"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"clickup.com")'
+    condition: and

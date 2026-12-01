@@ -1,0 +1,25 @@
+id: cyber-stealer-panel
+info:
+  name: Cyber Stealer C2 Panel - Detect
+  severity: info
+  tags:
+  - c2
+  - cyber-stealer
+  - stealer
+  - panel
+  - login
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/webpanel/panel/login.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Cyber Stealer - Secure Access
+  - type: status
+    status:
+    - 200

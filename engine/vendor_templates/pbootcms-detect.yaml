@@ -1,0 +1,24 @@
+id: pbootcms-detect
+info:
+  name: PbootCMS Detect
+  severity: info
+  tags:
+  - tech
+  - pbootcms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="PbootCMS
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <title>PbootCMS(.*)</title>

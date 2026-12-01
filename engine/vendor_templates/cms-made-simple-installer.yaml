@@ -1,0 +1,24 @@
+id: cms-made-simple-installer
+info:
+  name: CMS Made Simple Installation Page - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - install
+  - exposure
+  - cms-made-simple
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CMS Made Simple Install/Upgrade
+  - type: status
+    status:
+    - 200

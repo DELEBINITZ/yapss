@@ -1,0 +1,25 @@
+id: audiobookshelf-panel
+info:
+  name: Audiobookshelf Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - audiobookshelf
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Audiobookshelf
+    - content="Audiobookshelf
+  - type: status
+    status:
+    - 200

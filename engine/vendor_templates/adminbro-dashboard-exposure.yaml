@@ -1,0 +1,24 @@
+id: adminbro-dashboard-exposure
+info:
+  name: AdminBro Dashboard - Unauthenticated Access
+  severity: high
+  tags:
+  - adminbro
+  - adminjs
+  - misconfig
+  - exposure
+  - unauth
+  - panel
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin'
+  - '{{BaseURL}}/admin/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(content_type, "text/html")
+    - contains_all(body, "window.REDUX_STATE", "window.AdminBro", "\"session\":null", "\"resources\":[")
+    condition: and

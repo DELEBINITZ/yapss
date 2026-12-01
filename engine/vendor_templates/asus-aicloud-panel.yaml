@@ -1,0 +1,25 @@
+id: asus-aicloud-panel
+info:
+  name: ASUS AiCloud Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - asus
+  - aicloud
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - AiCloud</title>
+  - type: status
+    status:
+    - 200
+    - 401

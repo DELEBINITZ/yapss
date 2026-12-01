@@ -1,0 +1,24 @@
+id: aem-osgi-bundles
+info:
+  name: Adobe AEM Installed OSGI Bundles
+  severity: low
+  tags:
+  - misconfig
+  - aem
+  - adobe
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/bin.tidy.infinity.json'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"jcr:primaryType":'
+    - '"jcr:uuid":'
+  - type: status
+    status:
+    - 200

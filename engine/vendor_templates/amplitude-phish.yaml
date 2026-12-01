@@ -1,0 +1,28 @@
+id: amplitude-phish
+info:
+  name: Amplitude phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - amplitude
+  - analytics
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>AI Analytics Platform for Modern Digital Analytics | Amplitude
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"amplitude.com")'
+    condition: and

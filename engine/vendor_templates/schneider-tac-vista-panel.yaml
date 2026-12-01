@@ -1,0 +1,29 @@
+id: schneider-tac-vista-panel
+info:
+  name: Schneider TAC Vista - Login Panel
+  severity: info
+  tags:
+  - panel
+  - schneider
+  - tac
+  - vista
+  - ics
+  - bms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/webstation/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - TAC Vista
+    - Webstation
+    - schneider-electric.com
+  - type: status
+    status:
+    - 200

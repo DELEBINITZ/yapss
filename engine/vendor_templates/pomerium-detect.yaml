@@ -1,0 +1,30 @@
+id: pomerium-detect
+info:
+  name: Pomerium Detect
+  severity: info
+  tags:
+  - pomerium
+  - sso
+  - detect
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.pomerium/index.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - https://pomerium.com/docs
+    - https://discuss.pomerium.com
+  - type: word
+    part: all
+    condition: or
+    words:
+    - text/javascript
+  - type: status
+    status:
+    - 200

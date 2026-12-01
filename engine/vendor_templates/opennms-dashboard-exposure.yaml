@@ -1,0 +1,37 @@
+id: opennms-dashboard-exposure
+info:
+  name: OpenNMS Dashboard - Exposure Detection
+  severity: medium
+  tags:
+  - panel
+  - opennms
+  - exposure
+  - dashboard
+  - network-monitoring
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/opennms/index.jsp'
+  - '{{BaseURL}}/opennms/dashboard.jsp'
+  - '{{BaseURL}}/opennms/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - OpenNMS Web Console
+    - OpenNMS
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Status
+    - Dashboard
+    - Home
+    - Maps
+  - type: status
+    status:
+    - 200

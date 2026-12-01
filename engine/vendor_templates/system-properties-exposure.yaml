@@ -1,0 +1,24 @@
+id: system-properties-exposure
+info:
+  name: System Properties Exposure
+  severity: low
+  tags:
+  - misconfig
+  - system
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - 'System Properties:'
+    - 'Environment Variables:'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,25 @@
+id: mbilling-panel
+info:
+  name: MagnusBilling - Login Panel
+  severity: info
+  tags:
+  - mbilling
+  - login
+  - panel
+  - magnusbilling
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/mbilling/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - MagnusBilling
+    - Voip System
+  - type: status
+    status:
+    - 200

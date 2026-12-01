@@ -1,0 +1,23 @@
+id: dataease-panel
+info:
+  name: Dataease - Login Panel
+  severity: info
+  tags:
+  - login
+  - panel
+  - dataease
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/#/login?redirect=%2F'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - DataEase doesn't work
+  - type: status
+    status:
+    - 200

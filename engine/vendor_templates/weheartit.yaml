@@ -1,0 +1,23 @@
+id: weheartit
+info:
+  name: Weheartit User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - weheartit
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://weheartit.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' on We Heart It</title>'

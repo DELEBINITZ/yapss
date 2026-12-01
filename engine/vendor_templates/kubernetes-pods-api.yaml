@@ -1,0 +1,34 @@
+id: kubernetes-pods-api
+info:
+  name: Kubernetes Pods - API Discovery & Remote Code Execution
+  severity: critical
+  tags:
+  - k8
+  - unauth
+  - kubernetes
+  - devops
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pods'
+  - '{{BaseURL}}/api/v1/pods'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - apiVersion
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - kubernetes

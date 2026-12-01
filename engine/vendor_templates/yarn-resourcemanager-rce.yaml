@@ -1,0 +1,26 @@
+id: yarn-resourcemanager-rce
+info:
+  name: Apache Hadoop YARN ResourceManager - Remote Code Execution
+  severity: low
+  tags:
+  - apache
+  - rce
+  - vuln
+requests:
+- method: POST
+  path:
+  - '{{BaseURL}}/ws/v1/cluster/apps/new-application'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - application-id
+    - maximum-resource-capability
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

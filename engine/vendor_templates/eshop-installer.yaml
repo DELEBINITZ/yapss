@@ -1,0 +1,30 @@
+id: eshop-installer
+info:
+  name: EShop Installer Exposure
+  severity: high
+  tags:
+  - misconfig
+  - eshop
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/install/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - eShop Installer
+    - Welcome to Installer
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

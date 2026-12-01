@@ -1,0 +1,24 @@
+id: mpftvc-admin-panel
+info:
+  name: MPFTVC Admin Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - mpftvc
+  - admin
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - AdminLogin - MPFTVC
+    - 'Admin-Login: MPFTVC'
+  - type: status
+    status:
+    - 200

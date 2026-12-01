@@ -1,0 +1,26 @@
+id: totemomail-panel
+info:
+  name: Totemomail Login Panel - Detect
+  severity: info
+  tags:
+  - totemomail
+  - panel
+  - totemo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/responsiveUI/'
+  - '{{BaseURL}}/responsiveUI/webmail/folder.xhtml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /responsiveUI/javax.faces.resource/images/totemomail_logo.svg.xhtml
+    - /responsiveUI/javax.faces.resource/css/custom.css.xhtml?con=totemo
+    - "<title>WebMail login: totemomail\xAE WebMail</title>"
+  - type: status
+    status:
+    - 200

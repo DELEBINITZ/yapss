@@ -1,0 +1,23 @@
+id: xvr-login
+info:
+  name: XVR Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - xvr
+  - dahuasecurity
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login.rsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>XVR LOGIN</title>
+  - type: status
+    status:
+    - 200

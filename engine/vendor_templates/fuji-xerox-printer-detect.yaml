@@ -1,0 +1,24 @@
+id: fuji-xerox-printer-detect
+info:
+  name: Fuji Xerox Printer Panel - Detect
+  severity: info
+  tags:
+  - iot
+  - panel
+  - fuji
+  - printer
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/hdstat.htm'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Fuji Xerox Co., Ltd
+  - type: status
+    status:
+    - 200

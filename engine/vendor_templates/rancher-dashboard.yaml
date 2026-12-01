@@ -1,0 +1,27 @@
+id: rancher-dashboard
+info:
+  name: Rancher Dashboard Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - rancher
+  - dashboard
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/dashboard/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - content="Rancher Dashboard
+    - 'rancherEnv:'
+    - <title>Rancher
+  - type: status
+    status:
+    - 200

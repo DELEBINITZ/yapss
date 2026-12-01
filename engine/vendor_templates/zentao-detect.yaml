@@ -1,0 +1,20 @@
+id: zentao-detect
+info:
+  name: Zentao Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - easycorp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/zentao/index.php?mode=getconfig'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"sessionName":"zentaosid"'
+    - '{"version":"'

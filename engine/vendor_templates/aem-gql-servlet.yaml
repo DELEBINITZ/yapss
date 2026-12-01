@@ -1,0 +1,24 @@
+id: aem-gql-servlet
+info:
+  name: AEM GQLServlet
+  severity: low
+  tags:
+  - aem
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - excerpt
+    - path
+    - hits

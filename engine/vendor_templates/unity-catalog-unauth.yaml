@@ -1,0 +1,29 @@
+id: unity-catalog-unauth
+info:
+  name: Unity Catalog - Unauthenticated API Access
+  severity: high
+  tags:
+  - unity-catalog
+  - exposure
+  - misconfig
+  - unauth
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/2.1/unity-catalog/catalogs'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"catalogs":'
+    - '"next_page_token":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

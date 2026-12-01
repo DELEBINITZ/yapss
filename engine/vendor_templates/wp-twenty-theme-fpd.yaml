@@ -1,0 +1,25 @@
+id: wp-twenty-theme-fpd
+info:
+  name: WordPress Twenty Seventeen - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - fpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/themes/twentyseventeen/inc/template-tags.php'
+  - '{{BaseURL}}/wp-content/themes/twentyseventeen/inc/'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "/themes/twentyseventeen/")
+    - contains_all(body, "Fatal error", "Call to undefined function")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

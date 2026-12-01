@@ -1,0 +1,24 @@
+id: strava
+info:
+  name: Strava User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - strava
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.strava.com/athletes/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - athlete-profile
+    - profile-stats

@@ -1,0 +1,28 @@
+id: api-bravenewcoin
+info:
+  name: Brave New Coin API Test
+  severity: info
+  tags:
+  - token-spray
+  - bravenewcoin
+requests:
+- raw:
+  - 'GET https://bravenewcoin.p.rapidapi.com/market HTTP/1.1
+
+    X-Rapidapi-Host: bravenewcoin.p.rapidapi.com
+
+    X-Rapidapi-Key: {{token}}
+
+    Host: bravenewcoin.p.rapidapi.com
+
+    '
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"content":'
+    - '"id":'
+    - '"baseAssetId":'
+    - '"quoteAssetId":'

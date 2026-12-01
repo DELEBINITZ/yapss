@@ -1,0 +1,26 @@
+id: db-xml-file
+info:
+  name: db.xml File - Detect
+  severity: medium
+  tags:
+  - misconfig
+  - db
+  - files
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/db.xml'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <ServerName>
+    - <DBPASS>
+    - <DBtype>
+  - type: status
+    status:
+    - 200

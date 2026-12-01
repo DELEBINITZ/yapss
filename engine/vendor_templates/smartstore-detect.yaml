@@ -1,0 +1,23 @@
+id: smartstore-detect
+info:
+  name: SmartStore Detect
+  severity: info
+  tags:
+  - tech
+  - smartstore
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - <meta name="generator" content="Smartstore (.*)" />
+  - type: status
+    status:
+    - 200

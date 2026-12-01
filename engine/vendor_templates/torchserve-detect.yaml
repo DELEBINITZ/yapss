@@ -1,0 +1,28 @@
+id: torchserve-detect
+info:
+  name: PyTorch TorchServe - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - torchserve
+  - pytorch
+  - ai
+  - llm
+  - inference
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api-description'
+  - '{{BaseURL}}/models'
+  - '{{BaseURL}}/ping'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "\"TorchServe APIs\"", "\"apiDescription\"", "\"operationId\"") || contains_all(body, "\"models\"",
+      "\"modelName\"") || contains_all(body, "\"status\"", "Healthy")
+    - contains(content_type, "application/json")
+    - status_code == 200
+    condition: and

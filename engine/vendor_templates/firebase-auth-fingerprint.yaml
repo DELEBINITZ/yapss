@@ -1,0 +1,29 @@
+id: firebase-auth-fingerprint
+info:
+  name: Firebase Authentication - Fingerprint
+  severity: info
+  tags:
+  - firebase
+  - fingerprint
+  - tech
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/__/auth/handler.js'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '@license Firebase'
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - 'Build: [0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?'
+  - type: word
+    part: body
+    condition: or
+    words:
+    - https://firebase.google.com/terms/

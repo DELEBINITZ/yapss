@@ -1,0 +1,33 @@
+id: sprintful-takeover
+info:
+  name: Sprintful Takeover
+  severity: high
+  tags:
+  - takeover
+  - sprintful
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - The user account associated with this calendar has been deactivated.
+    - Please contact the owner of this calendar directly in order to book a meeting.
+    - This domain name does not have a default page configured.
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sprintful
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: ibm-openadmin-panel
+info:
+  name: IBM OpenAdmin Tool - Panel
+  severity: info
+  tags:
+  - openadmin
+  - login
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/openadmin/index.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - class="oat oneui"
+  - type: status
+    status:
+    - 200

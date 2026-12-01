@@ -1,0 +1,28 @@
+id: python-phish
+info:
+  name: python phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - python
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Welcome to Python.org
+    - The official home of the Python Programming Language
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"python.org")'
+    condition: and

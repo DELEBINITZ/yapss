@@ -1,0 +1,24 @@
+id: spip-detect
+info:
+  name: SPIP - Detect
+  severity: info
+  tags:
+  - spip
+  - tech
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    condition: or
+    regex:
+    - 'Composed-By: SPIP'
+    - 'X-Spip-Cache:'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,23 @@
+id: home-assistant-panel
+info:
+  name: Home Assistant Panel
+  severity: info
+  tags:
+  - panel
+  - iot
+  - homeassistant
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Home Assistant</title>
+  - type: status
+    status:
+    - 200

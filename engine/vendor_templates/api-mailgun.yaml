@@ -1,0 +1,20 @@
+id: api-mailgun
+info:
+  name: Mailgun API Test
+  severity: info
+  tags:
+  - token-spray
+  - mailgun
+requests:
+- method: GET
+  path:
+  - https://api.mailgun.net/v3/domains
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"total_count":'
+    - '"items":'
+    - '"created_at":'

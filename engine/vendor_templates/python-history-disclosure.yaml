@@ -1,0 +1,23 @@
+id: python-history-disclosure
+info:
+  name: Python History File Disclosure
+  severity: low
+  tags:
+  - exposure
+  - python
+  - config
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.python_history'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "import ", "from ", "print(", "def ", "class ", ">>>", "exit()", "quit()", "pip install", "python
+      -")
+    - 'contains_all(header, "application/octet-stream", "Server: SimpleHTTP")'
+    condition: and

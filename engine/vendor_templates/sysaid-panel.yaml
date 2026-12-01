@@ -1,0 +1,24 @@
+id: sysaid-panel
+info:
+  name: SysAid Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sysaid
+  - helpdesk
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/Login.jsp'
+  - '{{BaseURL}}/InvalidAccount.jsp'
+  - '{{BaseURL}}/favicon.ico'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code==200 && contains(tolower(body), 'sysaid help desk software')
+    - status_code==200 && contains(tolower(body), 'info@sysaid.com')
+    - status_code==200 && ('1540720428' == mmh3(base64_py(body)))
+    condition: or

@@ -1,0 +1,21 @@
+id: eclipse-project-exposure
+info:
+  name: Eclipse .project Configuration - Exposure
+  severity: info
+  tags:
+  - exposure
+  - config
+  - eclipse
+  - files
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.project'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "<projectDescription>", "<buildSpec>", "<natures>", "org.eclipse")
+    condition: and

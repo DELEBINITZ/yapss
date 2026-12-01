@@ -1,0 +1,30 @@
+id: paramount-plus-phish
+info:
+  name: Paramount+ phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - paramount-plus
+  - streaming
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Paramount+
+    - Sign in
+    - Paramount+ Login
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"paramountplus.com")'
+    condition: and

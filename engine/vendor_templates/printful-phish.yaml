@@ -1,0 +1,28 @@
+id: printful-phish
+info:
+  name: Printful phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - printful
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Printful
+    - '<title>Printful: Custom Print On Demand &amp; Dropshipping'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"printful.com")'
+    condition: and

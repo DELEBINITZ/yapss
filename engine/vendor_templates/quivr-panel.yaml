@@ -1,0 +1,21 @@
+id: quivr-panel
+info:
+  name: Quivr Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - quivr
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_any(body, "<title>Quivr - Get a Second Brain", "data-sentry-component=\"QuivrLogo\"")
+    - status_code == 200
+    condition: and

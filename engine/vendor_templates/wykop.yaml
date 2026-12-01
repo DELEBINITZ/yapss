@@ -1,0 +1,23 @@
+id: wykop
+info:
+  name: Wykop User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-social
+  - wykop
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.wykop.pl/ludzie/{{user}}/
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Aktywno\u015B\u0107 u\u017Cytkownika"

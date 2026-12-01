@@ -1,0 +1,23 @@
+id: interpals
+info:
+  name: Interpals User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-dating
+  - interpals
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.interpals.net/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Looking for

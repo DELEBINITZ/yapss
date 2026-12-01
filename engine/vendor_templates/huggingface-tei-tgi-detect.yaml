@@ -1,0 +1,27 @@
+id: huggingface-tei-tgi-detect
+info:
+  name: HuggingFace TEI & TGI - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - tei
+  - tgi
+  - llm
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/info'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"model_id"'
+  - type: dsl
+    dsl:
+    - contains(content_type, "application/json")
+    - status_code == 200
+    - contains(body, "\"model_type\"") && contains(body, "\"embedding\"") || contains(body, "\"text-generation-router\"")
+    condition: and

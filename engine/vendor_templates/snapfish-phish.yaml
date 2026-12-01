@@ -1,0 +1,27 @@
+id: snapfish-phish
+info:
+  name: Snapfish phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - snapfish
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Design and send the best personalized gifts, cards, home decor, photo books, and prints with Snapfish.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"snapfish.com")'
+    condition: and

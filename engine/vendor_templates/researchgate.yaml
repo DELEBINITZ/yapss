@@ -1,0 +1,23 @@
+id: researchgate
+info:
+  name: Researchgate User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-hobby
+  - researchgate
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.researchgate.net/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' | '

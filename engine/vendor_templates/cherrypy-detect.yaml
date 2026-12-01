@@ -1,0 +1,19 @@
+id: cherrypy-detect
+info:
+  name: CherryPy Web Server - Detect
+  severity: info
+  tags:
+  - tech
+  - cherrypy
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains(header, "Server: CherryPy")'
+    condition: and

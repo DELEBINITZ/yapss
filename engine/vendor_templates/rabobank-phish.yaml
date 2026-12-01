@@ -1,0 +1,28 @@
+id: rabobank-phish
+info:
+  name: Rabobank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - rabobank
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Looks like something went wrong\u2026"
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"rabobank.com")'
+    condition: and

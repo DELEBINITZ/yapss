@@ -1,0 +1,31 @@
+id: codeigniter-errorpage
+info:
+  name: CodeIgniter - Error Page
+  severity: low
+  tags:
+  - codeigniter
+  - misconfig
+  - error
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Error</title>
+    - <title>ErrorException</title>
+    - <title>Database Error</title>
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CodeIgniter
+  - type: status
+    status:
+    - 200
+    - 500

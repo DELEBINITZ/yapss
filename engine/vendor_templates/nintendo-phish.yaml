@@ -1,0 +1,28 @@
+id: nintendo-phish
+info:
+  name: Nintendo phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - nintendo
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - "Visit the official Nintendo site to shop for Nintendo Switch\u2122 systems and video games, read the latest news, find\
+      \ fun gear and gifts with a Nintendo twist, and much more."
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"nintendo.com")'
+    condition: and

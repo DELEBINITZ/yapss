@@ -1,0 +1,27 @@
+id: hillstone-ssl-vpn-panel
+info:
+  name: Hillstone Networks SSL VPN - Login Panel
+  severity: info
+  tags:
+  - panel
+  - hillstone
+  - ssl-vpn
+  - vpn
+  - ics
+  - network
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Hillstone Networks
+    - hillstonenet.com
+    - HILLSTONE NETWORKS
+  - type: status
+    status:
+    - 200

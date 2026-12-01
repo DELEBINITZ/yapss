@@ -1,0 +1,23 @@
+id: budibase-login-detect
+info:
+  name: Budibase Login Panel - Detect
+  severity: info
+  tags:
+  - budibase
+  - panel
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/builder/auth/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Budibase</title>
+  - type: status
+    status:
+    - 200

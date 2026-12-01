@@ -1,0 +1,26 @@
+id: infinispan-detect
+info:
+  name: Infinispan Console - Detection
+  severity: info
+  tags:
+  - tech
+  - detect
+  - infinispan
+  - redhat
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/console/welcome'
+  - '{{BaseURL}}/rest/v2/cache-managers/default'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "<title>Console</title>", "/console/main.bundle.js", "pf-m-redhat-font")
+    condition: and
+  - type: dsl
+    dsl:
+    - status_code == 401
+    - contains_all(tolower(header), "www-authenticate", "digest realm=\"default\"")
+    condition: and

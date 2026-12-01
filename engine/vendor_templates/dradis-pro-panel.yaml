@@ -1,0 +1,22 @@
+id: dradis-pro-panel
+info:
+  name: Dradis Professional Edition Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - dradis
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pro/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Dradis Professional Edition
+  - type: status
+    status:
+    - 200

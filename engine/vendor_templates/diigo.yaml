@@ -1,0 +1,23 @@
+id: diigo
+info:
+  name: Diigo User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-images
+  - diigo
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.diigo.com/interact_api/load_profile_info?name={{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - regist_at

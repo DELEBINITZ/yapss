@@ -1,0 +1,23 @@
+id: aem-default-get-servlet
+info:
+  name: AEM DefaultGetServlet
+  severity: low
+  tags:
+  - aem
+  - adobe
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - jcr:createdBy

@@ -1,0 +1,30 @@
+id: wordpress-amp-fpd
+info:
+  name: WordPress AMP - Full Path Disclosure
+  severity: low
+  tags:
+  - wordpress
+  - wp
+  - wp-plugin
+  - accelerated-mobile-pages
+  - fpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/accelerated-mobile-pages/includes/options/redux-core/framework.php'
+  - '{{BaseURL}}/wp-content/plugins/accelerated-mobile-pages/includes/options/admin-config.php'
+  - '{{BaseURL}}/wp-content/plugins/accelerated-mobile-pages/includes/thirdparty-compatibility.php'
+  - '{{BaseURL}}/wp-content/plugins/accelerated-mobile-pages/templates/starter-flavor.php'
+  - '{{BaseURL}}/wp-content/plugins/accelerated-mobile-pages/classes/class-flavor.php'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains_all(body, "Fatal error", "Uncaught Error:") || contains_all(body, "Warning:", "failed to open stream")
+    - contains(body, "accelerated-mobile-pages")
+    - status_code == 200 || status_code == 500
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

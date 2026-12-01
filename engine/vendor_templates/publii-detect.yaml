@@ -1,0 +1,29 @@
+id: publii-detect
+info:
+  name: Publii - Detect
+  severity: info
+  tags:
+  - tech
+  - detect
+  - publii
+  - cms
+  - static-site
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <meta name="generator" content="Publii Open-Source CMS for Static Site">
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - href=["'][^"']*/assets/css/style\.css\?v=[a-f0-9]+
+  - type: status
+    status:
+    - 200

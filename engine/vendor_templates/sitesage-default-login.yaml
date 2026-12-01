@@ -1,0 +1,40 @@
+id: sitesage-default-login
+info:
+  name: Powerhouse Dynamics SiteSage Gateway - Default Login
+  severity: high
+  tags:
+  - default-login
+  - powerhousedynamics
+  - sitesage
+  - gateway
+  - wireless
+requests:
+- raw:
+  - 'POST /cgi-bin/set_username_password HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Cache-Control: max-age=0
+
+    Origin: http://{{Hostname}}
+
+    Content-Type: application/x-www-form-urlencoded
+
+    Referer: http://{{Hostname}}/
+
+    Connection: keep-alive
+
+
+    username={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - User Signed In
+  - type: status
+    status:
+    - 303

@@ -1,0 +1,21 @@
+id: api-facebook
+info:
+  name: Facebook API Test
+  severity: info
+  tags:
+  - token-spray
+  - facebook
+requests:
+- method: GET
+  path:
+  - https://graph.facebook.com/me?access_token={{token}}
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

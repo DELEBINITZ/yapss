@@ -1,0 +1,29 @@
+id: wp-woocommerce-pdf-invoice-listing
+info:
+  name: Woocommerce - PDF Invoice Exposure
+  severity: medium
+  tags:
+  - wordpress
+  - listing
+  - exposure
+  - woocommerce
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/uploads/pdf-invoices/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of /wp-content/uploads/pdf-invoices
+    - Parent Directory
+    - .pdf
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

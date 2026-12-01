@@ -1,0 +1,28 @@
+id: mega-phish
+info:
+  name: mega phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - mega
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Home - MEGA
+    - Secure and private cloud storage for everyone. Store and share files, chat, meet, back up, sync, and more.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"mega.io")'
+    condition: and

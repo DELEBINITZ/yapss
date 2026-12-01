@@ -1,0 +1,28 @@
+id: keepass-phish
+info:
+  name: keepass phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - keepass
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - KeePass is a free open source password manager. Passwords can be stored in an encrypted database, which can be unlocked
+      with one master key.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"keepass.info")'
+    condition: and

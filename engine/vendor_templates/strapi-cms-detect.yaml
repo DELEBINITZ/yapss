@@ -1,0 +1,25 @@
+id: strapi-cms-detect
+info:
+  name: Strapi CMS detect
+  severity: info
+  tags:
+  - tech
+  - strapi
+  - cms
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/init'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"data"'
+    - '"uuid"'
+    - '"hasAdmin"'
+  - type: status
+    status:
+    - 200

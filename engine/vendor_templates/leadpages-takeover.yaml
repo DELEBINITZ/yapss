@@ -1,0 +1,25 @@
+id: leadpages-takeover
+info:
+  name: Leadpages takeover detection
+  severity: high
+  tags:
+  - takeover
+  - leadpages
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <h2 class="lp-headline text-align-center subhead">This page couldn't be found, so let's get you turned around!</h2>
+    - The page you're looking for may have moved.
+    - Double check that you have the right web address and give it another go!

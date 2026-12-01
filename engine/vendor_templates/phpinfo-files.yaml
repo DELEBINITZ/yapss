@@ -1,0 +1,24 @@
+id: phpinfo-files
+info:
+  name: PHPinfo Page - Detect
+  severity: low
+  tags:
+  - config
+  - exposure
+  - phpinfo
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}{{paths}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - PHP Extension
+    - PHP Version
+  - type: status
+    status:
+    - 200

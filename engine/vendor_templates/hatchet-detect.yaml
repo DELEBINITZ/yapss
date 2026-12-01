@@ -1,0 +1,24 @@
+id: hatchet-detect
+info:
+  name: Hatchet - Detect
+  severity: info
+  tags:
+  - tech
+  - hatchet
+  - workflow
+  - orchestration
+  - automation
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "<title>Hatchet</title>")
+    - contains(body, "Write workflows as code. Scale with Hatchet.")
+    condition: and

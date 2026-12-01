@@ -1,0 +1,25 @@
+id: configuration-listing
+info:
+  name: Sensitive Configuration Files Listing - Detect
+  severity: medium
+  tags:
+  - config
+  - listing
+  - exposure
+  - edb
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Index of /config
+    - Parent Directory
+  - type: status
+    status:
+    - 200

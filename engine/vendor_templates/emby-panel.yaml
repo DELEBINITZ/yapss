@@ -1,0 +1,23 @@
+id: emby-panel
+info:
+  name: Emby Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - emby
+  - oss
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Emby</title>
+  - type: status
+    status:
+    - 200

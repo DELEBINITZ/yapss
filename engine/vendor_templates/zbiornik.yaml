@@ -1,0 +1,23 @@
+id: zbiornik
+info:
+  name: Zbiornik User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-porn
+  - zbiornik
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://mini.zbiornik.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - INFO

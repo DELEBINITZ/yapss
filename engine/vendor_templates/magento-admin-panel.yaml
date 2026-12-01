@@ -1,0 +1,23 @@
+id: magento-admin-panel
+info:
+  name: Magento Admin Login Panel - Detect
+  severity: info
+  tags:
+  - magento
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Magento
+    - Admin Panel
+fingerprint:
+  technologies:
+  - magento

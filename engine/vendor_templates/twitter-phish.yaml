@@ -1,0 +1,39 @@
+id: twitter-phish
+info:
+  name: Twitter/X phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - twitter
+  - x
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Sign in to X
+    - Log in to X
+    - Sign in to Twitter
+    - Log in to Twitter
+  - type: word
+    part: body
+    condition: or
+    words:
+    - type="password"
+    - type='password'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"twitter.com")'
+    - '!regex("(^|\\.)x\\.com$", host)'
+    - '!contains(host,"twimg.com")'
+    condition: and

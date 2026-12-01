@@ -1,0 +1,30 @@
+id: onlyfans-phish
+info:
+  name: OnlyFans phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - onlyfans
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>OnlyFans
+    - OnlyFans is the social platform revolutionizing creator and fan connections. The site is inclusive of artists and content
+      creators from all genres and allows them to monetize their content while developing authentic relationships with their
+      fanbase.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"onlyfans.com")'
+    condition: and

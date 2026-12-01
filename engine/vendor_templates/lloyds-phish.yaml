@@ -1,0 +1,28 @@
+id: lloyds-phish
+info:
+  name: Lloyds Bank phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - lloyds
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Lloyds Bank - Personal Banking, Personal Finances &amp; Bank Accounts
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"lloydsbank.com")'
+    condition: and

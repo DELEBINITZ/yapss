@@ -1,0 +1,25 @@
+id: bluemind-panel
+info:
+  name: Bluemind Panel - Detect
+  severity: info
+  tags:
+  - bluemind
+  - login
+  - panel
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login/native'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - alt="BlueMind"
+    - window.bmExtensions
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,26 @@
+id: wp-easy-fancybox-fpd
+info:
+  name: Easy FancyBox - Full Path Disclosure
+  severity: low
+  tags:
+  - debug
+  - wordpress
+  - wp
+  - wp-plugin
+  - easy-fancybox
+  - fpd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/easy-fancybox/easy-fancybox.php'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, "Fatal error", "undefined function", "wp-content/plugins/easy-fancybox/easy-fancybox.php")
+    condition: and
+fingerprint:
+  technologies:
+  - wordpress

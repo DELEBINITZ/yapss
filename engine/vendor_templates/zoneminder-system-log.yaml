@@ -1,0 +1,24 @@
+id: zoneminder-system-log
+info:
+  name: ZoneMinder System Log - Detect
+  severity: low
+  tags:
+  - logs
+  - zoneminder
+  - exposure
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?view=log'
+  - '{{BaseURL}}/zm/?view=log'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>ZM - System Log</title>
+  - type: status
+    status:
+    - 200

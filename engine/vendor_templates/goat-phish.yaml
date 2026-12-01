@@ -1,0 +1,29 @@
+id: goat-phish
+info:
+  name: GOAT phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - goat
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - GOAT
+    - '<title>GOAT: Sneakers, Apparel, Accessories'
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"goat.com")'
+    condition: and

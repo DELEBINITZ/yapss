@@ -1,0 +1,21 @@
+id: hoppscotch-panel
+info:
+  name: Hoppscotch Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - login
+  - hoppscotch
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(body, "<title>Hoppscotch")
+    - status_code == 200
+    condition: and

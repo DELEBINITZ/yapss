@@ -1,0 +1,19 @@
+id: api-tinypng
+info:
+  name: TinyPNG API Test
+  severity: info
+  tags:
+  - token-spray
+  - tinypng
+requests:
+- method: POST
+  path:
+  - https://api.tinify.com/shrink
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - Compression-Count
+    - compression-count

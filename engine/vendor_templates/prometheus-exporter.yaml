@@ -1,0 +1,23 @@
+id: prometheus-exporter
+info:
+  name: Prometheus exporter detect
+  severity: info
+  tags:
+  - prometheus
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Exporter
+    - <a href="/metrics">Metrics</a>
+fingerprint:
+  technologies:
+  - prometheus

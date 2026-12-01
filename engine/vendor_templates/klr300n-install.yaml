@@ -1,0 +1,28 @@
+id: klr300n-install
+info:
+  name: KLR 300N Router - Exposed Installation
+  severity: high
+  tags:
+  - keo
+  - klr300n
+  - misconfig
+  - exposure
+  - iot
+  - install
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Roteador Wireless KLR 300N</title>
+    - def_wirelesspassword
+    - Installation assitance
+  - type: status
+    status:
+    - 200

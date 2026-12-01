@@ -1,0 +1,28 @@
+id: aem-crx-package-manager
+info:
+  name: Adobe AEM CRX Package Manager - Panel Detect
+  severity: info
+  tags:
+  - panel
+  - aem
+  - adobe
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/crx/packmgr/index.jsp'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>CRX Package Manager</title>
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

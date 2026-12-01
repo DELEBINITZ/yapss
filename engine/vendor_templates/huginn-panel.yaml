@@ -1,0 +1,20 @@
+id: huginn-panel
+info:
+  name: Huginn Login Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - huginn
+  - login
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/users/sign_in'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(to_lower(body), "huginn</title>", "huginn</a>", "Huginn monitors")
+    condition: and

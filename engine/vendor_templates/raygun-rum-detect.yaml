@@ -1,0 +1,32 @@
+id: raygun-rum-detect
+info:
+  name: Raygun RUM - Detect
+  severity: info
+  tags:
+  - tech
+  - discovery
+  - rum
+  - raygun
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: dsl
+    dsl:
+    - '!contains(body, ''markdown-body'')'
+    - '!contains(body, ''blob-code'')'
+    condition: and
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - (?m)^[^/\n]*rg4js\s*\(\s*['"]apiKey['"]
+    - (?m)^[^/\n]*rg4js\s*\(\s*['"]enableCrashReporting['"]\s*,\s*(?:true|!)
+    - (?m)^[^/\n]*rg4js\s*\(\s*['"]enableRealUserMonitoring['"]\s*,\s*true

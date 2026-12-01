@@ -1,0 +1,28 @@
+id: rackup-config-ru
+info:
+  name: Rackup Configuration - Detect
+  severity: info
+  tags:
+  - exposure
+  - files
+  - config
+  - rackup
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/config.ru'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - run Rails.application
+    - /config/environment
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Bundler.require
+    - require 'rubygems'

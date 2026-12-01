@@ -1,0 +1,25 @@
+id: uvdesk-install
+info:
+  name: UVDesk Installation Wizard
+  severity: high
+  tags:
+  - misconfig
+  - uvdesk
+  - install
+  - exposure
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - UVDesk Helpdesk Community Edition
+    - Installation Wizard
+  - type: status
+    status:
+    - 200

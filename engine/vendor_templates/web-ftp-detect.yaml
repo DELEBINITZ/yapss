@@ -1,0 +1,24 @@
+id: web-ftp-detect
+info:
+  name: Web FTP Detection
+  severity: info
+  tags:
+  - webftp
+  - tech
+  - ftp
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/upload/web-ftp.cgi'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Web-FTP
+    - square login
+  - type: status
+    status:
+    - 200

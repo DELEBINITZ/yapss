@@ -1,0 +1,21 @@
+id: zap-rest-api-detect
+info:
+  name: ZAP Rest API Server Running
+  severity: info
+  tags:
+  - zap
+  - tech
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: all
+    condition: or
+    words:
+    - <title>ZAP API UI</title>
+    - Welcome to the OWASP Zed Attack Proxy (ZAP)
+    - 'Access-Control-Allow-Headers: ZAP-Header'

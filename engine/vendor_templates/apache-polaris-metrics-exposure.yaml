@@ -1,0 +1,28 @@
+id: apache-polaris-metrics-exposure
+info:
+  name: Apache Polaris - Information Disclosure
+  severity: medium
+  tags:
+  - apache
+  - polaris
+  - exposure
+  - metrics
+  - misconfig
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/q/metrics'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - application="Polaris"
+    - org.apache.polaris
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - apache

@@ -1,0 +1,23 @@
+id: odoo-website-info-exposure
+info:
+  name: Odoo Website - Information Disclosure
+  severity: info
+  tags:
+  - info
+  - odoo
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/website/info'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - instance of Odoo, the <a target="_blank" href="https://www.odoo.com">Open Source ERP</a>
+    - Installed Applications
+  - type: status
+    status:
+    - 200

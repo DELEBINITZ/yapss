@@ -1,0 +1,35 @@
+id: gitea-login-check
+info:
+  name: gitea.com Login Check
+  severity: critical
+  tags:
+  - cloud
+  - creds-stuffing
+  - login-check
+  - gitea
+  - vuln
+requests:
+- raw:
+  - 'POST https://gitea.com/user/login HTTP/1.1
+
+    Host: gitea.com
+
+    Content-Type: application/x-www-form-urlencoded
+
+
+    user_name={{username}}&password={{password}}
+
+    '
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - 'Location: /'
+  - type: status
+    status:
+    - 303
+fingerprint:
+  technologies:
+  - gitea

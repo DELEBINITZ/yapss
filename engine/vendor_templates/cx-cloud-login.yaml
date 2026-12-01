@@ -1,0 +1,20 @@
+id: cx-cloud-login
+info:
+  name: CX Cloud Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - cx
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/cxcum/'
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>CX Cloud</title>

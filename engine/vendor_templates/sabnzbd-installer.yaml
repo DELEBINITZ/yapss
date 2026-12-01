@@ -1,0 +1,25 @@
+id: sabnzbd-installer
+info:
+  name: SABnzbd Quick-Start Wizard - Exposure
+  severity: high
+  tags:
+  - sabnzbd
+  - wizard
+  - installer
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/sabnzbd/wizard/'
+  - '{{BaseURL}}/wizard/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - SABnzbd Quick-Start Wizard
+  - type: status
+    status:
+    - 200

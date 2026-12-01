@@ -1,0 +1,23 @@
+id: hoobe
+info:
+  name: Hoo.be User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-business
+  - hoobe
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://hoo.be/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - --profile-name-color

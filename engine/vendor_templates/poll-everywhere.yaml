@@ -1,0 +1,23 @@
+id: poll-everywhere
+info:
+  name: Poll Everywhere User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-tech
+  - poll-everywhere
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://pollev.com/proxy/api/users/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - name

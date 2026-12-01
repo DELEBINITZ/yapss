@@ -1,0 +1,27 @@
+id: ares-rat-c2
+info:
+  name: Area Rat C2 - Detect
+  severity: info
+  tags:
+  - c2
+  - ir
+  - osint
+  - ares
+  - panel
+  - rat
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Ares</title>
+    - 'Passphrase:'
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,28 @@
+id: wordpress-site
+info:
+  name: WordPress Site Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-blog
+  - wordpress
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://{{user}}.wordpress.com
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - https://{{user}}.wordpress.com
+    - siteID
+    - user_id
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - wordpress

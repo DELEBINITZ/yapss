@@ -1,0 +1,32 @@
+id: netflix-conductor-version
+info:
+  name: Netflix Conductor Version Detection
+  severity: info
+  tags:
+  - miscellaneous
+  - tech
+  - netflix
+  - conductor
+  - api
+  - misc
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/admin/config'
+  - '{{BaseURL}}/api/sys'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: word
+    part: body
+    condition: or
+    words:
+    - CONDUCTOR_

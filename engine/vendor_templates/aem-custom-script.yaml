@@ -1,0 +1,30 @@
+id: aem-custom-script
+info:
+  name: Adobe AEM Custom Scripts Exposure
+  severity: unknown
+  tags:
+  - misconfig
+  - aem
+  - adobe
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/apps.tidy.infinity.json'
+  - '{{BaseURL}}{{path}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"jcr:primaryType":'
+    - '"jcr:createdBy":'
+  - type: word
+    part: header
+    condition: or
+    words:
+    - application/json
+  - type: status
+    status:
+    - 200

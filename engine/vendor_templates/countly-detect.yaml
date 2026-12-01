@@ -1,0 +1,26 @@
+id: countly-detect
+info:
+  name: Countly - Detect
+  severity: info
+  tags:
+  - countly
+  - analytics
+  - engagement
+  - tech
+  - detect
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - <title>Countly</title>
+    - window.countlyGlobal = window.countlyGlobal || {}
+    - stylesheets/pre-login/main.css
+  - type: status
+    status:
+    - 200

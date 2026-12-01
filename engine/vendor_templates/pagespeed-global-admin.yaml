@@ -1,0 +1,22 @@
+id: pagespeed-global-admin
+info:
+  name: Pagespeed Global Admin - Detect
+  severity: info
+  tags:
+  - pagespeed
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/pagespeed-global-admin/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    condition: or
+    words:
+    - X-Mod-Pagespeed
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,31 @@
+id: mistserver-installer
+info:
+  name: MistServer Installation Wizard - Exposure
+  severity: high
+  tags:
+  - misconfig
+  - mistserver
+  - install
+  - exposure
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - MistServer
+    - Management Interface
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Create new account
+    - No account has been created yet
+    - Select other host
+  - type: status
+    status:
+    - 200

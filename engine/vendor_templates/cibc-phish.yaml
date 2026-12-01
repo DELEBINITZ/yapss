@@ -1,0 +1,31 @@
+id: cibc-phish
+info:
+  name: CIBC phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - cibc
+  - bank
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - CIBC
+    - CIBC U.S. provides tailored commercial and personal banking services, private wealth management and small business financial
+      solutions from coast to coast. We invest in businesses, people and communities, striving to build trusting and enduring
+      relationships by putting our clients at the center of all we do.
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"cibc.com")'
+    condition: and

@@ -1,0 +1,25 @@
+id: cakephp-debugkit-exposure
+info:
+  name: CakePHP - Debug Kit Toolbar Exposure
+  severity: medium
+  tags:
+  - cakephp
+  - debug
+  - toolkit
+  - exposure
+  - php
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/debug-kit'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_any(body, "DebugKit Dashboard", "__debug_kit")
+    condition: and
+fingerprint:
+  technologies:
+  - php

@@ -1,0 +1,24 @@
+id: geeksforgeeks
+info:
+  name: GeeksforGeeks User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-coding
+  - geeksforgeeks
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://www.geeksforgeeks.org/user/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - geeksforgeeks.org
+    - '| GeeksforGeeks Profile'

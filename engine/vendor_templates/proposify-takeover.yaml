@@ -1,0 +1,22 @@
+id: proposify-takeover
+info:
+  name: proposify takeover detection
+  severity: high
+  tags:
+  - takeover
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    condition: and
+  - type: word
+    part: body
+    condition: or
+    words:
+    - If you need immediate assistance, please contact <a href="mailto:support@proposify.biz

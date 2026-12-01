@@ -1,0 +1,36 @@
+id: jfrog-artifactory-build-exposure
+info:
+  name: JFrog Artifactory Build - Exposure
+  severity: medium
+  tags:
+  - jfrog
+  - artifactory
+  - exposure
+  - misconfig
+  - cicd
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/artifactory/api/build'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"builds"'
+    - '"uri"'
+    - '"lastStarted"'
+  - type: word
+    part: all
+    condition: or
+    words:
+    - application/json
+    - application/vnd.org.jfrog
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - artifactory

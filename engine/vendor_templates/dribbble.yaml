@@ -1,0 +1,23 @@
+id: dribbble
+info:
+  name: Dribbble User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-art
+  - dribbble
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://dribbble.com/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - ' | Dribbble'

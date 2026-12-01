@@ -1,0 +1,26 @@
+id: kubernetes-enterprise-manager
+info:
+  name: Kubernetes Enterprise Manager Panel - Detect
+  severity: info
+  tags:
+  - tech
+  - kubernetes
+  - panel
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - Kubernetes Enterprise Manager
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - kubernetes

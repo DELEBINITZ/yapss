@@ -1,0 +1,22 @@
+id: mitel-version-detect
+info:
+  name: Mitel MiCollab Unified Communications Server (UCS) - Detect
+  severity: info
+  tags:
+  - mitel
+  - micollab
+  - ucs
+  - version
+  - detect
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/ucs/micollab/version.json'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains(body, "{\"version\":")
+    condition: and

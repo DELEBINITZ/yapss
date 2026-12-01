@@ -1,0 +1,29 @@
+id: ring-phish
+info:
+  name: Ring phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - ring
+  - security
+  - iot
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - <title>Home Security Systems - Cameras, Alarms, Doorbells | Ring
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"ring.com")'
+    condition: and

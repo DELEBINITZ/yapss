@@ -1,0 +1,24 @@
+id: sap-cloud-analytics
+info:
+  name: SAP Analytics Cloud Panel - Detect
+  severity: info
+  tags:
+  - panel
+  - sap
+  - cloudanalytics
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - SAP Analytics Cloud
+    - /approuter/
+  - type: status
+    status:
+    - 200

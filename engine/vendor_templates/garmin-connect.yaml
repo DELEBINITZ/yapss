@@ -1,0 +1,23 @@
+id: garmin-connect
+info:
+  name: Garmin connect User Name Information - Detect
+  severity: info
+  tags:
+  - osint
+  - osint-health
+  - garmin-connect
+  - discovery
+requests:
+- method: GET
+  path:
+  - https://connect.garmin.com/modern/profile/{{user}}
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: or
+    words:
+    - window.ERROR_VIEW = null

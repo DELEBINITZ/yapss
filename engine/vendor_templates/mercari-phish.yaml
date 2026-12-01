@@ -1,0 +1,29 @@
+id: mercari-phish
+info:
+  name: Mercari phishing Detection
+  severity: info
+  tags:
+  - phishing
+  - mercari
+  - ecommerce
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: and
+    words:
+    - Mercari
+    - Your Go-to Marketplace for Deals on Used &amp; Secondhand Items | Mercari
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"mercari.com")'
+    condition: and

@@ -1,0 +1,29 @@
+id: kube-api-namespaces
+info:
+  name: Kube API Namespaces
+  severity: info
+  tags:
+  - tech
+  - k8s
+  - kubernetes
+  - devops
+  - kube
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v1/namespaces'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"NamespaceList":'
+    - '"items":'
+fingerprint:
+  technologies:
+  - kubernetes

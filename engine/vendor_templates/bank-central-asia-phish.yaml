@@ -1,0 +1,29 @@
+id: bank-central-asia-phish
+info:
+  name: Bank Central Asia Phishing - Detect
+  severity: info
+  tags:
+  - phishing
+  - bca
+  - osint
+  - discovery
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - BCA - Senantiasa di sisi Anda
+    - BCA - Always by your side
+    - myBCA
+  - type: status
+    status:
+    - 200
+  - type: dsl
+    dsl:
+    - '!contains(host,"bca.co.id")'
+    condition: and

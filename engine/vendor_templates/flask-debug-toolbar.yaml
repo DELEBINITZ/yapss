@@ -1,0 +1,37 @@
+id: flask-debug-toolbar
+info:
+  name: Flask Debug Toolbar - Exposure
+  severity: medium
+  tags:
+  - flask
+  - python
+  - debug
+  - toolbar
+  - exposure
+  - misconfig
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - flDebugToolbar
+    - flDebugPanelList
+  - type: word
+    part: body
+    condition: or
+    words:
+    - /_debug_toolbar/
+    - flDebugVersionPanel
+    - DEBUG_TOOLBAR_STATIC_PATH
+  - type: status
+    status:
+    - 200
+fingerprint:
+  technologies:
+  - flask

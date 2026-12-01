@@ -1,0 +1,23 @@
+id: exposed-filezilla-config
+info:
+  name: Exposed FileZilla Configuration File - Exposure
+  severity: medium
+  tags:
+  - exposure
+  - config
+  - filezilla
+  - ftp
+  - vuln
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/files/FileZilla.xml'
+  - '{{BaseURL}}/recentservers.xml'
+  - '{{BaseURL}}/filezilla.xml'
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - status_code == 200
+    - contains_all(body, '<filezilla','<User>','<Pass>','<Logontype>')
+    condition: and
