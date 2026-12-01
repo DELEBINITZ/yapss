@@ -1,0 +1,45 @@
+# yapss core configuration. Local-runnable defaults; override via env/deploy.
+plugins:
+  plugins_dir: plugins
+  enabled_plugins:
+    - jenkins_cve_2022_36883
+    - log4j_cve_2021_44228
+    - webpage_secrets
+    - internal_ip_scanner
+    - subdomain_takeover
+
+engine:
+  enabled: true
+  templates_dir: engine/templates
+  tag_allowlist: [cve, kev, takeover, exposure, misconfig, panel, default-login]
+
+fingerprint:
+  enabled: true
+  data: data/fingerprints.json
+
+kev_epss:
+  enabled: true
+  kev: data/kev.json
+  epss: data/epss.csv
+
+http:
+  timeout: 10
+  retries: 2
+  backoff_factor: 0.5
+  verify: false
+  proxy_env: CUSTOM_HTTP_PROXY
+  cache_ttl: 900
+  max_per_host: 4
+
+interactsh:
+  enabled: false
+  token_env: INTERACTSH_TOKEN
+  server: ""
+
+egress_health:
+  fail_ratio: 0.8
+  min_requests: 5
+
+runner:
+  per_check_timeout: 30
+  global_budget: 840
