@@ -1,0 +1,29 @@
+id: env-file-exposure
+info:
+  name: Exposed .env configuration file
+  severity: high
+  tags:
+  - exposure
+  confidence: high
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.env'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - APP_KEY
+    - DB_PASSWORD
+    - DB_HOST
+    - SECRET
+    condition: or
+ports:
+- 80
+- 443
+- 8080
+- 8443

@@ -1,0 +1,27 @@
+id: default-web-page
+info:
+  name: Default web-server landing page
+  severity: info
+  tags:
+  - misconfig
+  confidence: low
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - Welcome to nginx
+    - Apache2 Ubuntu Default Page
+    - IIS Windows Server
+    - It works!
+    - Test Page for the Apache
+    condition: or
+ports:
+- 80
+- 443
+- 8080
+- 8443

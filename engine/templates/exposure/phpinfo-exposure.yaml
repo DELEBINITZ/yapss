@@ -1,0 +1,26 @@
+id: phpinfo-exposure
+info:
+  name: Exposed phpinfo()
+  severity: medium
+  tags:
+  - exposure
+  confidence: low
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/phpinfo.php'
+  - '{{BaseURL}}/info.php'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - phpinfo()
+    - PHP Version
+    - PHP Credits
+    condition: or
+ports:
+- 80
+- 443
+- 8080
+- 8443

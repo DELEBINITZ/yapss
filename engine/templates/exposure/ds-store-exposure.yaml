@@ -1,0 +1,25 @@
+id: ds-store-exposure
+info:
+  name: Exposed .DS_Store file
+  severity: low
+  tags:
+  - exposure
+  confidence: low
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.DS_Store'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: regex
+    regex:
+    - Bud1
+    part: body
+ports:
+- 80
+- 443
+- 8080
+- 8443

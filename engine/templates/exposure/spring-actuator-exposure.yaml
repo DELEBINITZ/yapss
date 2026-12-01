@@ -1,0 +1,30 @@
+id: spring-actuator-exposure
+info:
+  name: Exposed Spring Boot Actuator
+  severity: medium
+  tags:
+  - exposure
+  confidence: low
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/actuator'
+  - '{{BaseURL}}/actuator/health'
+  - '{{BaseURL}}/actuator/env'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - '"status"'
+    - '"_links"'
+    - '"UP"'
+    condition: or
+ports:
+- 80
+- 443
+- 8080
+- 8443

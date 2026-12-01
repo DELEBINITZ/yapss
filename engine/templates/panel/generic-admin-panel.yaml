@@ -1,0 +1,31 @@
+id: generic-admin-panel
+info:
+  name: Exposed admin/login panel
+  severity: info
+  tags:
+  - panel
+  confidence: low
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/admin'
+  - '{{BaseURL}}/login'
+  - '{{BaseURL}}/admin/login'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - login
+    - Password
+    - Sign in
+    - Log in
+    condition: or
+ports:
+- 80
+- 443
+- 8080
+- 8443

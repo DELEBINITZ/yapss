@@ -1,0 +1,25 @@
+id: open-directory-listing
+info:
+  name: Open directory listing
+  severity: low
+  tags:
+  - misconfig
+  confidence: low
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - Index of /
+    - Directory listing for
+    - <title>Index of
+    condition: or
+ports:
+- 80
+- 443
+- 8080
+- 8443

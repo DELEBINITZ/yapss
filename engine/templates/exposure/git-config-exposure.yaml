@@ -1,0 +1,27 @@
+id: git-config-exposure
+info:
+  name: Exposed .git repository config
+  severity: high
+  tags:
+  - exposure
+  confidence: high
+requests:
+- method: GET
+  path:
+  - '{{BaseURL}}/.git/config'
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - '[core]'
+    - repositoryformatversion
+    condition: or
+ports:
+- 80
+- 443
+- 8080
+- 8443
