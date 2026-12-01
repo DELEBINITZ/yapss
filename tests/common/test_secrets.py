@@ -14,6 +14,7 @@ def test_google_aiza_matches():
 
 
 def test_slack_xoxb_matches():
+    # obviously-fake fixture: matches our detector, not GitHub's real-token pattern
     assert "slack-token" in _names("token xoxb-SLACKEXAMPLETOKENPLACEHOLDER end")
 
 
