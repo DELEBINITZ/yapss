@@ -1,0 +1,12 @@
+# Internal / not for public repo
+research.md
+docs/
+.superpowers/
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Runtime
+*.log
+.env
+*.secret
