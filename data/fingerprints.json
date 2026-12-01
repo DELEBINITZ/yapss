@@ -1,0 +1,18 @@
+{
+  "nginx":            {"headers": {"Server": "nginx"}},
+  "apache":           {"headers": {"Server": "Apache"}},
+  "iis":              {"headers": {"Server": "Microsoft-IIS"}},
+  "tomcat":           {"html": ["Apache Tomcat", "/manager/html"]},
+  "wordpress":        {"html": ["/wp-content/", "/wp-includes/", "wp-json"]},
+  "citrix-netscaler": {"cookies": ["NSC_", "NSC_AAAC"], "html": ["Citrix", "/vpn/index.html"]},
+  "servicenow":       {"html": ["ServiceNow", "glide", "/login.do"]},
+  "jira":             {"html": ["JIRA", "atlassian", "jira.webresources"]},
+  "confluence":       {"html": ["Confluence", "atlassian-confluence", "confluence-base-url"]},
+  "coldfusion":       {"html": ["ColdFusion", "cfform", "/CFIDE/"]},
+  "airflow":          {"html": ["Airflow", "airflow-version", "/airflow/"]},
+  "fortios":          {"html": ["FortiGate", "/remote/login", "fgt_lang"]},
+  "jenkins":          {"headers": {"X-Jenkins": ".+"}, "html": ["Jenkins", "/static/"]},
+  "nextjs":           {"headers": {"X-Powered-By": "Next.js"}, "html": ["/_next/", "__NEXT_DATA__"]},
+  "manageengine":     {"html": ["ManageEngine", "adssp", "/RestAPI/"]},
+  "oracle":           {"headers": {"Server": "Oracle"}, "html": ["Oracle", "/webcenter/"]}
+}
