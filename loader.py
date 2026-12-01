@@ -28,11 +28,20 @@ class Plugin(object):
         self.config = config
         self._plugin = plugin
 
-    def run(self, asset, open_ports, result_queue):
-        """Run the plugin, putting exactly one result (or error) on the queue."""
+    def run(self, asset, open_ports, result_queue, runtime_config=None):
+        """Run the plugin, putting exactly one result (or error) on the queue.
+
+        The plugin is called with a merged config: the runtime sections it needs
+        (``http`` proxy/timeouts, ``interactsh``, ``_scan_id``) plus this plugin's
+        own static fields. Without this merge a plugin would build a direct
+        (unproxied) session and cache under a bogus scan id — the exact silent
+        failure this project exists to remove.
+        """
         try:
             eligible_ports = [p for p in open_ports if p in self.config.get("ports", [])]
-            result = self._plugin.run(asset, eligible_ports, self.config)
+            call_config = dict(runtime_config or {})
+            call_config.update(self.config)  # plugin fields are disjoint from runtime sections
+            result = self._plugin.run(asset, eligible_ports, call_config)
             result_queue.put({self.name: result})
         except Exception as exc:  # isolation: a crash becomes a recorded result
             logger.error("plugin %s crashed: %s", self.name, exc)

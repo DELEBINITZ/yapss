@@ -65,36 +65,43 @@ class YAPSS(object):
             eligible.append(plugin)
         return eligible
 
-    def _run_plugins(self, eligible, asset, open_ports, deadline, per_check):
+    def _run_plugins(self, eligible, asset, open_ports, deadline, per_check, runtime_config):
         findings = {}
         ctx = _ctx()
         result_queue = ctx.Queue()
         started = []
-        for plugin in eligible:
-            if time.time() >= deadline:
-                logger.warning("global budget exhausted; skipping %s", plugin.name)
-                findings.setdefault(plugin.name, {"error": "skipped: global budget exhausted"})
-                continue
-            proc = ctx.Process(target=plugin.run, args=(asset, open_ports, result_queue))
-            proc.start()
-            started.append((plugin.name, proc))
+        try:
+            for plugin in eligible:
+                if time.time() >= deadline:
+                    logger.warning("global budget exhausted; skipping %s", plugin.name)
+                    findings.setdefault(plugin.name, {"error": "skipped: global budget exhausted"})
+                    continue
+                proc = ctx.Process(target=plugin.run,
+                                   args=(asset, open_ports, result_queue, runtime_config))
+                proc.start()
+                started.append((plugin.name, proc))
 
-        for name, proc in started:
-            remaining = deadline - time.time()
-            timeout = per_check if remaining > per_check else max(0.1, remaining)
-            proc.join(timeout=timeout)
-            if proc.is_alive():
-                proc.terminate()
-                proc.join(5)
-                logger.warning("plugin %s exceeded timeout; terminated", name)
+            for name, proc in started:
+                remaining = deadline - time.time()
+                timeout = per_check if remaining > per_check else max(0.1, remaining)
+                proc.join(timeout=timeout)
+                if proc.is_alive():
+                    proc.terminate()
+                    proc.join(5)
+                    logger.warning("plugin %s exceeded timeout; terminated", name)
 
-        idle = 0
-        while idle < 3:  # drain until ~0.3s of consecutive idle, not Queue.empty()
-            try:
-                findings.update(result_queue.get(timeout=0.1))
-                idle = 0
-            except _stdq.Empty:
-                idle += 1
+            idle = 0
+            while idle < 3:  # drain until ~0.3s of consecutive idle, not Queue.empty()
+                try:
+                    findings.update(result_queue.get(timeout=0.1))
+                    idle = 0
+                except _stdq.Empty:
+                    idle += 1
+        finally:
+            # Guarantee no child outlives the scan, even on SoftTimeLimitExceeded.
+            for _name, proc in started:
+                if proc.is_alive():
+                    proc.terminate()
 
         for name, _proc in started:
             findings.setdefault(name, {"error": "no result (timeout/crash/lost)"})
@@ -113,12 +120,21 @@ class YAPSS(object):
         per_check = runner_cfg.get("per_check_timeout", 30)
         deadline = time.time() + runner_cfg.get("global_budget", 840)
 
+        # Runtime config threaded into every plugin so it uses the egress proxy,
+        # the real scan id, and the configured OOB client — not a bare session.
+        runtime_config = {
+            "http": cfg.get("http", {}),
+            "interactsh": cfg.get("interactsh", {}),
+            "kev_epss": cfg.get("kev_epss"),
+            "_scan_id": scan_id,
+        }
+
         eligible = self._eligible_plugins(asset_type, open_ports, technologies)
-        findings = self._run_plugins(eligible, asset, open_ports, deadline, per_check)
+        findings = self._run_plugins(eligible, asset, open_ports, deadline, per_check, runtime_config)
 
         if cfg.get("engine", {}).get("enabled") and run_templates is not None:
             for finding in run_templates(asset, open_ports, technologies, session,
-                                         accounting, scan_id, cfg):
+                                         accounting, scan_id, cfg, deadline=deadline):
                 findings[finding["issue_name"]] = finding
 
         eh = cfg.get("egress_health", {})

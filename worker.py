@@ -34,8 +34,10 @@ REQUIRED_ENV = ["SCAN_ID", "secret_file_name", "asm_api_host", "asm_api_key", "C
 
 
 def _require_env():
+    # Raise (not assert) so the guard survives `python -O`.
     missing = [k for k in REQUIRED_ENV if not os.environ.get(k)]
-    assert not missing, "Missing required env vars: %s" % missing
+    if missing:
+        raise RuntimeError("Missing required env vars: %s" % missing)
 
 
 _require_env()
@@ -161,8 +163,13 @@ def format_data(records, scan_id, asset, degraded=False):
                     issue_data[key] = detail[key]
             _enrich(issue_data)
 
+            # New fields live INSIDE issue_data (keeps the record shape compatible).
+            issue_data["scan_degraded"] = degraded
+            issue_data["dedup_key"] = "%s:%s:%s:%s" % (
+                scan_id, asset, issue_name, issue_data.get("port", ""))
+
             record = dict(scan_id=scan_id, asset_name=asset, issue_name=issue_name,
-                          issue_data=[issue_data], degraded=degraded)
+                          issue_data=[issue_data])
             if "port" in issue_data and issue_data["port"] is not None:
                 try:
                     record["port"] = int(issue_data["port"])

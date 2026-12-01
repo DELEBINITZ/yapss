@@ -82,3 +82,13 @@ parity with nuclei's ~12k templates.
 - `log4j` needs an OOB server configured (`interactsh.enabled`) to produce a
   finding; without one it reports nothing (no false positives).
 - The corpus is a seed. The structural win is that growing it is a content PR.
+- `common/ratelimit.py` (per-host limiter + honeypot heuristic) ships but is
+  **not yet wired** into the client/engine — concurrency to one host is already
+  bounded by process isolation + sequential engine, so impact is low; wiring it
+  in is a follow-up.
+- `CUSTOM_HTTP_PROXY` is not asserted at import: a missing proxy in a proxied
+  environment makes recon fail, which marks the scan **degraded** rather than
+  silently clean — so the fail-loudly guarantee still holds.
+- Fingerprinting probes `/` once per asset; a technology whose only marker is on
+  a sub-path may be missed, which fail-closes its tech-gated CVE templates
+  (a deliberate "don't probe blind" tradeoff).

@@ -73,8 +73,14 @@ def _run_template(template, asset, ports, session, accounting, scan_id):
     return details
 
 
-def run_templates(asset, ports, technologies, session, accounting, scan_id, config):
-    """Run every eligible template against ``asset``; return finding dicts."""
+def run_templates(asset, ports, technologies, session, accounting, scan_id, config, deadline=None):
+    """Run every eligible template against ``asset``; return finding dicts.
+
+    ``deadline`` (epoch seconds) bounds the run to the scan's global wall-clock
+    budget: once reached, no further templates are started.
+    """
+    import time
+
     engine_cfg = (config or {}).get("engine", {})
     templates_dir = engine_cfg.get("templates_dir", "engine/templates")
     allowlist = set(engine_cfg.get("tag_allowlist") or [])
@@ -85,6 +91,9 @@ def run_templates(asset, ports, technologies, session, accounting, scan_id, conf
 
     findings = []
     for template in load_templates(templates_dir):
+        if deadline is not None and time.time() >= deadline:
+            logger.warning("global budget reached; engine run truncated before %s", template.id)
+            break
         if allowlist and not (set(template.tags) & allowlist):
             continue
         if not applicable(template, ports, technologies):
