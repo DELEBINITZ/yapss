@@ -70,6 +70,9 @@ Beyond HTTP, these detection-only plugins cover other surface:
   open AXFR zone transfer (dnspython).
 - `service_banner` — service + version disclosure on non-HTTP ports
   (SSH/FTP/SMTP/POP3/IMAP/MySQL/…), feeding version-based triage.
+- `exposed_services` — unauthenticated / exposed infra: Redis (PING),
+  Memcached (stats), rsync (banner), VNC (RFB), Docker remote API (/version),
+  Elasticsearch (/), and SNMP default `public` community. Read-only probes.
 
 ## Seed corpus (breadth beyond the listed classes)
 

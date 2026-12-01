@@ -10,6 +10,7 @@ plugins:
     - tls_audit
     - dns_audit
     - service_banner
+    - exposed_services
 
 engine:
   enabled: true

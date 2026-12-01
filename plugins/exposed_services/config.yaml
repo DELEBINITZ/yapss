@@ -1,0 +1,15 @@
+assets:
+  - domain
+  - subdomain
+  - ip_address
+
+ports:
+  - 6379
+  - 11211
+  - 873
+  - 5900
+  - 5901
+  - 2375
+  - 2376
+  - 9200
+  - 161
