@@ -7,6 +7,9 @@ plugins:
     - webpage_secrets
     - internal_ip_scanner
     - subdomain_takeover
+    - tls_audit
+    - dns_audit
+    - service_banner
 
 engine:
   enabled: true

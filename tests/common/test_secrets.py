@@ -27,3 +27,11 @@ def test_no_global_lowercasing():
     # uppercase key embedded in mixed-case page must survive (the critical bug)
     page = "<html>Some Mixed Case Text AKIAIOSFODNN7EXAMPLE more text</html>"
     assert "aws-access-key-id" in _names(page)
+
+
+def test_expanded_detectors():
+    assert "gitlab-pat" in _names("token=glpat-ABCDEFGHIJ1234567890")
+    assert "sendgrid-key" in _names("SG." + "A" * 22 + "." + "B" * 43)
+    assert "slack-app-token" in _names("xapp-1-A01B2C3D4E5-1234567890123-abcdefabcdef0123456789")
+    assert "jwt" in _names("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcDEF123456")
+    assert "digitalocean-token" in _names("dop_v1_" + "a" * 64)

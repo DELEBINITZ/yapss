@@ -1,0 +1,16 @@
+assets:
+  - domain
+  - subdomain
+  - ip_address
+
+ports:
+  - 443
+  - 8443
+  - 9443
+  - 10443
+  - 993
+  - 995
+  - 465
+  - 636
+  - 990
+  - 5986

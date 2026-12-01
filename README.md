@@ -79,7 +79,7 @@ python3 scripts/sync_templates.py
 ```
 
 This pulls `projectdiscovery/nuclei-templates` and converts the safe, supported
-HTTP detection templates (~5,700 in a recent run) into `engine/vendor_templates/`
+HTTP detection templates (~9,790 in a recent run; the engine supports DSL + raw-request templates) into `engine/vendor_templates/`
 (git-ignored — third-party content is not committed; it carries its own
 license). The engine then runs them alongside the seed. Coverage becomes a
 refreshable data subscription rather than hand-written modules.

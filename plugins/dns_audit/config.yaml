@@ -1,0 +1,11 @@
+assets:
+  - domain
+  - subdomain
+
+# DNS checks don't depend on an open web port; include the common ones so the
+# plugin is eligible whenever the asset is a (sub)domain with any port open.
+ports:
+  - 53
+  - 80
+  - 443
+  - 25

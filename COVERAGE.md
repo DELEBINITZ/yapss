@@ -11,9 +11,11 @@ Two layers:
    `projectdiscovery/nuclei-templates` library and converts the safe, supported
    HTTP detection templates into the engine's schema, into a **git-ignored**
    directory (`engine/vendor_templates/`, wired via `engine.extra_templates_dirs`).
-   A recent run converted **~5,730 templates** (skipping ~6,400 that use
-   DSL/raw/negative/unsupported matchers or non-HTTP protocols — reported, never
-   hidden). Third-party templates are **not committed** (they carry their own
+   A recent run converted **~9,790 templates** (skipping ~2,340 that use
+   binary/size/xpath matchers, non-HTTP protocols, or negative matchers —
+   reported, never hidden). The engine now supports **DSL matchers** (safe,
+   ast-whitelisted — no `eval`) and **raw HTTP requests**, which is why the
+   convertible share jumped. Third-party templates are **not committed** (own
    license); materialize them on demand:
    ```bash
    python3 scripts/sync_templates.py        # clone upstream + convert
@@ -58,6 +60,16 @@ Two layers:
 | react2shell_2025 | template `nextjs-cve-2025-29927` (Next.js CVE-2025-29927) |
 | forti_os_auth_bypass | template `fortios-auth-bypass-cve-2022-40684` |
 | web_server_exposing_default_page | template `default-web-page` |
+
+## Non-web detection plugins
+
+Beyond HTTP, these detection-only plugins cover other surface:
+- `tls_audit` — weak protocol/cipher, expired / expiring-soon / self-signed /
+  hostname-mismatch certificates (stdlib `ssl`).
+- `dns_audit` — missing SPF, missing/weak DMARC (`p=none`), missing DNSSEC, and
+  open AXFR zone transfer (dnspython).
+- `service_banner` — service + version disclosure on non-HTTP ports
+  (SSH/FTP/SMTP/POP3/IMAP/MySQL/…), feeding version-based triage.
 
 ## Seed corpus (breadth beyond the listed classes)
 

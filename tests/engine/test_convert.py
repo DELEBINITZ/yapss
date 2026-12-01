@@ -48,10 +48,11 @@ def test_accepts_dsl_matcher():
     assert out["requests"][0]["matchers"][0]["type"] == "dsl"
 
 
-def test_rejects_raw_request():
+def test_accepts_raw_request():
     doc = {"id": "x", "info": {"tags": ["cve"]},
-           "http": [{"raw": ["GET / HTTP/1.1"], "matchers": [{"type": "status", "status": [200]}]}]}
-    assert convert_nuclei(doc) is None
+           "http": [{"raw": ["GET / HTTP/1.1\nHost: {{Hostname}}"], "matchers": [{"type": "status", "status": [200]}]}]}
+    out = convert_nuclei(doc)
+    assert out is not None and out["requests"][0]["raw"]
 
 
 def test_rejects_negative_matcher():
