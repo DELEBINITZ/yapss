@@ -5,6 +5,7 @@ Each matched template yields one ``{"issue_name", "issue_details": [...]}`` dict
 in the exact contract ``format_data`` consumes, enriched with KEV/EPSS/severity.
 """
 import logging
+import re
 
 try:
     from urllib.parse import urlparse
@@ -24,15 +25,46 @@ def _eligible_ports(template, ports):
     return list(ports)
 
 
-def _fetch(method, url, req, session, accounting, scan_id):
-    if method.upper() == "GET":
+def _fetch(method, url, body, session, accounting, scan_id, extra_headers=None):
+    if method.upper() == "GET" and not extra_headers:
         return web_utils.get_page_source(url, session, accounting, scan_id)
-    headers = web_utils.build_headers(urlparse(url).netloc or url)
-    resp = http_client.request(session, method, url, accounting,
-                               headers=headers, data=req.get("body"))
+    headers = web_utils.build_headers(urlparse(url).netloc or url, extra_headers)
+    resp = http_client.request(session, method, url, accounting, headers=headers, data=body)
     if resp is None:
         return None
     return web_utils.CachedResponse(resp.status_code, resp.headers, resp.text, resp.url)
+
+
+def _parse_raw(raw_text, base, host):
+    """Parse a nuclei raw request into (method, url, headers, body)."""
+    text = raw_text.replace("{{BaseURL}}", base).replace("{{RootURL}}", base)
+    text = text.replace("{{Hostname}}", host).replace("{{Host}}", host)
+    # split head/body on the first blank line
+    parts = re.split(r"\r?\n\r?\n", text, 1)
+    head = parts[0].splitlines()
+    body = parts[1] if len(parts) > 1 else None
+    request_line = head[0].strip().split()
+    method = request_line[0] if request_line else "GET"
+    path = request_line[1] if len(request_line) > 1 else "/"
+    headers = {}
+    for line in head[1:]:
+        if ":" in line:
+            k, v = line.split(":", 1)
+            headers[k.strip()] = v.strip()
+    url = path if path.startswith("http") else base + path
+    return method, url, headers, body
+
+
+def _probes(req, base, host):
+    """Yield (method, url, body, extra_headers) for a request block."""
+    if req.get("raw"):
+        for raw in req["raw"]:
+            yield _parse_raw(raw, base, host)
+    else:
+        method = req.get("method", "GET")
+        body = req.get("body")
+        for raw_path in (req.get("path") or ["{{BaseURL}}/"]):
+            yield method, raw_path.replace("{{BaseURL}}", base), body, None
 
 
 def _run_template(template, asset, ports, session, accounting, scan_id):
@@ -45,14 +77,13 @@ def _run_template(template, asset, ports, session, accounting, scan_id):
 
     for port in _eligible_ports(template, ports):
         base = "%s://%s:%s" % (web_utils.get_scheme(port), asset, port)
+        host = "%s:%s" % (asset, port)
         matched = False
         for req in template.requests:
-            method = req.get("method", "GET")
             condition = req.get("matchers-condition", "and")
             matchers = req.get("matchers", [])
-            for raw_path in (req.get("path") or ["{{BaseURL}}/"]):
-                url = raw_path.replace("{{BaseURL}}", base)
-                resp = _fetch(method, url, req, session, accounting, scan_id)
+            for method, url, body, extra_headers in _probes(req, base, host):
+                resp = _fetch(method, url, body, session, accounting, scan_id, extra_headers)
                 if resp is None:
                     continue
                 if evaluate(matchers, condition, resp):

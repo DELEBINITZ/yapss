@@ -88,13 +88,7 @@ def convert_nuclei(doc, fingerprint_keys=None):
 
     requests = []
     for entry in http:
-        if not isinstance(entry, dict) or "raw" in entry:
-            return None
-        paths = entry.get("path")
-        if not paths:
-            return None
-        method = (entry.get("method") or "GET").upper()
-        if method not in ("GET", "POST"):
+        if not isinstance(entry, dict):
             return None
         converted = []
         for matcher in (entry.get("matchers") or []):
@@ -104,11 +98,22 @@ def convert_nuclei(doc, fingerprint_keys=None):
             converted.append(cm)
         if not converted:
             return None
-        req = {"method": method, "path": list(paths),
-               "matchers-condition": entry.get("matchers-condition", "or"),
-               "matchers": converted}
-        if entry.get("body"):
-            req["body"] = entry["body"]
+        if entry.get("raw"):
+            req = {"raw": list(entry["raw"]),
+                   "matchers-condition": entry.get("matchers-condition", "or"),
+                   "matchers": converted}
+        else:
+            paths = entry.get("path")
+            if not paths:
+                return None
+            method = (entry.get("method") or "GET").upper()
+            if method not in ("GET", "POST"):
+                return None
+            req = {"method": method, "path": list(paths),
+                   "matchers-condition": entry.get("matchers-condition", "or"),
+                   "matchers": converted}
+            if entry.get("body"):
+                req["body"] = entry["body"]
         requests.append(req)
 
     out = {
