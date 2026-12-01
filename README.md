@@ -78,11 +78,12 @@ state-of-the-art breadth, run:
 python3 scripts/sync_templates.py
 ```
 
-This pulls `projectdiscovery/nuclei-templates` and converts the safe, supported
-HTTP detection templates (~9,790 in a recent run; the engine supports DSL + raw-request templates) into `engine/vendor_templates/`
-(git-ignored — third-party content is not committed; it carries its own
-license). The engine then runs them alongside the seed. Coverage becomes a
-refreshable data subscription rather than hand-written modules.
+This pulls `projectdiscovery/nuclei-templates` (MIT) and converts the safe,
+supported HTTP detection templates (~9,790 in a recent run; the engine supports
+DSL + raw-request templates) into `engine/vendor_templates/`. Those converted
+templates **are committed** to this repo (upstream is MIT; attribution in
+[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)) and the engine runs them
+alongside the seed. Re-running the sync refreshes them.
 
 ## Configuration
 

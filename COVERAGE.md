@@ -15,10 +15,11 @@ Two layers:
    binary/size/xpath matchers, non-HTTP protocols, or negative matchers —
    reported, never hidden). The engine now supports **DSL matchers** (safe,
    ast-whitelisted — no `eval`) and **raw HTTP requests**, which is why the
-   convertible share jumped. Third-party templates are **not committed** (own
-   license); materialize them on demand:
+   convertible share jumped. These converted templates **are committed** under
+   `engine/vendor_templates/` (upstream is MIT; attribution in
+   THIRD_PARTY_LICENSES.md). Refresh them anytime:
    ```bash
-   python3 scripts/sync_templates.py        # clone upstream + convert
+   python3 scripts/sync_templates.py        # clone upstream + re-convert
    ```
    This is the SOTA model: coverage is a refreshable data subscription, not
    thousands of hand-written modules. Per-scan runtime stays bounded by the
