@@ -16,13 +16,13 @@ http:
 """
 
 UNSUPPORTED = """
-id: dsl-one
+id: binary-one
 info: {name: no, severity: info, tags: [cve]}
 http:
   - method: GET
     path: ["{{BaseURL}}/y"]
     matchers:
-      - {type: dsl, dsl: ["len(body) > 0"]}
+      - {type: binary, binary: ["ffd8ffe0"]}
 """
 
 

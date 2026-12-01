@@ -34,6 +34,12 @@ def test_header_part():
     assert evaluate(m, "and", resp(headers={})) is False
 
 
+def test_dsl_matcher():
+    m = [{"type": "dsl", "dsl": ['contains(body, "ok")', "status_code == 200"], "condition": "and"}]
+    assert evaluate(m, "and", resp(status=200, body="ok here")) is True
+    assert evaluate(m, "and", resp(status=404, body="ok here")) is False
+
+
 def test_top_condition_and_vs_or():
     m = [{"type": "status", "status": [200]}, {"type": "word", "words": ["x"]}]
     r = resp(status=200, body="nope")

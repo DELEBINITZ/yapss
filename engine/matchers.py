@@ -8,6 +8,15 @@ and an inner ``condition`` (``or`` default, or ``and``). The top-level
 """
 import re
 
+from engine.dsl import evaluate_dsl
+
+
+def _dsl_context(response):
+    header_text = "\n".join("%s: %s" % (k, v) for k, v in response.headers.items())
+    body = response.text or ""
+    return {"body": body, "status_code": response.status_code,
+            "content_length": len(body), "header": header_text, "all_headers": header_text}
+
 
 def _part_text(response, part):
     if part in ("header", "headers"):
@@ -56,6 +65,14 @@ def _match_one(matcher, response):
         if value is None:
             return True
         return re.search(value, actual) is not None
+    if mtype == "dsl":
+        exprs = matcher.get("dsl", [])
+        if not exprs:
+            return False
+        ctx = _dsl_context(response)
+        if matcher.get("condition", "and") == "or":
+            return any(evaluate_dsl(e, ctx) for e in exprs)
+        return all(evaluate_dsl(e, ctx) for e in exprs)
     return False
 
 

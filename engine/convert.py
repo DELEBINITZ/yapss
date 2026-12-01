@@ -55,7 +55,14 @@ def _convert_matcher(m):
                     return None
             out["regex"] = patterns
         return out
-    return None  # dsl / size / binary / xpath — unsupported
+    if mtype == "dsl":
+        exprs = m.get("dsl") or []
+        if not exprs:
+            return None
+        # Expressions are safe-evaluated at scan time (engine.dsl); unsupported
+        # ones simply never match, so keeping them is safe and widens coverage.
+        return {"type": "dsl", "dsl": list(exprs), "condition": m.get("condition", "and")}
+    return None  # size / binary / xpath — unsupported
 
 
 def convert_nuclei(doc, fingerprint_keys=None):

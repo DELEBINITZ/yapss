@@ -36,8 +36,16 @@ def test_rejects_code_protocol():
 
 def test_rejects_unsupported_matcher_type():
     doc = {"id": "x", "info": {"tags": ["cve"]},
-           "http": [{"path": ["{{BaseURL}}/"], "matchers": [{"type": "dsl", "dsl": ["len(body)>0"]}]}]}
+           "http": [{"path": ["{{BaseURL}}/"], "matchers": [{"type": "binary", "binary": ["ffd8"]}]}]}
     assert convert_nuclei(doc) is None
+
+
+def test_accepts_dsl_matcher():
+    doc = {"id": "x", "info": {"tags": ["cve"]},
+           "http": [{"path": ["{{BaseURL}}/"], "matchers": [{"type": "dsl", "dsl": ["status_code==200"]}]}]}
+    out = convert_nuclei(doc)
+    assert out is not None
+    assert out["requests"][0]["matchers"][0]["type"] == "dsl"
 
 
 def test_rejects_raw_request():
