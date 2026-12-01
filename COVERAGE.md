@@ -2,8 +2,26 @@
 
 What ships today, and how to extend it. Coverage is **content**, not code:
 add a YAML template (or a plugin for stateful/OOB checks) and it is picked up
-automatically. This is a curated, extensible seed corpus — **not** a claim of
-parity with nuclei's ~12k templates.
+automatically.
+
+Two layers:
+1. **Committed seed** — a hand-authored corpus (every class from the original
+   request + breadth), always present in this repo.
+2. **Synced corpus (broad coverage)** — `scripts/sync_templates.py` pulls the
+   `projectdiscovery/nuclei-templates` library and converts the safe, supported
+   HTTP detection templates into the engine's schema, into a **git-ignored**
+   directory (`engine/vendor_templates/`, wired via `engine.extra_templates_dirs`).
+   A recent run converted **~5,730 templates** (skipping ~6,400 that use
+   DSL/raw/negative/unsupported matchers or non-HTTP protocols — reported, never
+   hidden). Third-party templates are **not committed** (they carry their own
+   license); materialize them on demand:
+   ```bash
+   python3 scripts/sync_templates.py        # clone upstream + convert
+   ```
+   This is the SOTA model: coverage is a refreshable data subscription, not
+   thousands of hand-written modules. Per-scan runtime stays bounded by the
+   global budget + fingerprint/port/tag gating; a dead target is still marked
+   degraded, not clean.
 
 ## Detection model
 

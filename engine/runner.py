@@ -82,15 +82,25 @@ def run_templates(asset, ports, technologies, session, accounting, scan_id, conf
     import time
 
     engine_cfg = (config or {}).get("engine", {})
-    templates_dir = engine_cfg.get("templates_dir", "engine/templates")
+    dirs = [engine_cfg.get("templates_dir", "engine/templates")]
+    dirs += list(engine_cfg.get("extra_templates_dirs") or [])
     allowlist = set(engine_cfg.get("tag_allowlist") or [])
 
     kev_cfg = (config or {}).get("kev_epss")
     if kev_cfg:
         kev_epss.configure(kev_cfg.get("kev"), kev_cfg.get("epss"))
 
+    templates = []
+    seen = set()
+    for directory in dirs:  # earlier dirs win on duplicate ids (seed over vendor)
+        for template in load_templates(directory):
+            if template.id in seen:
+                continue
+            seen.add(template.id)
+            templates.append(template)
+
     findings = []
-    for template in load_templates(templates_dir):
+    for template in templates:
         if deadline is not None and time.time() >= deadline:
             logger.warning("global budget reached; engine run truncated before %s", template.id)
             break
@@ -98,7 +108,11 @@ def run_templates(asset, ports, technologies, session, accounting, scan_id, conf
             continue
         if not applicable(template, ports, technologies):
             continue
-        details = _run_template(template, asset, ports, session, accounting, scan_id)
+        try:
+            details = _run_template(template, asset, ports, session, accounting, scan_id)
+        except Exception as exc:  # one bad template must never abort the whole run
+            logger.warning("template %s errored, skipping: %s", template.id, exc)
+            continue
         if details:
             findings.append({"issue_name": template.id, "issue_details": details})
     return findings

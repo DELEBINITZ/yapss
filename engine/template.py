@@ -12,6 +12,10 @@ import yaml
 logger = logging.getLogger(__name__)
 
 _FORBIDDEN = ("code", "javascript", "network")
+# libyaml C loader is ~10x faster — matters when a vendored corpus is thousands
+# of files loaded per scan.
+_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+_CACHE = {}  # directory -> List[Template]
 
 
 class TemplateError(Exception):
@@ -56,8 +60,14 @@ def parse_template(doc, source=None):
     return Template(doc["id"], doc.get("info"), doc.get("fingerprint"), doc.get("ports"), requests)
 
 
-def load_templates(directory):
-    """Load all valid templates under ``directory``; skip (log) invalid ones."""
+def load_templates(directory, use_cache=True):
+    """Load all valid templates under ``directory``; skip (log) invalid ones.
+
+    Results are cached per directory (templates are static during a worker's
+    life); pass ``use_cache=False`` to force a fresh read.
+    """
+    if use_cache and directory in _CACHE:
+        return _CACHE[directory]
     out = []
     for root, _dirs, files in os.walk(directory):
         for name in files:
@@ -66,13 +76,19 @@ def load_templates(directory):
             path = os.path.join(root, name)
             try:
                 with open(path) as handle:
-                    doc = yaml.safe_load(handle)
+                    doc = yaml.load(handle, Loader=_LOADER)
                 out.append(parse_template(doc, path))
             except TemplateError as exc:
                 logger.warning("skipping invalid template %s: %s", path, exc)
             except Exception as exc:  # malformed YAML etc.
                 logger.warning("failed to load template %s: %s", path, exc)
+    if use_cache:
+        _CACHE[directory] = out
     return out
+
+
+def clear_cache():
+    _CACHE.clear()
 
 
 def applicable(template, ports, technologies):

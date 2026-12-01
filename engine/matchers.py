@@ -31,9 +31,18 @@ def _match_one(matcher, response):
     if mtype == "regex":
         text = _part_text(response, matcher.get("part", "body"))
         patterns = matcher.get("regex", [])
+
+        def _ok(pattern):
+            # Templates may carry Go/RE2 regex invalid in Python re — a bad
+            # pattern must never crash the scan; treat it as no-match.
+            try:
+                return re.search(pattern, text) is not None
+            except re.error:
+                return False
+
         if matcher.get("condition", "or") == "and":
-            return all(re.search(p, text) for p in patterns)
-        return any(re.search(p, text) for p in patterns)
+            return all(_ok(p) for p in patterns)
+        return any(_ok(p) for p in patterns)
     if mtype == "header":
         key = (matcher.get("key") or "").lower()
         value = matcher.get("value")

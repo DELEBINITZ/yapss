@@ -11,7 +11,9 @@ plugins:
 engine:
   enabled: true
   templates_dir: engine/templates
-  tag_allowlist: [cve, kev, takeover, exposure, misconfig, panel, default-login]
+  # Synced third-party corpus (git-ignored; populate with scripts/sync_templates.py).
+  extra_templates_dirs: [engine/vendor_templates]
+  tag_allowlist: [cve, kev, takeover, exposure, exposures, misconfig, misconfiguration, panel, exposed-panel, default-login, tech]
 
 fingerprint:
   enabled: true

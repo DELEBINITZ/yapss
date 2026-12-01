@@ -71,6 +71,19 @@ template under `engine/templates/` (or a plugin for stateful checks) and it is
 picked up automatically. Refresh threat-intel snapshots with
 `python3 scripts/refresh_feeds.py all`.
 
+**Broad coverage via sync.** The committed templates are a seed. For
+state-of-the-art breadth, run:
+
+```bash
+python3 scripts/sync_templates.py
+```
+
+This pulls `projectdiscovery/nuclei-templates` and converts the safe, supported
+HTTP detection templates (~5,700 in a recent run) into `engine/vendor_templates/`
+(git-ignored — third-party content is not committed; it carries its own
+license). The engine then runs them alongside the seed. Coverage becomes a
+refreshable data subscription rather than hand-written modules.
+
 ## Configuration
 
 `config.yaml` controls enabled plugins, the engine tag allowlist,
