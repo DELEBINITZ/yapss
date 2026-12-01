@@ -1,0 +1,7 @@
+assets:
+  - domain
+  - subdomain
+
+ports:
+  - 80
+  - 443

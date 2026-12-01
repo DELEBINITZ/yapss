@@ -1,0 +1,16 @@
+assets:
+  - domain
+  - subdomain
+  - ip_address
+
+ports:
+  - 80
+  - 443
+  - 8080
+  - 8081
+  - 8888
+  - 8443
+  - 9090
+
+technologies:
+  - jenkins
